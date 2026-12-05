@@ -26,9 +26,9 @@ doc = f"""<!doctype html>
 <link rel="canonical" href="https://workbenchideas.com/">
 <meta name="theme-color" content="#0a0e13">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 {head}</head>
 <body>
 {body}</body>

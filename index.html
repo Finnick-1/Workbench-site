@@ -11,9 +11,9 @@
 <link rel="canonical" href="https://workbenchideas.com/">
 <meta name="theme-color" content="#0a0e13">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 <title>Workbench Ideas: inventions sorted by the work you do</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -489,7 +489,42 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
 .lens-tip p{margin:4px 0 0;color:var(--ink-2);line-height:1.5;opacity:.85}
 .lens-tip a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* ---------- folders, history, lens combine, forums ---------- */
-.folders{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.folders{display:grid;gap:8px;margin:4px 0 14px}
+.fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fg-l{font-family:var(--mono);font-size:11px;color:var(--ink-3);min-width:150px;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:760px){.fg-l{min-width:0;width:100%}}
+.mk-list{display:flex;flex-wrap:wrap;gap:8px;max-height:55vh;overflow:auto}
+.savepick{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:70;width:min(560px,calc(100vw - 24px));transform:translate(-50%,24px);opacity:0;transition:transform .25s,opacity .25s;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.savepick.on{transform:translate(-50%,0);opacity:1}
+.savepick[hidden]{display:none}
+.sp-h{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.sp-h b{font-family:var(--display)}
+.sp-x{margin-left:auto;border:0;background:none;color:var(--ink-2);font-size:20px;cursor:pointer;line-height:1}
+.sp-row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;max-height:30vh;overflow:auto}
+.sp-row .chip.add{border-style:dashed;background:transparent}
+.sp-row .chip.sugg{border-style:dashed}
+.sp-new{display:flex;gap:8px;margin-top:8px}
+.sp-new input{flex:1;min-width:0}
+.lensdock{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:clamp(150px,24vh,220px);z-index:8;max-height:calc(100vh - 380px)}
+.ld-body{display:flex;flex-direction:column;gap:6px;width:190px;max-height:inherit;overflow:auto;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--paper) 94%,transparent);border:1px solid var(--line);box-shadow:0 14px 34px -12px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.ld-h{font-family:var(--display);font-weight:800;font-size:16px}
+.ld-now{font-size:12px;color:var(--ink-2);margin:-2px 0 4px}
+.ld-empty{font-size:12px;color:var(--ink-3);margin:0}
+.ld-lens{text-align:left;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ld-lens:hover{border-color:var(--accent)}
+.ld-lens.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ld-act{border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.ld-act.save{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.ld-act:disabled{opacity:.45;cursor:default}
+.ld-tab{display:none}
+@media (min-width:1200px){body.lensy #main{padding-right:max(16px,calc(226px - (100vw - 1480px) / 2))}}
+@media (max-width:1199px){
+  .lensdock{top:42%;right:0;max-height:none}
+  .ld-tab{display:flex;align-items:center;gap:6px;writing-mode:vertical-rl;padding:12px 7px;border-radius:12px 0 0 12px;border:1px solid var(--line);border-right:0;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:-6px 8px 20px -8px rgba(0,0,0,.6)}
+  .ld-tab em{font-style:normal}.ld-tab span{color:var(--accent)}
+  .ld-body{display:none;position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);max-height:60vh}
+  .lensdock.open .ld-body{display:flex}
+}
 .folders .chip.add{border-style:dashed;background:transparent}
 .folder-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .fpick{max-height:50vh;overflow:auto}
@@ -961,8 +996,35 @@ function toggle(kind, id) {
   if (kind === 'like') { const n = S.likeCounts.get(id) || 0; S.likeCounts.set(id, Math.max(0, n + (on ? 1 : -1))); if (Votes.has(id, 'like') !== on) Votes.toggle(id, 'like'); }
   const p = S.byId.get(id); if (p) Taste.signal(p, kind === 'like' ? (on ? 'like' : 'unlike') : (on ? 'save' : 'unsave'));
   persist(); refreshButtons();
-  toast(kind === 'like' ? (on ? 'Liked' : 'Unliked') : (on ? 'Hung on your bench' : 'Taken down from your bench')); Bench.refresh();
+  if (kind === 'save' && on) SavePick.show(id); else { if (kind === 'save') SavePick.hide(); toast(kind === 'like' ? (on ? 'Liked' : 'Unliked') : 'Taken down from your bench'); }
+  Bench.refresh();
 }
+// After a save: a small tray to drop the patent into projects, careers or categories too.
+const SavePick = {
+  t: null, id: null,
+  el() { let el = $('#savePick'); if (el) return el;
+    el = document.createElement('div'); el.id = 'savePick'; el.className = 'savepick'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Add to folders'); document.body.appendChild(el);
+    el.addEventListener('pointerenter', () => clearTimeout(this.t)); el.addEventListener('focusin', () => clearTimeout(this.t)); el.addEventListener('pointerleave', () => this.later(3500));
+    el.addEventListener('click', e => this.click(e)); el.addEventListener('submit', e => this.submit(e)); return el; },
+  show(id) { if (!S.byId.get(id)) return; this.id = id; const el = this.el(); this.paint(); el.hidden = false; requestAnimationFrame(() => el.classList.add('on')); this.later(7000); },
+  later(ms) { clearTimeout(this.t); this.t = setTimeout(() => this.hide(), ms); },
+  hide() { const el = $('#savePick'); if (!el || el.hidden) return; clearTimeout(this.t); el.classList.remove('on'); setTimeout(() => { if (!el.classList.contains('on')) el.hidden = true; }, 260); },
+  paint() {
+    const id = this.id, p = S.byId.get(id);
+    const mine = Folders.list.map(f => { const on = Folders.has(f, id); return `<button class="chip" data-sp="f:${f.id}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(f.name)}</button>`; }).join('');
+    const sugg = [...(p.careers || []).slice(0, 2).map(k => ['career', k, ((S.careers.get(k) || {}).label || k).split(' & ')[0]]), ...(p.field && p.field !== 'famous' ? [['field', p.field, fieldLabel(p.field)]] : [])]
+      .filter(([kind, key]) => !Folders.list.some(f => f.kind === kind && f.key === key))
+      .map(([kind, key, label]) => `<button class="chip sugg" data-sp="mk:${kind}:${esc(key)}">＋ ${esc(label)} <span class="n">${kind === 'career' ? 'career' : 'category'}</span></button>`).join('');
+    this.el().innerHTML = `<div class="sp-h"><b>✓ Hung on your bench</b><span class="note">Also put it in:</span><button class="sp-x" data-sp="x" aria-label="Close">×</button></div><div class="sp-row">${mine}${sugg}<button class="chip add" data-sp="new">+ New project</button></div><form class="sp-new" hidden><input maxlength="40" placeholder="Project or interest, e.g. Garage workshop" aria-label="New project name"><button class="btn primary" type="submit">Add</button></form>`;
+  },
+  click(e) { const b = e.target.closest('[data-sp]'); if (!b) return; const v = b.dataset.sp, id = this.id;
+    if (v === 'x') return this.hide();
+    if (v === 'new') { const f = this.el().querySelector('.sp-new'); f.hidden = false; f.querySelector('input').focus(); return; }
+    if (v.startsWith('f:')) { const f = Folders.get(v.slice(2)); if (f) Folders.put(f, id, !Folders.has(f, id)); }
+    if (v.startsWith('mk:')) { const [, kind, ...rest] = v.split(':'); const f = Folders.make(kind, rest.join(':')); if (!Folders.has(f, id)) Folders.put(f, id, true); toast(`New folder: ${f.name}`); }
+    this.paint(); },
+  submit(e) { e.preventDefault(); const inp = e.target.querySelector('input'), name = inp.value.trim(); if (!name) return; const f = Folders.add(name); Folders.put(f, this.id, true); this.paint(); toast(`Added to “${f.name}”`); },
+};
 function updateSavedCount() { const n = S.saved.size; $('#savedCount').textContent = n ? n : ''; }
 function refreshButtons() {
   document.querySelectorAll('[data-like]').forEach(b => { const id = b.dataset.like, on = S.liked.has(id);
@@ -1149,7 +1211,7 @@ function render() {
   if (S.route.name !== 'patent' && S.route.name !== 'random') S.surprise = false;
   if (S.route.name !== 'patent') { const n = Streak.takePending(); if (n) setTimeout(() => showStreak(n), 250); }
   if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Hottest' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'Reels' : r.name === 'org' ? 'the owner' : null; }
-  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name));
+  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy'); SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
   document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name));
@@ -1184,7 +1246,8 @@ function render() {
   if (r.name === 'saved') return renderSaved(r.folder);
   if (r.name === 'saved-old') return renderWall({ title:'Your shelf', lede: synced() ? 'Saved to your account. Anything you save shows up here on every device.' : 'Saved in this browser. Sign in to keep your shelf across devices.', rows:[...S.saved].map(id => S.byId.get(id)).filter(Boolean), emptyMsg:'Nothing saved yet. Tap the bookmark on any invention to keep it here.' });
   if (r.name === 'foryou') return renderWall({ title:'For you', lede: tasteLede(), rows:forYou(240), rail:true, career:'__you', tasteNote:true, shuffle:true });
-  if (r.name === 'career') { const c = S.careers.get(r.key); if (!c) return go('careers'); return renderWall({ title:c.label, eyebrow:`Inventions for · ${c.group}`, rows:personalize(filtered(S.rows.filter(p => p.careers.includes(r.key)))), rail:true, career:r.key, shuffle:true }); }
+  if (r.name === 'career') { const c = S.careers.get(r.key); if (!c) return go('careers'); const cf = Folders.list.find(f => f.kind === 'career' && f.key === r.key); return renderWall({ title:c.label, eyebrow:`Inventions for · ${c.group}`, rows:personalize(filtered(S.rows.filter(p => p.careers.includes(r.key)))), rail:true, career:r.key, shuffle:true,
+    pre: `<div class="folder-tools">${cf ? `<button class="btn" data-go="saved-${cf.id}">✓ Career folder in Saved</button>` : `<button class="btn" data-fact="mk:career:${esc(r.key)}">＋ Add a Saved folder for this career</button>`}</div>` }); }
   return renderWall({ title:null, rows:personalize(filtered(S.rows)), rail:true, tasteNote:Taste.active(), shuffle:true });
 }
 // Daily streak: opening any patent page counts for the day; consecutive days build the streak,
@@ -1311,23 +1374,42 @@ const Folders = {
   save() { try { localStorage.setItem('wb-folders', JSON.stringify(this.list)); } catch (e) {} persist(); },
   get(id) { return this.list.find(f => f.id === id); },
   add(name) { const f = { id: Math.random().toString(36).slice(2, 9), name: name.trim().slice(0, 40) || 'New folder', ids: [] }; this.list.push(f); this.save(); return f; },
+  auto(f, p) { return !!p && (f.kind === 'career' ? (p.careers || []).includes(f.key) : f.kind === 'field' ? p.field === f.key : false); },
+  // A career or category folder also gathers every saved patent of that career or category on its own.
+  items(f) { return [...S.saved].reverse().filter(id => f.ids.includes(id) || (!(f.out || []).includes(id) && this.auto(f, S.byId.get(id)))); },
+  has(f, id) { return S.saved.has(id) && (f.ids.includes(id) || (!(f.out || []).includes(id) && this.auto(f, S.byId.get(id)))); },
+  put(f, id, on) { f.ids = f.ids.filter(x => x !== id); f.out = (f.out || []).filter(x => x !== id); if (on) f.ids.push(id); else if (this.auto(f, S.byId.get(id))) f.out.push(id); this.save(); },
+  make(kind, key) { let f = this.list.find(x => x.kind === kind && x.key === key); if (f) return f;
+    const name = kind === 'career' ? ((S.careers.get(key) || {}).label || key) : fieldLabel(key);
+    f = { id: Math.random().toString(36).slice(2, 9), name: name.slice(0, 40), kind, key, ids: [] }; this.list.push(f); this.save(); return f; },
   merge(remote) { remote.forEach(r => { const f = this.get(r.id); if (!f) this.list.push(r); else f.ids = [...new Set([...f.ids, ...(r.ids || [])])]; }); try { localStorage.setItem('wb-folders', JSON.stringify(this.list)); } catch (e) {} },
 };
 function folderBar(fid) {
-  return `<div class="folders" role="toolbar" aria-label="Folders"><button class="chip" data-go="saved" aria-pressed="${!fid}">All saved <span class="n">${S.saved.size}</span></button>${Folders.list.map(f => `<button class="chip" data-go="saved-${f.id}" aria-pressed="${fid === f.id}">${esc(f.name)} <span class="n">${f.ids.filter(id => S.saved.has(id)).length}</span></button>`).join('')}<button class="chip add" data-fact="new">+ New folder</button></div>`;
+  const chip = f => `<button class="chip" data-go="saved-${f.id}" aria-pressed="${fid === f.id}">${esc(f.name)} <span class="n">${Folders.items(f).length}</span></button>`;
+  const grp = (kind, label, act, addLabel) => `<div class="fgroup"><span class="fg-l">${label}</span>${Folders.list.filter(f => (f.kind || 'project') === kind).map(chip).join('')}<button class="chip add" data-fact="${act}">${addLabel}</button></div>`;
+  return `<div class="folders" role="toolbar" aria-label="Folders"><div class="fgroup"><span class="fg-l">Everything</span><button class="chip" data-go="saved" aria-pressed="${!fid}">All saved <span class="n">${S.saved.size}</span></button></div>${grp('project', 'Projects & interests', 'new', '+ New project')}${grp('career', 'Careers', 'newcareer', '+ Career')}${grp('field', 'Categories', 'newfield', '+ Category')}</div>`;
 }
 function renderSaved(fid) {
   const f = fid && Folders.get(fid);
-  const ids = f ? f.ids.filter(id => S.saved.has(id)) : [...S.saved].reverse();
+  const ids = f ? Folders.items(f) : [...S.saved].reverse();
   const tools = f ? `<div class="folder-tools"><button class="btn primary" data-fact="edit">Add or remove patents</button><button class="btn" data-fact="rename">Rename</button><button class="btn" data-fact="delete">Delete folder</button></div>` : '';
-  renderWall({ title: f ? f.name : 'Your shelf', eyebrow: f ? 'Folder' : '',
-    lede: f ? 'One folder on your shelf. Deleting a folder never unsaves its patents.' : (synced() ? 'Saved to your account. Sort them into folders: tap + New folder.' : 'Saved in this browser. Sort them into folders, and sign in to keep them on every device.'),
+  const kindName = f && ({ career: 'Career folder', field: 'Category folder' }[f.kind] || 'Project');
+  renderWall({ title: f ? f.name : 'Your shelf', eyebrow: f ? kindName : '',
+    lede: f ? (f.kind === 'career' || f.kind === 'field' ? 'Fills itself: every patent you save that fits this ' + (f.kind === 'career' ? 'career' : 'category') + ' lands here. Deleting a folder never unsaves its patents.' : 'Your own project or interest. Deleting a folder never unsaves its patents.') : (synced() ? 'Saved to your account. Sort them into projects, careers and categories below.' : 'Saved in this browser. Sort them into projects, careers and categories, and sign in to keep them on every device.'),
     rows: ids.map(id => S.byId.get(id)).filter(Boolean), pre: folderBar(f ? f.id : null) + tools,
     emptyMsg: f ? 'This folder is empty. Tap “Add or remove patents” to fill it from what you saved.' : 'Nothing saved yet. Tap the bookmark on any invention to keep it here.' });
 }
 function folderAction(act) {
   const f = S.route.folder && Folders.get(S.route.folder);
-  if (act === 'new') { const close = Social.modal(`<h2>New folder</h2><form id="fdForm"><input id="fdName" maxlength="40" required placeholder="e.g. Dental tools, Gift ideas, Weird kitchen"><div class="modal-actions"><button class="btn primary" type="submit">Create</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+  if (act.startsWith('mk:')) { const [, kind, ...rest] = act.split(':'); const nf = Folders.make(kind, rest.join(':')); toast(`“${nf.name}” is in your Saved tab`); render(); return; }
+  if (act === 'newcareer' || act === 'newfield') { const career = act === 'newcareer';
+    const opts = (career ? [...S.careers.values()].map(c => [c.key, c.label]) : S.meta.fields.filter(x => x.key !== 'famous').map(x => [x.key, x.label]))
+      .filter(([k]) => !Folders.list.some(f => f.kind === (career ? 'career' : 'field') && f.key === k))
+      .map(([k, label]) => [k, label, [...S.saved].filter(id => { const p = S.byId.get(id); return p && (career ? (p.careers || []).includes(k) : p.field === k); }).length])
+      .sort((x, y) => y[2] - x[2] || x[1].localeCompare(y[1]));
+    const close = Social.modal(`<h2>${career ? 'Add a career folder' : 'Add a category folder'}</h2><p class="note">It fills itself with every patent you save that fits, now and later.</p><div class="pick mk-list" id="mkList">${opts.map(([k, label, n]) => `<button class="chip" data-mk="${esc(k)}">${esc(label)}${n ? ` <span class="n">${n} saved</span>` : ''}</button>`).join('')}</div><div class="modal-actions"><button class="btn" type="button" data-close>Cancel</button></div>`);
+    $('#mkList').onclick = e => { const b = e.target.closest('[data-mk]'); if (!b) return; const nf = Folders.make(career ? 'career' : 'field', b.dataset.mk); close(); go('saved-' + nf.id); }; return; }
+  if (act === 'new') { const close = Social.modal(`<h2>New project or interest</h2><form id="fdForm"><input id="fdName" maxlength="40" required placeholder="e.g. Garage workshop, Dental office, Gift ideas"><div class="modal-actions"><button class="btn primary" type="submit">Create</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
     $('#fdName').focus(); $('#fdForm').onsubmit = e => { e.preventDefault(); const nf = Folders.add($('#fdName').value); close(); go('saved-' + nf.id); setTimeout(() => S.saved.size && folderAction('edit'), 150); }; return; }
   if (!f) return;
   if (act === 'rename') { const close = Social.modal(`<h2>Rename folder</h2><form id="fdForm"><input id="fdName" maxlength="40" required value="${esc(f.name)}"><div class="modal-actions"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
@@ -1335,8 +1417,9 @@ function folderAction(act) {
   if (act === 'delete') { if (confirm(`Delete the folder “${f.name}”? Its patents stay saved.`)) { Folders.list = Folders.list.filter(x => x !== f); Folders.save(); go('saved'); } return; }
   if (act === 'edit') { const items = [...S.saved].reverse().map(id => S.byId.get(id)).filter(Boolean);
     if (!items.length) { toast('Save some patents first'); return; }
-    const close = Social.modal(`<h2>${esc(f.name)}</h2><p class="note">Tick the saved patents that belong in this folder. A patent can sit in several folders.</p><form id="fdForm"><div class="pick fpick">${items.map(p => `<label><input type="checkbox" value="${p.id}"${f.ids.includes(p.id) ? ' checked' : ''}> ${esc(nameOf(p))}</label>`).join('')}</div><div class="modal-actions"><button class="btn primary" type="submit">Save folder</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
-    $('#fdForm').onsubmit = e => { e.preventDefault(); f.ids = [...$('#fdForm').querySelectorAll('input:checked')].map(i => i.value); Folders.save(); close(); render(); toast('Folder saved'); }; }
+    const close = Social.modal(`<h2>${esc(f.name)}</h2><p class="note">Tick the saved patents that belong in this folder. A patent can sit in several folders.</p><form id="fdForm"><div class="pick fpick">${items.map(p => `<label><input type="checkbox" value="${p.id}"${Folders.has(f, p.id) ? ' checked' : ''}> ${esc(nameOf(p))}</label>`).join('')}</div><div class="modal-actions"><button class="btn primary" type="submit">Save folder</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+    $('#fdForm').onsubmit = e => { e.preventDefault(); const boxes = [...$('#fdForm').querySelectorAll('input')];
+      f.ids = boxes.filter(i => i.checked).map(i => i.value); f.out = boxes.filter(i => !i.checked && Folders.auto(f, S.byId.get(i.value))).map(i => i.value); Folders.save(); close(); render(); toast('Folder saved'); }; }
 }
 // ---- search history and recently opened pages ----
 const Searches = {
@@ -1356,9 +1439,9 @@ function renderHistory() {
 }
 // one delegated listener for the buttons above, which survive "Show more" re-renders
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-fact],[data-hq],[data-hclear],#personaMerge,#personaFresh,[data-persona-ren]'); if (!t) return;
+  const t = e.target.closest('[data-go],[data-fact],[data-hq],[data-hclear],#personaMerge,[data-fresh],[data-persona-ren]'); if (!t) return;
   if (t.id === 'personaMerge') return mergeDialog();
-  if (t.id === 'personaFresh') { if (Taste.active() && !Taste.persona && !confirm('Start a fresh lens? What the feed learned since your last save will be cleared. Tip: press + Save this lens first to keep it.')) return; Taste.persona = null; freshStart(); toast('Fresh lens: browse, like and save, and it will learn a new taste'); return; }
+  if (t.dataset.fresh) { if (Taste.active() && !Taste.persona && !confirm('Start a fresh lens? What the feed learned since your last save will be cleared. Tip: press + Save this lens first to keep it.')) return; Taste.persona = null; freshStart(); toast('Fresh lens: browse, like and save, and it will learn a new taste'); return; }
   if (t.dataset.personaRen) { const p = Personas.list.find(x => x.id === t.dataset.personaRen); if (!p) return;
     const close = Social.modal(`<h2>Rename lens</h2><form id="lnForm"><input id="lnName" maxlength="60" required value="${esc(p.name)}"><div class="modal-actions"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
     const inp = $('#lnName'); inp.focus(); inp.select(); $('#lnForm').onsubmit = ev => { ev.preventDefault(); p.name = inp.value.trim().slice(0, 60) || p.name; Personas.save(); close(); render(); toast('Lens renamed'); }; return; }
@@ -1374,7 +1457,7 @@ function personaStrip() {
   const saveBtn = Taste.active() ? `<button class="persona-save" id="personaSave">+ Save this lens</button>` : '';
   const pair = Personas.similar();
   const mergeBtn = Personas.list.length >= 2 ? `<button class="persona-merge${pair ? ' hot' : ''}" id="personaMerge" title="${pair ? 'Two of your lenses are starting to look alike' : 'Merge lenses into one'}">⇆ Combine${pair ? ' · 2 look alike' : ''}</button>` : '';
-  const freshBtn = `<button class="persona-fresh" id="personaFresh" title="Start a brand-new lens from a blank slate">✦ Fresh lens</button>`;
+  const freshBtn = `<button class="persona-fresh" data-fresh="1" title="Start a brand-new lens from a blank slate">✦ Fresh lens</button>`;
   return `<div class="personas"><span class="note">Lenses</span>${chips}${freshBtn}${saveBtn}${mergeBtn}</div><div id="personaForm" hidden></div>`;
 }
 function personaForm() {
@@ -1476,7 +1559,21 @@ function wireDock() {
   dockScroll = () => { const d = $('#dock'); if (!d) { window.removeEventListener('scroll', dockScroll); dockScroll = null; return; } d.hidden = false; $('#dockTop').hidden = window.scrollY < 500; };
   window.addEventListener('scroll', dockScroll, { passive: true }); dockScroll();
 }
+function lensDockHtml() {
+  const cur = Personas.list.find(x => x.id === Taste.persona);
+  const chips = Personas.list.map(p => `<button class="ld-lens${Taste.persona === p.id ? ' on' : ''}" data-persona="${p.id}" title="Look through this lens">${esc(p.name)}</button>`).join('');
+  return `<aside class="lensdock" id="lensDock" aria-label="Lenses"><button class="ld-tab" id="ldTab" aria-expanded="false" title="Lenses"><span aria-hidden="true">◐</span><em>Lenses</em></button><div class="ld-body">
+    <div class="ld-h">Lenses</div><div class="ld-now">${cur ? 'Looking through <b>' + esc(cur.name) + '</b>' : Taste.active() ? 'Learning a new taste' : 'Fresh slate'}</div>
+    ${chips || '<p class="ld-empty">No saved lenses yet. Like and save a few things, then keep the mix.</p>'}
+    <button class="ld-act save" id="ldSave"${Taste.active() ? '' : ' disabled title="Like or save a few things first"'}>＋ Save this lens</button><button class="ld-act" data-fresh="1">✦ Fresh lens</button></div></aside>`;
+}
+function lensSaveDialog() {
+  const close = Social.modal(`<h2>Save this lens</h2><p class="note">Keeps what the feed has learned under a name, then starts a fresh slate.</p><form id="lnForm"><input id="lnName" maxlength="60" required value="${esc(Personas.suggest())}"><div class="modal-actions"><button class="btn primary" type="submit">Save and start fresh</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+  const inp = $('#lnName'); inp.focus(); inp.select();
+  $('#lnForm').onsubmit = e => { e.preventDefault(); const p = Personas.add(inp.value); Taste.reset(); close(); toast(`Saved “${p.name}”. Fresh start.`); render(); };
+}
 function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyMsg, tasteNote, shuffle, pre = '' }) {
+  document.body.classList.toggle('lensy', !!showRail);
   const q = $('#q').value.trim();
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
   const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${rows.length.toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn : ''}</div>`;
@@ -1484,7 +1581,7 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
     : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? '' : lensTip()}</div>${right}</div>`;
   main.innerHTML = (showRail ? rail(career) + personaStrip() : '') + heading + pre +
     (rows.length ? `<div class="wall">${shown.map(card).join('')}</div>${shown.length < rows.length ? `<button class="more" id="more">Show more (${(rows.length - shown.length).toLocaleString()} left)</button>` : ''}`
-                 : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml();
+                 : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml() + (showRail ? lensDockHtml() : '');
   wire(); wireDock();
   const more = $('#more'); if (more) { more.onclick = () => { S.page++; const y = window.scrollY; renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyMsg, tasteNote, shuffle, pre }); window.scrollTo(0, y); };
     if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); more.click(); } }, { rootMargin: '600px' }).observe(more); }
@@ -1500,6 +1597,8 @@ function wire() {
   const rt = $('#resetTaste'); if (rt) rt.onclick = freshStart;
   const sh = $('#shuffle'); if (sh) sh.onclick = reshuffle;
   const ps = $('#personaSave'); if (ps) ps.onclick = personaForm;
+  const ls = $('#ldSave'); if (ls) ls.onclick = lensSaveDialog;
+  const lt = $('#ldTab'); if (lt) lt.onclick = () => { const d = $('#lensDock'), o = !d.classList.contains('open'); d.classList.toggle('open', o); lt.setAttribute('aria-expanded', o); };
   main.querySelectorAll('[data-persona]').forEach(b => b.onclick = () => { Personas.use(b.dataset.persona); toast(`Back to “${esc(b.textContent)}”`); render(); });
   main.querySelectorAll('[data-persona-del]').forEach(b => b.onclick = () => { const p = Personas.list.find(x => x.id === b.dataset.personaDel); if (p && confirm(`Forget the lens “${p.name}”?`)) { Personas.remove(p.id); render(); } });
   refreshButtons();
@@ -1803,7 +1902,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T07:09:10Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T07:09:10Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T07:30:48Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T07:30:48Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
