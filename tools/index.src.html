@@ -3118,7 +3118,7 @@ const Social = {
       ${this.requestsOut.length ? `<h2 class="h2">Waiting on them</h2>${this.requestsOut.map(id => person(id, `<button class="btn" data-cancel="${id}">Cancel</button>`)).join('')}` : ''}
       <h2 class="h2">Your friends <span class="note">${this.friends.length}</span></h2>
       ${this.friends.length ? this.friends.map(id => person(id, `<button class="btn primary" data-msg="${id}">Message</button><button class="btn" data-remove="${id}">Remove</button>`)).join('') : '<p class="note">No friends yet. Search for a username above, or tell a friend yours.</p>'}` + footer();
-    $('#inviteFriend').onclick = () => { const n = this.profile.display_name || '@' + this.profile.username; shareLinkDialog('Join me on Workbench', `Join Workbench and add ${n} as a friend! We can swap the weirdest inventions ever patented.`, `${SITE_URL}#u-${this.profile.username}`); };
+    $('#inviteFriend').onclick = () => { shareLinkDialog('Join me on Workbench', `Add @${this.profile.username} on Workbench`, `${SITE_URL}#u-${this.profile.username}`); };
     $('#findForm').onsubmit = async e => { e.preventDefault(); const q = $('#findInput').value.trim().toLowerCase().replace(/^@/, ''); if (q.length < 2) return;
       const { data } = await this.sb.from('profiles').select('id, username, display_name, color').ilike('username', `${q}%`).neq('id', this.user.id).limit(10);
       (data || []).forEach(p => { this.names.set(p.id, p.display_name ? `${p.display_name} (@${p.username})` : '@' + p.username); this.handles.set(p.id, p.username); if (p.color) this.colors.set(p.id, p.color); });

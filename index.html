@@ -2555,7 +2555,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T21:26:28Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T21:26:28Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T22:55:21Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T22:55:21Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
@@ -3135,7 +3135,7 @@ const Social = {
       ${this.requestsOut.length ? `<h2 class="h2">Waiting on them</h2>${this.requestsOut.map(id => person(id, `<button class="btn" data-cancel="${id}">Cancel</button>`)).join('')}` : ''}
       <h2 class="h2">Your friends <span class="note">${this.friends.length}</span></h2>
       ${this.friends.length ? this.friends.map(id => person(id, `<button class="btn primary" data-msg="${id}">Message</button><button class="btn" data-remove="${id}">Remove</button>`)).join('') : '<p class="note">No friends yet. Search for a username above, or tell a friend yours.</p>'}` + footer();
-    $('#inviteFriend').onclick = () => { const n = this.profile.display_name || '@' + this.profile.username; shareLinkDialog('Join me on Workbench', `Join Workbench and add ${n} as a friend! We can swap the weirdest inventions ever patented.`, `${SITE_URL}#u-${this.profile.username}`); };
+    $('#inviteFriend').onclick = () => { shareLinkDialog('Join me on Workbench', `Add @${this.profile.username} on Workbench`, `${SITE_URL}#u-${this.profile.username}`); };
     $('#findForm').onsubmit = async e => { e.preventDefault(); const q = $('#findInput').value.trim().toLowerCase().replace(/^@/, ''); if (q.length < 2) return;
       const { data } = await this.sb.from('profiles').select('id, username, display_name, color').ilike('username', `${q}%`).neq('id', this.user.id).limit(10);
       (data || []).forEach(p => { this.names.set(p.id, p.display_name ? `${p.display_name} (@${p.username})` : '@' + p.username); this.handles.set(p.id, p.username); if (p.color) this.colors.set(p.id, p.color); });
