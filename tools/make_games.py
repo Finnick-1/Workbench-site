@@ -1,4 +1,4 @@
-"""Build data/games.json: three word searches and three crosswords from tools/games_terms.json.
+"""Build data/games.json: themed word searches (grouped in categories) from tools/wordsearch_terms.json.
 
 Usage: python3 tools/make_games.py [tools/games_terms.json] [data/games.json]
 Deterministic (seeded by the week label) so a rebuild gives the same puzzles.
@@ -125,17 +125,24 @@ def fits(grid, w, r0, c0, d):
 def main():
     data = json.load(open(SRC))
     pats = data['patents']
-    themes = json.load(open(SRC.replace('games_terms', 'wordsearch_terms')))['themes']
     week = datetime.date.today().isocalendar()
     label = f'{week[0]}-W{week[1]:02d}'
     rng = random.Random(label)
     titles = {p['id']: p['title'] for p in pats}
+    try:                                                                 # titles for every puzzle patent, from the site rows
+        import gzip
+        rows = {r[0]: r[1] for r in json.load(gzip.open(OUT.replace('games.json', 'patents.json.gz')))}
+    except OSError:
+        rows = {}
+    terms = json.load(open(SRC.replace('games_terms', 'wordsearch_terms')))
     defs = json.load(open(SRC.replace('games_terms', 'wordsearch_defs')))
-    out = {'week': label, 'generated': datetime.date.today().isoformat(), 'patents': titles, 'wordsearch': [], 'crossword': []}   # crosswords paused
+    themes = terms['themes']
+    titles.update({w[1]: rows[w[1]] for t in themes for w in t['words'] if w[1] in rows and w[1] not in titles})
+    out = {'categories': terms.get('categories', []), 'week': label, 'generated': datetime.date.today().isoformat(), 'patents': titles, 'wordsearch': [], 'crossword': []}   # crosswords paused
     for t in themes:
         words = [w[0] for w in t['words']]
         ws = word_search(words, 14, rng)
-        ws.update({'id': f'{label}-ws-{t["key"]}', 'title': t['title'], 'blurb': t['blurb'], 'theme': t['key'],
+        ws.update({'id': f'{label}-ws-{t["key"]}', 'title': t['title'], 'category': t.get('category', ''), 'blurb': t['blurb'], 'theme': t['key'],
                    'patents': sorted({w[1] for w in t['words']}, key=lambda i: [w[1] for w in t['words']].index(i)),
                    'hints': {w[0]: w[2] for w in t['words']}, 'from': {w[0]: w[1] for w in t['words']}, 'defs': {w[0]: defs.get(w[0], '') for w in t['words']}})
         back = sum(1 for w in ws['words'] if w['dr'] < 0 or w['dc'] < 0 or (w['dr'] and w['dc']))

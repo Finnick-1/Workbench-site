@@ -1,41 +1,1787 @@
 {
-  "note": "Themed word searches. Each word: [WORD, patent id, hint]. Words 5-14 letters, letters only, taken from the patents' own text.",
-  "themes": [
-    {"key": "sparks", "title": "Sparks and signals", "blurb": "The words that lit the world and put a voice on a wire.", "words": [
-      ["FILAMENT", "0223898", "The glowing thread inside Edison's bulb"], ["TUNGSTEN", "1868691", "Lamp metal used as a self-adjusting resistor"], ["ARMATURE", "0174465", "Steel spring piece that vibrates in Bell's telephone"],
-      ["COMMUTATOR", "0381968", "The part Tesla's motor did without"], ["INDUCTION", "0381968", "Tesla's brushless motor type"], ["MAGNETRON", "2495429", "Tube that makes the waves in a microwave oven"],
-      ["GERMANIUM", "2524035", "Grey element at the heart of the first transistor"], ["TRANSISTOR", "2569347", "Shockley's three-layer sandwich"], ["CAPACITOR", "3387286", "One of these plus one transistor makes a DRAM cell"],
-      ["AUDION", "0879532", "De Forest's grid radio tube"], ["PLATINUM", "0879532", "Metal of the grid wire sealed inside the Audion"], ["TELEGRAPH", "0001647", "Morse's dots and dashes machine"],
-      ["ELECTROMAGNET", "0001647", "Coil that moves the pen at the far end of Morse's line"], ["SEMICONDUCTOR", "3138743", "Kilby made a whole circuit from one wafer of this"]]},
-    {"key": "body", "title": "Inside the body", "blurb": "Recent medical patents, in the words their inventors use.", "words": [
-      ["PACEMAKER", "12746397", "Heart device that, in this patent, dissolves when done"], ["INTRAOSSEOUS", "12708437", "Inside the bone, where a bendable drill reaches a nerve"], ["VERTEBRA", "12708437", "One bone of the spine"],
-      ["SYNESTHESIA", "12710822", "Feeling a touch somewhere other than where you were stimulated"], ["PARESTHESIA", "12710822", "Pins-and-needles sensation a stimulation ring can evoke"], ["HYPERTHERMIA", "12746408", "Heat above normal body temperature, used against tumours"],
-      ["MELANOMA", "12746408", "Skin cancer named in the electric-field treatment patent"], ["PSILOCYBIN", "12721856", "Mushroom compound made into a depression pill"], ["ANTIDOTE", "12751665", "What the overdose wearable injects"],
-      ["OPIOID", "12751665", "Drug class the wearable watches for"], ["INSULIN", "12753392", "Hormone the lab-grown cell clusters release"], ["XENOTRANSPLANT", "12714077", "Organ from a modified pig, placed in a human"],
-      ["TRANSPLANT", "12716847", "Operation the quick donor-organ test prepares for"], ["ELECTRODE", "12708265", "Contact that reads cultured nerve cells on a chip"]]},
-    {"key": "molecules", "title": "Molecules and materials", "blurb": "Plastics, drugs and metals, straight from the chemistry.", "words": [
-      ["BAKELITE", "0942699", "The first true plastic"], ["PHENOL", "0942699", "Reacts with formaldehyde to make Bakelite"], ["FORMALDEHYDE", "0942699", "The other half of the Bakelite recipe"],
-      ["SALICYLIC", "0644077", "Acid that becomes aspirin when acetylated"], ["ANHYDRIDE", "0644077", "Acetic ___, heated with salicylic acid for two hours"], ["ALUMINA", "0400665", "Aluminium oxide dissolved in Hall's molten bath"],
-      ["FLUORIDE", "0400665", "Molten salt bath for smelting aluminium"], ["ELECTROLYSIS", "0400665", "Splitting a compound with electric current"], ["POLYMER", "2071250", "Long chain molecule; nylon is one"],
-      ["NYLON", "2071250", "Carothers' first synthetic fibre"], ["ANTHRACENE", "2297691", "Photoconductive coating in the first photocopier"], ["SULFUR", "2297691", "Other coating Carlson charged in the dark"],
-      ["SINTERED", "3953566", "Fused by heat; Gore-Tex is stretched before this happens"], ["FERRITIN", "12758592", "Iron-storing protein that makes bacteria magnetic"]]},
-    {"key": "motion", "title": "Gears and motion", "blurb": "Machines that lift, stitch, brake, fly and spin.", "words": [
-      ["RATCHET", "0031128", "Toothed rack in Otis's elevator brake"], ["PAWLS", "0031128", "Spring-loaded catches that grab the teeth"], ["SHUTTLE", "0008294", "Gets an extra push in Singer's sewing machine"],
-      ["BOBBIN", "0008294", "Friction-held thread spool"], ["PNEUMATIC", "0088929", "Air-powered, like Westinghouse's train brake"], ["RESERVOIR", "0088929", "Tank of compressed air under the train"],
-      ["PISTON", "0608845", "Compresses air until it is hotter than the fuel's flash point"], ["IGNITION", "0608845", "In a diesel it happens without a spark"], ["TURBINE", "2404334", "Spinning stage of Whittle's jet"],
-      ["CENTRIFUGAL", "2404334", "Kind of compressor that flings air outward"], ["COMPRESSOR", "2404334", "Double-sided, feeds the combustion chambers"], ["SEMAPHORE", "1475024", "Arm that swings up on Morgan's traffic signal"],
-      ["ICOSAHEDRON", "2682235", "Twenty-faced solid behind the geodesic dome"], ["GEODESIC", "2682235", "Fuller's dome of great-circle struts"]]},
-    {"key": "codes", "title": "Bits and codes", "blurb": "How machines count, hide secrets and find each other.", "words": [
-      ["ALGORITHM", "6285999", "PageRank is one: about 100 rounds of scoring"], ["EXPONENT", "4405829", "The private number d in RSA"], ["PRIMES", "4405829", "Two secret ones multiply to make the public n"],
-      ["PSEUDONOISE", "5103459", "Shared spreading sequence in CDMA"], ["ORTHOGONAL", "5103459", "Walsh codes are this, so users do not interfere"], ["HEURISTIC", "7479949", "Rule of thumb that reads a finger swipe"],
-      ["COOKIE", "5960411", "Browser token behind 1-Click ordering"], ["IDENTIFIER", "5960411", "Unique code tied to each customer's computer"], ["TABULATOR", "0395782", "Hollerith's census counting machine"],
-      ["PUNCHED", "0395782", "How census answers were recorded in paper"], ["CELLULAR", "3663762", "Network split into small radio areas"], ["VOICEMAIL", "4371752", "Computer answers, records and delivers the call"],
-      ["OSCILLATOR", "4136359", "Crystal that times the Apple II's screen"], ["FREQUENCY", "2292387", "What Hedy Lamarr's radio keeps hopping"]]},
-    {"key": "genes", "title": "Living code", "blurb": "The vocabulary of cutting, copying and editing DNA.", "words": [
-      ["PLASMID", "4237224", "Bacterial DNA circle cut open for cloning"], ["RESTRICTION", "4237224", "___ enzyme: molecular scissors like EcoRI"], ["PRIMER", "4683202", "Short starter strand in PCR"],
-      ["NUCLEOTIDE", "4683202", "Building block the polymerase adds"], ["POLYMERASE", "4683202", "Enzyme that copies the strand"], ["TEMPLATE", "4683202", "Each new copy becomes one for the next cycle"],
-      ["CRISPR", "8697359", "Bacterial defence turned gene editor"], ["EUKARYOTIC", "8697359", "Cells with a nucleus, where Cas9 was shown to work"], ["PROMOTER", "4736866", "DNA switch that drives a gene on"],
-      ["PRONUCLEUS", "4736866", "Where the oncogene was injected in a one-cell egg"], ["ONCOGENE", "4736866", "Cancer-promoting gene in the OncoMouse"], ["NANOCAGE", "12758592", "Hollow shell of 24 ferritin subunits"],
-      ["RECOMBINANT", "12758592", "Made by genetic engineering"], ["ISLETS", "12753392", "Pancreatic cell clusters that make insulin"]]}
-  ]
+ "note": "Themed word searches. Each word: [WORD, patent id, hint]. Words 5-14 letters, letters only, taken from the patents' own text.",
+ "themes": [
+  {
+   "key": "sparks",
+   "title": "Sparks and signals",
+   "blurb": "The words that lit the world and put a voice on a wire.",
+   "words": [
+    [
+     "FILAMENT",
+     "0223898",
+     "The glowing thread inside Edison's bulb"
+    ],
+    [
+     "TUNGSTEN",
+     "1868691",
+     "Lamp metal used as a self-adjusting resistor"
+    ],
+    [
+     "ARMATURE",
+     "0174465",
+     "Steel spring piece that vibrates in Bell's telephone"
+    ],
+    [
+     "COMMUTATOR",
+     "0381968",
+     "The part Tesla's motor did without"
+    ],
+    [
+     "INDUCTION",
+     "0381968",
+     "Tesla's brushless motor type"
+    ],
+    [
+     "MAGNETRON",
+     "2495429",
+     "Tube that makes the waves in a microwave oven"
+    ],
+    [
+     "GERMANIUM",
+     "2524035",
+     "Grey element at the heart of the first transistor"
+    ],
+    [
+     "TRANSISTOR",
+     "2569347",
+     "Shockley's three-layer sandwich"
+    ],
+    [
+     "CAPACITOR",
+     "3387286",
+     "One of these plus one transistor makes a DRAM cell"
+    ],
+    [
+     "AUDION",
+     "0879532",
+     "De Forest's grid radio tube"
+    ],
+    [
+     "PLATINUM",
+     "0879532",
+     "Metal of the grid wire sealed inside the Audion"
+    ],
+    [
+     "TELEGRAPH",
+     "0001647",
+     "Morse's dots and dashes machine"
+    ],
+    [
+     "ELECTROMAGNET",
+     "0001647",
+     "Coil that moves the pen at the far end of Morse's line"
+    ],
+    [
+     "SEMICONDUCTOR",
+     "3138743",
+     "Kilby made a whole circuit from one wafer of this"
+    ]
+   ],
+   "category": "famous"
+  },
+  {
+   "key": "motion",
+   "title": "Gears and motion",
+   "blurb": "Machines that lift, stitch, brake, fly and spin.",
+   "words": [
+    [
+     "RATCHET",
+     "0031128",
+     "Toothed rack in Otis's elevator brake"
+    ],
+    [
+     "PAWLS",
+     "0031128",
+     "Spring-loaded catches that grab the teeth"
+    ],
+    [
+     "SHUTTLE",
+     "0008294",
+     "Gets an extra push in Singer's sewing machine"
+    ],
+    [
+     "BOBBIN",
+     "0008294",
+     "Friction-held thread spool"
+    ],
+    [
+     "PNEUMATIC",
+     "0088929",
+     "Air-powered, like Westinghouse's train brake"
+    ],
+    [
+     "RESERVOIR",
+     "0088929",
+     "Tank of compressed air under the train"
+    ],
+    [
+     "PISTON",
+     "0608845",
+     "Compresses air until it is hotter than the fuel's flash point"
+    ],
+    [
+     "IGNITION",
+     "0608845",
+     "In a diesel it happens without a spark"
+    ],
+    [
+     "TURBINE",
+     "2404334",
+     "Spinning stage of Whittle's jet"
+    ],
+    [
+     "CENTRIFUGAL",
+     "2404334",
+     "Kind of compressor that flings air outward"
+    ],
+    [
+     "COMPRESSOR",
+     "2404334",
+     "Double-sided, feeds the combustion chambers"
+    ],
+    [
+     "SEMAPHORE",
+     "1475024",
+     "Arm that swings up on Morgan's traffic signal"
+    ],
+    [
+     "ICOSAHEDRON",
+     "2682235",
+     "Twenty-faced solid behind the geodesic dome"
+    ],
+    [
+     "GEODESIC",
+     "2682235",
+     "Fuller's dome of great-circle struts"
+    ]
+   ],
+   "category": "famous"
+  },
+  {
+   "key": "codes",
+   "title": "Bits and codes",
+   "blurb": "How machines count, hide secrets and find each other.",
+   "words": [
+    [
+     "ALGORITHM",
+     "6285999",
+     "PageRank is one: about 100 rounds of scoring"
+    ],
+    [
+     "EXPONENT",
+     "4405829",
+     "The private number d in RSA"
+    ],
+    [
+     "PRIMES",
+     "4405829",
+     "Two secret ones multiply to make the public n"
+    ],
+    [
+     "PSEUDONOISE",
+     "5103459",
+     "Shared spreading sequence in CDMA"
+    ],
+    [
+     "ORTHOGONAL",
+     "5103459",
+     "Walsh codes are this, so users do not interfere"
+    ],
+    [
+     "HEURISTIC",
+     "7479949",
+     "Rule of thumb that reads a finger swipe"
+    ],
+    [
+     "COOKIE",
+     "5960411",
+     "Browser token behind 1-Click ordering"
+    ],
+    [
+     "IDENTIFIER",
+     "5960411",
+     "Unique code tied to each customer's computer"
+    ],
+    [
+     "TABULATOR",
+     "0395782",
+     "Hollerith's census counting machine"
+    ],
+    [
+     "PUNCHED",
+     "0395782",
+     "How census answers were recorded in paper"
+    ],
+    [
+     "CELLULAR",
+     "3663762",
+     "Network split into small radio areas"
+    ],
+    [
+     "VOICEMAIL",
+     "4371752",
+     "Computer answers, records and delivers the call"
+    ],
+    [
+     "OSCILLATOR",
+     "4136359",
+     "Crystal that times the Apple II's screen"
+    ],
+    [
+     "FREQUENCY",
+     "2292387",
+     "What Hedy Lamarr's radio keeps hopping"
+    ]
+   ],
+   "category": "famous"
+  },
+  {
+   "key": "icons",
+   "category": "famous",
+   "title": "Everyday icons",
+   "blurb": "Pins, jeans, zippers and bricks: the patents hiding in your pockets and toy box.",
+   "words": [
+    [
+     "CLASP",
+     "0006281",
+     "What closes over the point of Hunt's safety pin"
+    ],
+    [
+     "RIVETS",
+     "0139121",
+     "Metal studs that kept jeans pockets from tearing"
+    ],
+    [
+     "ZIPPER",
+     "0504038",
+     "What Judson's clasp locker grew up to be"
+    ],
+    [
+     "VELCRO",
+     "2717437",
+     "Hook-and-loop name taken from velvet and crochet"
+    ],
+    [
+     "RAZOR",
+     "0775134",
+     "Gillette made its blade cheap enough to throw away"
+    ],
+    [
+     "BRICKS",
+     "3005282",
+     "LEGO's snap-together building pieces"
+    ],
+    [
+     "FRISBEE",
+     "D183626",
+     "The flying disc this toy came before"
+    ],
+    [
+     "CONTOUR",
+     "D048160",
+     "Shape word for the curvy Coke bottle"
+    ],
+    [
+     "MONUMENT",
+     "D011023",
+     "What Bartholdi's Statue of Liberty design is"
+    ],
+    [
+     "FROZEN",
+     "1773079",
+     "Birdseye's food, packed fast and very cold"
+    ],
+    [
+     "RIBBON",
+     "0079265",
+     "Inked strip the typewriter keys strike"
+    ],
+    [
+     "BARBED",
+     "0157124",
+     "Wire with sharp spurs to keep cattle in"
+    ]
+   ]
+  },
+  {
+   "key": "wheels",
+   "category": "famous",
+   "title": "Wheels, wings and rockets",
+   "blurb": "From patent number 1 to the Wright brothers and Goddard's rocket.",
+   "words": [
+    [
+     "LOCOMOTIVE",
+     "0000001",
+     "US patent No. 1 helped this climb snowy hills"
+    ],
+    [
+     "TRACTION",
+     "0000001",
+     "Grip that keeps wheels from slipping on rails"
+    ],
+    [
+     "STEAM",
+     "0000001",
+     "What powered the early locomotives"
+    ],
+    [
+     "GASOLINE",
+     "0549160",
+     "Fuel for Selden's road engine"
+    ],
+    [
+     "COMBUSTION",
+     "0549160",
+     "Burning inside an engine to make power"
+    ],
+    [
+     "CARRIAGE",
+     "0686046",
+     "Early cars were called motor ___s"
+    ],
+    [
+     "AXLES",
+     "0686046",
+     "Bars that Ford's wheels turn on"
+    ],
+    [
+     "WINGS",
+     "0821393",
+     "The Wrights twisted these to steer"
+    ],
+    [
+     "PILOT",
+     "0821393",
+     "The person steering the Wright flying machine"
+    ],
+    [
+     "ROCKET",
+     "1103503",
+     "Goddard's craft, fired charge after charge"
+    ],
+    [
+     "CARTRIDGES",
+     "1103503",
+     "Charges loaded one after another into Goddard's rocket"
+    ],
+    [
+     "MAGAZINE",
+     "1103503",
+     "Holder that feeds the charges in, like a gun's"
+    ]
+   ]
+  },
+  {
+   "key": "hot-heal",
+   "category": "hottest",
+   "title": "Patch me up",
+   "blurb": "The most-voted healing ideas on Workbench: gels, dressings and spit tests.",
+   "words": [
+    [
+     "CHITOSAN",
+     "12766218",
+     "Shellfish-shell sugar in the bleeding gel"
+    ],
+    [
+     "HEMOSTATIC",
+     "12766218",
+     "Word for something that stops bleeding"
+    ],
+    [
+     "KAOLINITE",
+     "12766218",
+     "Clay mineral that helps blood clot"
+    ],
+    [
+     "BANDAGE",
+     "12721755",
+     "Strip that covers a wound"
+    ],
+    [
+     "DRESSING",
+     "12721755",
+     "Wound cover that seals itself again"
+    ],
+    [
+     "SALIVA",
+     "12714339",
+     "Spit sample that can flag a brain injury"
+    ],
+    [
+     "ASSAY",
+     "12714339",
+     "Lab test that measures what's in a sample"
+    ],
+    [
+     "EXHALED",
+     "12742214",
+     "Breath the test catches as you blow out"
+    ],
+    [
+     "PATHOGEN",
+     "12742214",
+     "Germ the breath test looks for"
+    ],
+    [
+     "NITRIC",
+     "12721935",
+     "___ oxide: germ-fighting gas the plastic gives off"
+    ],
+    [
+     "SILICONE",
+     "12721935",
+     "Rubbery material the gas is packed into"
+    ],
+    [
+     "TRANSDUCERS",
+     "12773139",
+     "Parts that turn one kind of signal into another"
+    ]
+   ]
+  },
+  {
+   "key": "hot-earth",
+   "category": "hottest",
+   "title": "Planet fixers",
+   "blurb": "Cleaner water, lithium from the sea and glass from Moon dust: your top votes.",
+   "words": [
+    [
+     "ULTRAPURE",
+     "12767572",
+     "Water clean enough for making chips"
+    ],
+    [
+     "OSMOSIS",
+     "12767572",
+     "Reverse ___ pushes water through a filter"
+    ],
+    [
+     "BORON",
+     "12767572",
+     "Hard-to-remove element in the water"
+    ],
+    [
+     "MEMBRANES",
+     "12767572",
+     "Thin filter sheets water passes through"
+    ],
+    [
+     "SEAWATER",
+     "12799005",
+     "Where the lithium is pulled from"
+    ],
+    [
+     "LITHIUM",
+     "12799005",
+     "Battery metal hiding in the sea"
+    ],
+    [
+     "SILICATE",
+     "12787454",
+     "Mineral family Moon dust is mostly made of"
+    ],
+    [
+     "VAPORIZES",
+     "12787454",
+     "What the Moon dust does in the hot furnace"
+    ],
+    [
+     "REMEDIATION",
+     "12734568",
+     "Cleaning up polluted ground or water"
+    ],
+    [
+     "HALOGENATED",
+     "12734568",
+     "Packed with fluorine or chlorine, like forever chemicals"
+    ],
+    [
+     "REDOX",
+     "12758935",
+     "Electron-swapping reaction behind the sunlight fuel"
+    ],
+    [
+     "ELECTROLYTE",
+     "12758935",
+     "Liquid that carries charge inside a cell"
+    ]
+   ]
+  },
+  {
+   "key": "hot-home",
+   "category": "hottest",
+   "title": "Home hacks",
+   "blurb": "A urinal game, a toothbrush that changes color and a dryer that puts out fires.",
+   "words": [
+    [
+     "URINAL",
+     "12747572",
+     "Bathroom fixture that got a touchscreen game"
+    ],
+    [
+     "TOUCHSCREEN",
+     "12747572",
+     "Screen you play by tapping"
+    ],
+    [
+     "TOOTHBRUSH",
+     "12727662",
+     "Changes color to tell you how you brushed"
+    ],
+    [
+     "BRISTLES",
+     "12727662",
+     "Stiff hairs on a brush head"
+    ],
+    [
+     "LITTER",
+     "12708097",
+     "Cat box filler"
+    ],
+    [
+     "EXTINGUISHER",
+     "12781423",
+     "Fire stopper built into the dryer"
+    ],
+    [
+     "DRYER",
+     "12781423",
+     "Laundry machine that can catch fire"
+    ],
+    [
+     "SPOILAGE",
+     "12799320",
+     "What the light-blocking bottle prevents"
+    ],
+    [
+     "PIGMENT",
+     "12799320",
+     "Color added to block light"
+    ],
+    [
+     "PREFORM",
+     "12799320",
+     "Plastic tube blown up into a bottle"
+    ],
+    [
+     "EARBUD",
+     "12714342",
+     "In-ear speaker that measures mental effort"
+    ],
+    [
+     "COGNITIVE",
+     "12714342",
+     "To do with thinking"
+    ]
+   ]
+  },
+  {
+   "key": "hot-bio",
+   "category": "hottest",
+   "title": "Grow it back",
+   "blurb": "Mussel glue, salamander scaffolds and a heart valve that regrows: your favorites.",
+   "words": [
+    [
+     "BIOMIMETIC",
+     "12807751",
+     "Copying nature, like glue modeled on mussels"
+    ],
+    [
+     "ADHESIVES",
+     "12807751",
+     "Glues"
+    ],
+    [
+     "XENOGRAFT",
+     "12766224",
+     "Tissue taken from another kind of animal"
+    ],
+    [
+     "SCAFFOLDS",
+     "12766224",
+     "Frames cells grow on"
+    ],
+    [
+     "REGENERATE",
+     "12758683",
+     "What the heart valve can do: grow back"
+    ],
+    [
+     "ANTIGEN",
+     "12760274",
+     "Marker the immune cell locks onto"
+    ],
+    [
+     "CHIMERIC",
+     "12760274",
+     "Built from parts of different sources, like CAR T cells"
+    ],
+    [
+     "INTRATUMORAL",
+     "12758628",
+     "Injected straight into the tumor"
+    ],
+    [
+     "NANOCLUSTER",
+     "12788817",
+     "A few dozen gold atoms stuck together"
+    ],
+    [
+     "PHOTODYNAMIC",
+     "12788817",
+     "Therapy switched on by light"
+    ],
+    [
+     "SLIME",
+     "12773430",
+     "___ mold: a brainless blob that solves mazes"
+    ],
+    [
+     "BIOFILMS",
+     "12773430",
+     "Slimy layers germs build on surfaces"
+    ]
+   ]
+  },
+  {
+   "key": "hot-wild",
+   "category": "hottest",
+   "title": "Wild machines",
+   "blurb": "Rocket drones, gene guns and a weeding robot: the machines you voted for most.",
+   "words": [
+    [
+     "DRONE",
+     "12767360",
+     "Flying machine launched by a rocket"
+    ],
+    [
+     "MULTIROTOR",
+     "12752938",
+     "Drone with many spinning propellers"
+    ],
+    [
+     "SWARM",
+     "12782944",
+     "Big group of drones moving together"
+    ],
+    [
+     "COCKPIT",
+     "12782944",
+     "Where the pilot sits, shielded from lasers"
+    ],
+    [
+     "SUPERSONIC",
+     "12714795",
+     "Faster than sound, like the gene gun's blast"
+    ],
+    [
+     "DETONATION",
+     "12714795",
+     "Sudden blast that fires the gene gun"
+    ],
+    [
+     "WEEDING",
+     "12757888",
+     "Pulling unwanted plants, robot-style"
+    ],
+    [
+     "PARTICULATES",
+     "12757888",
+     "Tiny bits fired to knock out weeds"
+    ],
+    [
+     "SYRINGE",
+     "12758710",
+     "Needle and tube for injections"
+    ],
+    [
+     "PLUNGER",
+     "12758710",
+     "Part you push to empty a syringe"
+    ],
+    [
+     "CRANIAL",
+     "12752051",
+     "To do with the skull"
+    ],
+    [
+     "CATHETER",
+     "12752051",
+     "Thin tube placed into the body"
+    ]
+   ]
+  },
+  {
+   "key": "body",
+   "title": "Inside the body",
+   "blurb": "Recent medical patents, in the words their inventors use.",
+   "words": [
+    [
+     "PACEMAKER",
+     "12746397",
+     "Heart device that, in this patent, dissolves when done"
+    ],
+    [
+     "INTRAOSSEOUS",
+     "12708437",
+     "Inside the bone, where a bendable drill reaches a nerve"
+    ],
+    [
+     "VERTEBRA",
+     "12708437",
+     "One bone of the spine"
+    ],
+    [
+     "SYNESTHESIA",
+     "12710822",
+     "Feeling a touch somewhere other than where you were stimulated"
+    ],
+    [
+     "PARESTHESIA",
+     "12710822",
+     "Pins-and-needles sensation a stimulation ring can evoke"
+    ],
+    [
+     "HYPERTHERMIA",
+     "12746408",
+     "Heat above normal body temperature, used against tumours"
+    ],
+    [
+     "MELANOMA",
+     "12746408",
+     "Skin cancer named in the electric-field treatment patent"
+    ],
+    [
+     "PSILOCYBIN",
+     "12721856",
+     "Mushroom compound made into a depression pill"
+    ],
+    [
+     "ANTIDOTE",
+     "12751665",
+     "What the overdose wearable injects"
+    ],
+    [
+     "OPIOID",
+     "12751665",
+     "Drug class the wearable watches for"
+    ],
+    [
+     "INSULIN",
+     "12753392",
+     "Hormone the lab-grown cell clusters release"
+    ],
+    [
+     "XENOTRANSPLANT",
+     "12714077",
+     "Organ from a modified pig, placed in a human"
+    ],
+    [
+     "TRANSPLANT",
+     "12716847",
+     "Operation the quick donor-organ test prepares for"
+    ],
+    [
+     "ELECTRODE",
+     "12708265",
+     "Contact that reads cultured nerve cells on a chip"
+    ]
+   ],
+   "category": "health"
+  },
+  {
+   "key": "genes",
+   "title": "Living code",
+   "blurb": "The vocabulary of cutting, copying and editing DNA.",
+   "words": [
+    [
+     "PLASMID",
+     "4237224",
+     "Bacterial DNA circle cut open for cloning"
+    ],
+    [
+     "RESTRICTION",
+     "4237224",
+     "___ enzyme: molecular scissors like EcoRI"
+    ],
+    [
+     "PRIMER",
+     "4683202",
+     "Short starter strand in PCR"
+    ],
+    [
+     "NUCLEOTIDE",
+     "4683202",
+     "Building block the polymerase adds"
+    ],
+    [
+     "POLYMERASE",
+     "4683202",
+     "Enzyme that copies the strand"
+    ],
+    [
+     "TEMPLATE",
+     "4683202",
+     "Each new copy becomes one for the next cycle"
+    ],
+    [
+     "CRISPR",
+     "8697359",
+     "Bacterial defence turned gene editor"
+    ],
+    [
+     "EUKARYOTIC",
+     "8697359",
+     "Cells with a nucleus, where Cas9 was shown to work"
+    ],
+    [
+     "PROMOTER",
+     "4736866",
+     "DNA switch that drives a gene on"
+    ],
+    [
+     "PRONUCLEUS",
+     "4736866",
+     "Where the oncogene was injected in a one-cell egg"
+    ],
+    [
+     "ONCOGENE",
+     "4736866",
+     "Cancer-promoting gene in the OncoMouse"
+    ],
+    [
+     "NANOCAGE",
+     "12758592",
+     "Hollow shell of 24 ferritin subunits"
+    ],
+    [
+     "RECOMBINANT",
+     "12758592",
+     "Made by genetic engineering"
+    ],
+    [
+     "ISLETS",
+     "12753392",
+     "Pancreatic cell clusters that make insulin"
+    ]
+   ],
+   "category": "health"
+  },
+  {
+   "key": "dental",
+   "category": "health",
+   "title": "Open wide",
+   "blurb": "Dental inventions: tooth sensors, laser pain relief and mouthguards for snoring.",
+   "words": [
+    [
+     "MOLAR",
+     "12708282",
+     "Back tooth the sensor can sit on"
+    ],
+    [
+     "RESTORATIONS",
+     "12711719",
+     "Crowns and fillings, designed by AI"
+    ],
+    [
+     "MAGNETIZABLE",
+     "12714837",
+     "Particles a magnet can steer"
+    ],
+    [
+     "PANORAMIC",
+     "12718931",
+     "Wide dental picture of the whole mouth"
+    ],
+    [
+     "SNORING",
+     "12746148",
+     "Night noise the mouthpiece reduces"
+    ],
+    [
+     "TONGUE",
+     "12746148",
+     "What the mouthpiece gently stimulates"
+    ],
+    [
+     "ANALGESIA",
+     "12758359",
+     "Pain relief, here from a laser"
+    ],
+    [
+     "GINGIVA",
+     "12778466",
+     "Dentist's word for gums"
+    ],
+    [
+     "MOUTHGUARD",
+     "12797234",
+     "Worn at night for apnea and straight teeth"
+    ],
+    [
+     "MANDIBULAR",
+     "12797234",
+     "To do with the lower jaw"
+    ],
+    [
+     "ENAMEL",
+     "12708271",
+     "Hard outer layer of a tooth"
+    ],
+    [
+     "VORTICES",
+     "12708496",
+     "Swirls that clean inside the tooth"
+    ]
+   ]
+  },
+  {
+   "key": "heart",
+   "category": "health",
+   "title": "Heartbeats and healing",
+   "blurb": "Monitors, patches and sensors that read the body without a needle.",
+   "words": [
+    [
+     "HEARTBEAT",
+     "12727777",
+     "What radar can track without stickers"
+    ],
+    [
+     "RADAR",
+     "12727777",
+     "Radio waves that sense tiny chest movements"
+    ],
+    [
+     "RESORB",
+     "12746397",
+     "What the pacemaker does when it is no longer needed"
+    ],
+    [
+     "NEWBORNS",
+     "12773115",
+     "Babies the oxygen monitor watches"
+    ],
+    [
+     "NEONATE",
+     "12773115",
+     "Doctor's word for a newborn"
+    ],
+    [
+     "ARTICULATE",
+     "12776300",
+     "To say words clearly"
+    ],
+    [
+     "MICRONEEDLE",
+     "12788281",
+     "Tiny painless needle in the sugar patch"
+    ],
+    [
+     "GLUCOSE",
+     "12788281",
+     "Blood sugar"
+    ],
+    [
+     "BIOSENSOR",
+     "12765793",
+     "Sensor that reads body chemistry"
+    ],
+    [
+     "WRISTWATCH",
+     "12708276",
+     "Watch that measures blood pressure"
+    ],
+    [
+     "HYDRATION",
+     "12745955",
+     "How much water your body holds"
+    ],
+    [
+     "CAPILLARY",
+     "12740741",
+     "Thin channel that wicks sweat in the paper patch"
+    ]
+   ]
+  },
+  {
+   "key": "brain",
+   "category": "health",
+   "title": "Brain and senses",
+   "blurb": "Implants, eye lenses and light that talks to nerves.",
+   "words": [
+    [
+     "SKULL",
+     "12708309",
+     "Bone the brain implant sits beneath"
+    ],
+    [
+     "SPINAL",
+     "12714851",
+     "To do with the spine"
+    ],
+    [
+     "RETINAL",
+     "12731388",
+     "To do with the back of the eye"
+    ],
+    [
+     "ALZHEIMER",
+     "12731388",
+     "Memory disease eye scans may predict"
+    ],
+    [
+     "EYELID",
+     "12748323",
+     "Skin flap that helps power the contact lens"
+    ],
+    [
+     "CATARACT",
+     "12797185",
+     "Cloudy lens replaced by an implant"
+    ],
+    [
+     "CORNEA",
+     "12797236",
+     "Clear front window of the eye"
+    ],
+    [
+     "AXONS",
+     "12797514",
+     "Long wires of nerve cells"
+    ],
+    [
+     "DENDRITES",
+     "12797514",
+     "Branches that receive nerve signals"
+    ],
+    [
+     "CORTEX",
+     "12797514",
+     "Wrinkly outer layer of the brain"
+    ],
+    [
+     "PUPIL",
+     "12802225",
+     "Dark opening in the middle of the eye"
+    ],
+    [
+     "OPTOGENETIC",
+     "12758769",
+     "Using light to switch nerves on and off"
+    ]
+   ]
+  },
+  {
+   "key": "kitchen",
+   "category": "home",
+   "title": "Kitchen inventions",
+   "blurb": "Burger robots, truffle-flavored nuts and a self-powered meat thermometer.",
+   "words": [
+    [
+     "PATTIES",
+     "12721473",
+     "Burgers flipped by the machine"
+    ],
+    [
+     "GRIDDLE",
+     "12721473",
+     "Flat hot plate for cooking"
+    ],
+    [
+     "TRUFFLE",
+     "12751476",
+     "Prized fungus flavor grown into food"
+    ],
+    [
+     "HAZELNUT",
+     "12751476",
+     "Nut that takes on the truffle flavor"
+    ],
+    [
+     "FLOUR",
+     "12708121",
+     "Powder made here from dried meat"
+    ],
+    [
+     "POULTRY",
+     "12714117",
+     "Chickens and turkeys raised for food"
+    ],
+    [
+     "GINGERBREAD",
+     "12714132",
+     "House whose roof gets a holder"
+    ],
+    [
+     "DONENESS",
+     "12714254",
+     "How cooked the food is"
+    ],
+    [
+     "PIZZA",
+     "12721476",
+     "Baked on a stone on the grill"
+    ],
+    [
+     "COFFEE",
+     "12733766",
+     "Cold brew made faster"
+    ],
+    [
+     "THERMOMETER",
+     "12742690",
+     "Meat probe that powers itself from heat"
+    ],
+    [
+     "CHICKPEAS",
+     "12745788",
+     "Beans whose cooking water becomes a powder"
+    ]
+   ]
+  },
+  {
+   "key": "fabric",
+   "category": "home",
+   "title": "Smart fabrics",
+   "blurb": "Clothes that sense, glow, cool you down or grow from mushrooms.",
+   "words": [
+    [
+     "KNITTING",
+     "12723331",
+     "Looping yarn to make cloth"
+    ],
+    [
+     "WEAVING",
+     "12723331",
+     "Crossing threads over and under"
+    ],
+    [
+     "CONCHA",
+     "12726751",
+     "Bowl of the outer ear"
+    ],
+    [
+     "NANOTUBE",
+     "12728618",
+     "Tiny carbon tube in pressure-sensing fabric"
+    ],
+    [
+     "BRAIDED",
+     "12747525",
+     "Woven like a plait of hair"
+    ],
+    [
+     "PERSPIRATION",
+     "12751510",
+     "Sweat, politely"
+    ],
+    [
+     "EMISSIVITY",
+     "12751510",
+     "How well a surface gives off heat"
+    ],
+    [
+     "THREADS",
+     "12757623",
+     "Strands that light up in the display fabric"
+    ],
+    [
+     "MYCELIUM",
+     "12760453",
+     "Root-like threads of a fungus"
+    ],
+    [
+     "GRAPHENE",
+     "12777585",
+     "Carbon one atom thick, drawn by laser"
+    ],
+    [
+     "FEMTOSECOND",
+     "12777585",
+     "Laser pulse a quadrillionth of a second long"
+    ],
+    [
+     "NOZZLES",
+     "12779772",
+     "Printer tips that squeeze shapes onto cloth"
+    ]
+   ]
+  },
+  {
+   "key": "play",
+   "category": "home",
+   "title": "Play, sport and touch",
+   "blurb": "Boards, kayaks, haptic gloves and screens you can feel.",
+   "words": [
+    [
+     "SNOWBOARD",
+     "12758856",
+     "Board this wheeled ride copies"
+    ],
+    [
+     "CASTER",
+     "12758856",
+     "Small swivel wheel"
+    ],
+    [
+     "KAYAKS",
+     "12759672",
+     "Narrow paddle boats towed by the box"
+    ],
+    [
+     "PADDLEBOARD",
+     "12759672",
+     "Board you stand on and paddle"
+    ],
+    [
+     "GLOVE",
+     "12724484",
+     "Gives touch feedback without batteries"
+    ],
+    [
+     "HAPTIC",
+     "12724484",
+     "To do with the sense of touch"
+    ],
+    [
+     "FINGERTIP",
+     "12737048",
+     "Where you feel on-screen shapes"
+    ],
+    [
+     "TEXTURES",
+     "12737048",
+     "Rough or smooth feel of surfaces"
+    ],
+    [
+     "AVATARS",
+     "12737984",
+     "3D characters made from text"
+    ],
+    [
+     "ANIMATED",
+     "12737984",
+     "Moving, like a cartoon"
+    ],
+    [
+     "WRISTBAND",
+     "12761736",
+     "Band that reads gestures from blood flow"
+    ],
+    [
+     "GESTURES",
+     "12761736",
+     "Hand signals the band can read"
+    ]
+   ]
+  },
+  {
+   "key": "pets",
+   "category": "home",
+   "title": "Pets and farm animals",
+   "blurb": "Smart collars, robot dogs, cow sensors and earbuds for horses.",
+   "words": [
+    [
+     "CANINE",
+     "12716099",
+     "To do with dogs"
+    ],
+    [
+     "COLLAR",
+     "12710551",
+     "Pet tracker worn around the neck"
+    ],
+    [
+     "QUADRUPED",
+     "12710770",
+     "Four-legged, like the robot dog"
+    ],
+    [
+     "LIVESTOCK",
+     "12714072",
+     "Farm animals tracked outdoors"
+    ],
+    [
+     "SUBDERMAL",
+     "12714073",
+     "Under the skin, where the cow sensor sits"
+    ],
+    [
+     "BOVINE",
+     "12718399",
+     "To do with cows"
+    ],
+    [
+     "DAIRY",
+     "12718399",
+     "Milk farm where cows are identified by camera"
+    ],
+    [
+     "ANGLER",
+     "12715554",
+     "Person fishing with a rod"
+    ],
+    [
+     "TROLLING",
+     "12715554",
+     "Fishing by dragging a line behind a boat"
+    ],
+    [
+     "HANDLER",
+     "12751425",
+     "Person who works with the service dog"
+    ],
+    [
+     "EQUINE",
+     "12726753",
+     "To do with horses"
+    ],
+    [
+     "LADDER",
+     "12709852",
+     "Steps that help fish swim upstream"
+    ]
+   ]
+  },
+  {
+   "key": "house",
+   "category": "home",
+   "title": "Around the house",
+   "blurb": "Laundry-folding robots, windows that tint and a fridge door you can see through.",
+   "words": [
+    [
+     "LAUNDRY",
+     "12741385",
+     "Clothes the robot spreads out and folds"
+    ],
+    [
+     "FOLDING",
+     "12741385",
+     "What the robot does to shirts"
+    ],
+    [
+     "MICROPLASTIC",
+     "12716160",
+     "Tiny plastic bits caught in the washer drawer"
+    ],
+    [
+     "DRAWER",
+     "12716160",
+     "Pull-out box that catches the bits"
+    ],
+    [
+     "TINTS",
+     "12742988",
+     "What the window does on command"
+    ],
+    [
+     "OPAQUE",
+     "12747387",
+     "Not see-through, like the film when hot"
+    ],
+    [
+     "BLIND",
+     "12764878",
+     "Window shade that also shows pictures"
+    ],
+    [
+     "FRIDGE",
+     "12721454",
+     "Its door can turn see-through"
+    ],
+    [
+     "THERMOSTAT",
+     "12710192",
+     "Dial that controls heating and cooling"
+    ],
+    [
+     "VENTILATE",
+     "12710192",
+     "Let fresh air in"
+    ],
+    [
+     "CLUTTER",
+     "12709008",
+     "Mess the robot sorts into boxes"
+    ],
+    [
+     "FENESTRATION",
+     "12709935",
+     "Builder's word for windows"
+    ]
+   ]
+  },
+  {
+   "key": "molecules",
+   "title": "Molecules and materials",
+   "blurb": "Plastics, drugs and metals, straight from the chemistry.",
+   "words": [
+    [
+     "BAKELITE",
+     "0942699",
+     "The first true plastic"
+    ],
+    [
+     "PHENOL",
+     "0942699",
+     "Reacts with formaldehyde to make Bakelite"
+    ],
+    [
+     "FORMALDEHYDE",
+     "0942699",
+     "The other half of the Bakelite recipe"
+    ],
+    [
+     "SALICYLIC",
+     "0644077",
+     "Acid that becomes aspirin when acetylated"
+    ],
+    [
+     "ANHYDRIDE",
+     "0644077",
+     "Acetic ___, heated with salicylic acid for two hours"
+    ],
+    [
+     "ALUMINA",
+     "0400665",
+     "Aluminium oxide dissolved in Hall's molten bath"
+    ],
+    [
+     "FLUORIDE",
+     "0400665",
+     "Molten salt bath for smelting aluminium"
+    ],
+    [
+     "ELECTROLYSIS",
+     "0400665",
+     "Splitting a compound with electric current"
+    ],
+    [
+     "POLYMER",
+     "2071250",
+     "Long chain molecule; nylon is one"
+    ],
+    [
+     "NYLON",
+     "2071250",
+     "Carothers' first synthetic fibre"
+    ],
+    [
+     "ANTHRACENE",
+     "2297691",
+     "Photoconductive coating in the first photocopier"
+    ],
+    [
+     "SULFUR",
+     "2297691",
+     "Other coating Carlson charged in the dark"
+    ],
+    [
+     "SINTERED",
+     "3953566",
+     "Fused by heat; Gore-Tex is stretched before this happens"
+    ],
+    [
+     "FERRITIN",
+     "12758592",
+     "Iron-storing protein that makes bacteria magnetic"
+    ]
+   ],
+   "category": "science"
+  },
+  {
+   "key": "robots",
+   "category": "science",
+   "title": "Robots and drones",
+   "blurb": "Robots you can ride, drones that catch you and robots that find veins.",
+   "words": [
+    [
+     "LEGGED",
+     "12709343",
+     "Walks on legs instead of wheels"
+    ],
+    [
+     "SADDLE",
+     "12709343",
+     "Seat on the four-legged robot"
+    ],
+    [
+     "INTRAVENOUS",
+     "12758131",
+     "Into a vein, where the robot puts the needle"
+    ],
+    [
+     "DRONES",
+     "12710769",
+     "What the catcher drone grabs"
+    ],
+    [
+     "FALLEN",
+     "12741165",
+     "What the drone catches you before you are"
+    ],
+    [
+     "ROVER",
+     "12715629",
+     "Ground robot that repairs energy farms"
+    ],
+    [
+     "DOCKING",
+     "12715629",
+     "Parking to recharge"
+    ],
+    [
+     "CHECKPOINT",
+     "12715109",
+     "Security line where the robot returns your bin"
+    ],
+    [
+     "SEAFLOOR",
+     "12716355",
+     "Where the robot vacuums minerals"
+    ],
+    [
+     "ULTRASOUND",
+     "12721592",
+     "Sound-wave scan guided by a robot"
+    ],
+    [
+     "MANDREL",
+     "12715142",
+     "Rod the surgical robot bends metal around"
+    ],
+    [
+     "DISASSEMBLE",
+     "12722295",
+     "Take apart, like old batteries"
+    ]
+   ]
+  },
+  {
+   "key": "energy",
+   "category": "science",
+   "title": "Power and batteries",
+   "blurb": "Hydrogen in rocks, heat batteries and a battery powered by radioactive decay.",
+   "words": [
+    [
+     "HYDROGEN",
+     "12709969",
+     "Gas stored deep underground as energy"
+    ],
+    [
+     "IMPERMEABLE",
+     "12709969",
+     "Rock that nothing can leak through"
+    ],
+    [
+     "THERMOCLINE",
+     "12709998",
+     "Boundary between hot and cold layers in the heat battery"
+    ],
+    [
+     "RENEWABLE",
+     "12709998",
+     "Power from sun and wind that never runs out"
+    ],
+    [
+     "BETAVOLTAIC",
+     "12725717",
+     "Battery that runs on radioactive decay"
+    ],
+    [
+     "ISOTOPE",
+     "12725717",
+     "Version of an element with a different weight"
+    ],
+    [
+     "ANODES",
+     "12725791",
+     "Battery ends, made here from silicon"
+    ],
+    [
+     "PEROVSKITE",
+     "12726153",
+     "Crystal used in new solar cells"
+    ],
+    [
+     "INDUCTIVE",
+     "12709175",
+     "Charging without plugging in"
+    ],
+    [
+     "SMOTHERING",
+     "12722032",
+     "Putting out a fire by cutting off its air"
+    ],
+    [
+     "CRYOGENIC",
+     "12723718",
+     "Super-cold, like liquid hydrogen fuel"
+    ],
+    [
+     "FUSELAGE",
+     "12715602",
+     "Main body of the hydrogen airplane"
+    ]
+   ]
+  },
+  {
+   "key": "space",
+   "category": "science",
+   "title": "Space and sky",
+   "blurb": "Rockets that land themselves, Moon mining and a telescope made of satellites.",
+   "words": [
+    [
+     "ORBIT",
+     "12709414",
+     "Path around Earth where objects can collide"
+    ],
+    [
+     "DIVERGENT",
+     "12710023",
+     "Widening shape of a rocket nozzle"
+    ],
+    [
+     "REENTRY",
+     "12715621",
+     "Coming back into the air from space"
+    ],
+    [
+     "SPACECRAFT",
+     "12715621",
+     "Vehicle the gas-layer shield protects"
+    ],
+    [
+     "LUNAR",
+     "12729019",
+     "To do with the Moon"
+    ],
+    [
+     "REGOLITH",
+     "12735199",
+     "Loose Moon soil the rover collects"
+    ],
+    [
+     "MINING",
+     "12729625",
+     "Digging out useful materials"
+    ],
+    [
+     "MIRRORS",
+     "12741755",
+     "Spacecraft that reflect light at one target"
+    ],
+    [
+     "DEBRIS",
+     "12741755",
+     "Space junk"
+    ],
+    [
+     "OXIDIZER",
+     "12742433",
+     "Chemical that lets rocket fuel burn"
+    ],
+    [
+     "FAIRING",
+     "12747040",
+     "Nose cover that shields the payload"
+    ],
+    [
+     "TELESCOPE",
+     "12750596",
+     "Big eye made by linking satellites"
+    ]
+   ]
+  },
+  {
+   "key": "gadgets",
+   "category": "science",
+   "title": "Screens and gadgets",
+   "blurb": "The microchip, the mouse and the iPhone, next to this year's wearables.",
+   "words": [
+    [
+     "MICROCHIP",
+     "2981877",
+     "Noyce's integrated circuit"
+    ],
+    [
+     "CURSOR",
+     "3541541",
+     "Pointer the first mouse moved"
+    ],
+    [
+     "MOUSE",
+     "3541541",
+     "Engelbart's rolling pointer"
+    ],
+    [
+     "HANDHELD",
+     "3906166",
+     "Cooper's phone you could carry"
+    ],
+    [
+     "TABLET",
+     "D504889",
+     "Flat touch-screen computer"
+    ],
+    [
+     "IPHONE",
+     "D593087",
+     "Apple's 2007 phone design"
+    ],
+    [
+     "SWALLOWABLE",
+     "12773191",
+     "Pill camera you can swallow"
+    ],
+    [
+     "EARPIECE",
+     "12713188",
+     "Picks out the voices you choose"
+    ],
+    [
+     "EYEGLASSES",
+     "12717407",
+     "Glasses that sense where you look"
+    ],
+    [
+     "HEADSET",
+     "12717410",
+     "Reads brain signals for augmented reality"
+    ],
+    [
+     "SMARTPHONES",
+     "12714312",
+     "Pocket computers that can check your heart"
+    ],
+    [
+     "RAINBOW",
+     "12710815",
+     "Streaks of color the screen fix reduces"
+    ]
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "key": "famous",
+   "title": "Famous inventions"
+  },
+  {
+   "key": "hottest",
+   "title": "Hottest on Workbench"
+  },
+  {
+   "key": "health",
+   "title": "Health and the body"
+  },
+  {
+   "key": "home",
+   "title": "Home and everyday life"
+  },
+  {
+   "key": "science",
+   "title": "Science and machines"
+  }
+ ]
 }

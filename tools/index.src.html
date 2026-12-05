@@ -717,6 +717,21 @@ body.wsmode #main{padding-bottom:12px}
 .game.ws .ws-hard{color:var(--ink)}
 .gcard{border-radius:6px;transform:rotate(var(--r,0deg));box-shadow:-8px 12px 24px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
 .gcard:hover{transform:rotate(0) translateY(-3px)}
+/* Games page: one wooden shelf per category */
+.gjump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.gjump a{padding:6px 12px;border-radius:999px;font-size:13px;text-decoration:none;color:#fff1d6;background:linear-gradient(180deg,#8a6a48,#634832);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 8px rgba(0,0,0,.35)}
+.gjump a:hover{filter:brightness(1.12)}
+.gshelf{margin:30px 0 6px;scroll-margin-top:calc(var(--barh,64px) + 16px)}
+.gshelf-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gshelf-head .note{color:#cdbb9f}
+:root[data-theme="light"] .gshelf-head .note{color:var(--ink-2)}
+.gsign{display:inline-block;margin:0;padding:5px 16px 6px;border-radius:9px;font-size:clamp(17px,2vw,22px);color:#fff1d6;text-shadow:0 -1px 0 rgba(0,0,0,.45);background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),linear-gradient(180deg,#9a7752,#6e5038);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.4)}
+.gshelf .games{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:22px 6px 4px}
+.gshelf.today .games{grid-template-columns:minmax(0,520px)}
+.gplank{height:16px;margin:2px -6px 0;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 13px),linear-gradient(180deg,#b08a60 0,#8a6744 35%,#5e432c 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 12px 18px rgba(0,0,0,.5)}
+@media (min-width:1300px){.gshelf:not(.today) .games{grid-template-columns:repeat(5,minmax(0,1fr))}.gshelf:not(.today) .gcard .gpats{display:none}.gshelf:not(.today) .gcard .wtiles{width:100%}}
+@media (max-width:700px){.gshelf .games{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,80%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.gshelf .gcard{scroll-snap-align:start}.gshelf.today .games{grid-auto-columns:100%}}
+
 .games .gcard:nth-child(3n+1){--r:-.6deg}.games .gcard:nth-child(3n+2){--r:.5deg}.games .gcard:nth-child(3n){--r:-.2deg}
 .gcard::before{content:"";position:absolute;top:-9px;left:50%;width:34px;height:16px;margin-left:-17px;border-radius:4px;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 4px rgba(0,0,0,.45)}
 .games{gap:26px 18px;padding-top:12px}
@@ -2137,10 +2152,17 @@ async function renderGames() {
     <div class="kind">${g.kind === 'wordsearch' ? 'Word search' : 'Crossword'}</div><h3>${esc(g.title)}</h3>${g.blurb ? `<p class="blurb">${esc(g.blurb)}</p>` : ''}
     <p>${g.kind === 'wordsearch' ? `${g.words.length} words in a ${g.size} × ${g.size} grid${(Games.prog[g.id] || {}).found ? `, ${(Games.prog[g.id].found || []).length} found` : ''}.` : `${g.across.length} across, ${g.down.length} down.`}</p>
     <p class="from" style="margin-top:6px;font-size:12px">From ${g.patents.length} patents</p>${Games.mini(g)}</a>`;
-  const today = all.filter(g => g.id === tw || g.id === tc), rest = all.filter(g => g.id !== tw && g.id !== tc);
-  main.innerHTML = `<div class="head"><div><div class="eyebrow">Games on the workbench</div><h1>Word searches</h1><p class="lede">Every word is a real term pulled from a famous patent. Find it in the grid and you get a plain-English definition and a link to the invention it came from. New puzzles each week.</p></div></div>
-    <h2 style="margin:14px 0 4px">Today's puzzle</h2><div class="games">${today.map(cardOf).join('')}</div>
-    <h2 style="margin:22px 0 4px">More this week</h2><div class="games">${rest.filter(g => g.kind === 'wordsearch').map(cardOf).join('')}</div>`;
+  const today = all.filter(g => g.id === tw || g.id === tc), ws = all.filter(g => g.kind === 'wordsearch');
+  const cats = (Games.data.categories || []).filter(c => ws.some(g => g.category === c.key));
+  const shelf = c => { const gs = ws.filter(g => g.category === c.key), done = gs.filter(g => Games.solved(g)).length;
+    return `<section class="gshelf" id="shelf-${esc(c.key)}"><div class="gshelf-head"><h2 class="gsign">${esc(c.title)}</h2><span class="note">${gs.length} puzzles${done ? ` · ${done} solved` : ''}</span></div>
+      <div class="games">${gs.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>`; };
+  const loose = ws.filter(g => !cats.some(c => c.key === g.category));
+  main.innerHTML = `<div class="head"><div><div class="eyebrow">Games on the workbench</div><h1>Word searches</h1><p class="lede">Every word is a real term pulled from a patent on Workbench. Find it in the grid and you get a plain-English definition and a link to the invention it came from.</p></div></div>
+    ${cats.length ? `<nav class="gjump">${cats.map(c => `<a href="#games" data-shelf="${esc(c.key)}">${esc(c.title)}</a>`).join('')}</nav>` : ''}
+    <section class="gshelf today"><div class="gshelf-head"><h2 class="gsign">Today's puzzle</h2></div><div class="games">${today.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>
+    ${cats.map(shelf).join('')}${loose.length ? `<section class="gshelf"><div class="gshelf-head"><h2 class="gsign">More puzzles</h2></div><div class="games">${loose.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>` : ''}`;
+  main.querySelectorAll('[data-shelf]').forEach(a => a.onclick = e => { e.preventDefault(); const el = document.getElementById('shelf-' + a.dataset.shelf); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 async function renderGame(id) {
   setNav('games'); main.innerHTML = '<p class="empty">Loading puzzle…</p>';
