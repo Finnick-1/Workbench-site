@@ -1863,7 +1863,7 @@ const STREAK_LINES = [
   'Consistency is the mother of invention.', 'That is another page the future owes you.', 'You came back. That is the whole trick.',
 ];
 function streakLine(n) {
-  if (n === 1) return 'Day one. Come back tomorrow and the flame grows.';
+  if (n === 1) return 'Day one. Come back tomorrow to keep your streak going.';
   if (n === 7) return 'A full week. That is a habit now.';
   if (n === 30) return 'Thirty days. You have read more patents than most engineers do in a year.';
   if (n % 100 === 0) return `${n} days. Legendary.`;
@@ -2555,7 +2555,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T22:55:21Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T22:55:21Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T22:56:41Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T22:56:41Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
