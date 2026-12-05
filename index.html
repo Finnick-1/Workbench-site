@@ -184,6 +184,7 @@ h2{font-size:22px;font-weight:700}
 @media (hover:hover){.card:hover{transform:translateY(-2px)}}
 .tile{display:block;width:100%;aspect-ratio:4/5;max-width:100%;background:var(--tile-bg);position:relative;overflow:hidden}
 .tile .img{position:absolute;inset:0;background-repeat:no-repeat;background-size:500% 500%;filter:var(--tile-filter)}
+.tile .img.lazy{opacity:0;transition:opacity .3s}.tile .img.lazy.on{opacity:1}
 .tile.none{display:grid;place-items:center;background:
   linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,
   linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px,var(--chip)}
@@ -1318,7 +1319,7 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; const b = $
 async function load() {
   const tb = $('#themeBtn'); if (tb) tb.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('wb-theme', t); } catch (e) {} applyTheme(t); };
   const [meta, rows] = await Promise.all([fetch('data/meta.json').then(r => r.json()), loadJSON('data/patents.json')]);
-  S.meta = meta; S.rows = rows.map(P);
+  S.meta = meta; S.rows = rows.map(P); Cells.start();
   S.rows.forEach(p => S.byId.set(p.id, p));
   meta.careers.forEach(c => S.careers.set(c.key, c));
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
@@ -2099,9 +2100,49 @@ function rail(active) {
     .map(c => `<button class="chip" data-career="${c.key}" aria-pressed="true">${esc(c.label)} <span class="n">${c.n}</span></button>`).join('');
   return `<div class="rail" role="toolbar" aria-label="Browse by career"><button class="chip you" data-career="__you" aria-pressed="${active === '__you'}">✦ For you</button><a class="chip all" href="#careers" title="Every career and who invents, on one page">All careers ›</a><button class="chip" data-career="" aria-pressed="${!active}">Everything <span class="n">${S.meta.total}</span></button>${chips}</div>`;
 }
+// Drawings are packed 100 to a 3200x4000 sheet. Showing one with CSS made phones unpack the whole sheet
+// (about 50 MB) while scrolling, which caused the lag. A background worker now cuts out just the drawing a
+// tile needs, keeps it, and the tile fades it in. Browsers without workers fall back to the old way.
+const Cells = {
+  ok: typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined' && typeof createImageBitmap !== 'undefined' && 'IntersectionObserver' in window,
+  urls: new Map(), wait: new Map(), workers: [],
+  src: `const q=[];let busy=false,cur=null,curU=null;
+self.onmessage=e=>{q.push(e.data);run()};
+async function run(){if(busy)return;busy=true;while(q.length){let i=q.findIndex(j=>j.u===curU);if(i<0)i=0;const j=q.splice(i,1)[0];
+try{if(j.u!==curU){if(cur)cur.close();cur=null;curU=null;const b=await(await fetch(j.u)).blob();cur=await createImageBitmap(b);curU=j.u}
+const w=cur.width/j.N,h=cur.height/j.N,cv=new OffscreenCanvas(Math.round(w),Math.round(h));cv.getContext('2d').drawImage(cur,j.c*w,j.r*h,w,h,0,0,cv.width,cv.height);
+const blob=await cv.convertToBlob({type:'image/webp',quality:.86});self.postMessage({k:j.k,blob})}catch(err){curU=null;self.postMessage({k:j.k,err:1})}}busy=false}`,
+  start() {
+    if (!this.ok || this.workers.length) return;
+    try { const u = URL.createObjectURL(new Blob([this.src], { type: 'text/javascript' })); for (let i = 0; i < 2; i++) { const w = new Worker(u); w.onmessage = e => this.done(e.data); this.workers.push(w); } }
+    catch (e) { this.ok = false; return; }
+    this.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { this.io.unobserve(e.target); this.load(e.target); } }), { rootMargin: '900px 300px' });
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.matches && n.matches('.img.lazy')) this.io.observe(n); n.querySelectorAll && n.querySelectorAll('.img.lazy').forEach(el => this.io.observe(el)); }))).observe(document.body, { childList: true, subtree: true });
+    document.querySelectorAll('.img.lazy').forEach(el => this.io.observe(el));
+  },
+  key: el => el.dataset.u + '#' + el.dataset.c + ',' + el.dataset.r,
+  load(el) {
+    const k = this.key(el), got = this.urls.get(k); if (got) return this.paint(el, got);
+    const list = this.wait.get(k); if (list) { list.push(el); return; } this.wait.set(k, [el]);
+    const u = new URL(el.dataset.u, location.href).href, w = this.workers[Math.floor(hash(u) * this.workers.length) % this.workers.length];
+    w.postMessage({ k, u, c: +el.dataset.c, r: +el.dataset.r, N: +el.dataset.n });
+  },
+  done({ k, blob, err }) {
+    const els = this.wait.get(k) || []; this.wait.delete(k);
+    if (err) { els.forEach(el => this.fallback(el)); return; }
+    const url = URL.createObjectURL(blob); this.urls.set(k, url);
+    if (this.urls.size > 3000) { const old = this.urls.keys().next().value; URL.revokeObjectURL(this.urls.get(old)); this.urls.delete(old); }
+    els.forEach(el => this.paint(el, url));
+  },
+  paint(el, url) { el.style.backgroundImage = `url('${url}')`; el.style.backgroundSize = '100% 100%'; el.style.backgroundPosition = '0 0'; el.classList.add('on'); },
+  fallback(el) { const N = +el.dataset.n, step = 100 / (N - 1); el.style.backgroundImage = `url('${el.dataset.u}')`; el.style.backgroundSize = `${N * 100}% ${N * 100}%`; el.style.backgroundPosition = `${(+el.dataset.c * step).toFixed(3)}% ${(+el.dataset.r * step).toFixed(3)}%`; el.classList.add('on'); },
+};
 function tile(p, cls = '') {
   if (!p.sprite) return `<div class="tile none ${cls}" aria-hidden="true"><span>${esc(nameOf(p)[0] || '?')}</span></div>`;
   const N = S.meta.per_row || 5, [sheet, i] = p.sprite, col = i % N, row = Math.floor(i / N), step = 100 / (N - 1);
+  if (Cells.ok) { const u = `img/${typeof sheet === 'number' ? 's' + sheet : sheet}.webp`, got = Cells.urls.get(u + '#' + col + ',' + row);
+    return got ? `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img on" style="background-image:url('${got}');background-size:100% 100%"></div></div>`
+               : `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img lazy" data-u="${u}" data-c="${col}" data-r="${row}" data-n="${N}"></div></div>`; }
   return `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img" style="background-image:url('img/${typeof sheet === 'number' ? 's' + sheet : sheet}.webp');background-size:${N * 100}% ${N * 100}%;background-position:${(col * step).toFixed(3)}% ${(row * step).toFixed(3)}%"></div></div>`;
 }
 // When it was granted: "New this week" for the latest weekly file, "Last week" for the one before,
@@ -2178,8 +2219,25 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
     (rows.length ? `<div class="wall">${shown.map(card).join('')}</div>${shown.length < rows.length ? `<button class="more" id="more">Show more (${(rows.length - shown.length).toLocaleString()} left)</button>` : ''}`
                  : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml() + (lensy ? lensDockHtml() : '');
   wire(); wireDock();
-  const more = $('#more'); if (more) { more.onclick = () => { S.page++; const y = window.scrollY; renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyMsg, tasteNote, shuffle, pre }); window.scrollTo(0, y); };
-    if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); more.click(); } }, { rootMargin: '600px' }).observe(more); }
+  // "Show more" (and reaching the bottom) adds only the next cards; it no longer rebuilds the whole wall, which froze phones.
+  const more = $('#more'); if (more) {
+    const watchMore = () => { if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); more.click(); } }, { rootMargin: '600px' }).observe(more); };
+    more.onclick = () => {
+      const wall = main.querySelector('.wall'); if (!wall) return; S.page++;
+      const from = S.page * PAGE, next = rows.slice(from, from + PAGE), tmp = document.createElement('div'); tmp.innerHTML = next.map(card).join('');
+      const added = [...tmp.children]; wall.append(...added); wireCards(added); Track.watch(main); refreshButtons();
+      const left = rows.length - from - next.length;
+      if (left > 0) { more.textContent = `Show more (${left.toLocaleString()} left)`; watchMore(); } else { more.remove(); const d = $('#dock'); if (d) d.insertAdjacentHTML('beforebegin', footer()); }
+    };
+    watchMore(); }
+}
+function wireCards(els) {   // buttons on cards added after the first render
+  els.forEach(c => {
+    c.querySelectorAll('[data-like]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); toggle('like', b.dataset.like); });
+    c.querySelectorAll('[data-save]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); toggle('save', b.dataset.save); });
+    c.querySelectorAll('[data-share]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const p = S.byId.get(b.dataset.share); if (p) sharePatent(p, b); });
+    if (c.dataset.open) c.addEventListener('click', () => { const p = S.byId.get(c.dataset.open); if (p) Taste.signal(p, 'open'); });
+  });
 }
 function wire() {
   Track.watch(main);
@@ -2497,7 +2555,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T21:20:52Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T21:20:52Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T21:26:28Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T21:26:28Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
