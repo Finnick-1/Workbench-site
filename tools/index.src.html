@@ -479,6 +479,19 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
 .si-tabs button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
 .si-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .si-tabs[hidden]{display:none}
+.topics{margin:8px 0 14px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line)}
+.topics-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--display);font-weight:800;font-size:15px;margin-bottom:8px}
+.topics-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.topic{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;transition:border-color .15s,transform .15s}
+.topic:hover{border-color:var(--accent);transform:translateY(-1px)}
+.topic .n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.topic.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.topic.on .n{color:var(--accent-ink);opacity:.8}
+.topic.all{font-weight:700}
+.topics-more{margin-top:2px;width:100%}
+.topics-more summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:600;padding:6px 4px;list-style:none}
+.topics-more .topics-row{margin-top:6px}
+@media (max-width:760px){.topics{padding:10px}.topics-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.topics-more .topics-row{flex-wrap:wrap}.topic{flex:none}}
 .fgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fg-l{font-family:var(--mono);font-size:11px;color:var(--ink-3);min-width:150px;text-transform:uppercase;letter-spacing:.05em}
 @media (max-width:760px){.fg-l{min-width:0;width:100%}}
@@ -643,11 +656,11 @@ body.benching{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){#bench,.bn-sheet,.bn-pop{animation:none;transition:none}}
 /* ---------- games: word search and crossword ---------- */
-body.wsmode,body.lensy{background-color:#18212c;background-image:radial-gradient(circle at 50% 42%,rgba(0,0,0,.8) 2.6px,transparent 3.2px),radial-gradient(circle at 50% 62%,rgba(255,255,255,.06) 2.6px,transparent 3.4px),linear-gradient(180deg,#1d2734,#141b24);background-size:26px 26px,26px 26px,auto;background-attachment:fixed}
-body.wsmode .bar::after,body.lensy .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 16px rgba(0,0,0,.45)}
+body.wsmode,body.lensy,body.pegs{background-color:#18212c;background-image:radial-gradient(circle at 50% 42%,rgba(0,0,0,.8) 2.6px,transparent 3.2px),radial-gradient(circle at 50% 62%,rgba(255,255,255,.06) 2.6px,transparent 3.4px),linear-gradient(180deg,#1d2734,#141b24);background-size:26px 26px,26px 26px,auto;background-attachment:fixed}
+body.wsmode .bar::after,body.lensy .bar::after,body.pegs .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 16px rgba(0,0,0,.45)}
 body.lensy #main{padding-top:14px}
-:root[data-theme="light"] body.wsmode,:root[data-theme="light"] body.lensy{background-image:radial-gradient(circle,rgba(0,0,0,.18) 2.2px,transparent 2.8px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
-body.wsmode .bar,body.lensy .bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+:root[data-theme="light"] body.wsmode,:root[data-theme="light"] body.lensy,:root[data-theme="light"] body.pegs{background-image:radial-gradient(circle,rgba(0,0,0,.18) 2.2px,transparent 2.8px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
+body.wsmode .bar,body.lensy .bar,body.pegs .bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 body.wsmode #main{padding-bottom:12px}
 .wsb{margin:0 calc(50% - 50vw) 8px;padding:12px 0 0;position:relative}
 .wsb-row{display:flex;gap:clamp(8px,1.4vw,18px);justify-content:safe center;align-items:flex-end;overflow-x:auto;padding:14px clamp(16px,3vw,40px) 0;scrollbar-width:none;position:relative;z-index:1}
@@ -677,18 +690,44 @@ body.wsmode #main{padding-bottom:12px}
   background:radial-gradient(circle,rgba(0,0,0,.45) 1.8px,transparent 2.4px) 0 0/20px 20px padding-box,linear-gradient(180deg,#1f2a37,#161e28) padding-box,linear-gradient(160deg,#a07c58,#6e5038 55%,#4b3624) border-box}
 :root[data-theme="light"] .game.ws .ws-wrap{background:radial-gradient(circle,rgba(0,0,0,.14) 1.8px,transparent 2.4px) 0 0/20px 20px padding-box,linear-gradient(180deg,#efeae0,#e0d9cb) padding-box,linear-gradient(160deg,#a07c58,#6e5038 55%,#4b3624) border-box}
 .game.ws .wsgrid{inset:6px}
-.game.ws .wsgrid div{text-shadow:0 1px 0 rgba(0,0,0,.5)}
+/* maple letter tiles on the pegboard; found words are marked with see-through coloured tape */
+.game.ws .wsgrid{gap:3px}
+.game.ws .wsgrid div{background:linear-gradient(160deg,#f6e7c8,#e2c89c 55%,#cfae7e);color:#3a2817;font-weight:800;border-radius:5px;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(90,60,30,.25),0 2px 3px rgba(0,0,0,.45)}
+.game.ws .wsgrid div.sel{background:linear-gradient(160deg,#ffd27a,#f2a93b);color:#2a1a08;transform:translateY(-2px) scale(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 10px rgba(0,0,0,.45)}
+.game.ws .ws-ink{z-index:3;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);mix-blend-mode:multiply}
+.game.ws .ws-ink line{stroke-opacity:.6}
+.ws-top h1{display:inline-block;padding:5px 16px 6px;border-radius:9px;color:#fff1d6;text-shadow:0 -1px 0 rgba(0,0,0,.45);background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),linear-gradient(180deg,#9a7752,#6e5038);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.4)}
+.game.ws .wslist li{background:linear-gradient(180deg,#f8f2e4,#ebe0c8);border:0;border-radius:4px;box-shadow:-4px 6px 12px rgba(0,0,0,.4);position:relative;transform:rotate(-.35deg)}
+.game.ws .wslist li:nth-child(even){transform:rotate(.45deg)}
+.game.ws .wslist li i{opacity:1;width:11px;height:11px;box-shadow:inset -2px -2px 0 rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.4)}
+.game.ws .wslist li .w{color:#2b2016}
+.game.ws .wslist li .hint{color:#6d5b47}
+.game.ws .wslist li.found{background:linear-gradient(180deg,#eef5e6,#dde9cf)}
+.game.ws .wslist li.found .w{color:#7d8a70;text-decoration-color:#7d8a70}
+.game.ws .wslist li.found::after{content:"✓";position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-10deg);font-weight:900;font-size:18px;color:#2f8a4c}
+.game.ws .ws-hard{color:var(--ink)}
+.gcard{border-radius:6px;transform:rotate(var(--r,0deg));box-shadow:-8px 12px 24px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
+.gcard:hover{transform:rotate(0) translateY(-3px)}
+.games .gcard:nth-child(3n+1){--r:-.6deg}.games .gcard:nth-child(3n+2){--r:.5deg}.games .gcard:nth-child(3n){--r:-.2deg}
+.gcard::before{content:"";position:absolute;top:-9px;left:50%;width:34px;height:16px;margin-left:-17px;border-radius:4px;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 4px rgba(0,0,0,.45)}
+.games{gap:26px 18px;padding-top:12px}
+.gprev{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+.wtiles{display:grid;gap:2px;width:58%;flex:none;min-width:0}
+.wtiles span{min-width:0;aspect-ratio:1;display:grid;place-items:center;border-radius:3px;font:800 9px var(--display);color:#3a2817;background:linear-gradient(160deg,#f6e7c8,#d9bb8b);box-shadow:inset 0 -1px 0 rgba(90,60,30,.25)}
+.gpats{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1;min-width:0}
+.gpats .tile{border-radius:4px;aspect-ratio:1;filter:grayscale(1) brightness(.6)}
+@media (max-width:900px){.ws-top h1{padding:3px 10px 4px;font-size:16px}.game.ws .wslist li{transform:none}.game.ws .wslist li:nth-child(even){transform:none}.game.ws .wslist li.found::after{display:none}.game.ws .wsgrid{gap:2px}}
 .game.ws .ws-bar{position:relative;height:22px;max-width:none;margin:-4px -10px 0;border-radius:6px;overflow:visible;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -5px 0 rgba(0,0,0,.25),0 14px 26px rgba(0,0,0,.5)}
 .game.ws .ws-bar div{position:absolute;left:10px;top:7px;height:5px;max-width:calc(100% - 20px);border-radius:3px;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 60%,transparent)}
 .game.ws .ws-board::after{content:"";display:block;height:26px;margin:0 8%;background:linear-gradient(90deg,#3a291b,#5e4631 50%,#3a291b) left/20px 100% no-repeat,linear-gradient(90deg,#3a291b,#5e4631 50%,#3a291b) right/20px 100% no-repeat}
 .game.ws .ws-wrap{width:min(640px,calc(100vw - 420px),calc(100dvh - var(--barh,110px) - 268px));min-width:280px;max-width:none}
 .game.ws .wslist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.game.ws .wslist li{padding:5px 10px;align-items:center;background:color-mix(in srgb,var(--paper) 92%,transparent)}
+.game.ws .wslist li{padding:5px 10px;align-items:center}
 .game.ws .wslist li i{margin-top:0}
-.game.ws .wslist li .w{font-family:var(--mono);font-weight:700;font-size:13.5px;letter-spacing:.06em;color:var(--ink)}
+.game.ws .wslist li .w{font-family:var(--mono);font-weight:700;font-size:13.5px;letter-spacing:.06em}
 .game.ws .wslist li .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.3}
 .game.ws .wslist li.found .hint{display:block}
-.game.ws .wslist li.found .w{text-decoration:line-through;text-decoration-color:var(--ink-3);color:var(--ink-2)}
+.game.ws .wslist li.found .w{text-decoration:line-through}
 .game.ws .wslist.hard li:not(.found) .w{display:none}
 .game.ws .side .tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px}
 .game.ws .ws-done{position:absolute;inset:auto 0 0;margin:0;z-index:5}
@@ -929,7 +968,7 @@ const Votes = {
     } catch (e) { return []; }
   },
 };
-const P = r => ({ id:r[0], name:r[1], field:r[2], careers:r[3], score:r[4], sprite:r[5], date:r[6], kind:r[7], famous:r[8]===1, chunk:r[9], hasSummary:r[10]===1, hasStory:r[11]===1, ownerType:r[12] || null, owner:null, title:null });
+const P = r => ({ id:r[0], name:r[1], field:r[2], careers:r[3], score:r[4], sprite:r[5], date:r[6], kind:r[7], famous:r[8]===1, chunk:r[9], hasSummary:r[10]===1, hasStory:r[11]===1, ownerType:r[12] || null, topic:r[13] || null, owner:null, title:null });
 const OWNER_TYPE = { u:'University', i:'Research institute', g:'Government', c:'Company' };
 // Official titles and owners are big; they load only when someone searches or opens an owner page.
 let searchIndex = null;
@@ -1173,16 +1212,47 @@ function renderBlueprints() {
   main.innerHTML = `<section class="bp-desk"><div class="bp-board">${weeks.map(scroll).join('')}</div><div class="bn-wood"></div>
     <div class="bp-copy"><h1>Weekly Blueprints</h1><p>Every Tuesday the US Patent Office grants thousands of new patents. Each week is rolled into one blueprint scroll: open it for the table of contents, then browse the whole week.</p></div></section>` + footer();
 }
-function renderBlueprint(date, field) {
+// ---------- subcategories: split a big category into topics by each patent's main classification code ----------
+const Topics = {
+  names: null, loading: null,
+  load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON('data/subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
+  name(k) { return (this.names && this.names[k]) || k; },
+  // Big topics get their own chip; small ones are pooled by their wider class; the rest is "Everything else".
+  group(rows) {
+    const t = Math.max(3, Math.ceil(rows.length * 0.012)), by = new Map(), of = new Map();
+    rows.forEach(p => { const k = p.topic || '?'; by.set(k, (by.get(k) || 0) + 1); });
+    const keep = new Set([...by].filter(([k, n]) => k !== '?' && n >= t).map(([k]) => k));
+    const pool = new Map(); rows.forEach(p => { if (!keep.has(p.topic) && p.topic) { const c = p.topic.slice(0, 4); pool.set(c, (pool.get(c) || 0) + 1); } });
+    rows.forEach(p => { const k = keep.has(p.topic) ? p.topic : p.topic && pool.get(p.topic.slice(0, 4)) >= t ? p.topic.slice(0, 4) : 'other'; of.set(p.id, k); });
+    const n = new Map(); of.forEach(k => n.set(k, (n.get(k) || 0) + 1));
+    const list = [...n].filter(([k]) => k !== 'other').sort((a, b) => b[1] - a[1]).map(([k, c]) => ({ k, n: c, label: this.name(k) }));
+    if (n.get('other')) list.push({ k: 'other', n: n.get('other'), label: 'Everything else' });
+    return { list, of };
+  },
+  // Chips row; base is the hash without the topic, e.g. "bp-2026-12-01-devices" or "career-nurse".
+  chips(rows, base, cur, heading) {
+    if (rows.length < 40 || !this.names) return '';
+    const { list } = this.group(rows); if (list.length < 3) return '';
+    const MAX = 14, shown = list.slice(0, MAX), more = list.slice(MAX);
+    const chip = x => `<a class="topic${cur === x.k ? ' on' : ''}" href="#${base}~${encodeURIComponent(x.k)}">${esc(x.label)}<span class="n">${x.n.toLocaleString()}</span></a>`;
+    return `<div class="topics" aria-label="Topics"><div class="topics-h">${esc(heading || 'Topics')}<span class="note">${list.length} topics · tap one to narrow it down</span></div><div class="topics-row"><a class="topic all${cur ? '' : ' on'}" href="#${base}">All<span class="n">${rows.length.toLocaleString()}</span></a>${shown.map(chip).join('')}</div>${more.length ? `<details class="topics-more"><summary>+ ${more.length} more topics</summary><div class="topics-row">${more.map(chip).join('')}</div></details>` : ''}</div>`;
+  },
+  filter(rows, cur) { if (!cur) return rows; const { of } = this.group(rows); return rows.filter(p => of.get(p.id) === cur); },
+};
+function renderBlueprint(date, field, sub) {
+  if (field && !Topics.names) { main.innerHTML = '<p class="empty">Opening the section…</p>'; Topics.load().then(() => { if (S.route.name === 'bp') renderBlueprint(date, field, sub); }); return; }
   setNav('magazine'); document.body.style.setProperty('--bph', bpHue(date).toFixed(0));
   const all = S.rows.filter(p => p.date === date); if (!all.length) return go('magazine');
   const cnt = new Map(); all.forEach(p => cnt.set(p.field, (cnt.get(p.field) || 0) + 1));
   const toc = [...cnt].sort((a, b) => b[1] - a[1]);
   const picks = bpTop(date, 3);
-  const rows = personalize(field ? all.filter(p => p.field === field) : all);
+  const inField = field ? all.filter(p => p.field === field) : all;
+  sub = sub ? decodeURIComponent(sub) : null;
+  const rows = personalize(Topics.filter(inField, sub));
   const pre = `<div class="bp-front"><div class="bp-picks"><div class="eyebrow">On the cover</div>${picks.map(p => `<a class="bp-pick${p.sprite ? '' : ' plain'}" href="#p-${p.id}">${p.sprite ? tile(p) : ''}<span>${esc(nameOf(p))}</span></a>`).join('')}</div>
     <div class="bp-toc"><div class="eyebrow">Contents · ${toc.length} sections</div><ol>${toc.map(([k, n], i) => `<li><a href="#bp-${date}-${k}" class="${k === field ? 'on' : ''}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${esc(fieldLabel(k))}</span><span class="dots"></span><span class="ct">${n.toLocaleString()}</span></a></li>`).join('')}</ol></div></div>
-    <h2 class="bp-browse" id="bpBrowse">${field ? esc(fieldLabel(field)) : 'The whole week'} <span class="note">${rows.length.toLocaleString()} patents</span>${field ? ` <a class="linkish" href="#bp-${date}">Show the whole week</a>` : ''}</h2>`;
+    <h2 class="bp-browse" id="bpBrowse">${field ? esc(fieldLabel(field)) + (sub ? ' · ' + esc(Topics.name(sub === 'other' ? '' : sub) || 'Everything else') : '') : 'The whole week'} <span class="note">${rows.length.toLocaleString()} patents</span>${field ? ` <a class="linkish" href="#bp-${date}">Show the whole week</a>` : ''}</h2>
+    ${field ? Topics.chips(inField, `bp-${date}-${field}`, sub, `Topics in ${fieldLabel(field)}`) : ''}`;
   renderWall({ eyebrow: `Weekly Blueprint · ${bpDay(date)}`, title: `Week of ${bpDay(date)}`, lede: `${all.length.toLocaleString()} patents granted that Tuesday. Pick a section from the contents, or scroll past it to browse them all.`, rows, pre, shuffle: true });
   if (field) setTimeout(() => { const h = $('#bpBrowse'); if (h) h.scrollIntoView({ block: 'start' }); }, 60);
 }
@@ -1278,7 +1348,7 @@ function parseRoute() {
   const h = decodeURIComponent(raw) || 'home';
   let m;
   if ((m = h.match(/^p-(.+)$/))) S.route = { name:'patent', id:m[1] };
-  else if ((m = h.match(/^career-(.+)$/))) S.route = { name:'career', key:m[1] };
+  else if ((m = h.match(/^career-([^~]+)(?:~(.+))?$/))) S.route = { name:'career', key:m[1], sub:m[2] || null };
   else if ((m = h.match(/^az-(.)$/))) S.route = { name:'az', letter:m[1].toUpperCase() };
   else if ((m = h.match(/^org-(.+)$/))) S.route = { name:'org', owner:m[1] };
   else if ((m = h.match(/^u-([a-z0-9_]{3,20})$/i))) S.route = { name:'user', username:m[1].toLowerCase() };
@@ -1287,7 +1357,7 @@ function parseRoute() {
   else if ((m = h.match(/^game-(.+)$/))) S.route = { name:'game', id:m[1] };
   else if ((m = h.match(/^saved-(.+)$/))) S.route = { name:'saved', folder:m[1] };
   else if ((m = h.match(/^forum-(.+)$/))) S.route = { name:'forum', id:m[1] };
-  else if ((m = h.match(/^bp-(\d{4}-\d{2}-\d{2})(?:-(.+))?$/))) S.route = { name:'bp', date:m[1], field:m[2] || null };
+  else if ((m = h.match(/^bp-(\d{4}-\d{2}-\d{2})(?:-([^~]+))?(?:~(.+))?$/))) S.route = { name:'bp', date:m[1], field:m[2] || null, sub:m[3] || null };
   else if ((m = h.match(/^join-([a-z0-9]{6,20})$/))) S.route = { name:'join', code:m[1] };
   else if (h === 'wide') S.route = { name:'home' };
   else if (['home','newest','reels','magazine','foryou','careers','az','famous','hottest','today','saved','random','friends','chats','games','history','forums'].includes(h)) S.route = { name:h };
@@ -1312,7 +1382,7 @@ function render() {
   document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy'); SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
-  document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name)); document.body.classList.toggle('wsmode', S.route.name === 'game'); measureBar(); { const wp = $('#wsPop'); if (wp) wp.remove(); }
+  document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name)); document.body.classList.toggle('wsmode', S.route.name === 'game'); document.body.classList.toggle('pegs', S.route.name === 'games'); measureBar(); { const wp = $('#wsPop'); if (wp) wp.remove(); }
   document.body.classList.toggle('bp', S.route.name === 'bp');
   const r = S.route; window.scrollTo({ top: 0 });
   if (r.name === 'random') { const pool = S.rows.filter(p => p.sprite); const p = pool[Math.floor(Math.random() * pool.length)]; history.replaceState(null, '', '#p-' + p.id); S.route = { name:'patent', id:p.id }; S.surprise = true; return render(); }
@@ -1321,7 +1391,7 @@ function render() {
   if (r.name === 'wide') return renderWide();
   if (r.name === 'reels') return renderReels();
   if (r.name === 'magazine') return renderBlueprints();
-  if (r.name === 'bp') return renderBlueprint(r.date, r.field);
+  if (r.name === 'bp') return renderBlueprint(r.date, r.field, r.sub);
   if (r.name === 'join') return Social.renderJoin(r.code);
   if (r.name === 'magazine-old') { main.innerHTML = `<iframe class="magframe" src="mag/index.html" title="The Workbench Invention Magazine"></iframe><p class="note" style="margin:6px 0 14px">The weekly magazine: stories written and fact-checked by the agents. <a href="mag/index.html" target="_blank" rel="noopener">Open it in its own tab ↗</a></p>`; return; }
   if (r.name === 'org') { if (!searchIndex) { main.innerHTML = '<p class="empty">Loading…</p>'; loadSearch().then(() => { if (S.route.name === 'org') render(); }); return; }
@@ -1344,8 +1414,10 @@ function render() {
   if (r.name === 'saved') return renderSaved(r.folder);
   if (r.name === 'saved-old') return renderWall({ title:'Your shelf', lede: synced() ? 'Saved to your account. Anything you save shows up here on every device.' : 'Saved in this browser. Sign in to keep your shelf across devices.', rows:[...S.saved].map(id => S.byId.get(id)).filter(Boolean), emptyMsg:'Nothing saved yet. Tap the bookmark on any invention to keep it here.' });
   if (r.name === 'foryou') return renderWall({ title:'For you', lede: tasteLede(), rows:forYou(240), rail:true, career:'__you', tasteNote:true, shuffle:true });
-  if (r.name === 'career') { const c = S.careers.get(r.key); if (!c) return go('careers'); const cf = Folders.list.find(f => f.kind === 'career' && f.key === r.key); return renderWall({ title:c.label, eyebrow:`Inventions for · ${c.group}`, rows:personalize(filtered(S.rows.filter(p => p.careers.includes(r.key)))), rail:true, career:r.key, shuffle:true,
-    pre: `<div class="folder-tools">${cf ? `<button class="btn" data-go="saved-${cf.id}">✓ Career folder in Saved</button>` : `<button class="btn" data-fact="mk:career:${esc(r.key)}">＋ Add a Saved folder for this career</button>`}</div>` }); }
+  if (r.name === 'career') { const c = S.careers.get(r.key); if (!c) return go('careers'); if (!Topics.names) { Topics.load().then(() => { if (S.route.name === 'career') render(); }); }
+    const cf = Folders.list.find(f => f.kind === 'career' && f.key === r.key), sub = r.sub ? decodeURIComponent(r.sub) : null, inCareer = filtered(S.rows.filter(p => p.careers.includes(r.key)));
+    return renderWall({ title: c.label + (sub ? ' · ' + (sub === 'other' ? 'Everything else' : Topics.name(sub)) : ''), eyebrow:`Inventions for · ${c.group}`, rows:personalize(Topics.filter(inCareer, sub)), rail:true, career:r.key, shuffle:true,
+    pre: Topics.chips(inCareer, `career-${r.key}`, sub, 'Topics') + `<div class="folder-tools">${cf ? `<button class="btn" data-go="saved-${cf.id}">✓ Career folder in Saved</button>` : `<button class="btn" data-fact="mk:career:${esc(r.key)}">＋ Add a Saved folder for this career</button>`}</div>` }); }
   return renderWall({ title:null, rows:personalize(filtered(S.rows)), rail:true, tasteNote:Taste.active(), shuffle:true });
 }
 // Daily streak: opening any patent page counts for the day; consecutive days build the streak,
@@ -2044,7 +2116,8 @@ const Games = {
   solved(g) { const p = this.prog[g.id]; if (!p) return false; return g.kind === 'wordsearch' ? (p.found || []).length >= g.words.length : !!p.solved; },
   mini(g) {
     if (g.kind === 'crossword') return `<div class="mini" style="grid-template-columns:repeat(${g.rows[0].length},9px)">${g.rows.map(r => [...r].map(ch => `<span class="${ch === '#' ? 'b' : ''}"></span>`).join('')).join('')}</div>`;
-    return `<div class="mini" style="grid-template-columns:repeat(${g.size},9px)">${'<span></span>'.repeat(g.size * g.size)}</div>`;
+    const pats = (g.patents || []).slice(0, 4).map(id => S.byId.get(id)).filter(Boolean);
+    return `<div class="gprev"><div class="wtiles" style="grid-template-columns:repeat(9,1fr)">${g.rows.slice(0, 5).map(r => [...r.slice(0, 9)].map(ch => `<span>${ch}</span>`).join('')).join('')}</div>${pats.length ? `<div class="gpats">${pats.map(p => tile(p)).join('')}</div>` : ''}</div>`;
   },
 };
 async function renderGames() {
@@ -2056,7 +2129,7 @@ async function renderGames() {
     <p>${g.kind === 'wordsearch' ? `${g.words.length} words in a ${g.size} × ${g.size} grid${(Games.prog[g.id] || {}).found ? `, ${(Games.prog[g.id].found || []).length} found` : ''}.` : `${g.across.length} across, ${g.down.length} down.`}</p>
     <p class="from" style="margin-top:6px;font-size:12px">From ${g.patents.length} patents</p>${Games.mini(g)}</a>`;
   const today = all.filter(g => g.id === tw || g.id === tc), rest = all.filter(g => g.id !== tw && g.id !== tc);
-  main.innerHTML = `<div class="head"><div><h1>Word searches</h1><p class="lede">Every word is a real term pulled from a famous patent. Find it in the grid and you get a plain-English definition and a link to the invention it came from. New puzzles each week.</p></div></div>
+  main.innerHTML = `<div class="head"><div><div class="eyebrow">Games on the workbench</div><h1>Word searches</h1><p class="lede">Every word is a real term pulled from a famous patent. Find it in the grid and you get a plain-English definition and a link to the invention it came from. New puzzles each week.</p></div></div>
     <h2 style="margin:14px 0 4px">Today's puzzle</h2><div class="games">${today.map(cardOf).join('')}</div>
     <h2 style="margin:22px 0 4px">More this week</h2><div class="games">${rest.filter(g => g.kind === 'wordsearch').map(cardOf).join('')}</div>`;
 }

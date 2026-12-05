@@ -154,12 +154,29 @@ def main():
         p["chunk"] = i // DETAIL_CHUNK
 
     # patents.json, one short row per patent for the grid and feeds:
-    # [id, name, field, careers, score, sprite, date, kind, famous, chunk, hasSummary, hasStory, ownerType]
+    # [id, name, field, careers, score, sprite, date, kind, famous, chunk, hasSummary, hasStory, ownerType, topic]
+    # topic = the main CPC group of the patent's first (primary) code, e.g. "A61B5"; names in data/subcats.json
     # Official titles and owners live in search.json, loaded only when someone searches.
-    compact = [[p["id"], p.get("plain_title") or p["title"], p.get("field"), p["careers"], p.get("fun_score") or p.get("triage_score") or 0,   # enjoyment score once graded
+    def main_group(p):
+        c = (p.get("cpc_codes") or [None])[0]
+        return c.split("/")[0].replace(" ", "") if c and "/" in c else None
+    score_of = (lambda p: p.get("triage_score") or 0) if os.environ.get("NO_FUN") else (lambda p: p.get("fun_score") or p.get("triage_score") or 0)
+    compact = [[p["id"], p.get("plain_title") or p["title"], p.get("field"), p["careers"], score_of(p),   # enjoyment score once graded (NO_FUN=1 while a regrade is half done)
                 p["sprite"], p.get("grant_date"), p["kind"][0], 1 if p.get("famous") else 0, p["chunk"],
                 1 if p.get("plain_summary") else 0, 1 if p["id"] in story_of else 0,
-                (p.get("assignee_type") or "company")[0] if p.get("assignee") else None] for p in patents]
+                (p.get("assignee_type") or "company")[0] if p.get("assignee") else None,
+                main_group(p)] for p in patents]
+    # Topic names for the subcategory chips: plain names where written (tools/cpc/plain.json), else tidied official CPC titles.
+    titles = json.load(open(os.path.join(HERE, "cpc", "titles.json"))); plain = json.load(open(os.path.join(HERE, "cpc", "plain.json")))
+    used = {r[13] for r in compact if r[13]}; used |= {k[:4] for k in used}
+    weak = lambda t: len(t) < 8 or t.lower().split(" ")[0] in ("details", "ict", "other", "arrangements", "methods", "apparatus")
+    def name(k):
+        if k in plain: return plain[k]
+        t = titles.get(k, "")
+        if len(k) > 4 and weak(t): t = (plain.get(k[:4]) or titles.get(k[:4], k)) + (": " + t.lower() if t else "")
+        return t or k
+    with gzip.open(f"{out}/data/subcats.json.gz", "wt", encoding="utf-8", compresslevel=9) as f:
+        json.dump({k: name(k) for k in sorted(used)}, f, ensure_ascii=False, separators=(",", ":"))
     by_id_deep = {p["id"]: p.get("deep") for p in patents}
     with gzip.open(f"{out}/data/search.json.gz", "wt", encoding="utf-8", compresslevel=9) as f:
         f.write("[\n" + ",\n".join(json.dumps([p["id"], p["title"], p.get("assignee")], ensure_ascii=False, separators=(",", ":"))
