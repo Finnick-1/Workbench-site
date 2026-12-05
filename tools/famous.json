@@ -143,13 +143,14 @@
 },
 {
 "id": "0388116",
-"title": "Camera (the Kodak)",
-"inventor": "George Eastman",
-"date": "1888-09-04",
+"title": "Calculating-machine (Burroughs adding machine)",
+"inventor": "William S. Burroughs",
+"date": "1888-08-21",
 "careers": [
-"photographer"
+"software-engineer",
+"mechanical-engineer"
 ],
-"blurb": "A box camera preloaded with a roll of film. 'You press the button, we do the rest.'"
+"blurb": "A key-driven adding machine that printed its totals. Burroughs’s company grew into one of the giants of office machines."
 },
 {
 "id": "0395782",
@@ -218,6 +219,17 @@
 },
 {
 "id": "0686046",
+"title": "Motor-carriage (Henry Ford)",
+"inventor": "Henry Ford",
+"date": "1901-11-05",
+"careers": [
+"automotive-engineer",
+"mechanic"
+],
+"blurb": "One of Henry Ford’s first patents: a new way to steer and link the axles of a motor carriage, two years before he founded the Ford Motor Company."
+},
+{
+"id": "0775134",
 "title": "Razor (safety razor)",
 "inventor": "King C. Gillette",
 "date": "1904-11-15",
@@ -225,16 +237,6 @@
 "cosmetologist"
 ],
 "blurb": "A thin, cheap, disposable blade in a guarded holder. Gillette made money on the blades, not the razor."
-},
-{
-"id": "0775134",
-"title": "Wireless telegraphy (radio)",
-"inventor": "Guglielmo Marconi",
-"date": "1904-11-15",
-"careers": [
-"telecom-engineer"
-],
-"blurb": "Marconi's tuned system for sending messages through the air without wires."
 },
 {
 "id": "0821393",
@@ -248,13 +250,14 @@
 },
 {
 "id": "0879532",
-"title": "Electric cleaner (vacuum cleaner)",
-"inventor": "James Murray Spangler",
-"date": "1908-06-02",
+"title": "Space telegraphy (the Audion vacuum tube)",
+"inventor": "Lee De Forest",
+"date": "1908-02-18",
 "careers": [
-"logistics"
+"telecom-engineer",
+"electrical-engineer"
 ],
-"blurb": "A janitor with asthma built a fan, a box and a pillowcase into the first portable electric vacuum, then sold the rights to William Hoover."
+"blurb": "De Forest put a wire grid inside a glowing tube. The Audion led to the vacuum tubes behind radio, long-distance calls and the first computers."
 },
 {
 "id": "0942699",
@@ -289,17 +292,6 @@
 "blurb": "A hand-cranked signal with a third 'all stop' position that gave drivers a moment to clear the intersection, the ancestor of the yellow light."
 },
 {
-"id": "1647590",
-"title": "Television system",
-"inventor": "Philo T. Farnsworth",
-"date": "1930-08-26",
-"careers": [
-"photographer",
-"electrical-engineer"
-],
-"blurb": "Farnsworth sketched the idea as a 14-year-old farm boy: scan an image line by line with an electron beam."
-},
-{
 "id": "1773079",
 "title": "Method of preserving piscatorial products (frozen food)",
 "inventor": "Clarence Birdseye",
@@ -309,16 +301,6 @@
 "farmer"
 ],
 "blurb": "Freezing fish fast between chilled metal plates keeps ice crystals small and texture intact. The start of the frozen-food aisle."
-},
-{
-"id": "1868691",
-"title": "Audio-frequency amplifier (electric guitar pickup)",
-"inventor": "George D. Beauchamp",
-"date": "1937-08-10",
-"careers": [
-"musician"
-],
-"blurb": "A magnetic pickup under steel strings, mounted on the 'Frying Pan' lap steel guitar. The first electric guitar."
 },
 {
 "id": "2071250",
@@ -451,17 +433,6 @@
 "blurb": "Hollow bricks with tubes inside that grip the studs of the brick below. The clutch that makes the bricks stay together."
 },
 {
-"id": "3144017",
-"title": "Adjustable pacemaker (implantable cardiac pacemaker)",
-"inventor": "Wilson Greatbatch",
-"date": "1964-08-11",
-"careers": [
-"physician",
-"biomedical-engineer"
-],
-"blurb": "A battery-powered pulse generator small enough to live inside the chest and keep a heart beating in rhythm."
-},
-{
 "id": "3387286",
 "title": "Field-effect transistor memory (DRAM)",
 "inventor": "Robert H. Dennard",
@@ -582,13 +553,14 @@
 },
 {
 "id": "4873662",
-"title": "Information handling system and terminal apparatus (the Walkman era cassette player)",
-"inventor": "Sony Corporation engineers",
+"title": "Information handling system and terminal apparatus therefor (the \"hyperlink\" patent)",
+"inventor": "Desmond J. Sargent",
 "date": "1989-10-10",
 "careers": [
-"musician"
+"software-engineer",
+"telecom-engineer"
 ],
-"blurb": "Personal portable audio: a small cassette mechanism with lightweight headphones."
+"blurb": "A terminal that fetched linked pages over phone lines. In 2000 British Telecom claimed it covered the web’s hyperlinks, and lost in court."
 },
 {
 "id": "5103459",
@@ -667,14 +639,14 @@
 },
 {
 "id": "D183626",
-"title": "Chair (Eames molded plastic chair)",
-"inventor": "Charles Eames",
+"title": "Flying toy (the Frisbee)",
+"inventor": "Walter F. Morrison",
 "date": "1958-10-07",
 "careers": [
-"carpenter",
-"fashion-designer"
+"athlete",
+"game-designer"
 ],
-"blurb": "A single molded shell seat on slender legs. The design patent behind one of the century's most copied chairs."
+"blurb": "Walter Morrison’s flying disc, sold as the Pluto Platter before Wham-O renamed it the Frisbee."
 },
 {
 "id": "D504889",

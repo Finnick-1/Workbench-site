@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 16:50 UTC",
+ "generated": "2026-12-05 21:20 UTC",
  "total": 111549,
  "with_drawing": 108485,
  "with_summary": 111215,
@@ -234,19 +234,19 @@
    "key": "carpenter",
    "label": "Carpenter & woodworker",
    "group": "Skilled trades",
-   "n": 1565
+   "n": 1564
   },
   {
    "key": "machinist",
    "label": "Welder & machinist",
    "group": "Skilled trades",
-   "n": 5228
+   "n": 5229
   },
   {
    "key": "mechanic",
    "label": "Auto mechanic",
    "group": "Skilled trades",
-   "n": 5517
+   "n": 5518
   },
   {
    "key": "builder",
@@ -270,7 +270,7 @@
    "key": "software-engineer",
    "label": "Software engineer",
    "group": "Engineering & tech",
-   "n": 31358
+   "n": 31360
   },
   {
    "key": "ai-engineer",
@@ -282,19 +282,19 @@
    "key": "electrical-engineer",
    "label": "Electrical & chip engineer",
    "group": "Engineering & tech",
-   "n": 38915
+   "n": 38916
   },
   {
    "key": "telecom-engineer",
    "label": "Network & telecom engineer",
    "group": "Engineering & tech",
-   "n": 16115
+   "n": 16117
   },
   {
    "key": "mechanical-engineer",
    "label": "Mechanical engineer",
    "group": "Engineering & tech",
-   "n": 21710
+   "n": 21712
   },
   {
    "key": "robotics-engineer",
@@ -330,7 +330,7 @@
    "key": "automotive-engineer",
    "label": "Automotive engineer",
    "group": "Engineering & tech",
-   "n": 11884
+   "n": 11885
   },
   {
    "key": "energy-engineer",
@@ -360,31 +360,31 @@
    "key": "athlete",
    "label": "Athlete & coach",
    "group": "Creative & service",
-   "n": 1712
+   "n": 1713
   },
   {
    "key": "game-designer",
    "label": "Game designer",
    "group": "Creative & service",
-   "n": 2289
+   "n": 2290
   },
   {
    "key": "musician",
    "label": "Musician & audio engineer",
    "group": "Creative & service",
-   "n": 1228
+   "n": 1226
   },
   {
    "key": "photographer",
    "label": "Photographer & filmmaker",
    "group": "Creative & service",
-   "n": 3231
+   "n": 3229
   },
   {
    "key": "fashion-designer",
    "label": "Fashion & textile designer",
    "group": "Creative & service",
-   "n": 854
+   "n": 853
   },
   {
    "key": "cosmetologist",
@@ -396,7 +396,7 @@
    "key": "logistics",
    "label": "Warehouse & logistics worker",
    "group": "Creative & service",
-   "n": 4559
+   "n": 4558
   }
  ],
  "famous": [
@@ -443,8 +443,6 @@
   "0079265",
   "0395782",
   "1773079",
-  "1868691",
-  "3144017",
   "4371752",
   "0942699",
   "3138743",
@@ -456,7 +454,6 @@
   "0400665",
   "0644077",
   "1475024",
-  "1647590",
   "5960411",
   "7479949",
   "4405829",
@@ -1277,7 +1274,7 @@
   ]
  },
  "owner_counts": {
-  "company": 25453,
+  "company": 25457,
   "university": 1237,
   "government": 95,
   "institute": 613
@@ -2500,7 +2497,8 @@
    "0223898"
   ],
   "11-05": [
-   "0549160"
+   "0549160",
+   "0686046"
   ],
   "02-16": [
    "2071250"
@@ -2526,9 +2524,8 @@
   "05-01": [
    "0381968"
   ],
-  "09-04": [
-   "0388116",
-   "6285999"
+  "08-21": [
+   "0388116"
   ],
   "08-29": [
    "0504038"
@@ -2563,7 +2560,8 @@
    "4736866"
   ],
   "02-18": [
-   "D011023"
+   "D011023",
+   "0879532"
   ],
   "05-10": [
    "D504889"
@@ -2599,11 +2597,7 @@
    "0608845"
   ],
   "11-15": [
-   "0686046",
    "0775134"
-  ],
-  "06-02": [
-   "0879532"
   ],
   "07-14": [
    "1103503"
@@ -2648,9 +2642,6 @@
   "01-08": [
    "0395782"
   ],
-  "08-10": [
-   "1868691"
-  ],
   "02-01": [
    "4371752"
   ],
@@ -2681,9 +2672,6 @@
   "11-20": [
    "1475024"
   ],
-  "08-26": [
-   "1647590"
-  ],
   "09-28": [
    "5960411"
   ],
@@ -2692,6 +2680,9 @@
   ],
   "09-20": [
    "4405829"
+  ],
+  "09-04": [
+   "6285999"
   ],
   "04-25": [
    "2981877"
@@ -2886,6 +2877,12 @@
    "12774089",
    "12774110",
    "12774115"
+  ],
+  "07-26": [
+   "1868691"
+  ],
+  "11-01": [
+   "1647590"
   ]
  }
 }
