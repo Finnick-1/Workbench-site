@@ -1212,7 +1212,7 @@ const Bench = {
     const me = window.Social && Social.user, handle = me && Social.profile ? '@' + Social.profile.username : (me ? 'signed in' : '');
     const mine = [...S.saved].reverse().map(id => S.byId.get(id)).filter(Boolean);
     const hung = mine.length ? mine.slice(0, 30) : this.LOAN.map(id => S.byId.get(id)).filter(Boolean);
-    const label = mine.length ? `Your bench · ${mine.length} hung${mine.length > 30 ? ` · <a href="#saved" data-bn="saved">see all</a>` : ''}`
+    const label = mine.length ? `Your bench · ${mine.length} hung · <a href="#saved" data-bn="saved">${mine.length > 30 ? 'see all & folders' : 'folders'} ›</a>`
       : 'On loan from the archive. Save any patent and it hangs here instead.';
     const recent = Reads.ids.slice().reverse().filter(id => !S.saved.has(id)).map(id => S.byId.get(id)).filter(Boolean).slice(0, 12);
     const desk = recent.length ? recent.map((p, i) => `<div class="bn-paper" style="--r:${(((i * 53) % 9) - 4) * 1.4}deg"><a href="#p-${p.id}" data-bn="p-${p.id}" title="${esc(nameOf(p))}">${tile(p)}</a><button data-hang="${p.id}">Hang it</button></div>`).join('')
@@ -2003,7 +2003,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T07:40:07Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T07:40:07Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T07:40:51Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T07:40:51Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {

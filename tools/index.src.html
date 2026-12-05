@@ -1195,7 +1195,7 @@ const Bench = {
     const me = window.Social && Social.user, handle = me && Social.profile ? '@' + Social.profile.username : (me ? 'signed in' : '');
     const mine = [...S.saved].reverse().map(id => S.byId.get(id)).filter(Boolean);
     const hung = mine.length ? mine.slice(0, 30) : this.LOAN.map(id => S.byId.get(id)).filter(Boolean);
-    const label = mine.length ? `Your bench · ${mine.length} hung${mine.length > 30 ? ` · <a href="#saved" data-bn="saved">see all</a>` : ''}`
+    const label = mine.length ? `Your bench · ${mine.length} hung · <a href="#saved" data-bn="saved">${mine.length > 30 ? 'see all & folders' : 'folders'} ›</a>`
       : 'On loan from the archive. Save any patent and it hangs here instead.';
     const recent = Reads.ids.slice().reverse().filter(id => !S.saved.has(id)).map(id => S.byId.get(id)).filter(Boolean).slice(0, 12);
     const desk = recent.length ? recent.map((p, i) => `<div class="bn-paper" style="--r:${(((i * 53) % 9) - 4) * 1.4}deg"><a href="#p-${p.id}" data-bn="p-${p.id}" title="${esc(nameOf(p))}">${tile(p)}</a><button data-hang="${p.id}">Hang it</button></div>`).join('')
