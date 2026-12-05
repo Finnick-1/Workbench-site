@@ -669,6 +669,21 @@ body.benching{overflow:hidden}
 .mp-t small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
 .mp-empty{margin:4px 6px 8px;color:var(--ink-2);font-size:13px}
 @media (max-width:900px){.bn-right{padding-right:0}.bn-pops{margin-right:78px}.bn-mailwrap{bottom:max(14px,env(safe-area-inset-bottom,0px))}.bn-mail,.bn-mail svg{width:68px}.bn-mail svg{height:68px}}
+/* tabs along the top of the start-screen board */
+.bn-tabs{display:flex;gap:6px;margin:-14px 0 10px;padding:0 4px;flex-wrap:wrap}
+.bn-tabs a{position:relative;display:inline-flex;align-items:center;gap:7px;padding:8px 16px 9px;border-radius:0 0 11px 11px;text-decoration:none;font:700 13.5px/1 var(--body);color:#f4e6cf;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),linear-gradient(180deg,#56453a,#7a624d 45%,#8d7560);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 6px 12px rgba(0,0,0,.3);transition:transform .4s cubic-bezier(.25,1.7,.45,1)}
+.bn-tabs a:hover{transform:translateY(4px)}
+.bn-tabs a span{font:600 11px var(--mono);padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.25);color:#f4e6cf}
+.bn-label:empty{display:none}
+.bn-loan{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.bn-label .bn-swipe{margin-left:auto}
+@media (max-width:760px){
+  .bn-tabs{margin:-10px 0 8px;padding:0 8px;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bn-tabs::-webkit-scrollbar{display:none}
+  .bn-tabs a{padding:7px 11px 8px;font-size:12px;white-space:nowrap;flex:none}
+  .bn-desk,.bn-deskhint{display:none!important}
+  .bn-hang{max-height:min(62vh,560px)!important}
+}
 @keyframes bnPop{0%{opacity:0;transform:translateY(18px) scale(.92)}100%{opacity:1;transform:none}}
 @media (max-width:900px){.bn-foot{grid-template-columns:1fr 1fr;gap:10px 16px}.bn-pops{grid-column:1/-1;grid-row:2;justify-self:stretch;flex-direction:column}.bn-pop,.bn-pop.hello{width:auto}.bn-left,.bn-right{justify-self:stretch}.bn-left{text-align:left}.bn-side h2{font-size:18px}.bn-side p{font-size:12.5px}}
 @media (max-width:760px){.bn-top{padding-top:10px}.bn-top .brand{display:none}.bn-top .bn-who{display:none}.bn-title{position:static;transform:none;max-width:none;margin:0 auto;font-size:17px;padding:4px 14px 5px}}
@@ -1502,8 +1517,8 @@ const Bench = {
     const me = window.Social && Social.user, handle = me && Social.profile ? '@' + Social.profile.username : (me ? 'signed in' : '');
     const mine = [...S.saved].reverse().map(id => S.byId.get(id)).filter(Boolean);
     const hung = mine.length ? mine.slice(0, 30) : this.LOAN.map(id => S.byId.get(id)).filter(Boolean);
-    const label = mine.length ? `Your bench · ${mine.length} hung · <a href="#saved" data-bn="saved">${mine.length > 30 ? 'see all & folders' : 'folders'} ›</a>`
-      : 'On loan from the archive. Save any patent and it hangs here instead.';
+    const tabs = `<nav class="bn-tabs" aria-label="Your things"><a href="#saved" data-bn="saved">Folders${mine.length ? `<span>${mine.length}</span>` : ''}</a><a href="#magazine" data-bn="magazine">Weekly Blueprints</a><a href="#liked" data-bn="liked">Liked${S.liked.size ? `<span>${S.liked.size}</span>` : ''}</a></nav>`;
+    const label = mine.length ? '' : '<span class="bn-loan">On loan from the archive. Save any patent and it hangs here instead.</span>';
     const recent = Reads.ids.slice().reverse().filter(id => !S.saved.has(id)).map(id => S.byId.get(id)).filter(Boolean).slice(0, 12);
     const desk = recent.length ? recent.map((p, i) => `<div class="bn-paper" style="--r:${(((i * 53) % 9) - 4) * 1.4}deg"><a href="#p-${p.id}" data-bn="p-${p.id}" title="${esc(nameOf(p))}">${tile(p)}</a><button data-hang="${p.id}">Hang it</button></div>`).join('')
       : `<span class="bn-deskhint">Patents you open land here on the bench.</span>`;
@@ -1513,7 +1528,7 @@ const Bench = {
       : `<p>${S.meta.total.toLocaleString()} US patents with their original drawings. Free to browse.</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
     return `<div class="bn-light"></div>
       <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
-      <div class="bn-wall"><div class="bn-peg"><p class="bn-label"><span>${label}</span><span class="bn-swipe">scroll ↓</span></p><div class="bn-hang">${hung.map((p, i) => this.sheet(p, i)).join('')}</div></div></div>
+      <div class="bn-wall"><div class="bn-peg">${tabs}<p class="bn-label">${label}<span class="bn-swipe">scroll ↓</span></p><div class="bn-hang">${hung.map((p, i) => this.sheet(p, i)).join('')}</div></div></div>
       <div class="bn-bench"><div class="bn-desk">${desk}</div><div class="bn-slab"></div><div class="bn-legs"><span></span><span></span></div></div>
       <div class="bn-foot"><div class="bn-side bn-left"><h2>Every invention, sorted by the work you do.</h2></div>
         <div class="bn-pops">${me ? this.welcome() : `<button class="bn-pop go" data-bn="home" style="--d:.3s"><b>Browse →</b><span>Start looking. No account needed.</span></button>`}</div>
@@ -1587,7 +1602,7 @@ function parseRoute() {
   else if ((m = h.match(/^bp-(\d{4}-\d{2}-\d{2})(?:-([^~]+))?(?:~(.+))?$/))) S.route = { name:'bp', date:m[1], field:m[2] || null, sub:m[3] || null };
   else if ((m = h.match(/^join-([a-z0-9]{6,20})$/))) S.route = { name:'join', code:m[1] };
   else if (h === 'wide') S.route = { name:'home' };
-  else if (['home','newest','reels','magazine','foryou','careers','az','famous','hottest','today','saved','random','friends','chats','games','history','forums','word','odd'].includes(h)) S.route = { name:h };
+  else if (['home','newest','reels','magazine','foryou','careers','az','famous','hottest','today','saved','random','friends','chats','games','history','forums','word','odd','liked'].includes(h)) S.route = { name:h };
   else S.route = { name:'home' };
   S.page = 0;
 }
@@ -1658,6 +1673,7 @@ function render() {
   if (r.name === 'forums') return Social.renderForums();
   if (r.name === 'forum') return Social.renderForum(r.id);
   if (r.name === 'saved') return renderSaved(r.folder);
+  if (r.name === 'liked') return renderWall({ title: 'Liked', eyebrow: 'Your likes', lede: S.liked.size ? 'Every patent you tapped the heart on, newest first.' : '', rows: [...S.liked].reverse().map(id => S.byId.get(id)).filter(Boolean), emptyMsg: 'Nothing liked yet. Tap the heart on any invention and it shows up here.' });
   if (r.name === 'saved-old') return renderWall({ title:'Your shelf', lede: synced() ? 'Saved to your account. Anything you save shows up here on every device.' : 'Saved in this browser. Sign in to keep your shelf across devices.', rows:[...S.saved].map(id => S.byId.get(id)).filter(Boolean), emptyMsg:'Nothing saved yet. Tap the bookmark on any invention to keep it here.' });
   if (r.name === 'foryou') return renderWall({ title:'For you', lede: tasteLede(), rows:forYou(240), rail:true, career:'__you', tasteNote:true, shuffle:true });
   if (r.name === 'career') { const c = S.careers.get(r.key); if (!c) return go('careers'); if (!Topics.names) { Topics.load().then(() => { if (S.route.name === 'career') render(); }); }
