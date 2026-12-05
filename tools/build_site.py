@@ -161,7 +161,7 @@ def main():
         c = (p.get("cpc_codes") or [None])[0]
         return c.split("/")[0].replace(" ", "") if c and "/" in c else None
     score_of = (lambda p: p.get("triage_score") or 0) if os.environ.get("NO_FUN") else (lambda p: p.get("fun_score") or p.get("triage_score") or 0)
-    compact = [[p["id"], p.get("plain_title") or p["title"], p.get("field"), p["careers"], score_of(p),   # enjoyment score once graded (NO_FUN=1 while a regrade is half done)
+    compact = [[p["id"], p.get("headline") or p.get("plain_title") or p["title"], p.get("field"), p["careers"], score_of(p),   # enjoyment score once graded (NO_FUN=1 while a regrade is half done)
                 p["sprite"], p.get("grant_date"), p["kind"][0], 1 if p.get("famous") else 0, p["chunk"],
                 1 if p.get("plain_summary") else 0, 1 if p["id"] in story_of else 0,
                 (p.get("assignee_type") or "company")[0] if p.get("assignee") else None,

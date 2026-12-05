@@ -13,7 +13,7 @@ import urllib.request
 URL = "https://evugdkbncakmgxcssptv.supabase.co/rest/v1/patents"
 KEY = "sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3"
 COLS = ("id,title,abstract,grant_date,assignee,assignee_type,inventors,cpc_codes,field,"
-        "triage_score,fun_score,careers_cpc,careers_ai,plain_title,plain_summary,plain_points,kind,famous,deep")
+        "triage_score,fun_score,careers_cpc,careers_ai,plain_title,headline,plain_summary,plain_points,kind,famous,deep")
 
 
 PAGE = 500
