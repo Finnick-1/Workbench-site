@@ -413,6 +413,9 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
 .dock #dockShuffle{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .dock #dockShuffle span{color:var(--accent-ink)}
 .dock #dockReset{border-color:var(--warm)}
+.dock #dockBack{border-color:var(--accent)}
+.shuffle.back{background:var(--paper);color:var(--ink);border-color:var(--accent);margin-right:8px}
+.shuffle.back:hover{background:var(--chip)}
 .dock #dockReset span{color:var(--warm)}
 .dock button[hidden]{display:none}
 .dock button em{font-style:normal}
@@ -759,19 +762,26 @@ body.shop .card:hover .pull em{max-width:120px;opacity:1}
 body.shop .card:hover .pull::after{transform:translateX(120%);transition:transform .8s ease .1s}
 body.shop .card:active .pull{transform:translate(-50%,12px)}
 @media (hover:none){body.shop .card .pull em{max-width:120px;opacity:1}}
-@media (max-width:760px){body.shop .card{margin-bottom:38px}body.shop .card .pull{font-size:10px;padding:4px 10px 6px 8px}body.shop .card .pull em{display:none}}
+@media (max-width:760px){body.shop .card{margin-bottom:14px}body.shop .card .pull{font-size:10px;padding:4px 10px 6px 8px}body.shop .card .pull em{display:none}}
 .wide .card .pull{display:none!important}
-/* reels: the same wooden pull, as a drawer front */
-.reel-cta{position:relative;overflow:hidden;color:#f4e6cf!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 10px),linear-gradient(180deg,#8d7560,#6e5846 55%,#56453a)!important;border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px rgba(0,0,0,.35)!important;transition:transform .45s cubic-bezier(.25,1.7,.45,1),box-shadow .3s!important}
-.reel-cta .rc-ico{background:linear-gradient(180deg,#e2c487,#b8924f)!important;color:#3d2c1d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.35)}
-.reel-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%)}
-.reel-cta:hover{transform:translateY(-3px) scale(1.02)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 30px rgba(0,0,0,.45)!important}
-.reel-cta:hover::after{transform:translateX(120%);transition:transform .8s ease}
+
+/* patent titles on cards: a glowing button colored by career group */
+.g-tech{--g1:#6aaee8;--g2:color-mix(in srgb,#6aaee8 65%,#7a5cff)}
+.g-health{--g1:#5fd3b3;--g2:color-mix(in srgb,#5fd3b3 65%,#2f8fd6)}
+.g-creative{--g1:#f08fc4;--g2:color-mix(in srgb,#f08fc4 65%,#9a5cff)}
+.g-trades{--g1:#f2b45e;--g2:color-mix(in srgb,#f2b45e 65%,#e8613f)}
+.g-food{--g1:#a6d96a;--g2:color-mix(in srgb,#a6d96a 65%,#2fb07c)}
+.g-safety{--g1:#f48080;--g2:color-mix(in srgb,#f48080 65%,#d6407a)}
+.card .t.gt{padding:9px 12px;margin:2px 0 9px;border-radius:12px;color:#0b1622;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 20px color-mix(in srgb,var(--g1) 35%,transparent);transition:transform .15s,box-shadow .15s}
+.card:hover .t.gt{transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--g1) 50%,transparent)}
+.card:active .t.gt{transform:translateY(0)}
+@media (max-width:760px){.card .t.gt{padding:6px 8px;border-radius:9px;margin:1px 0 6px;box-shadow:0 5px 12px color-mix(in srgb,var(--g1) 32%,transparent)}}
+/* reels: the blue View the full patent button (wooden version removed) */
 body.shop .card>.tile,body.shop .card .tile:first-child{border-radius:3px 3px 0 0}
 body.shop .card::before{content:"";position:absolute;top:-15px;left:50%;width:26px;height:13px;margin-left:-13px;border-radius:3px;z-index:2;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 3px rgba(0,0,0,.45)}
 body.shop .card:hover{transform:translateY(-3px)}
 body.shop .wall{padding-top:8px}
-body.shop .card{margin-bottom:44px}
+body.shop .card{margin-bottom:24px}
 @media (max-width:760px){body.shop .card{border-width:5px;border-radius:8px;margin-bottom:14px}body.shop .card::before{top:-10px;width:18px;height:9px;margin-left:-9px}}
 :root[data-theme="light"] body.shop{background-image:radial-gradient(circle,rgba(0,0,0,.10) 2px,transparent 2.6px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
 body.shop .bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
@@ -1928,12 +1938,13 @@ function filtered(rows) {
   const words = q.split(/\s+/);
   return rows.filter(p => { const t = (p.name + ' ' + (p.title || '') + ' ' + (p.owner || '') + ' ' + p.id).toLowerCase(); return words.every(w => t.includes(w)); });
 }
-let shuffles = 0; const recent = new Set();   // what the first screens showed lately: Shuffle pushes it down
+let shuffles = 0; const recent = new Set(); let mixRecent = []; const mixHist = [];   // mixHist: earlier mixes, so Back can undo a Shuffle or Reset   // what the first screens showed lately: Shuffle pushes it down
 function personalize(rows) {
   // Every visit gets a different mix (salt changes per load and on Shuffle): drawings and
   // summaries float up, famous ones get a nudge, and taste adds to the ranking once it exists.
   // After a Shuffle the random part gets much bigger, recently shown pages sink, and the first
   // screens are spread across fields, so each shuffle really is a new set from several fields.
+  mixRecent = [...recent];
   const t = Taste.active(), rnd = shuffles ? 6 : (t ? 1.0 : 2.4);
   const ranked = rows.map(p => [p, (t ? Taste.score(p) : 0) + (p.sprite ? 1 : -2) + (p.famous ? 0.6 : 0) + (p.hasSummary ? 0.3 : 0) + (p.score || 0) * 0.08 + heatOf(p) + hash(p.id + salt) * rnd - (recent.has(p.id) ? 5 : 0)])
              .sort((a, b) => b[1] - a[1]).map(x => x[0]);
@@ -1949,9 +1960,19 @@ function spread(list, n = 240) {
   return out.concat(list.filter(p => !used.has(p.id)));
 }
 function remember(rows) { rows.forEach(p => recent.add(p.id)); if (recent.size > 900) { const drop = [...recent].slice(0, recent.size - 900); drop.forEach(id => recent.delete(id)); } }
-function reshuffle() { salt = Math.random().toString(36).slice(2); shuffles++; S.page = 0; toast('Shuffled: a new mix from different fields'); render(); }
-function freshStart() { Taste.reset(); recent.clear(); shuffles = 0; S.page = 0; toast('Fresh start: the feed forgot what it learned'); render(); window.scrollTo({ top: 0 }); }
-const shuffleBtn = '<button class="shuffle" id="shuffle" title="Show a different mix from different fields">⟳ Shuffle</button>';
+// Back: return to the mix that was showing before the last Shuffle or Reset (up to 20 steps).
+function snapMix(reset) { mixHist.push({ salt, shuffles, recent: mixRecent, page: S.page, y: window.scrollY, taste: reset ? JSON.stringify({ w: Taste.w, seen: Taste.seen, n: Taste.n, persona: Taste.persona }) : null }); if (mixHist.length > 20) mixHist.shift(); }
+function backMix() {
+  const m = mixHist.pop(); if (!m) return;
+  salt = m.salt; shuffles = m.shuffles; recent.clear(); m.recent.forEach(id => recent.add(id));
+  if (m.taste) { const t = JSON.parse(m.taste); Taste.w = t.w; Taste.seen = t.seen; Taste.n = t.n; Taste.persona = t.persona; Taste.save(); }
+  S.page = m.page; toast('Back to the mix you had before'); render(); requestAnimationFrame(() => window.scrollTo({ top: m.y }));
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-mixback]')) { e.preventDefault(); backMix(); } });
+function reshuffle() { snapMix(); salt = Math.random().toString(36).slice(2); shuffles++; S.page = 0; toast('Shuffled: a new mix from different fields'); render(); }
+function freshStart() { snapMix(true); Taste.reset(); recent.clear(); shuffles = 0; S.page = 0; toast('Fresh start: the feed forgot what it learned'); render(); window.scrollTo({ top: 0 }); }
+const backBtn = () => mixHist.length ? '<button class="shuffle back" data-mixback title="Go back to the mix you had before the last Shuffle or Reset">↶ Back</button>' : '';
+const shuffleBtn = () => backBtn() + '<button class="shuffle" id="shuffle" title="Show a different mix from different fields">⟳ Shuffle</button>';
 function rail(active) {
   const chips = S.meta.careers.filter(c => c.key === active)   // only the chosen career; the full list lives under All careers
     .map(c => `<button class="chip" data-career="${c.key}" aria-pressed="true">${esc(c.label)} <span class="n">${c.n}</span></button>`).join('');
@@ -1974,14 +1995,17 @@ function whenLabel(p) {
   if (y === String(new Date().getFullYear())) return `${MONTHS[+p.date.slice(5, 7) - 1]} ${+p.date.slice(8, 10)}`;
   return y;
 }
+// Six career groups, six title colors: the blue is the reel "View the full patent" button; the rest share its glow.
+const GROUP_KEY = { 'Engineering & tech': 'tech', 'Healthcare': 'health', 'Creative & service': 'creative', 'Skilled trades': 'trades', 'Food & land': 'food', 'Public safety': 'safety' };
+const groupKey = p => { const c = S.careers.get(p.careers[0]); return (c && GROUP_KEY[c.group]) || 'tech'; };
 function card(p) {
   const year = whenLabel(p);
   const tags = p.careers.slice(0, 2).map(k => `<span class="tag">${esc((S.careers.get(k) || {}).label || k)}</span>`).join('') + (p.famous ? '<span class="tag star">Famous</span>' : '') + (p.kind === 'd' ? '<span class="tag">Design</span>' : '');
   return `<a class="card" href="#p-${p.id}" data-open="${p.id}">${tile(p)}
     <div class="acts"><button class="ib" data-like="${p.id}" aria-label="Like"></button><button class="ib save" data-save="${p.id}" aria-label="Save"></button><button class="ib" data-share="${p.id}" aria-label="Share">${ICON.share}</button></div>
-    <div class="body"><p class="t">${esc(nameOf(p))}</p>
+    <div class="body"><p class="t gt g-${groupKey(p)}">${esc(nameOf(p))}</p>
     <div class="m"><span class="y">${year}${p.id.startsWith('D') ? ' · design' : ''}</span><span data-likecount="${p.id}"></span></div>
-    <div class="tags">${tags}</div></div><span class="pull" aria-hidden="true"><i></i><b>Open</b><em>the patent →</em></span></a>`;
+    <div class="tags">${tags}</div></div></a>`;
 }
 function lensTip() {
   const saved = Personas.list.length;
@@ -1995,7 +2019,7 @@ function tasteNoteHtml() {
 }
 // Floating controls that follow the reader down a wall: Shuffle, Reset (a fresh start), To the top.
 function dockHtml() {
-  return `<div class="dock" id="dock" hidden><button id="dockShuffle" title="Shuffle: show a different mix"><span>⟳</span><em>Shuffle</em></button><button id="dockReset" title="Reset: forget what the feed has learned and start fresh"><span>↺</span><em>Reset</em></button><button id="dockTop" title="To the top"><span>↑</span><em>To the top</em></button></div>`;
+  return `<div class="dock" id="dock" hidden><button id="dockBack" data-mixback title="Back: the mix you had before the last Shuffle or Reset"${mixHist.length ? '' : ' hidden'}><span>↶</span><em>Back</em></button><button id="dockShuffle" title="Shuffle: show a different mix"><span>⟳</span><em>Shuffle</em></button><button id="dockReset" title="Reset: forget what the feed has learned and start fresh"><span>↺</span><em>Reset</em></button><button id="dockTop" title="To the top"><span>↑</span><em>To the top</em></button></div>`;
 }
 let dockScroll = null;
 function wireDock() {
@@ -2025,7 +2049,7 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
   const lensy = !!showRail || ['famous', 'newest', 'org', 'today'].includes(S.route.name); document.body.classList.toggle('lensy', lensy);
   const q = $('#q').value.trim();
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
-  const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${rows.length.toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn : ''}</div>`;
+  const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${rows.length.toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
   const heading = title ? `<div class="head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${right}</div>`
     : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? '' : lensTip()}</div>${right}</div>`;
   main.innerHTML = (showRail ? rail(career) + personaStrip() : '') + heading + pre +
@@ -2061,7 +2085,7 @@ function renderWide() {
   let shown = 0;
   main.innerHTML = `<div class="wide-wrap">
     <div class="wide-head"><div><div class="eyebrow">Wide view</div><h2>${q ? `Results for “${esc(q)}”` : 'Scroll sideways'}</h2></div>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${tasteNoteHtml()}${shuffleBtn}<span class="note">Rows</span><div class="rows-pick" role="group" aria-label="Rows">${[1,2,3].map(n => `<button data-rows="${n}" aria-pressed="${n === S.wideRows}">${n}</button>`).join('')}</div></div></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${tasteNoteHtml()}${shuffleBtn()}<span class="note">Rows</span><div class="rows-pick" role="group" aria-label="Rows">${[1,2,3].map(n => `<button data-rows="${n}" aria-pressed="${n === S.wideRows}">${n}</button>`).join('')}</div></div></div>
     <div class="wide" id="wide" style="--rows:${S.wideRows}"></div></div>`;
   const wide = $('#wide');
   const fit = () => { const h = wide.clientHeight / S.wideRows - 14; wide.style.setProperty('--colw', Math.max(180, Math.min(420, Math.round((h - 70) * 0.8))) + 'px'); };
@@ -2351,7 +2375,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T18:26:37Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T18:26:37Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T18:33:09Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T18:33:09Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
