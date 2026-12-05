@@ -640,11 +640,21 @@ body.benching{overflow:hidden}
 .bn-legs{position:relative;display:flex;justify-content:space-between;padding:0 7%;height:clamp(36px,7vh,80px)}
 .bn-legs span{width:22px;background:linear-gradient(90deg,#3a291b,#5e4631 50%,#3a291b);box-shadow:inset 0 6px 8px rgba(0,0,0,.35)}
 .bn-legs::before{content:"";position:absolute;left:7%;right:7%;top:58%;height:11px;background:linear-gradient(#5e4631,#3a291b);border-radius:2px}
-.bn-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px clamp(16px,4vw,48px) max(20px,env(safe-area-inset-bottom,0px))}
+.bn-foot{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,44px);padding:12px clamp(16px,4vw,48px) max(20px,env(safe-area-inset-bottom,0px))}
+.bn-side h2{font-family:var(--display);font-weight:800;font-size:clamp(20px,2.2vw,34px);line-height:1.05;letter-spacing:-.03em;margin:0;color:var(--ink)}
+.bn-side p{font-size:clamp(13px,1vw,15px);color:var(--ink-2);margin:0;max-width:30em}
+.bn-side p b{color:var(--ink)}
+.bn-left{text-align:right;justify-self:end;max-width:26em}
+.bn-right{justify-self:start}
+.bn-join{all:unset;cursor:pointer;display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--accent);border-bottom:1px solid currentColor}
+.bn-join span{display:inline-block;transition:transform .2s}.bn-join:hover span{transform:translateX(3px)}
+.bn-top{justify-content:flex-start;gap:16px}
+.bn-title{position:absolute;left:50%;top:10px;transform:translateX(-50%);margin:0;max-width:calc(100% - 300px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 18px 6px;border-radius:9px;font-family:var(--display);font-weight:800;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;color:#fff1d6;text-shadow:0 -1px 0 rgba(0,0,0,.45);background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),linear-gradient(180deg,#9a7752,#6e5038);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.4)}
+.bn-top .bn-who{margin-left:auto}
 .bn-copy h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.8vw,56px);line-height:1;letter-spacing:-.035em;margin:0;color:var(--ink)}
 .bn-copy p{font-size:clamp(14px,1.1vw,16px);color:var(--ink-2);margin:8px 0 0;max-width:40em}
 .bn-pops{display:flex;gap:12px;flex:none}
-.bn-pop.hello{width:512px}
+.bn-pop.hello{width:400px}
 .bn-pop.go{text-align:center}
 .bn-pop{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:250px;padding:14px 18px;border-radius:16px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);box-shadow:-10px 14px 30px rgba(0,0,0,.4);animation:bnPop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,.3s);transition:transform .2s,border-color .2s}
 .bn-pop:hover,.bn-pop:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
@@ -653,7 +663,8 @@ body.benching{overflow:hidden}
 .bn-pop.go{background:var(--accent);border-color:var(--accent)}
 .bn-pop.go b,.bn-pop.go span{color:var(--accent-ink)}
 @keyframes bnPop{0%{opacity:0;transform:translateY(18px) scale(.92)}100%{opacity:1;transform:none}}
-@media (max-width:900px){.bn-foot{flex-direction:column;align-items:stretch}.bn-pops{flex-direction:column}.bn-pop{width:auto}}
+@media (max-width:900px){.bn-foot{grid-template-columns:1fr 1fr;gap:10px 16px}.bn-pops{grid-column:1/-1;grid-row:2;justify-self:stretch;flex-direction:column}.bn-pop,.bn-pop.hello{width:auto}.bn-left,.bn-right{justify-self:stretch}.bn-left{text-align:left}.bn-side h2{font-size:18px}.bn-side p{font-size:12.5px}}
+@media (max-width:760px){.bn-top{padding-top:10px}.bn-top .brand{display:none}.bn-top .bn-who{display:none}.bn-title{position:static;transform:none;max-width:none;margin:0 auto;font-size:17px;padding:4px 14px 5px}}
 @media (max-width:760px){
   #bench{grid-template-rows:auto auto auto auto}
   .bn-peg{border-width:9px;padding:10px 0 4px}
@@ -675,6 +686,26 @@ body.benching{overflow:hidden}
 body.wsmode,body.lensy,body.pegs{background-color:#18212c;background-image:radial-gradient(circle at 50% 42%,rgba(0,0,0,.8) 2.6px,transparent 3.2px),radial-gradient(circle at 50% 62%,rgba(255,255,255,.06) 2.6px,transparent 3.4px),linear-gradient(180deg,#1d2734,#141b24);background-size:26px 26px,26px 26px,auto;background-attachment:fixed}
 body.wsmode .bar::after,body.lensy .bar::after,body.pegs .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 16px rgba(0,0,0,.45)}
 body.lensy #main{padding-top:14px}
+/* side rack of tabs on Browse walls (wide screens, after scrolling) */
+.sidenav{display:none}
+@media (min-width:1200px){
+  body.lensy #main{padding-left:max(16px,calc(208px - (100vw - 1480px) / 2))}
+  .sidenav{display:flex;flex-direction:column;gap:5px;position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:calc(var(--barh,64px) + 22px);z-index:8;width:178px;max-height:calc(100vh - var(--barh,64px) - 40px);overflow-y:auto;scrollbar-width:none;padding:12px 10px;border:8px solid transparent;border-radius:12px;
+    background:radial-gradient(circle,rgba(0,0,0,.55) 2px,transparent 2.6px) 11px 11px/22px 22px padding-box,linear-gradient(180deg,#1b2430,#141b24) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;
+    box-shadow:-10px 14px 30px rgba(0,0,0,.5);transform:translateX(calc(-100% - 30px));opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+  .sidenav::-webkit-scrollbar{display:none}
+  body.lensy.navside .sidenav{transform:none;opacity:1;pointer-events:auto}
+  body.lensy.navside .bar .nav{display:none}
+  .sidenav .sn-head{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#cdbb9f;padding:0 4px 4px}
+  .sidenav button{text-align:left;padding:7px 11px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);box-shadow:-3px 4px 8px rgba(0,0,0,.35);transition:transform .15s,background .15s}
+  .sidenav button:hover{transform:translateX(3px);background:color-mix(in srgb,var(--accent) 18%,var(--paper))}
+  .sidenav button[aria-current="page"]{background:var(--chip-on);color:var(--chip-on-ink)}
+  .sidenav .sep{height:1px;margin:5px 4px;background:rgba(255,255,255,.14)}
+  .sidenav .count{font-family:var(--mono);font-size:11px;margin-left:5px;opacity:.7}
+  :root[data-theme="light"] .sidenav{background:radial-gradient(circle,rgba(0,0,0,.2) 2px,transparent 2.6px) 11px 11px/22px 22px padding-box,linear-gradient(180deg,#e7e2d8,#d9d3c6) padding-box,linear-gradient(160deg,#9b7a58,#6b4f36) border-box}
+  :root[data-theme="light"] .sidenav .sn-head{color:#6b4f36}
+}
+
 /* Browse: every patent card sits in a wooden frame like the start screen's pegboard */
 body.lensy .card{border:9px solid transparent;border-radius:12px;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 10px) border-box,linear-gradient(160deg,#a07c58,#6e5038 55%,#4b3624) border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),-8px 12px 24px rgba(0,0,0,.45);overflow:visible}
 body.lensy .card>.tile,body.lensy .card .tile:first-child{border-radius:3px 3px 0 0}
@@ -940,6 +971,7 @@ body.wsmode #main{padding-bottom:12px}
   </nav>
 </div></header>
 
+<nav class="sidenav" id="sideNav" aria-label="Ways to browse (side)"></nav>
 <main class="wrap" id="main">
   <div class="empty" id="loading">Opening the drawers…</div>
 </main>
@@ -1326,13 +1358,17 @@ const Bench = {
     const recent = Reads.ids.slice().reverse().filter(id => !S.saved.has(id)).map(id => S.byId.get(id)).filter(Boolean).slice(0, 12);
     const desk = recent.length ? recent.map((p, i) => `<div class="bn-paper" style="--r:${(((i * 53) % 9) - 4) * 1.4}deg"><a href="#p-${p.id}" data-bn="p-${p.id}" title="${esc(nameOf(p))}">${tile(p)}</a><button data-hang="${p.id}">Hang it</button></div>`).join('')
       : `<span class="bn-deskhint">Patents you open land here on the bench.</span>`;
-    const second = me ? '' : `<button class="bn-pop" id="bnJoin" style="--d:.45s"><b>Sign up</b><span>Free. Hang patents on your own bench, on every device.</span></button>`;
+    const pr = (me && Social.profile) || {}, who = String(pr.username || pr.display_name || '').trim();
+    const title = who ? `${esc(who)}’s workbench` : 'Your workbench';
+    const right = me ? `<p><b>${S.saved.size ? `${S.saved.size.toLocaleString()} hung on your board` : 'Your board is empty for now'}</b>${recent.length ? ` and ${recent.length} on the bench from lately.` : '.'} Save any patent and it hangs up there.</p>`
+      : `<p>${S.meta.total.toLocaleString()} US patents with their original drawings. Free to browse.</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
     return `<div class="bn-light"></div>
-      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><span class="bn-who">${esc(handle)}</span></div>
+      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
       <div class="bn-wall"><div class="bn-peg"><p class="bn-label"><span>${label}</span><span class="bn-swipe">scroll ↓</span></p><div class="bn-hang">${hung.map((p, i) => this.sheet(p, i)).join('')}</div></div></div>
       <div class="bn-bench"><div class="bn-desk">${desk}</div><div class="bn-slab"></div><div class="bn-legs"><span></span><span></span></div></div>
-      <div class="bn-foot"><div class="bn-copy"><h1>Every invention, sorted by the work you do.</h1><p>${S.meta.total.toLocaleString()} US patents with their original drawings. Browse free, or sign up and hang the ones you love on your bench.</p></div>
-        <div class="bn-pops">${me ? this.welcome() : `<button class="bn-pop go" data-bn="home" style="--d:.3s"><b>Browse →</b><span>Start looking. No account needed.</span></button>`}${second}</div></div>`;
+      <div class="bn-foot"><div class="bn-side bn-left"><h2>Every invention, sorted by the work you do.</h2></div>
+        <div class="bn-pops">${me ? this.welcome() : `<button class="bn-pop go" data-bn="home" style="--d:.3s"><b>Browse →</b><span>Start looking. No account needed.</span></button>`}</div>
+        <div class="bn-side bn-right">${right}</div></div>`;
   },
   // Signed in: the Browse button greets them by name, with one fresh line that changes from visit to visit.
   welcome() {
@@ -1407,20 +1443,37 @@ function parseRoute() {
 }
 const go = hash => { location.hash = hash; };
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.route); });
+// Browse walls: once you scroll down, the tabs leave the top bar and hang in a rack on the left.
+const SideNav = {
+  on: false,
+  build() { const n = $('#sideNav'); n.innerHTML = `<div class="sn-head">Go to</div>` + $('#nav').innerHTML.replace(/ id="[^"]*"/g, '');
+    n.onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.route); }; },
+  sync() { const n = $('#sideNav'); if (!n) return; $('#nav').querySelectorAll('.count').forEach((c, i) => { const d = n.querySelectorAll('.count')[i]; if (d) d.textContent = c.textContent; }); },
+  check() {
+    const want = document.body.classList.contains('lensy') && window.innerWidth >= 1200 && (this.on ? window.scrollY > 40 : window.scrollY > 200);
+    if (want === this.on) return;
+    const h0 = $('#bar').offsetHeight; this.on = want;
+    if (want) { this.build(); setNav(S.route && S.route.name === 'home' ? 'home' : (S.route || {}).name); this.sync(); }
+    document.body.classList.toggle('navside', want);
+    const h1 = $('#bar').offsetHeight; if (h1 !== h0) window.scrollBy(0, h1 - h0); measureBar();
+  },
+};
+window.addEventListener('scroll', () => SideNav.check(), { passive: true });
+window.addEventListener('resize', () => SideNav.check());
 $('#q').addEventListener('change', () => Searches.add($('#q').value));
 $('#q').addEventListener('input', () => { clearTimeout(S.sqT); S.sqT = setTimeout(() => Searches.add($('#q').value), 1500); S.page = 0; if (!['home','career','wide'].includes(S.route.name)) location.hash = 'home'; else render(); });
 let reelCleanup = null;
 
 // ---------- views ----------
 const main = $('#main');
-function setNav(name) { document.querySelectorAll('#nav button').forEach(b => b.removeAttribute('aria-current')); const b = $(`#nav [data-route="${name}"]`); if (b) b.setAttribute('aria-current', 'page'); }
+function setNav(name) { document.querySelectorAll('#nav button, #sideNav button').forEach(b => b.removeAttribute('aria-current')); document.querySelectorAll(`#nav [data-route="${name}"], #sideNav [data-route="${name}"]`).forEach(b => b.setAttribute('aria-current', 'page')); }
 function render() {
   if (reelCleanup) { reelCleanup(); reelCleanup = null; }
   if (S.route.name !== 'chat') Social.leaveChat();
   if (S.route.name !== 'patent' && S.route.name !== 'random') S.surprise = false;
   if (S.route.name !== 'patent') { const n = Streak.takePending(); if (n) setTimeout(() => showStreak(n), 250); }
   if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Hottest' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'Reels' : r.name === 'org' ? 'the owner' : null; }
-  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy'); SavePick.hide();
+  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); SideNav.on = false; SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
   document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name)); document.body.classList.toggle('wsmode', S.route.name === 'game'); document.body.classList.toggle('pegs', S.route.name === 'games'); measureBar(); { const wp = $('#wsPop'); if (wp) wp.remove(); }
@@ -2113,7 +2166,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T08:33:20Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T08:33:20Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T08:40:02Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T08:40:02Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {

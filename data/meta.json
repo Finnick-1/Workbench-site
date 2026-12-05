@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-05 08:06 UTC",
+ "generated": "2026-12-05 08:39 UTC",
  "total": 111549,
- "with_drawing": 100889,
+ "with_drawing": 108485,
  "with_summary": 111215,
  "sheets": 0,
  "per_row": 10,
@@ -400,71 +400,71 @@
   }
  ],
  "famous": [
+  "0821393",
   "2524035",
-  "0174465",
-  "2569347",
-  "4683202",
-  "0001647",
   "0200521",
-  "0942699",
-  "4405829",
-  "4736866",
-  "3953566",
-  "0504038",
-  "4237224",
-  "6285999",
-  "0000001",
-  "0031128",
-  "0139121",
-  "0395782",
-  "0775134",
+  "0223898",
+  "0549160",
   "2071250",
   "2717437",
-  "3144017",
-  "3541541",
-  "3906166",
-  "5103459",
-  "8697359",
+  "D048160",
+  "D183626",
+  "D593087",
   "0006281",
-  "0008294",
-  "0079265",
-  "0088929",
-  "0157124",
-  "0223898",
+  "0139121",
   "0381968",
   "0388116",
-  "0400665",
-  "0549160",
+  "0504038",
+  "2495429",
+  "2569347",
+  "3005282",
+  "3541541",
+  "4136359",
+  "4736866",
+  "D011023",
+  "D504889",
+  "0008294",
+  "0031128",
+  "0088929",
+  "0157124",
+  "0174465",
   "0608845",
-  "0644077",
   "0686046",
-  "0821393",
+  "0775134",
   "0879532",
   "1103503",
-  "1475024",
-  "1647590",
-  "1773079",
-  "1868691",
   "2292387",
   "2297691",
   "2404334",
-  "2495429",
   "2682235",
-  "2981877",
-  "3005282",
-  "3138743",
-  "3387286",
-  "3663762",
-  "4136359",
+  "3906166",
+  "3953566",
+  "0001647",
+  "0079265",
+  "0395782",
+  "1773079",
+  "1868691",
+  "3144017",
   "4371752",
+  "0942699",
+  "3138743",
+  "4237224",
+  "4683202",
   "4873662",
+  "8697359",
+  "0000001",
+  "0400665",
+  "0644077",
+  "1475024",
+  "1647590",
   "5960411",
   "7479949",
-  "D011023",
-  "D048160",
-  "D183626",
-  "D504889",
-  "D593087"
+  "4405829",
+  "6285999",
+  "2981877",
+  "3387286",
+  "3663762",
+  "5103459"
  ],
  "owners": {
   "university": [
@@ -509,17 +509,17 @@
     "field": "computing"
    },
    {
-    "name": "PRINCE MOHAMMAD BIN FAHD UNIVERSITY",
-    "n": 31,
-    "field": "computing"
-   },
-   {
     "name": "City University of Hong Kong",
     "n": 31,
     "field": "materials"
    },
    {
     "name": "KOREA UNIVERSITY RESEARCH AND BUSINESS FOUNDATION",
+    "n": 31,
+    "field": "computing"
+   },
+   {
+    "name": "PRINCE MOHAMMAD BIN FAHD UNIVERSITY",
     "n": 31,
     "field": "computing"
    },
@@ -933,14 +933,14 @@
     "field": "aerospace"
    },
    {
-    "name": "GLOBALFOUNDRIES U.S. Inc.",
-    "n": 7,
-    "field": "chips"
-   },
-   {
     "name": "UNITED STATES OF AMERICA AS REPRESENTED BY THE SECRETARY OF THE ARMY",
     "n": 7,
     "field": "materials"
+   },
+   {
+    "name": "GLOBALFOUNDRIES U.S. Inc.",
+    "n": 7,
+    "field": "chips"
    },
    {
     "name": "United States of America, as represented by the Secretary of the Navy",
@@ -1200,14 +1200,14 @@
     "field": "vehicles"
    },
    {
-    "name": "Applied Materials, Inc.",
-    "n": 296,
-    "field": "chips"
-   },
-   {
     "name": "NVIDIA Corporation",
     "n": 296,
     "field": "computing"
+   },
+   {
+    "name": "Applied Materials, Inc.",
+    "n": 296,
+    "field": "chips"
    },
    {
     "name": "Telefonaktiebolaget LM Ericsson (publ)",
@@ -1403,18 +1403,38 @@
    "notes": null
   },
   {
-   "patent": "12806850",
-   "field": "tools",
-   "headline": "Printing 3D polymer objects by injecting polymer solution into a liquid bath",
-   "summary": "The method dissolves a polymer in a solvent, then injects that solution in a set 3D pattern into a second liquid, called a non-solvent, which mixes with the solvent but cannot dissolve the polymer. The result is a 3D polymeric article; the patent also covers 3D printing apparatuses for carrying this out.",
-   "why": "The abstract does not state a specific problem or any performance results. It describes a way to build polymer parts by injecting a polymer solution into a liquid bath.",
+   "patent": "12806427",
+   "field": "devices",
+   "headline": "Leadless pacemaker reaches the heart's wiring through the septum",
+   "summary": "This is a pacemaker with no wires running to the heart: a small implantable housing holds the electronics and power source, and an electrode system attaches to it through a mounting interface. The electrodes are made to push into the septum (the wall between the heart's chambers) and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
+   "why": "The abstract does not state the problem it targets, but it describes a pacemaker that needs no leads (the wires of a conventional pacemaker) and places its electrodes at the heart's own conduction pathways. The abstract also mentions a delivery system and implant methods, though it gives no detail on them, and it reports no test results.",
    "points": [
-    "The invention is a method for forming three-dimensional polymer objects, along with additive manufacturing (3D printing) apparatuses designed to carry it out.",
-    "A polymer is first dissolved in a solvent to make a polymeric solution.",
-    "That solution is injected in a pre-determined 3D pattern into a second liquid, called a non-solvent, which mixes with the solvent but cannot dissolve the polymer.",
-    "Because the polymer is insoluble in the non-solvent, the injected pattern ends up as a 3D polymeric article.",
-    "The abstract does not name a specific problem, intended users or target applications.",
-    "The abstract gives no test results, materials, dimensions or performance figures."
+    "This is a leadless pacemaker, meaning one with no wires (leads) running from the device to the heart, designed to pace the heart's conduction system.",
+    "A small implantable housing holds the electronic circuitry and the power source.",
+    "An electrode system connects to the circuitry through a mounting interface on the housing.",
+    "The electrodes are made to be inserted into the septum, the wall between the heart's chambers, and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
+    "The approach places electrodes at the heart's own conduction pathways without using leads.",
+    "The abstract does not state which problem the device targets or which patients or clinicians would use it.",
+    "The abstract mentions methods of implanting the device and a delivery system but gives no detail on either, and it reports no test results."
+   ],
+   "score": 6,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12808795",
+   "field": "measurement",
+   "headline": "Phase cavity boosts microscope signals to measure sub-ångström thickness",
+   "summary": "The method places a layered optical structure, called a phase cavity, on the sample side of an interferometric microscope (one that reads small shifts in light waves). Resonance in the cavity amplifies the phase signal from the sample, and the cavity's materials, layer lengths and illumination wavelength are tuned to maximize that effect. Phase maps taken with laser light can then be run through a transfer-matrix model (a way to calculate how light passes through layers) to reconstruct thickness maps.",
+   "why": "Very thin features produce tiny phase shifts that are hard to measure precisely. Amplifying the signal optically lets the system reach a stated measurement accuracy of 0.1 Å, far finer than the width of a single atom.",
+   "points": [
+    "The invention is a microscopy method that places a \"phase cavity\", a layered optical structure, on the sample side of an interferometric imaging system, which is a microscope that reads tiny shifts in light waves.",
+    "Resonance in the cavity amplifies the phase signal coming from the sample, and the method includes modeling those resonance effects.",
+    "The cavity's materials, the length of each layer and the illumination wavelength are tuned to get the largest possible amplification.",
+    "After the microscope records phase maps with laser light, a transfer-matrix reversal model (a way to calculate how light passes through layers) works backward from those maps to reconstruct thickness maps.",
+    "Very thin features cause phase shifts too small to measure well, and the abstract states that this approach can reach a measurement accuracy of 0.1 Å (a tenth of an ångström, or one hundred-billionth of a meter).",
+    "The abstract gives no test data, sample types, example materials or wavelengths, and no comparison with other methods, so the 0.1 Å figure comes without the conditions behind it."
    ],
    "score": 6,
    "status": "draft",
@@ -1578,6 +1598,25 @@
    "notes": null
   },
   {
+   "patent": "12806850",
+   "field": "tools",
+   "headline": "Printing 3D polymer objects by injecting polymer solution into a liquid bath",
+   "summary": "The method dissolves a polymer in a solvent, then injects that solution in a set 3D pattern into a second liquid, called a non-solvent, which mixes with the solvent but cannot dissolve the polymer. The result is a 3D polymeric article; the patent also covers 3D printing apparatuses for carrying this out.",
+   "why": "The abstract does not state a specific problem or any performance results. It describes a way to build polymer parts by injecting a polymer solution into a liquid bath.",
+   "points": [
+    "The invention is a method for forming three-dimensional polymer objects, along with additive manufacturing (3D printing) apparatuses designed to carry it out.",
+    "A polymer is first dissolved in a solvent to make a polymeric solution.",
+    "That solution is injected in a pre-determined 3D pattern into a second liquid, called a non-solvent, which mixes with the solvent but cannot dissolve the polymer.",
+    "Because the polymer is insoluble in the non-solvent, the injected pattern ends up as a 3D polymeric article.",
+    "The abstract does not name a specific problem, intended users or target applications.",
+    "The abstract gives no test results, materials, dimensions or performance figures."
+   ],
+   "score": 6,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
    "patent": "12805875",
    "field": "devices",
    "headline": "Implantable blood vessel sleeve softens pulse pressure for dementia care",
@@ -1591,26 +1630,6 @@
     "The result is a smaller pulse pressure reaching the section of the blood vessel downstream of the device, which reduces stress on that vessel.",
     "The title says the device is meant for treating dementia, but the abstract does not explain how reduced pulse pressure would affect the disease.",
     "The abstract reports no test results, patient data or measurements of how well the device works, and it does not say who would receive it or how it is implanted."
-   ],
-   "score": 6,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806427",
-   "field": "devices",
-   "headline": "Leadless pacemaker reaches the heart's wiring through the septum",
-   "summary": "This is a pacemaker with no wires running to the heart: a small implantable housing holds the electronics and power source, and an electrode system attaches to it through a mounting interface. The electrodes are made to push into the septum (the wall between the heart's chambers) and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
-   "why": "The abstract does not state the problem it targets, but it describes a pacemaker that needs no leads (the wires of a conventional pacemaker) and places its electrodes at the heart's own conduction pathways. The abstract also mentions a delivery system and implant methods, though it gives no detail on them, and it reports no test results.",
-   "points": [
-    "This is a leadless pacemaker, meaning one with no wires (leads) running from the device to the heart, designed to pace the heart's conduction system.",
-    "A small implantable housing holds the electronic circuitry and the power source.",
-    "An electrode system connects to the circuitry through a mounting interface on the housing.",
-    "The electrodes are made to be inserted into the septum, the wall between the heart's chambers, and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
-    "The approach places electrodes at the heart's own conduction pathways without using leads.",
-    "The abstract does not state which problem the device targets or which patients or clinicians would use it.",
-    "The abstract mentions methods of implanting the device and a delivery system but gives no detail on either, and it reports no test results."
    ],
    "score": 6,
    "status": "draft",
@@ -2091,25 +2110,6 @@
    "notes": null
   },
   {
-   "patent": "12808795",
-   "field": "measurement",
-   "headline": "Phase cavity boosts microscope signals to measure sub-ångström thickness",
-   "summary": "The method places a layered optical structure, called a phase cavity, on the sample side of an interferometric microscope (one that reads small shifts in light waves). Resonance in the cavity amplifies the phase signal from the sample, and the cavity's materials, layer lengths and illumination wavelength are tuned to maximize that effect. Phase maps taken with laser light can then be run through a transfer-matrix model (a way to calculate how light passes through layers) to reconstruct thickness maps.",
-   "why": "Very thin features produce tiny phase shifts that are hard to measure precisely. Amplifying the signal optically lets the system reach a stated measurement accuracy of 0.1 Å, far finer than the width of a single atom.",
-   "points": [
-    "The invention is a microscopy method that places a \"phase cavity\", a layered optical structure, on the sample side of an interferometric imaging system, which is a microscope that reads tiny shifts in light waves.",
-    "Resonance in the cavity amplifies the phase signal coming from the sample, and the method includes modeling those resonance effects.",
-    "The cavity's materials, the length of each layer and the illumination wavelength are tuned to get the largest possible amplification.",
-    "After the microscope records phase maps with laser light, a transfer-matrix reversal model (a way to calculate how light passes through layers) works backward from those maps to reconstruct thickness maps.",
-    "Very thin features cause phase shifts too small to measure well, and the abstract states that this approach can reach a measurement accuracy of 0.1 Å (a tenth of an ångström, or one hundred-billionth of a meter).",
-    "The abstract gives no test data, sample types, example materials or wavelengths, and no comparison with other methods, so the 0.1 Å figure comes without the conditions behind it."
-   ],
-   "score": 6,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
    "patent": "12805978",
    "field": "dental",
    "headline": "Tooth aligner pairs a shell with a gap and an elastic member to move teeth",
@@ -2129,19 +2129,19 @@
    "notes": null
   },
   {
-   "patent": "12807972",
-   "field": "drugs",
-   "headline": "Gene-editing mix uses staple DNA to increase template-guided repair",
-   "summary": "This patent describes mixtures that combine a gene-editing protein, a single-stranded donor DNA (the template for the desired change), and short DNA pieces called staple oligonucleotides. It also covers mixtures of a gene-editing protein with a DNA nanostructure (a built DNA shape), plus editing methods, ways to make modified cells, and kits. The abstract does not explain how the staples or nanostructure work.",
-   "why": "Homology-directed repair is the process by which a cell copies a supplied DNA template into a cut gene, which is how precise edits are made. The patent aims to increase how often this happens, but the abstract gives no results or figures.",
+   "patent": "12810187",
+   "field": "ai",
+   "headline": "Entangled photon source for satellite links avoids multiplexing loss",
+   "summary": "This is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks. It confirms each pair was made with a heralding signal, then shifts the photons' color to match quantum memories (devices that store quantum states). Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel.",
+   "why": "Sharing entanglement over long distances through satellites and ground-based memories is hard because so much light is lost along the way. The design has the ground stations receive photons rather than send them, which uses the more efficient satellite-to-ground downlink and improves how the entanglement rate scales. Numerical analyses suggest rates above 10 entangled pairs per second with spin-spin fidelity above 99%, though these are simulation results, not measurements.",
    "points": [
-    "The patent describes gene-editing compositions that pair a gene-editing protein with a single-stranded donor DNA, which is the template for the desired change, and with short DNA pieces called staple oligonucleotides.",
-    "A second type of composition combines a gene-editing protein with a DNA nanostructure, which is a DNA shape built on purpose.",
-    "The abstract does not explain how the staple oligonucleotides or the nanostructure work, so the mechanism is not described here.",
-    "The title says the aim is to increase homology-directed repair, the process by which a cell copies a supplied DNA template into a cut gene to make a precise edit.",
-    "The patent also covers gene-editing methods that use these compositions, methods of producing genetically modified cells, and kits for carrying out gene editing.",
-    "Researchers and others who edit cells would be the likely users, though the abstract does not name specific applications or cell types.",
-    "The abstract reports no test results, repair rates or comparisons with existing methods, so any improvement remains unquantified."
+    "The invention is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks, called a zero-added-loss multiplexing (ZALM) Bell pair source.",
+    "It first generates photon pairs with a heralding signal, which confirms that a pair was made. It then shifts the photons' color, a step called spectral mode conversion, so they match quantum memories (devices that store quantum states).",
+    "Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel, which is what \"zero added loss\" refers to.",
+    "It targets the heavy light loss in sharing entanglement over long distances through satellites and ground-based memories.",
+    "In this design the ground stations receive photons instead of sending them, so the link uses the more efficient satellite-to-ground downlink (with adaptive optics, which correct for atmospheric distortion). The abstract says this improves how the entanglement rate scales with channel efficiency, by a factor of the square root of η.",
+    "The intended users are people building long-distance quantum networks, especially satellite-linked ones with ground memories.",
+    "The performance figures come from numerical analyses: more than 10 entangled bits per second with spin-spin fidelity above 99%. The abstract reports no built hardware or experimental measurements."
    ],
    "score": 5,
    "status": "draft",
@@ -2189,19 +2189,19 @@
    "notes": null
   },
   {
-   "patent": "12810187",
-   "field": "ai",
-   "headline": "Entangled photon source for satellite links avoids multiplexing loss",
-   "summary": "This is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks. It confirms each pair was made with a heralding signal, then shifts the photons' color to match quantum memories (devices that store quantum states). Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel.",
-   "why": "Sharing entanglement over long distances through satellites and ground-based memories is hard because so much light is lost along the way. The design has the ground stations receive photons rather than send them, which uses the more efficient satellite-to-ground downlink and improves how the entanglement rate scales. Numerical analyses suggest rates above 10 entangled pairs per second with spin-spin fidelity above 99%, though these are simulation results, not measurements.",
+   "patent": "12809222",
+   "field": "measurement",
+   "headline": "Programmable chip uses electric fields to move single particles",
+   "summary": "This is a semiconductor chip built from microelectrodes (tiny electrical contacts), each with a top electrode near the surface, a logic circuit that stores a pattern signal, and a second circuit that picks one of two incoming analog signals based on that pattern. The top electrode's voltage follows whichever signal is chosen, which lets the chip move or hold a specific single particle in place.",
+   "why": "The abstract says the chip can move or position one chosen particle. The patent also covers a packaging structure and a control system for the chip, but the abstract gives no performance figures or specific applications.",
    "points": [
-    "The invention is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks, called a zero-added-loss multiplexing (ZALM) Bell pair source.",
-    "It first generates photon pairs with a heralding signal, which confirms that a pair was made. It then shifts the photons' color, a step called spectral mode conversion, so they match quantum memories (devices that store quantum states).",
-    "Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel, which is what \"zero added loss\" refers to.",
-    "It targets the heavy light loss in sharing entanglement over long distances through satellites and ground-based memories.",
-    "In this design the ground stations receive photons instead of sending them, so the link uses the more efficient satellite-to-ground downlink (with adaptive optics, which correct for atmospheric distortion). The abstract says this improves how the entanglement rate scales with channel efficiency, by a factor of the square root of η.",
-    "The intended users are people building long-distance quantum networks, especially satellite-linked ones with ground memories.",
-    "The performance figures come from numerical analyses: more than 10 entangled bits per second with spin-spin fidelity above 99%. The abstract reports no built hardware or experimental measurements."
+    "The invention is a programmable semiconductor chip built around microelectrodes, which are tiny electrical contacts, and it is designed for dielectrophoresis, a way of pushing particles with electric fields.",
+    "Each microelectrode has a top electrode near the chip surface, a first logic circuit that receives and stores a pattern signal, and a second logic circuit that receives two analog signals from outside the microelectrode.",
+    "The second logic circuit picks one of the two analog signals based on the stored pattern signal, and the top electrode's voltage follows whichever signal was picked.",
+    "Because each microelectrode selects its own signal from a stored pattern, the chip can be reprogrammed rather than being fixed to one electrode layout.",
+    "The abstract says the chip is capable of moving or positioning a specific single particle.",
+    "The patent also covers a packaging structure that houses the chip and a control system for operating it.",
+    "The abstract gives no test results, particle types, sizes, voltages or target applications, so how well it works and who would use it are not stated."
    ],
    "score": 5,
    "status": "draft",
@@ -2209,19 +2209,19 @@
    "notes": null
   },
   {
-   "patent": "12806393",
+   "patent": "12806410",
    "field": "devices",
-   "headline": "Salt-assisted molding makes polymer microneedles with hollow, porous tips",
-   "summary": "The patent describes a mixture of a soluble polymer and a second, much more soluble molecule (more than 50 times more soluble than the polymer) dissolved in the same solvent. The polymer can be cross-linked, meaning its chains are chemically joined so it no longer dissolves, during fabrication. According to the title, the mixture is used in micromolding, where material is cast in a mold, to make microneedles. The patent also covers silk protein nanostructure arrays, though the abstract does not say how those arrays are made.",
-   "why": "According to the title, the approach is a simple way to make microneedles (tiny needles that pierce the skin's surface) with hollow and porous tips. The abstract gives no test results or performance figures, so how well the needles work is not yet shown.",
+   "headline": "Upright nanowires on a CMOS chip can each be addressed individually",
+   "summary": "This patent covers systems and methods for individually addressing nanowires (extremely thin rods of material) that stand upright on a surface. The nanowires can form an array on top of an active CMOS integrated circuit (the same chip technology used in most computers and phones). In some cases, integrated circuit technologies such as CMOS may be used to address one or more of the nanowires individually.",
+   "why": "The title names neurotechnology and other applications, but the abstract does not say what devices or uses the patent targets. It describes putting an array of upright nanowires on top of an active CMOS integrated circuit, and says that in some cases nanowires may be individually addressed with integrated circuit technologies. The abstract does not give performance figures or describe specific devices.",
    "points": [
-    "The invention is a composition: a soluble polymer and a second molecule dissolved together in the same solvent.",
-    "The second molecule is more than 50 times more soluble in that solvent than the polymer, and it stands in for inorganic ions (charged mineral particles such as salts).",
-    "The polymer can be cross-linked, meaning its chains are chemically joined, so it becomes insoluble during fabrication.",
-    "The title says the mixture is cast in a mold (micromolding) to make microneedles, which are tiny needles that pierce the skin's surface, with hollow and porous tips.",
-    "The title describes the process as simple and assisted by ionic salts.",
-    "The patent also covers a method of making the composition, a microneedle made from it, and methods and products for silk protein nanostructure arrays.",
-    "The abstract gives no test results, performance figures or named medical uses, so how well the needles work is not shown."
+    "The patent describes systems and methods for individually addressing nanowires, which are extremely thin rods of material, on a surface.",
+    "The nanowires of interest stand substantially upright, or vertically oriented, relative to that surface.",
+    "Individual nanowires can be addressed using integrated circuit technologies such as CMOS, the chip-making process behind most computers and phones.",
+    "In one example, the nanowires form an array on top of an active CMOS integrated circuit.",
+    "The abstract says that in some cases one or more nanowires may be individually addressed using integrated circuit technologies.",
+    "The title points to neurotechnology and other applications, but the abstract does not say which devices or users the invention targets.",
+    "The abstract gives no test results, performance figures or manufacturing details."
    ],
    "score": 5,
    "status": "draft",
@@ -2269,19 +2269,19 @@
    "notes": null
   },
   {
-   "patent": "12806410",
+   "patent": "12806393",
    "field": "devices",
-   "headline": "Upright nanowires on a CMOS chip can each be addressed individually",
-   "summary": "This patent covers systems and methods for individually addressing nanowires (extremely thin rods of material) that stand upright on a surface. The nanowires can form an array on top of an active CMOS integrated circuit (the same chip technology used in most computers and phones). In some cases, integrated circuit technologies such as CMOS may be used to address one or more of the nanowires individually.",
-   "why": "The title names neurotechnology and other applications, but the abstract does not say what devices or uses the patent targets. It describes putting an array of upright nanowires on top of an active CMOS integrated circuit, and says that in some cases nanowires may be individually addressed with integrated circuit technologies. The abstract does not give performance figures or describe specific devices.",
+   "headline": "Salt-assisted molding makes polymer microneedles with hollow, porous tips",
+   "summary": "The patent describes a mixture of a soluble polymer and a second, much more soluble molecule (more than 50 times more soluble than the polymer) dissolved in the same solvent. The polymer can be cross-linked, meaning its chains are chemically joined so it no longer dissolves, during fabrication. According to the title, the mixture is used in micromolding, where material is cast in a mold, to make microneedles. The patent also covers silk protein nanostructure arrays, though the abstract does not say how those arrays are made.",
+   "why": "According to the title, the approach is a simple way to make microneedles (tiny needles that pierce the skin's surface) with hollow and porous tips. The abstract gives no test results or performance figures, so how well the needles work is not yet shown.",
    "points": [
-    "The patent describes systems and methods for individually addressing nanowires, which are extremely thin rods of material, on a surface.",
-    "The nanowires of interest stand substantially upright, or vertically oriented, relative to that surface.",
-    "Individual nanowires can be addressed using integrated circuit technologies such as CMOS, the chip-making process behind most computers and phones.",
-    "In one example, the nanowires form an array on top of an active CMOS integrated circuit.",
-    "The abstract says that in some cases one or more nanowires may be individually addressed using integrated circuit technologies.",
-    "The title points to neurotechnology and other applications, but the abstract does not say which devices or users the invention targets.",
-    "The abstract gives no test results, performance figures or manufacturing details."
+    "The invention is a composition: a soluble polymer and a second molecule dissolved together in the same solvent.",
+    "The second molecule is more than 50 times more soluble in that solvent than the polymer, and it stands in for inorganic ions (charged mineral particles such as salts).",
+    "The polymer can be cross-linked, meaning its chains are chemically joined, so it becomes insoluble during fabrication.",
+    "The title says the mixture is cast in a mold (micromolding) to make microneedles, which are tiny needles that pierce the skin's surface, with hollow and porous tips.",
+    "The title describes the process as simple and assisted by ionic salts.",
+    "The patent also covers a method of making the composition, a microneedle made from it, and methods and products for silk protein nanostructure arrays.",
+    "The abstract gives no test results, performance figures or named medical uses, so how well the needles work is not shown."
    ],
    "score": 5,
    "status": "draft",
@@ -2289,18 +2289,18 @@
    "notes": null
   },
   {
-   "patent": "12808086",
-   "field": "other",
-   "headline": "Method builds cyclic peptide libraries containing cyclic β-, γ-, or δ-amino acids",
-   "summary": "This is a way to make a large collection (a library) of ring-shaped peptides. At least one peptide in the library is 4 to 30 amino acids long and contains a cyclic β-, γ-, or δ-amino acid, a non-standard type with its own ring structure. Researchers first prepare a library of mRNA (the genetic instructions) encoding the peptides, then use a cell-free translation system, which makes proteins from mRNA without living cells, to produce the peptides.",
-   "why": "The title points to binders for FXIIa and IFNGR1, though the abstract gives no results for those binders and does not describe how the libraries would be used. What the abstract does establish is a method for producing peptide libraries that include cyclic β-, γ-, or δ-amino acids using a cell-free translation system.",
+   "patent": "12808584",
+   "field": "heating",
+   "headline": "Solar-heated cooling system makes its own water refrigerant from air",
+   "summary": "The system pulls moisture out of ambient air, then heats the dried air using a solar receiver tube, concentrated sunlight and mechanical compression. That hot, dry air regenerates a bed of adsorbent (a material that holds vapor on its surface) during one phase, while the harvested water is evaporated into vapor that the bed takes up during the next phase. In some versions two beds swap roles, and air leaving the bed being regenerated is recirculated to have its moisture removed again.",
+   "why": "This design gets its refrigerant by collecting water from the air and uses solar heating to regenerate the adsorbent bed. The abstract does not say where it would be used, and it does not report cooling performance or efficiency figures.",
    "points": [
-    "The invention is a method for making a library, meaning a large collection, of two or more cyclic (ring-shaped) peptides.",
-    "At least one peptide in the library is built from 4 to 30 amino acids or their derivatives and contains a cyclic β-, γ-, or δ-amino acid, a non-standard building block with its own ring structure.",
-    "The method has two steps: first prepare an mRNA library (genetic instructions) encoding peptides that contain at least one such cyclic amino acid, then use those mRNAs to make the peptides in a cell-free translation system.",
-    "A cell-free translation system makes proteins and peptides from mRNA without living cells.",
-    "The title suggests the libraries are connected to binders for targets called FXIIa and IFNGR1, but the abstract does not say how the libraries would be used.",
-    "The abstract reports no test results, binding data or performance figures, and it does not describe how the peptides are screened or closed into rings."
+    "The invention is an adsorption refrigeration system, a cooling device that uses a solid material to hold vapor, combined with a unit that collects water from the air and a solar heater.",
+    "Ambient air first goes through an atmospheric moisture harvester, which splits it into dried air and liquid water.",
+    "The dried air is heated by a solar air-heating unit that uses a solar receiver tube, concentrated sunlight and mechanical compression, and the hot air regenerates the adsorbent bed (dries it out so it can be used again).",
+    "The harvested liquid water goes to an evaporator, where it becomes the refrigerant vapor that the adsorbent bed takes up during the adsorption phase.",
+    "In some versions two adsorbent beds alternate between adsorbing and regenerating, and air leaving the regenerating bed is recirculated so its moisture can be removed again.",
+    "The abstract gives no test results, cooling output, efficiency figures or named target users, so how well it works is not stated."
    ],
    "score": 5,
    "status": "draft",
@@ -2328,18 +2328,19 @@
    "notes": null
   },
   {
-   "patent": "12808584",
-   "field": "heating",
-   "headline": "Solar-heated cooling system makes its own water refrigerant from air",
-   "summary": "The system pulls moisture out of ambient air, then heats the dried air using a solar receiver tube, concentrated sunlight and mechanical compression. That hot, dry air regenerates a bed of adsorbent (a material that holds vapor on its surface) during one phase, while the harvested water is evaporated into vapor that the bed takes up during the next phase. In some versions two beds swap roles, and air leaving the bed being regenerated is recirculated to have its moisture removed again.",
-   "why": "This design gets its refrigerant by collecting water from the air and uses solar heating to regenerate the adsorbent bed. The abstract does not say where it would be used, and it does not report cooling performance or efficiency figures.",
+   "patent": "12808186",
+   "field": "construction",
+   "headline": "Viscous damping wall pairs a steel plate and fluid-filled box with a self-centering device",
+   "summary": "The wall has a steel plate with openings, split into tall vertical bands, fixed at its upper end to the upper fixed end and sitting inside an open-topped outer box that holds thick viscous fluid. The plate's side faces are shear faces, and the box has matching inner shear faces that are curved in sections: flat and straight in the middle, with ends that gradually narrow. A self-centering device is also included. The abstract does not describe how the wall operates in use.",
+   "why": "This design combines a fluid-filled box and a steel plate with a self-centering device, and it gives the box's inner shear face a specific multi-section curved shape. The abstract does not name a specific application, describe the effect of the shaped surface, or give performance figures.",
    "points": [
-    "The invention is an adsorption refrigeration system, a cooling device that uses a solid material to hold vapor, combined with a unit that collects water from the air and a solar heater.",
-    "Ambient air first goes through an atmospheric moisture harvester, which splits it into dried air and liquid water.",
-    "The dried air is heated by a solar air-heating unit that uses a solar receiver tube, concentrated sunlight and mechanical compression, and the hot air regenerates the adsorbent bed (dries it out so it can be used again).",
-    "The harvested liquid water goes to an evaporator, where it becomes the refrigerant vapor that the adsorbent bed takes up during the adsorption phase.",
-    "In some versions two adsorbent beds alternate between adsorbing and regenerating, and air leaving the regenerating bed is recirculated so its moisture can be removed again.",
-    "The abstract gives no test results, cooling output, efficiency figures or named target users, so how well it works is not stated."
+    "The invention is a self-adaptive viscous damping wall, a wall unit built around a thick fluid and a steel plate.",
+    "Its main parts are upper and lower fixed ends, an outer box, an inner steel plate with openings, a viscous (thick, syrup-like) fluid, and a self-centering device.",
+    "The steel plate is divided into tall vertical bands, and the two side faces of each band act as shear faces, meaning surfaces that slide past the fluid-filled surroundings.",
+    "The plate's upper end is fixed to the upper fixed end, and the plate sits in an open-topped outer box that also holds the viscous fluid.",
+    "What sets it apart is the box's inner shear face, shaped as a multi-section curve: flat and straight in the middle, with ends that gradually narrow where the plate's shear face moves sideways.",
+    "The abstract does not say how the self-centering device is built, what the wall is installed in, or how it operates in service.",
+    "The abstract gives no test results, performance figures or comparisons with other damping walls."
    ],
    "score": 5,
    "status": "draft",
@@ -2406,6 +2407,45 @@
    "notes": null
   },
   {
+   "patent": "12806391",
+   "field": "devices",
+   "headline": "Microprotrusion array uses electricity to deliver vaccines through the skin",
+   "summary": "The system is an electrically conductive array of tiny projections (microprotrusions) that carry the vaccine or other molecules to be delivered. It uses electricity-driven micro-electroporation, meaning an electric field that helps get substances into cells, to deliver them through the skin without any assistive mechanical or actuation device.",
+   "why": "The abstract says the system is meant to lower safety risks, improve immunization efficiency, and induce an immune response more effectively at a relatively lower vaccine dose, all without an assistive mechanical or actuation device. The abstract gives no test results.",
+   "points": [
+    "The invention is a drug delivery system built around an electrically conductive array of microprotrusions, which are tiny projections that hold the substances or molecules to be delivered.",
+    "It works through micro-electroporation, meaning an electric field that helps move substances into cells, and the electricity drives the delivery.",
+    "Delivery goes through the skin (transcutaneously), and the abstract says no assistive mechanical or actuation device is needed.",
+    "The abstract presents this as a difference from conventional injection methods.",
+    "The stated aims are to lower safety risks and to improve immunization efficiency.",
+    "The patent says the approach aims to induce an immune response more effectively at a relatively lower vaccine dose.",
+    "The intended users are recipients of vaccines, though the abstract names no specific diseases, settings or users beyond that. It gives no test results, so the claimed benefits are unproven here, and it does not describe the materials, voltages or fabrication details."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12808086",
+   "field": "other",
+   "headline": "Method builds cyclic peptide libraries containing cyclic β-, γ-, or δ-amino acids",
+   "summary": "This is a way to make a large collection (a library) of ring-shaped peptides. At least one peptide in the library is 4 to 30 amino acids long and contains a cyclic β-, γ-, or δ-amino acid, a non-standard type with its own ring structure. Researchers first prepare a library of mRNA (the genetic instructions) encoding the peptides, then use a cell-free translation system, which makes proteins from mRNA without living cells, to produce the peptides.",
+   "why": "The title points to binders for FXIIa and IFNGR1, though the abstract gives no results for those binders and does not describe how the libraries would be used. What the abstract does establish is a method for producing peptide libraries that include cyclic β-, γ-, or δ-amino acids using a cell-free translation system.",
+   "points": [
+    "The invention is a method for making a library, meaning a large collection, of two or more cyclic (ring-shaped) peptides.",
+    "At least one peptide in the library is built from 4 to 30 amino acids or their derivatives and contains a cyclic β-, γ-, or δ-amino acid, a non-standard building block with its own ring structure.",
+    "The method has two steps: first prepare an mRNA library (genetic instructions) encoding peptides that contain at least one such cyclic amino acid, then use those mRNAs to make the peptides in a cell-free translation system.",
+    "A cell-free translation system makes proteins and peptides from mRNA without living cells.",
+    "The title suggests the libraries are connected to binders for targets called FXIIa and IFNGR1, but the abstract does not say how the libraries would be used.",
+    "The abstract reports no test results, binding data or performance figures, and it does not describe how the peptides are screened or closed into rings."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
    "patent": "12806798",
    "field": "robotics",
    "headline": "Sensor-covered robotic hand lets a person direct a robot toward hazardous compounds",
@@ -2426,39 +2466,19 @@
    "notes": null
   },
   {
-   "patent": "12809222",
-   "field": "measurement",
-   "headline": "Programmable chip uses electric fields to move single particles",
-   "summary": "This is a semiconductor chip built from microelectrodes (tiny electrical contacts), each with a top electrode near the surface, a logic circuit that stores a pattern signal, and a second circuit that picks one of two incoming analog signals based on that pattern. The top electrode's voltage follows whichever signal is chosen, which lets the chip move or hold a specific single particle in place.",
-   "why": "The abstract says the chip can move or position one chosen particle. The patent also covers a packaging structure and a control system for the chip, but the abstract gives no performance figures or specific applications.",
+   "patent": "12807972",
+   "field": "drugs",
+   "headline": "Gene-editing mix uses staple DNA to increase template-guided repair",
+   "summary": "This patent describes mixtures that combine a gene-editing protein, a single-stranded donor DNA (the template for the desired change), and short DNA pieces called staple oligonucleotides. It also covers mixtures of a gene-editing protein with a DNA nanostructure (a built DNA shape), plus editing methods, ways to make modified cells, and kits. The abstract does not explain how the staples or nanostructure work.",
+   "why": "Homology-directed repair is the process by which a cell copies a supplied DNA template into a cut gene, which is how precise edits are made. The patent aims to increase how often this happens, but the abstract gives no results or figures.",
    "points": [
-    "The invention is a programmable semiconductor chip built around microelectrodes, which are tiny electrical contacts, and it is designed for dielectrophoresis, a way of pushing particles with electric fields.",
-    "Each microelectrode has a top electrode near the chip surface, a first logic circuit that receives and stores a pattern signal, and a second logic circuit that receives two analog signals from outside the microelectrode.",
-    "The second logic circuit picks one of the two analog signals based on the stored pattern signal, and the top electrode's voltage follows whichever signal was picked.",
-    "Because each microelectrode selects its own signal from a stored pattern, the chip can be reprogrammed rather than being fixed to one electrode layout.",
-    "The abstract says the chip is capable of moving or positioning a specific single particle.",
-    "The patent also covers a packaging structure that houses the chip and a control system for operating it.",
-    "The abstract gives no test results, particle types, sizes, voltages or target applications, so how well it works and who would use it are not stated."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806391",
-   "field": "devices",
-   "headline": "Microprotrusion array uses electricity to deliver vaccines through the skin",
-   "summary": "The system is an electrically conductive array of tiny projections (microprotrusions) that carry the vaccine or other molecules to be delivered. It uses electricity-driven micro-electroporation, meaning an electric field that helps get substances into cells, to deliver them through the skin without any assistive mechanical or actuation device.",
-   "why": "The abstract says the system is meant to lower safety risks, improve immunization efficiency, and induce an immune response more effectively at a relatively lower vaccine dose, all without an assistive mechanical or actuation device. The abstract gives no test results.",
-   "points": [
-    "The invention is a drug delivery system built around an electrically conductive array of microprotrusions, which are tiny projections that hold the substances or molecules to be delivered.",
-    "It works through micro-electroporation, meaning an electric field that helps move substances into cells, and the electricity drives the delivery.",
-    "Delivery goes through the skin (transcutaneously), and the abstract says no assistive mechanical or actuation device is needed.",
-    "The abstract presents this as a difference from conventional injection methods.",
-    "The stated aims are to lower safety risks and to improve immunization efficiency.",
-    "The patent says the approach aims to induce an immune response more effectively at a relatively lower vaccine dose.",
-    "The intended users are recipients of vaccines, though the abstract names no specific diseases, settings or users beyond that. It gives no test results, so the claimed benefits are unproven here, and it does not describe the materials, voltages or fabrication details."
+    "The patent describes gene-editing compositions that pair a gene-editing protein with a single-stranded donor DNA, which is the template for the desired change, and with short DNA pieces called staple oligonucleotides.",
+    "A second type of composition combines a gene-editing protein with a DNA nanostructure, which is a DNA shape built on purpose.",
+    "The abstract does not explain how the staple oligonucleotides or the nanostructure work, so the mechanism is not described here.",
+    "The title says the aim is to increase homology-directed repair, the process by which a cell copies a supplied DNA template into a cut gene to make a precise edit.",
+    "The patent also covers gene-editing methods that use these compositions, methods of producing genetically modified cells, and kits for carrying out gene editing.",
+    "Researchers and others who edit cells would be the likely users, though the abstract does not name specific applications or cell types.",
+    "The abstract reports no test results, repair rates or comparisons with existing methods, so any improvement remains unquantified."
    ],
    "score": 5,
    "status": "draft",
@@ -2467,61 +2487,20 @@
   }
  ],
  "on_this_day": {
+  "05-22": [
+   "0821393"
+  ],
   "10-03": [
    "2524035"
-  ],
-  "03-07": [
-   "0174465"
-  ],
-  "09-25": [
-   "2569347"
-  ],
-  "07-28": [
-   "4683202"
-  ],
-  "06-20": [
-   "0001647"
   ],
   "02-19": [
    "0200521"
   ],
-  "12-07": [
-   "0942699"
+  "01-27": [
+   "0223898"
   ],
-  "09-20": [
-   "4405829"
-  ],
-  "04-12": [
-   "4736866"
-  ],
-  "04-27": [
-   "3953566"
-  ],
-  "08-29": [
-   "0504038"
-  ],
-  "12-02": [
-   "4237224"
-  ],
-  "09-04": [
-   "6285999",
-   "0388116"
-  ],
-  "07-13": [
-   "0000001"
-  ],
-  "01-15": [
-   "0031128"
-  ],
-  "05-20": [
-   "0139121"
-  ],
-  "01-08": [
-   "0395782"
-  ],
-  "11-15": [
-   "0775134",
-   "0686046"
+  "11-05": [
+   "0549160"
   ],
   "02-16": [
    "2071250"
@@ -2529,9 +2508,39 @@
   "09-13": [
    "2717437"
   ],
-  "08-11": [
-   "3144017",
-   "2292387"
+  "11-16": [
+   "D048160"
+  ],
+  "10-07": [
+   "D183626"
+  ],
+  "05-26": [
+   "D593087"
+  ],
+  "04-10": [
+   "0006281"
+  ],
+  "05-20": [
+   "0139121"
+  ],
+  "05-01": [
+   "0381968"
+  ],
+  "09-04": [
+   "0388116",
+   "6285999"
+  ],
+  "08-29": [
+   "0504038"
+  ],
+  "01-24": [
+   "2495429"
+  ],
+  "09-25": [
+   "2569347"
+  ],
+  "10-24": [
+   "3005282"
   ],
   "11-17": [
    "3541541",
@@ -2547,25 +2556,24 @@
    "12798789",
    "12798792"
   ],
-  "09-16": [
-   "3906166"
+  "01-23": [
+   "4136359"
   ],
-  "04-07": [
-   "5103459"
+  "04-12": [
+   "4736866"
   ],
-  "04-15": [
-   "8697359"
+  "02-18": [
+   "D011023"
   ],
-  "04-10": [
-   "0006281"
+  "05-10": [
+   "D504889"
   ],
   "08-12": [
    "0008294",
    "1773079"
   ],
-  "06-23": [
-   "0079265",
-   "3138743"
+  "01-15": [
+   "0031128"
   ],
   "04-13": [
    "0088929"
@@ -2584,26 +2592,15 @@
    "12807304",
    "12807305"
   ],
-  "01-27": [
-   "0223898"
-  ],
-  "05-01": [
-   "0381968"
-  ],
-  "04-02": [
-   "0400665"
-  ],
-  "11-05": [
-   "0549160"
+  "03-07": [
+   "0174465"
   ],
   "08-09": [
    "0608845"
   ],
-  "02-27": [
-   "0644077"
-  ],
-  "05-22": [
-   "0821393"
+  "11-15": [
+   "0686046",
+   "0775134"
   ],
   "06-02": [
    "0879532"
@@ -2611,14 +2608,9 @@
   "07-14": [
    "1103503"
   ],
-  "11-20": [
-   "1475024"
-  ],
-  "08-26": [
-   "1647590"
-  ],
-  "08-10": [
-   "1868691"
+  "08-11": [
+   "2292387",
+   "3144017"
   ],
   "10-06": [
    "2297691",
@@ -2637,32 +2629,60 @@
   "07-16": [
    "2404334"
   ],
-  "01-24": [
-   "2495429"
-  ],
   "06-29": [
    "2682235"
   ],
-  "04-25": [
-   "2981877"
+  "09-16": [
+   "3906166"
   ],
-  "10-24": [
-   "3005282"
+  "04-27": [
+   "3953566"
   ],
-  "06-04": [
-   "3387286"
+  "06-20": [
+   "0001647"
   ],
-  "05-16": [
-   "3663762"
+  "06-23": [
+   "0079265",
+   "3138743"
   ],
-  "01-23": [
-   "4136359"
+  "01-08": [
+   "0395782"
+  ],
+  "08-10": [
+   "1868691"
   ],
   "02-01": [
    "4371752"
   ],
+  "12-07": [
+   "0942699"
+  ],
+  "12-02": [
+   "4237224"
+  ],
+  "07-28": [
+   "4683202"
+  ],
   "10-10": [
    "4873662"
+  ],
+  "04-15": [
+   "8697359"
+  ],
+  "07-13": [
+   "0000001"
+  ],
+  "04-02": [
+   "0400665"
+  ],
+  "02-27": [
+   "0644077"
+  ],
+  "11-20": [
+   "1475024"
+  ],
+  "08-26": [
+   "1647590"
   ],
   "09-28": [
    "5960411"
@@ -2670,118 +2690,118 @@
   "01-20": [
    "7479949"
   ],
-  "02-18": [
-   "D011023"
+  "09-20": [
+   "4405829"
   ],
-  "11-16": [
-   "D048160"
+  "04-25": [
+   "2981877"
   ],
-  "10-07": [
-   "D183626"
+  "06-04": [
+   "3387286"
   ],
-  "05-10": [
-   "D504889"
+  "05-16": [
+   "3663762"
   ],
-  "05-26": [
-   "D593087"
-  ],
-  "09-01": [
-   "12722785",
-   "12722798",
-   "12722799",
-   "12722809",
-   "12722766",
-   "12722767",
-   "12722774",
-   "12722778",
-   "12722791",
-   "12722794",
-   "12722797",
-   "12722801"
+  "04-07": [
+   "5103459"
   ],
   "08-18": [
    "12709385",
+   "12709389",
+   "12709398",
    "12709386",
    "12709387",
-   "12709389",
-   "12709414",
-   "12709388",
-   "12709391",
    "12709392",
-   "12709394",
-   "12709398",
-   "12709402",
-   "12709403"
+   "12709409",
+   "12709412",
+   "12709416",
+   "12709422",
+   "12709379",
+   "12709388"
   ],
   "08-25": [
+   "12715617",
    "12715578",
    "12715589",
-   "12715602",
+   "12715590",
+   "12715601",
    "12715607",
-   "12715617",
+   "12715608",
    "12715621",
-   "12715622",
-   "12715629",
-   "12715572",
+   "12715569",
    "12715576",
    "12715582",
-   "12715594"
+   "12715602"
   ],
-  "09-08": [
-   "12728983",
-   "12728991",
-   "12729019",
-   "12728992",
-   "12729001",
-   "12729004",
-   "12729006",
-   "12729008",
-   "12729009",
-   "12729010",
-   "12729012",
-   "12729013"
+  "09-01": [
+   "12722766",
+   "12722785",
+   "12722778",
+   "12722798",
+   "12722799",
+   "12722801",
+   "12722770",
+   "12722775",
+   "12722791",
+   "12722800",
+   "12722802",
+   "12722809"
   ],
   "09-15": [
-   "12735181",
-   "12735188",
-   "12735199",
    "12735167",
-   "12735168",
-   "12735172",
+   "12735171",
    "12735175",
-   "12735176",
-   "12735183",
-   "12735184",
-   "12735189",
-   "12735190"
+   "12735181",
+   "12735199",
+   "12735203",
+   "12735168",
+   "12735188",
+   "12735197",
+   "12735207",
+   "12735210",
+   "12735177"
+  ],
+  "09-08": [
+   "12728991",
+   "12729001",
+   "12729004",
+   "12729012",
+   "12729019",
+   "12728981",
+   "12728983",
+   "12728984",
+   "12728990",
+   "12728992",
+   "12728999",
+   "12729008"
   ],
   "09-22": [
-   "12741755",
-   "12741760",
-   "12741761",
    "12741733",
+   "12741755",
+   "12741761",
    "12741735",
    "12741736",
+   "12741747",
+   "12741758",
+   "12741738",
    "12741743",
    "12741744",
-   "12741745",
-   "12741746",
-   "12741747",
+   "12741749",
    "12741752"
   ],
   "09-29": [
-   "12747022",
-   "12747040",
    "12747015",
+   "12747018",
    "12747020",
+   "12747043",
    "12747021",
    "12747024",
-   "12747028",
-   "12747032",
    "12747035",
-   "12747037",
-   "12747038",
-   "12747039"
+   "12747039",
+   "12747040",
+   "12747042",
+   "12747045",
+   "12747033"
   ],
   "10-13": [
    "12759701",
