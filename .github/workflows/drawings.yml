@@ -1,0 +1,91 @@
+name: drawings
+
+# Fetch the first drawing sheet of every patent that does not have one yet,
+# pack them into sprite sheets, and rebuild the site. Six shards run at once.
+# Runs every two hours and on demand; a run with nothing to do is quick.
+
+# (schedule paused while drawings run from Claude's machine: USPTO's PDF server
+#  returns 403 to GitHub's runners, see probe.yml)
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Parallel downloads per shard"
+        default: "6"
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pymupdf pillow scipy numpy
+      - name: "Which patents still need a drawing"
+        run: python tools/todo_ids.py 6 ${{ matrix.shard }} img > ids.txt
+      - name: "Fetch PDFs and cut out the first drawing sheet"
+        env:
+          NO_HERO: "1"
+        run: |
+          head -c 0 ids.txt
+          if [ -s ids.txt ]; then python tools/drawings.py ids.txt drw ${{ inputs.workers || 6 }} | tail -n 3; else echo "nothing to do"; mkdir -p drw; fi
+      - name: "Pack into sprite sheets"
+        run: |
+          python tools/sheets.py drw out "d${{ github.run_number }}k${{ matrix.shard }}" img/sprites.json
+          ls drw/*.none 2>/dev/null | sed 's#drw/##; s#\.none##' | python3 -c "import json,sys; json.dump([l.strip() for l in sys.stdin if l.strip()], open('out/none-${{ matrix.shard }}.json','w'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sheets-${{ matrix.shard }}
+          path: out
+          retention-days: 3
+
+  merge:
+    needs: fetch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+      - name: "Add the new sheets to the sprite map"
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os, shutil
+          sprites = json.load(open("img/sprites.json")) if os.path.exists("img/sprites.json") else {}
+          none = set(json.load(open("img/no-drawing.json"))) if os.path.exists("img/no-drawing.json") else set()
+          added = 0
+          for f in glob.glob("incoming/*/sprites-*.json"):
+              m = json.load(open(f)); sprites.update(m); added += len(m)
+          for f in glob.glob("incoming/*/none-*.json"):
+              none |= set(json.load(open(f)))
+          for f in glob.glob("incoming/*/*.webp"):
+              shutil.move(f, "img/" + os.path.basename(f))
+          json.dump(sprites, open("img/sprites.json", "w"), separators=(",", ":"))
+          json.dump(sorted(none), open("img/no-drawing.json", "w"))
+          print(f"added {added} drawings; {len(sprites)} total, {len(none)} without")
+          EOF
+      - name: "Rebuild the site"
+        run: bash tools/build.sh
+      - name: "Publish"
+        run: |
+          git config user.name "workbench-bot"
+          git config user.email "workbench-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "no changes" || (git commit -qm "Drawings and data $(date -u +%F\ %H:%M)" && git push)

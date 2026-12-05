@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Inter, system-ui, sans-serif">
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#f1f3f6"/></linearGradient></defs>
+  <rect width="800" height="500" rx="18" fill="url(#paper)"/>
+  <!-- gum line -->
+  <path d="M60,250 C200,200 600,200 740,250 L740,330 C600,280 200,280 60,330 Z" fill="#ffb8b8" stroke="#c0392b" stroke-width="2"/>
+  <!-- teeth row (six) -->
+  <g fill="#fff" stroke="#2a3340" stroke-width="3">
+    <rect x="110" y="130" width="80" height="130" rx="22"/><rect x="210" y="118" width="80" height="142" rx="22"/><rect x="310" y="110" width="80" height="150" rx="22"/>
+    <rect x="410" y="110" width="80" height="150" rx="22"/><rect x="510" y="118" width="80" height="142" rx="22"/><rect x="610" y="130" width="80" height="130" rx="22"/>
+  </g>
+  <!-- plaque specks, each fades when the gum passes -->
+  <g fill="#c9b36b">
+    <g><circle cx="140" cy="160" r="6"/><circle cx="170" cy="200" r="5"/><circle cx="130" cy="230" r="4"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.12;.2;.95;1" dur="9s" repeatCount="indefinite"/></g>
+    <g><circle cx="240" cy="150" r="6"/><circle cx="270" cy="210" r="5"/><circle cx="235" cy="240" r="4"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.27;.35;.95;1" dur="9s" repeatCount="indefinite"/></g>
+    <g><circle cx="340" cy="145" r="6"/><circle cx="370" cy="200" r="5"/><circle cx="330" cy="235" r="4"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.42;.5;.95;1" dur="9s" repeatCount="indefinite"/></g>
+    <g><circle cx="440" cy="150" r="6"/><circle cx="470" cy="205" r="5"/><circle cx="435" cy="240" r="4"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.57;.65;.95;1" dur="9s" repeatCount="indefinite"/></g>
+    <g><circle cx="540" cy="155" r="6"/><circle cx="570" cy="210" r="5"/><circle cx="535" cy="240" r="4"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.72;.8;.95;1" dur="9s" repeatCount="indefinite"/></g>
+    <g><circle cx="640" cy="160" r="6"/><circle cx="670" cy="205" r="5"/><circle cx="635" cy="235" r="4"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.85;.93;.95;1" dur="9s" repeatCount="indefinite"/></g>
+  </g>
+  <!-- the gum: a blob with apple-peel fibers, sweeping across and squashing as it chews -->
+  <g>
+    <g>
+      <ellipse rx="52" ry="40" fill="#f6e9b2" stroke="#b8a04a" stroke-width="3">
+        <animate attributeName="ry" values="40;28;40" dur=".6s" repeatCount="indefinite"/><animate attributeName="rx" values="52;60;52" dur=".6s" repeatCount="indefinite"/>
+      </ellipse>
+      <g stroke="#8d5a2b" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M-30,-10 q10,-8 20,0 t20,0"/><path d="M-25,10 q10,8 20,0 t20,0"/><path d="M-10,-25 q6,10 0,20"/><path d="M15,-22 q-6,10 0,22"/>
+        <animateTransform attributeName="transform" type="rotate" values="0;12;0;-12;0" dur="1.2s" repeatCount="indefinite"/>
+      </g>
+      <animateMotion dur="9s" repeatCount="indefinite" keyTimes="0;.9;1" keyPoints="0;1;1" path="M150,195 L680,195"/>
+    </g>
+  </g>
+  <!-- saliva droplets -->
+  <g fill="#9fc3ff">
+    <circle r="5"><animateMotion dur="1.4s" repeatCount="indefinite" path="M400,330 q-20,30 -30,70"/><animate attributeName="opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/></circle>
+    <circle r="4"><animateMotion dur="1.4s" begin=".5s" repeatCount="indefinite" path="M300,330 q10,30 20,70"/><animate attributeName="opacity" values="1;0" dur="1.4s" begin=".5s" repeatCount="indefinite"/></circle>
+    <circle r="4"><animateMotion dur="1.4s" begin=".9s" repeatCount="indefinite" path="M520,330 q0,30 -10,70"/><animate attributeName="opacity" values="1;0" dur="1.4s" begin=".9s" repeatCount="indefinite"/></circle>
+  </g>
+  <g font-size="15" fill="#2a3340" transform="translate(60,60)">
+    <text font-weight="700" font-size="17">Chew, scrub, swallow</text>
+    <text y="26">Chicle gum base with two kinds of dried apple peel. The peel fibers scrub plaque as the gum moves;</text>
+    <text y="48">chewing also pumps saliva that rinses debris away. No plastic, so it can be swallowed.</text>
+  </g>
+  <g transform="translate(60,400)" font-size="13" fill="#4b5866">
+    <rect x="0" y="-6" width="14" height="14" fill="#c9b36b"/><text x="22" y="6">plaque</text>
+    <rect x="100" y="-6" width="14" height="14" fill="#f6e9b2" stroke="#b8a04a"/><text x="122" y="6">gum with apple-peel fiber</text>
+    <circle cx="320" cy="1" r="6" fill="#9fc3ff"/><text x="334" y="6">saliva</text>
+  </g>
+  <text x="400" y="478" text-anchor="middle" font-size="13" fill="#8a95a1">Animated sketch drawn from the patent's description. Not to scale.</text>
+</svg>

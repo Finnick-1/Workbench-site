@@ -1,0 +1,65 @@
+{
+  "note": "Key terms per patent for the puzzles. Words: letters only, 4-12 letters. Clues are for the crossword. Built by hand 2026-12-04; later a weekly agent fills this from the most-read pages.",
+  "patents": [
+    {"id": "0174465", "title": "Bell's telephone", "terms": [
+      ["MEMBRANE", "Stretched sheet that the voice sets vibrating"], ["ARMATURE", "Steel spring piece moved by the membrane"], ["CURRENT", "What rises and falls in a wave shaped like the sound"],
+      ["CIRCUIT", "Closed loop the electromagnet sits in"], ["VIBRATE", "What sound makes the membrane do"], ["SPEECH", "What travelled down a wire for the first time"]]},
+    {"id": "0223898", "title": "Edison's light bulb", "terms": [
+      ["FILAMENT", "The thin glowing thread inside the bulb"], ["CARBON", "What a cotton thread turns into when baked"], ["VACUUM", "The bulb is pumped down to one millionth of an atmosphere"],
+      ["RESISTANCE", "100 to 500 ohms of it, far above earlier carbon rods"], ["COTTON", "Everyday thread Edison carbonized"], ["GLOW", "What the filament does when current flows"]]},
+    {"id": "0381968", "title": "Tesla's induction motor", "terms": [
+      ["INDUCTION", "Tesla's motor type, no brushes needed"], ["ALTERNATING", "Kind of current that swaps direction"], ["GENERATOR", "Spinning coils that make the current"],
+      ["MAGNETIC", "Kind of poles that sweep around the motor"], ["COILS", "Wound wire loops fed by the generator"], ["ROTOR", "The part of a motor that spins"]]},
+    {"id": "0821393", "title": "The Wright brothers' flying machine", "terms": [
+      ["WARPING", "Twisting the wing fabric to steer"], ["RUDDER", "Tail surface that turns the machine"], ["PILOT", "Person who pulls the ropes"],
+      ["FABRIC", "Cloth stretched over the wooden wing frame"], ["TRUSS", "Stay wires criss-cross to form a strong one"], ["WINGS", "Two stacked, parallel ones"]]},
+    {"id": "0006281", "title": "Walter Hunt's safety pin", "terms": [
+      ["SPRING", "A coil at one end pushes the point home"], ["CATCH", "What holds the point closed"], ["WIRE", "Everything is bent from one piece of it"],
+      ["POINT", "The sharp end"], ["CLASP", "Another word for a fastener that holds cloth"], ["COIL", "Round or flat spiral at the pin's end"]]},
+    {"id": "0031128", "title": "Otis's elevator safety brake", "terms": [
+      ["ELEVATOR", "What Otis made safe to ride"], ["PAWLS", "Spring-loaded catches that grab the teeth"], ["RATCHET", "Toothed rack that lets motion go one way only"],
+      ["ROPE", "When it breaks, the brake fires"], ["PLATFORM", "The part that carries people up and down"], ["HOIST", "To lift with ropes and pulleys"]]},
+    {"id": "0200521", "title": "Edison's phonograph", "terms": [
+      ["DIAPHRAGM", "Thin disc that carries the indenting point"], ["CYLINDER", "Grooved drum wrapped in foil"], ["TINFOIL", "Soft metal sheet the dents are pressed into"],
+      ["GROOVE", "Helical track around the cylinder"], ["CLOCKWORK", "What turns the cylinder"], ["REPLAY", "Running a second point back along the dents"]]},
+    {"id": "2717437", "title": "Velcro hook-and-loop fastener", "terms": [
+      ["HOOK", "Cut loop with a bent tip"], ["LOOP", "What the hooks grab"], ["NYLON", "Synthetic thread woven into the fabric"],
+      ["FABRIC", "Two of these pressed face to face grip each other"], ["WEAVE", "How the base cloth is made"], ["FASTENER", "What the whole thing is"]]},
+    {"id": "3005282", "title": "The LEGO brick", "terms": [
+      ["STUDS", "Little cylinders on top of the brick"], ["TUBES", "Hollow posts inside that clamp the studs"], ["BRICK", "The toy itself"],
+      ["HOLLOW", "The brick is this, with one open face"], ["PLASTIC", "What the bricks are made of"], ["CLAMP", "What the tubes do to the studs below"]]},
+    {"id": "3541541", "title": "Engelbart's computer mouse", "terms": [
+      ["MOUSE", "Small hand-held box that rolls on a desk"], ["CURSOR", "Spot on the screen that follows your hand"], ["WHEELS", "Two of them at right angles measure the motion"],
+      ["SCREEN", "Where the pointer moves"], ["DESK", "The surface the box rolls on"], ["AXIS", "Each wheel measures movement along one"]]},
+    {"id": "2495429", "title": "Spencer's microwave oven", "terms": [
+      ["MICROWAVE", "Radio wave about ten centimetres long"], ["MAGNETRON", "Tube that generates the waves"], ["CAVITY", "Small resonator formed by the anode vanes"],
+      ["OVEN", "Kitchen box this patent created"], ["WAVELENGTH", "About the size of the food, so heat builds inside"], ["HEAT", "What builds up inside the food"]]},
+    {"id": "4683202", "title": "PCR: copying DNA", "terms": [
+      ["PRIMER", "Short starter strand, one for each side"], ["STRAND", "Half of a double helix"], ["TEMPLATE", "Each new copy becomes one for the next round"],
+      ["POLYMERASE", "Enzyme that builds the new strand"], ["CYCLE", "Heat, cool, copy, repeat"], ["COPIES", "They double every round"]]},
+    {"id": "8697359", "title": "CRISPR gene editing", "terms": [
+      ["CRISPR", "Bacterial defence turned into a gene editor"], ["GUIDE", "Short RNA that steers the enzyme"], ["ENZYME", "Cas9 is one"],
+      ["GENOME", "All of a cell's DNA"], ["TARGET", "The chosen DNA site"], ["VECTOR", "Plasmid or virus that carries the instructions in"]]},
+    {"id": "0139121", "title": "Levi's riveted jeans", "terms": [
+      ["RIVET", "Metal stud that takes the strain off the thread"], ["POCKET", "Where the seam kept tearing"], ["SEAM", "Line of stitching"],
+      ["CLOTH", "Two layers of it clamped by metal"], ["STRAIN", "What falls on the metal instead of the thread"], ["JEANS", "Work pants that got the rivets"]]},
+    {"id": "1773079", "title": "Birdseye's quick-frozen food", "terms": [
+      ["FROZEN", "Solid in about an hour and a quarter"], ["CARTON", "Thin waxed box the food is packed in"], ["BELTS", "Two chilled metal ones squeeze the package"],
+      ["FILLET", "Boneless piece of fish"], ["COOLANT", "It never touches the package"], ["PARCHMENT", "Paraffin-coated paper lining"]]},
+    {"id": "2292387", "title": "Hedy Lamarr's frequency hopping", "terms": [
+      ["HOPPING", "Jumping between radio channels"], ["FREQUENCY", "What the transmitter and receiver both change"], ["PIANO", "The paper roll comes from this kind of player"],
+      ["RADIO", "Kind of system this is"], ["CHANNELS", "Up to 88 of them"], ["RECEIVER", "It must hop in the same order as the sender"]]},
+    {"id": "3906166", "title": "Cooper's handheld cell phone", "terms": [
+      ["CELLULAR", "Network split into small areas"], ["ANTENNA", "Catches the base station's signal"], ["SIGNAL", "The phone locks onto the strongest one"],
+      ["PORTABLE", "Kind of phone this made possible"], ["STATION", "Base ___ broadcasts on its own frequency"], ["SCAN", "What the phone does to find the strongest station"]]},
+    {"id": "12708437", "title": "Bendable drill that curves inside bone", "terms": [
+      ["DRILL", "Tool that bores a hole"], ["CURVE", "The path this drill can follow"], ["BONE", "What it tunnels through"],
+      ["STEER", "Guide the tip along a bent path"], ["NERVE", "The target inside the vertebra"], ["SPINE", "Column of vertebrae"]]},
+    {"id": "12751665", "title": "Wearable that detects overdose", "terms": [
+      ["WEARABLE", "Device worn on the body"], ["OVERDOSE", "The event it watches for"], ["ANTIDOTE", "What it injects to reverse the effect"],
+      ["INJECT", "Deliver the medicine through the skin"], ["SENSOR", "Part that notices slowed breathing"], ["OPIOID", "Class of drug the antidote blocks"]]},
+    {"id": "12746397", "title": "Pacemaker that dissolves in the body", "terms": [
+      ["PACEMAKER", "Device that keeps the heart beating on time"], ["DISSOLVE", "What this implant does when its job is done"], ["HEART", "The organ it paces"],
+      ["IMPLANT", "Device placed inside the body"], ["RHYTHM", "The steady beat it restores"], ["TEMPORARY", "Needed only for a while after surgery"]]}
+  ]
+}

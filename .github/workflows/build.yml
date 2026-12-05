@@ -1,0 +1,34 @@
+name: build
+
+# Rebuild the site's data and page from the live catalog (new summaries,
+# stories, careers) without touching drawings. Daily, and on demand.
+
+# (schedule paused while drawings run from Claude's machine: USPTO's PDF server
+#  returns 403 to GitHub's runners, see probe.yml)
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow
+      - run: bash tools/build.sh
+      - name: "Publish"
+        run: |
+          git config user.name "workbench-bot"
+          git config user.email "workbench-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "no changes" || (git commit -qm "Data $(date -u +%F\ %H:%M)" && git push)

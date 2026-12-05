@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Inter, system-ui, sans-serif">
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#f1f3f6"/></linearGradient></defs>
+  <rect width="800" height="500" rx="18" fill="url(#paper)"/>
+  <!-- dental arch with a prepared tooth (gap) -->
+  <g transform="translate(60,120)">
+    <path d="M20,240 C20,80 110,20 200,20 C290,20 380,80 380,240" fill="none" stroke="#ffb8b8" stroke-width="46" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#2a3340" stroke-width="2.5">
+      <rect x="28" y="190" width="34" height="46" rx="10" transform="rotate(-8 45 213)"/><rect x="40" y="130" width="34" height="46" rx="10" transform="rotate(-20 57 153)"/>
+      <rect x="70" y="78" width="34" height="46" rx="10" transform="rotate(-38 87 101)"/><rect x="118" y="42" width="34" height="46" rx="10" transform="rotate(-58 135 65)"/>
+      <rect x="183" y="30" width="34" height="46" rx="10"/>
+      <rect x="248" y="42" width="34" height="46" rx="10" transform="rotate(58 265 65)"/><rect x="296" y="78" width="34" height="46" rx="10" transform="rotate(38 313 101)"/>
+      <rect x="338" y="190" width="34" height="46" rx="10" transform="rotate(8 355 213)"/>
+    </g>
+    <!-- prepared stump -->
+    <rect x="333" y="134" width="24" height="30" rx="6" fill="#e7cfa0" stroke="#8a6a46" stroke-width="2" transform="rotate(20 345 149)"/>
+    <!-- the generated crown fades in over the stump -->
+    <rect x="326" y="130" width="34" height="46" rx="10" fill="#dbe7ff" stroke="#1f4fd8" stroke-width="3" transform="rotate(20 343 153)">
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.62;.92;1" dur="10s" repeatCount="indefinite"/>
+    </rect>
+    <!-- scan sweep -->
+    <rect x="0" y="0" width="400" height="6" fill="#1f4fd8" opacity=".6"><animate attributeName="y" values="10;250;10" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;.6;0;0" keyTimes="0;.28;.3;1" dur="10s" repeatCount="indefinite"/></rect>
+    <text x="200" y="290" text-anchor="middle" font-size="14" fill="#4b5866">3D scan of the mouth, one tooth prepared</text>
+  </g>
+  <!-- neural networks -->
+  <g transform="translate(520,90)">
+    <text x="90" y="-10" text-anchor="middle" font-size="14" fill="#4b5866">two networks</text>
+    <g fill="#fff" stroke="#2a3340" stroke-width="2">
+      <circle cx="20" cy="30" r="10"/><circle cx="20" cy="70" r="10"/><circle cx="20" cy="110" r="10"/>
+      <circle cx="90" cy="20" r="10"/><circle cx="90" cy="60" r="10"/><circle cx="90" cy="100" r="10"/><circle cx="90" cy="140" r="10"/>
+      <circle cx="160" cy="50" r="10"/><circle cx="160" cy="90" r="10"/>
+    </g>
+    <g stroke="#c9d2dd" stroke-width="1.5">
+      <line x1="30" y1="30" x2="80" y2="20"/><line x1="30" y1="30" x2="80" y2="60"/><line x1="30" y1="70" x2="80" y2="60"/><line x1="30" y1="70" x2="80" y2="100"/><line x1="30" y1="110" x2="80" y2="100"/><line x1="30" y1="110" x2="80" y2="140"/>
+      <line x1="100" y1="20" x2="150" y2="50"/><line x1="100" y1="60" x2="150" y2="50"/><line x1="100" y1="100" x2="150" y2="90"/><line x1="100" y1="140" x2="150" y2="90"/>
+    </g>
+    <!-- activity pulses -->
+    <g fill="#1f4fd8">
+      <circle cx="20" cy="70" r="10"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.33;.4;1" dur="10s" repeatCount="indefinite"/></circle>
+      <circle cx="90" cy="60" r="10"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.36;.42;.48;1" dur="10s" repeatCount="indefinite"/></circle>
+      <circle cx="160" cy="50" r="10"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.44;.5;.56;1" dur="10s" repeatCount="indefinite"/></circle>
+    </g>
+    <text x="20" y="170" text-anchor="middle" font-size="11" fill="#4b5866">finds the</text><text x="20" y="184" text-anchor="middle" font-size="11" fill="#4b5866">prep site</text>
+    <text x="160" y="170" text-anchor="middle" font-size="11" fill="#4b5866">designs the</text><text x="160" y="184" text-anchor="middle" font-size="11" fill="#4b5866">crown</text>
+  </g>
+  <!-- reviewer and the feedback loop -->
+  <g transform="translate(540,300)">
+    <circle cx="30" cy="20" r="16" fill="#fff" stroke="#2a3340" stroke-width="2.5"/><path d="M2,70 C5,45 55,45 58,70" fill="#fff" stroke="#2a3340" stroke-width="2.5"/>
+    <text x="80" y="22" font-size="14" fill="#2a3340">human reviewer</text>
+    <text x="80" y="40" font-size="13" fill="#4b5866">checks the design</text>
+    <g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.7;.76;.92;1" dur="10s" repeatCount="indefinite"/>
+      <path d="M85,60 l10,10 l20,-22" fill="none" stroke="#1a9b5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="125" y="72" font-size="13" fill="#1a9b5a">or edits it</text>
+    </g>
+  </g>
+  <!-- arrows: scan -> nets -> crown -> reviewer -> back to nets (training) -->
+  <g fill="none" stroke="#8a95a1" stroke-width="2.5" marker-end="url(#arr)">
+    <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8a95a1"/></marker></defs>
+    <path d="M460,180 L520,160"/>
+    <path d="M700,180 C745,230 720,280 606,300"/>
+    <path d="M600,380 C520,400 480,340 500,250" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="60" to="0" dur="2s" repeatCount="indefinite"/></path>
+  </g>
+  <text x="470" y="420" font-size="13" fill="#4b5866">big edits go back into the training set</text>
+  <text x="400" y="478" text-anchor="middle" font-size="13" fill="#8a95a1">Animated sketch drawn from the patent's description. Not to scale.</text>
+</svg>

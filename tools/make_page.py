@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""
+Wrap app/index.html (written for the Claude artifact, which adds its own
+<html>/<head>) into a complete standalone page for the website.
+
+Usage: python3 make_page.py app/index.html OUT/index.html
+"""
+import sys
+
+src, out = sys.argv[1], sys.argv[2]
+import datetime
+page = open(src, encoding="utf-8").read().replace("BUILD_ISO", datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+cut = page.index("<header")
+head, body = page[:cut], page[cut:]
+head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
+doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Explore 111,000+ US patents with their original drawings, sorted by the jobs that use them.">
+<meta property="og:title" content="Workbench Ideas: inventions sorted by the work you do">
+<meta property="og:description" content="Explore 111,000+ US patents with their original drawings, sorted by the jobs that use them.">
+<meta property="og:url" content="https://workbenchideas.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://workbenchideas.com/">
+<meta name="theme-color" content="#0a0e13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+{head}</head>
+<body>
+{body}</body>
+</html>
+"""
+open(out, "w", encoding="utf-8").write(doc)
+print(f"wrote {out} ({len(doc) // 1024} KB)")

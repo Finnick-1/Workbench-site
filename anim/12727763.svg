@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Inter, system-ui, sans-serif">
+  <defs><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#f1f3f6"/></linearGradient></defs>
+  <rect width="800" height="500" rx="18" fill="url(#paper)"/>
+  <!-- left: mouth with the wand flashing two colours -->
+  <g transform="translate(40,70)">
+    <text x="150" y="-14" text-anchor="middle" font-size="14" fill="#4b5866">1. scan the mouth</text>
+    <path d="M20,120 C60,40 240,40 280,120 C240,200 60,200 20,120 Z" fill="#ffb8b8" stroke="#c0392b" stroke-width="2"/>
+    <g fill="#fff" stroke="#2a3340" stroke-width="2">
+      <rect x="60" y="92" width="26" height="30" rx="7"/><rect x="92" y="86" width="26" height="36" rx="7"/><rect x="124" y="84" width="26" height="38" rx="7"/><rect x="156" y="84" width="26" height="38" rx="7"/><rect x="188" y="86" width="26" height="36" rx="7"/><rect x="220" y="92" width="26" height="30" rx="7"/>
+    </g>
+    <!-- plaque patch that lights up -->
+    <circle cx="137" cy="110" r="9" fill="#c9b36b"><animate attributeName="fill" values="#c9b36b;#7cf0a0;#c9b36b" dur="1s" repeatCount="indefinite"/></circle>
+    <!-- wand -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;120,0;0,0" dur="6s" repeatCount="indefinite"/>
+      <rect x="40" y="150" width="20" height="120" rx="8" fill="#2a3340"/>
+      <circle cx="50" cy="150" r="12" fill="#1f4fd8"><animate attributeName="fill" values="#4b6cff;#ffffff;#4b6cff" dur="1s" repeatCount="indefinite"/></circle>
+      <path d="M50,138 L35,112 M50,138 L50,108 M50,138 L65,112" stroke="#1f4fd8" stroke-width="3" stroke-linecap="round"><animate attributeName="stroke" values="#4b6cff;#dddddd;#4b6cff" dur="1s" repeatCount="indefinite"/></path>
+    </g>
+    <text x="150" y="300" text-anchor="middle" font-size="12" fill="#4b5866">blue light makes plaque glow; white light reads the gums</text>
+    <!-- hygiene map -->
+    <g transform="translate(20,320)">
+      <text font-size="12" fill="#4b5866">hygiene map</text>
+      <g fill="#c9d2dd"><rect x="0" y="8" width="40" height="16"/><rect x="44" y="8" width="40" height="16"/><rect x="88" y="8" width="40" height="16"/><rect x="132" y="8" width="40" height="16"/><rect x="176" y="8" width="40" height="16"/><rect x="220" y="8" width="40" height="16"/></g>
+      <rect x="88" y="8" width="40" height="16" fill="#d9561a"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.3;.4;1" dur="6s" repeatCount="indefinite"/></rect>
+      <rect x="176" y="8" width="40" height="16" fill="#f0b429"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.6;.7;1" dur="6s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+  <!-- arrow -->
+  <path d="M360,200 L410,200" stroke="#8a95a1" stroke-width="3" marker-end="url(#a)"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8a95a1"/></marker></defs>
+  <!-- right: dispenser -->
+  <g transform="translate(430,60)">
+    <text x="160" y="-4" text-anchor="middle" font-size="14" fill="#4b5866">2. mix a paste for this mouth</text>
+    <rect x="0" y="10" width="320" height="330" rx="18" fill="#fff" stroke="#2a3340" stroke-width="3"/>
+    <!-- cartridges -->
+    <g>
+      <rect x="30" y="40" width="50" height="110" rx="8" fill="#9fc3ff" stroke="#2a3340" stroke-width="2"/><text x="55" y="168" text-anchor="middle" font-size="11" fill="#4b5866">fluoride</text>
+      <rect x="105" y="40" width="50" height="110" rx="8" fill="#bde5c8" stroke="#2a3340" stroke-width="2"/><text x="130" y="168" text-anchor="middle" font-size="11" fill="#4b5866">anti-plaque</text>
+      <rect x="180" y="40" width="50" height="110" rx="8" fill="#ffd9c7" stroke="#2a3340" stroke-width="2"/><text x="205" y="168" text-anchor="middle" font-size="11" fill="#4b5866">gum care</text>
+      <rect x="255" y="40" width="50" height="110" rx="8" fill="#f6e9b2" stroke="#2a3340" stroke-width="2"/><text x="280" y="168" text-anchor="middle" font-size="11" fill="#4b5866">base</text>
+    </g>
+    <!-- streams into the chamber, timed with the map -->
+    <g stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M55,150 L55,185 L140,230" stroke="#9fc3ff" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="36" to="0" dur=".6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.45;.5;1" dur="6s" repeatCount="indefinite"/></path>
+      <path d="M130,150 L130,185 L150,230" stroke="#bde5c8" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="36" to="0" dur=".6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.45;.5;1" dur="6s" repeatCount="indefinite"/></path>
+      <path d="M205,150 L205,185 L170,230" stroke="#ffd9c7" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="36" to="0" dur=".6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.75;.8;1" dur="6s" repeatCount="indefinite"/></path>
+      <path d="M280,150 L280,185 L180,230" stroke="#f6e9b2" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="36" to="0" dur=".6s" repeatCount="indefinite"/></path>
+    </g>
+    <!-- mixing chamber with spinning agitator -->
+    <circle cx="160" cy="250" r="30" fill="#eef2ff" stroke="#2a3340" stroke-width="2"/>
+    <g transform="translate(160,250)"><path d="M-18,0 L18,0 M0,-18 L0,18" stroke="#2a3340" stroke-width="3"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite"/></path></g>
+    <!-- nozzle and paste onto a brush -->
+    <rect x="152" y="280" width="16" height="24" fill="#2a3340"/>
+    <path d="M160,304 L160,330" stroke="#bfe3cf" stroke-width="10" stroke-linecap="round"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.5;.55;1" dur="6s" repeatCount="indefinite"/></path>
+    <g transform="translate(120,330)"><rect width="80" height="14" rx="4" fill="#4b5866"/><rect x="-60" y="4" width="60" height="6" rx="3" fill="#2a3340"/><rect x="0" y="-10" width="80" height="12" rx="3" fill="#bfe3cf"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.5;.6;1" dur="6s" repeatCount="indefinite"/></rect></g>
+    <text x="160" y="368" text-anchor="middle" font-size="12" fill="#4b5866">the recipe changes with every scan</text>
+  </g>
+  <text x="400" y="478" text-anchor="middle" font-size="13" fill="#8a95a1">Animated sketch drawn from the patent's description. Not to scale.</text>
+</svg>

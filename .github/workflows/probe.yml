@@ -1,0 +1,9 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for n in 2717437 12805418 12812237; do echo "$n $(curl -s -o /dev/null -w '%{http_code} %{size_download}' -A 'Mozilla/5.0' https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/$n)"; done
+          curl -s -o /dev/null -w 'ppubs %{http_code}\n' -A 'Mozilla/5.0' https://ppubs.uspto.gov/pubwebapp/

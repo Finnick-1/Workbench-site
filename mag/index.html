@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Workbench Invention Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a patent library on drafting paper. Front page = stories, fields and
+   institutions; every patent has its own page ending in a row of related patents.
+   Each field owns one hue, used as a left stripe everywhere it appears. */
+:root {
+  --paper: #eef1f5; --card: #ffffff; --ink: #131c2b; --ink-soft: #4d5a6e; --rule: #c9d1dc;
+  --accent: #1f4fbf; --sat: 62%; --lit: 36%;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --paper: #0f1622; --card: #18212f; --ink: #e9eef6; --ink-soft: #a4b0c3; --rule: #2f3b4e; --accent: #86a8ff; --sat: 70%; --lit: 70%; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --paper: #0f1622; --card: #18212f; --ink: #e9eef6; --ink-soft: #a4b0c3; --rule: #2f3b4e; --accent: #86a8ff; --sat: 70%; --lit: 70%; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 56px; }
+a { color: var(--accent); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[style*="--h"] { --c: hsl(var(--h) var(--sat) var(--lit)); }
+
+.mast { padding: 18px 0 12px; border-bottom: 3px double var(--ink); display: flex; flex-direction: column; gap: 4px; }
+.mast-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+.mast h1 { font-family: var(--display); font-size: clamp(34px, 7vw, 60px); line-height: 1; margin: 2px 0 0; }
+.mast h1 button { all: unset; cursor: pointer; }
+.mast p { margin: 0; color: var(--ink-soft); max-width: 66ch; }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 10px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bar input { flex: 1; min-width: 200px; border: 1px solid var(--rule); background: var(--card); border-radius: 8px; padding: 8px 10px; }
+.btn { border: 1px solid var(--rule); background: var(--card); border-radius: 8px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+.btn[hidden] { display: none; }
+
+h2.sec { font-family: var(--display); font-size: 26px; margin: 26px 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+h2.sec small { font-family: var(--body); font-size: 14px; font-weight: 400; color: var(--ink-soft); }
+.note { color: var(--ink-soft); font-size: 14.5px; margin: 6px 0 0; max-width: 72ch; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; padding-top: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; padding-top: 12px; }
+.tile { text-align: left; background: var(--card); border: 1px solid var(--rule); border-left: 5px solid var(--c, var(--rule)); border-radius: 4px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tile b { font-weight: 600; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.tile span { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.card { text-align: left; background: var(--card); border: 1px solid var(--rule); border-left: 5px solid var(--c, var(--rule)); border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; min-width: 0; }
+.kicker { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--c, var(--ink-soft)); }
+.pill { font-family: var(--mono); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 11.5px; padding: 0 7px; border-radius: 999px; border: 1px solid currentColor; color: var(--ink-soft); }
+.card h3 { font-family: var(--display); font-size: 21px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+.org { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 10px; }
+.tabs button { border: 1px solid var(--rule); background: var(--card); border-radius: 999px; padding: 4px 12px; font-size: 13.5px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.rows { display: flex; flex-direction: column; padding-top: 8px; }
+.row { text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); border-left: 4px solid var(--c, transparent); padding: 9px 10px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+.row:hover { background: var(--card); }
+.row b { font-weight: 500; overflow-wrap: anywhere; }
+.row .o { grid-column: 1; font-size: 13.5px; color: var(--ink-soft); }
+.row .m { grid-row: 1 / span 2; grid-column: 2; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); text-align: right; align-self: center; white-space: nowrap; }
+.more { margin: 14px 0 0; }
+
+.page { background: var(--card); border: 1px solid var(--rule); border-left: 6px solid var(--c, var(--rule)); border-radius: 4px; padding: 20px; margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+.page h2 { font-family: var(--display); font-size: clamp(26px, 5vw, 38px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.page .official { font-size: 14.5px; color: var(--ink-soft); margin: -8px 0 0; }
+.page h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.page p { margin: 0; max-width: 70ch; }
+.why { padding: 8px 12px; border-left: 3px solid var(--c); background: var(--paper); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; padding: 12px 0; border-top: 1px dashed var(--rule); border-bottom: 1px dashed var(--rule); font-size: 14.5px; }
+.facts button { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; }
+.codes { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.drawing { border: 1px dashed var(--rule); border-radius: 4px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14.5px; }
+.drawing a { font-weight: 600; }
+.grp { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin-top: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.facts .chip { all: unset; cursor: pointer; border: 1px solid var(--rule); border-radius: 999px; padding: 1px 9px; font-size: 13px; color: var(--ink); text-decoration: none; }
+.flag { padding: 8px 12px; border-left: 3px solid #b3261e; background: var(--paper); font-size: 14.5px; }
+.thumb { background: #fff; border: 1px solid var(--rule); border-radius: 3px; height: 170px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.thumb img { max-width: 100%; max-height: 100%; }
+.fig { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.sheet { background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 8px; min-height: 120px; display: flex; justify-content: center; }
+.sheet img { max-width: 100%; max-height: 640px; }
+.fig figcaption { font-size: 13.5px; color: var(--ink-soft); }
+.points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; max-width: 72ch; }
+.points li::marker { color: var(--c); }
+.empty { padding: 24px 0; color: var(--ink-soft); }
+footer { margin-top: 32px; padding-top: 14px; border-top: 3px double var(--ink); font-size: 13.5px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 6px; max-width: 76ch; }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="mast-top"><span>Prototype · private</span><span id="stamp">Loading</span></div>
+    <h1><button type="button" id="homeBtn">The Workbench</button></h1>
+    <p id="lede">Every new U.S. patent, sorted by career, by field and by who invented it.</p>
+  </header>
+  <div class="bar">
+    <button type="button" class="btn" id="back" hidden>← Back</button>
+    <input id="q" type="search" placeholder="Search titles, companies, universities" aria-label="Search patents">
+  </div>
+  <main id="view"><p class="empty">Loading patents…</p></main>
+  <footer>
+    <p><strong>How this page is made.</strong> Patents come from the USPTO's weekly file of granted patents. Fields are assigned from each patent's official classification codes. Drawings are the first sheet from the USPTO's weekly drawings file. Related patents are those sharing the most specific classification codes. Careers are chosen by AI from a fixed list for scored patents, and guessed from classification codes otherwise. Owner types (university, institute, government, company) are guessed from the owner's name and will sometimes be wrong.</p>
+    <p>Stories marked Draft were written by AI from the patent's abstract and have not been reviewed. Check the original patent before relying on any summary. A granted patent does not mean a product exists.</p>
+  </footer>
+</div>
+<script>
+var META = null, P = [], BYID = {}, FIELD = {}, CAREER = {}, DETAILS = {}, STACK = [], LIMIT = 60;
+var TYPE = { university: "University", institute: "Research institute", government: "Government", company: "Company" };
+var view = document.getElementById("view");
+function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+function hue(n, key) { var f = FIELD[key]; if (f) n.style.setProperty("--h", f.hue); return n; }
+function label(key) { return FIELD[key] ? FIELD[key].label : key; }
+function getJSON(path) { return fetch(path).then(function (r) { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }); }
+var DRAWN = {}, lazy = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { lazy.unobserve(e.target); loadDrawing(e.target); } });
+}, { rootMargin: "300px" }) : null;
+function loadDrawing(box) {
+  fetch("drawings/" + box.dataset.id + ".png").then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+    var i = new Image(); i.alt = "First drawing sheet of US patent " + box.dataset.id; i.src = URL.createObjectURL(b); box.appendChild(i);
+  }).catch(function () { box.remove(); });
+}
+function drawing(id, cls, wait) { var box = el("div", cls); box.dataset.id = id; if (wait && lazy) lazy.observe(box); else loadDrawing(box); return box; }
+function gp(id) { return "https://patents.google.com/patent/US" + id; }
+
+function go(v, push) {
+  if (push !== false) STACK.push(v);
+  document.getElementById("back").hidden = STACK.length < 2;
+  LIMIT = 60; render(v); window.scrollTo(0, 0);
+}
+function render(v) {
+  view.textContent = "";
+  if (v.t === "home") home();
+  else if (v.t === "field") listView(label(v.k), P.filter(function (p) { return p[4] === v.k; }), v.k, "Highest AI interest score first. Unscored patents follow.");
+  else if (v.t === "org") listView(v.k, P.filter(function (p) { return p[2] === v.k; }), null, "All patents from this owner in the current data.");
+  else if (v.t === "career") listView(CAREER[v.k] ? CAREER[v.k].label : v.k, P.filter(function (p) { return (p[7] || []).indexOf(v.k) > -1; }), null, "Patents that matter to this career, highest AI interest score first. Careers are picked by AI for scored patents and guessed from classification codes for the rest.");
+  else if (v.t === "search") listView("Search: " + v.k, search(v.k), null, null);
+  else if (v.t === "patent") patent(v.k);
+}
+function search(q) {
+  var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return P.filter(function (p) { var hay = (p[1] + " " + (p[2] || "")).toLowerCase(); return words.every(function (w) { return hay.indexOf(w) > -1; }); });
+}
+function sec(title, small) { var h = el("h2", "sec", title); if (small) h.appendChild(el("small", null, small)); return h; }
+
+function home() {
+  var st = META.stories;
+  if (st.length) {
+    view.appendChild(sec("Stories", st.length + " written up in plain language"));
+    var g = el("div", "grid");
+    st.forEach(function (s) {
+      var c = hue(el("button", "card"), s.field); c.type = "button";
+      var k = el("div", "kicker"); k.appendChild(el("span", null, label(s.field)));
+      if (s.status !== "published") k.appendChild(el("span", "pill", "Draft"));
+      if (s.check) k.appendChild(el("span", "pill", s.check === "flag" ? "Fact-check: flagged" : "Fact-check: passed"));
+      c.appendChild(k); c.appendChild(el("h3", null, s.headline));
+      if (DRAWN[s.patent]) c.appendChild(drawing(s.patent, "thumb", true));
+      var p = BYID[s.patent]; if (p && p[2]) c.appendChild(el("span", "org", p[2]));
+      c.appendChild(el("p", null, s.why));
+      c.addEventListener("click", function () { go({ t: "patent", k: s.patent }); });
+      g.appendChild(c);
+    });
+    view.appendChild(g);
+  }
+  if (META.careers && META.careers.length) {
+    view.appendChild(sec("Browse by career", "one patent can appear under several careers"));
+    var groups = [], seen = {};
+    META.careers.forEach(function (c) { if (!seen[c.group]) { seen[c.group] = 1; groups.push(c.group); } });
+    groups.forEach(function (g, gi) {
+      view.appendChild(el("p", "note grp", g));
+      var ct = el("div", "tiles");
+      META.careers.filter(function (c) { return c.group === g && c.n; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (c) {
+        var b = el("button", "tile"); b.type = "button"; b.style.setProperty("--h", CAREER[c.key].hue);
+        b.appendChild(el("b", null, c.label)); b.appendChild(el("span", null, c.n.toLocaleString() + " patents"));
+        b.addEventListener("click", function () { go({ t: "career", k: c.key }); });
+        ct.appendChild(b);
+      });
+      view.appendChild(ct);
+    });
+  }
+  view.appendChild(sec("Browse by field", META.fields.length + " fields"));
+  var t = el("div", "tiles");
+  META.fields.slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (f) {
+    var b = hue(el("button", "tile"), f.key); b.type = "button";
+    b.appendChild(el("b", null, f.label)); b.appendChild(el("span", null, f.n.toLocaleString() + " patents"));
+    b.addEventListener("click", function () { go({ t: "field", k: f.key }); });
+    t.appendChild(b);
+  });
+  view.appendChild(t);
+
+  view.appendChild(sec("Browse by who invented it", "top owners by patent count"));
+  var tabs = el("div", "tabs"), holder = el("div", "tiles"), kinds = ["university", "institute", "government", "company"];
+  function show(kind) {
+    holder.textContent = "";
+    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", b.dataset.k === kind ? "true" : "false"); });
+    (META.top[kind] || []).forEach(function (o) {
+      var b = hue(el("button", "tile"), o.top_field); b.type = "button";
+      b.appendChild(el("b", null, o.name)); b.appendChild(el("span", null, o.n + (o.n === 1 ? " patent" : " patents") + " · mostly " + label(o.top_field)));
+      b.addEventListener("click", function () { go({ t: "org", k: o.name }); });
+      holder.appendChild(b);
+    });
+    if (!holder.children.length) holder.appendChild(el("p", "empty", "None in this data."));
+  }
+  kinds.forEach(function (k) {
+    var n = META.owner_counts[k] || 0;
+    var b = el("button", null, { university: "Universities", institute: "Research institutes", government: "Government", company: "Companies" }[k] + " · " + n.toLocaleString());
+    b.type = "button"; b.dataset.k = k; b.addEventListener("click", function () { show(k); }); tabs.appendChild(b);
+  });
+  view.appendChild(tabs); view.appendChild(holder); show("university");
+  var ind = META.owner_counts.individual || 0;
+  if (ind) view.appendChild(el("p", "note", ind.toLocaleString() + " more patents list no organization."));
+}
+
+function rowFor(p) {
+  var r = hue(el("button", "row"), p[4]); r.type = "button";
+  r.appendChild(el("b", null, p[1]));
+  r.appendChild(el("span", "m", (p[6] ? "Story · " : "") + (p[5] ? "score " + p[5] : "unscored")));
+  r.appendChild(el("span", "o", (p[2] ? p[2] + " · " : "") + label(p[4])));
+  r.addEventListener("click", function () { go({ t: "patent", k: p[0] }); });
+  return r;
+}
+function listView(title, list, fieldKey, note) {
+  view.appendChild(sec(title, list.length.toLocaleString() + (list.length === 1 ? " patent" : " patents")));
+  if (note) view.appendChild(el("p", "note", note));
+  if (!list.length) { view.appendChild(el("p", "empty", "No patents match. Try a different word, or go back and pick a field.")); return; }
+  var rows = el("div", "rows"); view.appendChild(rows);
+  var more = el("button", "btn more", ""); more.type = "button"; view.appendChild(more);
+  function fill() {
+    rows.textContent = ""; list.slice(0, LIMIT).forEach(function (p) { rows.appendChild(rowFor(p)); });
+    more.hidden = LIMIT >= list.length; more.textContent = "Show " + Math.min(60, list.length - LIMIT) + " more";
+  }
+  more.addEventListener("click", function () { LIMIT += 60; fill(); }); fill();
+}
+
+function details(field) {
+  if (!DETAILS[field]) DETAILS[field] = getJSON("data/field-" + field + ".json").then(function (rows) { var m = {}; rows.forEach(function (r) { m[r.id] = r; }); return m; });
+  return DETAILS[field];
+}
+function patent(id) {
+  var p = BYID[id];
+  if (!p) { view.appendChild(el("p", "empty", "That patent is not in the current data.")); return; }
+  var page = hue(el("article", "page"), p[4]); view.appendChild(page);
+  var k = el("div", "kicker"); k.appendChild(el("span", null, label(p[4]))); k.appendChild(el("span", "pill", "US " + Number(id).toLocaleString())); page.appendChild(k);
+  var s = META.stories.filter(function (x) { return x.patent === id; })[0];
+  page.appendChild(el("h2", null, s ? s.headline : p[1]));
+  if (s) page.appendChild(el("p", "official", "Official title: " + p[1]));
+  if (DRAWN[id]) {
+    var fig = el("figure", "fig"); fig.appendChild(drawing(id, "sheet", false));
+    var cap = el("figcaption"); cap.appendChild(document.createTextNode("First drawing sheet from the patent. "));
+    var fl = el("a", null, "See all drawings and the full patent"); fl.href = gp(id); fl.rel = "noopener"; cap.appendChild(fl); fig.appendChild(cap); page.appendChild(fig);
+  }
+  if (s) {
+    if (s.status !== "published") k.appendChild(el("span", "pill", "Draft summary"));
+    if (s.points && s.points.length) {
+      var kp = el("div"); kp.appendChild(el("h4", null, "At a glance")); var ul = el("ul", "points");
+      s.points.forEach(function (t) { ul.appendChild(el("li", null, t)); }); kp.appendChild(ul); page.appendChild(kp);
+    }
+    var a = el("div"); a.appendChild(el("h4", null, "In plain language")); a.appendChild(el("p", null, s.summary)); page.appendChild(a);
+    var w = el("div", "why"); w.appendChild(el("h4", null, "Why it matters")); w.appendChild(el("p", null, s.why)); page.appendChild(w);
+    if (s.check === "flag") {
+      var fc = el("div", "flag"); fc.appendChild(el("h4", null, "Fact-checker flagged this summary"));
+      (s.check_notes || "").split("\n").filter(Boolean).forEach(function (n) { fc.appendChild(el("p", null, "• " + n)); }); page.appendChild(fc);
+    } else if (s.check === "pass") page.appendChild(el("p", "note", "Fact-checker found nothing in this summary that the patent's abstract does not support."));
+  }
+  if (!DRAWN[id]) {
+    var d = el("div", "drawing"); d.appendChild(el("span", null, "No drawing is stored for this patent."));
+    var l = el("a", null, "See the drawings and full patent"); l.href = gp(id); l.rel = "noopener"; d.appendChild(l); page.appendChild(d);
+  }
+  var rest = el("div"); rest.appendChild(el("p", "note", "Loading details…")); page.appendChild(rest);
+  details(p[4]).then(function (m) {
+    var r = m[id]; rest.textContent = ""; rest.style.display = "contents";
+    if (!r) { rest.appendChild(el("p", "note", "Details are missing for this patent.")); return; }
+    var facts = el("div", "facts");
+    function fact(h, node) { var b = el("div"); b.appendChild(el("h4", null, h)); b.appendChild(node); facts.appendChild(b); }
+    if (p[2]) {
+      var owner = el("button", null, p[2]); owner.type = "button"; owner.addEventListener("click", function () { go({ t: "org", k: p[2] }); });
+      var ow = el("div"); ow.appendChild(owner); ow.appendChild(el("div", "codes", TYPE[p[3]] || "")); fact("Owner", ow);
+    }
+    if (r.inventors.length) fact("Inventors", el("span", null, r.inventors.join(", ")));
+    fact("Granted", el("span", null, r.date || "Not listed"));
+    fact("Classification", el("span", "codes", r.cpc.join("  ")));
+    if ((p[7] || []).length) {
+      var cw = el("div", "chips");
+      p[7].forEach(function (ck) { if (!CAREER[ck]) return; var cb = el("button", "chip", CAREER[ck].label); cb.type = "button"; cb.addEventListener("click", function () { go({ t: "career", k: ck }); }); cw.appendChild(cb); });
+      fact("Careers", cw);
+    }
+    page.appendChild(facts);
+    var ab = el("div"); ab.appendChild(el("h4", null, "Official abstract")); ab.appendChild(el("p", null, r.abstract || "No abstract.")); page.appendChild(ab);
+    if (r.reason) { var rs = el("div"); rs.appendChild(el("h4", null, "AI reviewer's note" + (p[5] ? " · score " + p[5] + " of 10" : ""))); rs.appendChild(el("p", "note", r.reason)); page.appendChild(rs); }
+    view.appendChild(sec("Related patents", "closest matches by classification"));
+    var rel = r.related.map(function (x) { return BYID[x]; }).filter(Boolean);
+    if (!rel.length) { view.appendChild(el("p", "empty", "No closely related patents in the current data.")); return; }
+    var g = el("div", "grid");
+    rel.forEach(function (x) {
+      var c = hue(el("button", "card"), x[4]); c.type = "button";
+      var kk = el("div", "kicker"); kk.appendChild(el("span", null, label(x[4]))); if (x[6]) kk.appendChild(el("span", "pill", "Story")); c.appendChild(kk);
+      if (DRAWN[x[0]]) c.appendChild(drawing(x[0], "thumb", true));
+      c.appendChild(el("h3", null, x[1])); if (x[2]) c.appendChild(el("span", "org", x[2]));
+      c.addEventListener("click", function () { go({ t: "patent", k: x[0] }); });
+      g.appendChild(c);
+    });
+    view.appendChild(g);
+  }).catch(function () { rest.textContent = ""; rest.appendChild(el("p", "note", "Could not load the details for this field. Reload the page to try again.")); });
+}
+
+document.getElementById("back").addEventListener("click", function () { if (STACK.length > 1) { STACK.pop(); go(STACK[STACK.length - 1], false); } });
+document.getElementById("homeBtn").addEventListener("click", function () { STACK = []; document.getElementById("q").value = ""; go({ t: "home" }); });
+var qT; document.getElementById("q").addEventListener("input", function () {
+  var q = this.value.trim(); clearTimeout(qT);
+  qT = setTimeout(function () {
+    if (!META) return;
+    if (STACK.length && STACK[STACK.length - 1].t === "search") STACK.pop();
+    if (q.length >= 2) go({ t: "search", k: q }); else go(STACK.length ? STACK[STACK.length - 1] : { t: "home" }, STACK.length ? false : true);
+  }, 200);
+});
+
+Promise.all([getJSON("data/meta.json"), getJSON("data/patents.json")]).then(function (r) {
+  META = r[0]; P = r[1];
+  P.forEach(function (p) { BYID[p[0]] = p; });
+  META.fields.forEach(function (f, i) { FIELD[f.key] = { label: f.label, hue: Math.round(i * 360 / META.fields.length * 7) % 360 }; });
+  var gh = {}; (META.careers || []).forEach(function (c) { if (gh[c.group] == null) gh[c.group] = Object.keys(gh).length * 57 % 360; CAREER[c.key] = { label: c.label, hue: gh[c.group] }; });
+  (META.drawings || []).forEach(function (x) { DRAWN[x] = 1; });
+  document.getElementById("stamp").textContent = "Data updated " + META.generated;
+  var span = META.first_date === META.last_date ? "granted " + META.last_date : "granted " + META.first_date + " to " + META.last_date;
+  document.getElementById("lede").textContent = META.total.toLocaleString() + " U.S. patents " + span + ", sorted by career, by field and by who invented them. Open any patent to see related ones.";
+  go({ t: "home" });
+}).catch(function (e) {
+  view.textContent = ""; view.appendChild(el("p", "empty", "The patent data did not load. Reload the page; if it keeps failing, tell Claude: " + e.message));
+});
+</script>
+</body>
+</html>
