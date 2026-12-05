@@ -22,9 +22,9 @@
    watches what you linger on, like and save, and reorders everything around it.
    Drawings stay black-on-white paper in light mode and flip to white-on-slate "blueprint" in dark mode. */
 :root{
-  --bg:#0a0e13; --paper:#11171f; --ink:#e6ebf2; --ink-2:#a9b4c2; --ink-3:#74808f; --line:#222c38;
-  --accent:#4da3ff; --accent-ink:#061018; --warm:#ff8a4c; --chip:#1a2330; --chip-on:#e6ebf2; --chip-on-ink:#0a0e13;
-  --tile-filter:invert(.93) hue-rotate(180deg); --tile-bg:#0e151e;
+  --bg:#12161c; --paper:#181e26; --ink:#dde3ea; --ink-2:#a3aebb; --ink-3:#77828f; --line:#28313c;
+  --accent:#6aaee8; --accent-ink:#0b1622; --warm:#f0956a; --chip:#1f2731; --chip-on:#e6ebf2; --chip-on-ink:#0a0e13;
+  --tile-filter:invert(.86) hue-rotate(180deg) sepia(.08); --tile-bg:#161c24;
   --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --r:10px; --shadow:0 1px 2px rgba(0,0,0,.45),0 8px 24px -12px rgba(0,0,0,.65); --barh:58px;
   color-scheme:dark;
@@ -705,8 +705,8 @@ body.benching{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){#bench,.bn-sheet,.bn-pop{animation:none;transition:none}}
 /* ---------- games: word search and crossword ---------- */
-body.shop{background-color:#18212c;background-image:radial-gradient(circle at 50% 42%,rgba(0,0,0,.8) 2.6px,transparent 3.2px),radial-gradient(circle at 50% 62%,rgba(255,255,255,.06) 2.6px,transparent 3.4px),linear-gradient(180deg,#1d2734,#141b24);background-size:26px 26px,26px 26px,auto;background-attachment:fixed}
-body.shop .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 16px rgba(0,0,0,.45)}
+body.shop{background-color:#1a1f26;background-image:radial-gradient(circle,rgba(0,0,0,.34) 1.9px,transparent 2.5px),radial-gradient(120% 80% at 50% 0%,rgba(255,236,210,.035),transparent 60%),linear-gradient(180deg,#1c2129,#171b21);background-size:30px 30px,auto,auto;background-attachment:fixed}
+body.shop .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#8c735b 0,#6f5947 30%,#55443a 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 6px 14px rgba(0,0,0,.3)}
 body.shop #main{padding-top:14px}
 /* side rack of tabs on Browse walls (wide screens, after scrolling) */
 .sidenav{display:none}
@@ -729,14 +729,36 @@ body.shop #main{padding-top:14px}
 }
 
 /* Browse: every patent card sits in a wooden frame like the start screen's pegboard */
-body.shop .card{border:9px solid transparent;border-radius:12px;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 10px) border-box,linear-gradient(160deg,#a07c58,#6e5038 55%,#4b3624) border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),-8px 12px 24px rgba(0,0,0,.45);overflow:visible}
+body.shop .card{border:7px solid transparent;border-radius:12px;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 10px) border-box,linear-gradient(160deg,#8d7560,#68533f 55%,#4e3e31) border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),-5px 9px 20px rgba(0,0,0,.3);overflow:visible}
+/* pull tab: a little wooden drawer tab under every patent card that draws you in */
+.card .pull{display:none}
+body.shop .card .pull{display:flex;align-items:center;gap:7px;position:absolute;left:50%;top:100%;z-index:1;transform:translate(-50%,0);padding:5px 14px 7px 10px;border-radius:0 0 12px 12px;white-space:nowrap;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),linear-gradient(180deg,#5a4738,#7a624d 40%,#8d7560);color:#f4e6cf;font:700 11.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 6px 12px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.25,1.7,.45,1),box-shadow .3s;overflow:hidden}
+body.shop .card .pull i{width:13px;height:13px;border-radius:50%;flex:none;border:2.5px solid #d8b673;box-shadow:inset 0 1px 1px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.25);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),transparent 60%);transition:transform .45s cubic-bezier(.25,1.7,.45,1)}
+body.shop .card .pull em{font-style:normal;max-width:0;opacity:0;overflow:hidden;transition:max-width .4s ease,opacity .3s}
+body.shop .card .pull::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%)}
+body.shop .card:hover .pull,body.shop .card:focus-visible .pull{transform:translate(-50%,7px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 10px 18px rgba(0,0,0,.35)}
+body.shop .card:hover .pull i{transform:rotate(200deg) scale(1.08)}
+body.shop .card:hover .pull em{max-width:120px;opacity:1}
+body.shop .card:hover .pull::after{transform:translateX(120%);transition:transform .8s ease .1s}
+body.shop .card:active .pull{transform:translate(-50%,12px)}
+@media (hover:none){body.shop .card .pull em{max-width:120px;opacity:1}}
+@media (max-width:760px){body.shop .card{margin-bottom:38px}body.shop .card .pull{font-size:10px;padding:4px 10px 6px 8px}body.shop .card .pull em{display:none}}
+.wide .card .pull{display:none!important}
+/* reels: the same wooden pull, as a drawer front */
+.reel-cta{position:relative;overflow:hidden;color:#f4e6cf!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 10px),linear-gradient(180deg,#8d7560,#6e5846 55%,#56453a)!important;border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 22px rgba(0,0,0,.35)!important;transition:transform .45s cubic-bezier(.25,1.7,.45,1),box-shadow .3s!important}
+.reel-cta .rc-ico{background:linear-gradient(180deg,#e2c487,#b8924f)!important;color:#3d2c1d;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.35)}
+.reel-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%)}
+.reel-cta:hover{transform:translateY(-3px) scale(1.02)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 30px rgba(0,0,0,.45)!important}
+.reel-cta:hover::after{transform:translateX(120%);transition:transform .8s ease}
 body.shop .card>.tile,body.shop .card .tile:first-child{border-radius:3px 3px 0 0}
 body.shop .card::before{content:"";position:absolute;top:-15px;left:50%;width:26px;height:13px;margin-left:-13px;border-radius:3px;z-index:2;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 3px rgba(0,0,0,.45)}
 body.shop .card:hover{transform:translateY(-3px)}
 body.shop .wall{padding-top:8px}
-body.shop .card{margin-bottom:22px}
+body.shop .card{margin-bottom:44px}
 @media (max-width:760px){body.shop .card{border-width:5px;border-radius:8px;margin-bottom:14px}body.shop .card::before{top:-10px;width:18px;height:9px;margin-left:-9px}}
-:root[data-theme="light"] body.shop{background-image:radial-gradient(circle,rgba(0,0,0,.18) 2.2px,transparent 2.8px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
+:root[data-theme="light"] body.shop{background-image:radial-gradient(circle,rgba(0,0,0,.10) 2px,transparent 2.6px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
 body.shop .bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 body.wsmode #main{padding-bottom:12px}
 .wsb{margin:0 calc(50% - 50vw) 8px;padding:12px 0 0;position:relative}
@@ -1943,7 +1965,7 @@ function card(p) {
     <div class="acts"><button class="ib" data-like="${p.id}" aria-label="Like"></button><button class="ib save" data-save="${p.id}" aria-label="Save"></button><button class="ib" data-share="${p.id}" aria-label="Share">${ICON.share}</button></div>
     <div class="body"><p class="t">${esc(nameOf(p))}</p>
     <div class="m"><span class="y">${year}${p.id.startsWith('D') ? ' · design' : ''}</span><span data-likecount="${p.id}"></span></div>
-    <div class="tags">${tags}</div></div></a>`;
+    <div class="tags">${tags}</div></div><span class="pull" aria-hidden="true"><i></i><b>Open</b><em>the patent →</em></span></a>`;
 }
 function lensTip() {
   const saved = Personas.list.length;
@@ -2313,7 +2335,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T16:50:16Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T16:50:16Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T18:21:08Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T18:21:08Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
