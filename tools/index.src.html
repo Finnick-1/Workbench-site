@@ -589,7 +589,7 @@ body.bp{background-color:hsl(var(--bph,210) 55% 8%)}
 body.benching{overflow:hidden}
 #bench{position:fixed;inset:0;z-index:60;background-color:var(--bg);overflow:hidden auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;transition:transform .7s cubic-bezier(.7,0,.2,1)}
 :root:not([data-theme="light"]) #bench{background-image:linear-gradient(rgba(77,163,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(77,163,255,.035) 1px,transparent 1px);background-size:28px 28px}
-#bench.off{transform:translateX(100%)}
+#bench.off{transform:translateY(100%)}
 .bn-light{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(60% 50% at 88% -5%,rgba(150,200,255,.14),transparent 70%)}
 :root[data-theme="light"] .bn-light{background:radial-gradient(60% 50% at 88% -5%,rgba(255,255,255,.7),transparent 70%)}
 .bn-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px) 0}
@@ -647,6 +647,28 @@ body.benching{overflow:hidden}
 .bn-pop span{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}
 .bn-pop.go{background:var(--accent);border-color:var(--accent)}
 .bn-pop.go b,.bn-pop.go span{color:var(--accent-ink)}
+/* mailbox, bottom right of the start screen */
+.bn-mailwrap{position:absolute;right:clamp(12px,3vw,40px);bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:5}
+.bn-right{padding-right:96px}
+.bn-mail{all:unset;cursor:pointer;position:relative;display:block;width:84px;text-align:center;transition:transform .2s}
+.bn-mail:hover{transform:translateY(-2px)}
+.bn-mail svg{width:84px;height:84px;display:block;filter:drop-shadow(-6px 8px 10px rgba(0,0,0,.5))}
+.bn-mail .flag{transform-origin:82px 54px;transform:rotate(90deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.bn-mail.has .flag{transform:none}
+.bn-mailn{position:absolute;top:2px;left:4px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:#e0443a;color:#fff;font:700 12px/22px var(--body);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.bn-mailt{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:-2px}
+.bn-mailpop{position:absolute;right:0;bottom:calc(100% + 10px);width:min(360px,calc(100vw - 24px));max-height:min(60vh,460px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:-12px 18px 40px rgba(0,0,0,.55);padding:10px;animation:bnPop .35s cubic-bezier(.3,1.5,.5,1) both}
+.mp-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 8px;font-family:var(--display);font-size:17px}
+.mp-head button{all:unset;cursor:pointer;font:600 12px var(--body);color:var(--accent)}
+.bn-mailpop ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bn-mailpop li button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;width:100%;padding:9px 10px;border-radius:10px;background:var(--chip);border:1px solid var(--line);font-size:13.5px;color:var(--ink);line-height:1.3}
+.bn-mailpop li button:hover{border-color:var(--accent)}
+.bn-mailpop li.new button{border-left:4px solid #e0443a}
+.bn-mailpop li.read button{opacity:.62}
+.mp-ic{font-size:18px;line-height:1}
+.mp-t small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.mp-empty{margin:4px 6px 8px;color:var(--ink-2);font-size:13px}
+@media (max-width:900px){.bn-right{padding-right:0}.bn-pops{margin-right:78px}.bn-mailwrap{bottom:max(14px,env(safe-area-inset-bottom,0px))}.bn-mail,.bn-mail svg{width:68px}.bn-mail svg{height:68px}}
 @keyframes bnPop{0%{opacity:0;transform:translateY(18px) scale(.92)}100%{opacity:1;transform:none}}
 @media (max-width:900px){.bn-foot{grid-template-columns:1fr 1fr;gap:10px 16px}.bn-pops{grid-column:1/-1;grid-row:2;justify-self:stretch;flex-direction:column}.bn-pop,.bn-pop.hello{width:auto}.bn-left,.bn-right{justify-self:stretch}.bn-left{text-align:left}.bn-side h2{font-size:18px}.bn-side p{font-size:12.5px}}
 @media (max-width:760px){.bn-top{padding-top:10px}.bn-top .brand{display:none}.bn-top .bn-who{display:none}.bn-title{position:static;transform:none;max-width:none;margin:0 auto;font-size:17px;padding:4px 14px 5px}}
@@ -668,19 +690,19 @@ body.benching{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){#bench,.bn-sheet,.bn-pop{animation:none;transition:none}}
 /* ---------- games: word search and crossword ---------- */
-body.wsmode,body.lensy,body.pegs{background-color:#18212c;background-image:radial-gradient(circle at 50% 42%,rgba(0,0,0,.8) 2.6px,transparent 3.2px),radial-gradient(circle at 50% 62%,rgba(255,255,255,.06) 2.6px,transparent 3.4px),linear-gradient(180deg,#1d2734,#141b24);background-size:26px 26px,26px 26px,auto;background-attachment:fixed}
-body.wsmode .bar::after,body.lensy .bar::after,body.pegs .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 16px rgba(0,0,0,.45)}
-body.lensy #main{padding-top:14px}
+body.shop{background-color:#18212c;background-image:radial-gradient(circle at 50% 42%,rgba(0,0,0,.8) 2.6px,transparent 3.2px),radial-gradient(circle at 50% 62%,rgba(255,255,255,.06) 2.6px,transparent 3.4px),linear-gradient(180deg,#1d2734,#141b24);background-size:26px 26px,26px 26px,auto;background-attachment:fixed}
+body.shop .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 8px 16px rgba(0,0,0,.45)}
+body.shop #main{padding-top:14px}
 /* side rack of tabs on Browse walls (wide screens, after scrolling) */
 .sidenav{display:none}
 @media (min-width:1200px){
-  body.lensy #main{padding-left:max(16px,calc(208px - (100vw - 1480px) / 2))}
+  body.shop:not(.full):not(.wsmode) #main{padding-left:max(16px,calc(208px - (100vw - 1480px) / 2))}
   .sidenav{display:flex;flex-direction:column;gap:5px;position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:calc(var(--barh,64px) + 22px);z-index:8;width:178px;max-height:calc(100vh - var(--barh,64px) - 40px);overflow-y:auto;scrollbar-width:none;padding:12px 10px;border:8px solid transparent;border-radius:12px;
     background:radial-gradient(circle,rgba(0,0,0,.55) 2px,transparent 2.6px) 11px 11px/22px 22px padding-box,linear-gradient(180deg,#1b2430,#141b24) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;
     box-shadow:-10px 14px 30px rgba(0,0,0,.5);transform:translateX(calc(-100% - 30px));opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s}
   .sidenav::-webkit-scrollbar{display:none}
-  body.lensy.navside .sidenav{transform:none;opacity:1;pointer-events:auto}
-  body.lensy.navside .bar .nav{display:none}
+  body.navside .sidenav{transform:none;opacity:1;pointer-events:auto}
+  body.navside .bar .nav{display:none}
   .sidenav .sn-head{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#cdbb9f;padding:0 4px 4px}
   .sidenav button{text-align:left;padding:7px 11px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);box-shadow:-3px 4px 8px rgba(0,0,0,.35);transition:transform .15s,background .15s}
   .sidenav button:hover{transform:translateX(3px);background:color-mix(in srgb,var(--accent) 18%,var(--paper))}
@@ -692,15 +714,15 @@ body.lensy #main{padding-top:14px}
 }
 
 /* Browse: every patent card sits in a wooden frame like the start screen's pegboard */
-body.lensy .card{border:9px solid transparent;border-radius:12px;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 10px) border-box,linear-gradient(160deg,#a07c58,#6e5038 55%,#4b3624) border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),-8px 12px 24px rgba(0,0,0,.45);overflow:visible}
-body.lensy .card>.tile,body.lensy .card .tile:first-child{border-radius:3px 3px 0 0}
-body.lensy .card::before{content:"";position:absolute;top:-15px;left:50%;width:26px;height:13px;margin-left:-13px;border-radius:3px;z-index:2;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 3px rgba(0,0,0,.45)}
-body.lensy .card:hover{transform:translateY(-3px)}
-body.lensy .wall{padding-top:8px}
-body.lensy .card{margin-bottom:22px}
-@media (max-width:760px){body.lensy .card{border-width:5px;border-radius:8px;margin-bottom:14px}body.lensy .card::before{top:-10px;width:18px;height:9px;margin-left:-9px}}
-:root[data-theme="light"] body.wsmode,:root[data-theme="light"] body.lensy,:root[data-theme="light"] body.pegs{background-image:radial-gradient(circle,rgba(0,0,0,.18) 2.2px,transparent 2.8px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
-body.wsmode .bar,body.lensy .bar,body.pegs .bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+body.shop .card{border:9px solid transparent;border-radius:12px;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 10px) border-box,linear-gradient(160deg,#a07c58,#6e5038 55%,#4b3624) border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),-8px 12px 24px rgba(0,0,0,.45);overflow:visible}
+body.shop .card>.tile,body.shop .card .tile:first-child{border-radius:3px 3px 0 0}
+body.shop .card::before{content:"";position:absolute;top:-15px;left:50%;width:26px;height:13px;margin-left:-13px;border-radius:3px;z-index:2;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 3px rgba(0,0,0,.45)}
+body.shop .card:hover{transform:translateY(-3px)}
+body.shop .wall{padding-top:8px}
+body.shop .card{margin-bottom:22px}
+@media (max-width:760px){body.shop .card{border-width:5px;border-radius:8px;margin-bottom:14px}body.shop .card::before{top:-10px;width:18px;height:9px;margin-left:-9px}}
+:root[data-theme="light"] body.shop{background-image:radial-gradient(circle,rgba(0,0,0,.18) 2.2px,transparent 2.8px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
+body.shop .bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
 body.wsmode #main{padding-bottom:12px}
 .wsb{margin:0 calc(50% - 50vw) 8px;padding:12px 0 0;position:relative}
 .wsb-row{display:flex;gap:clamp(8px,1.4vw,18px);justify-content:safe center;align-items:flex-end;overflow-x:auto;padding:14px clamp(16px,3vw,40px) 0;scrollbar-width:none;position:relative;z-index:1}
@@ -1326,6 +1348,57 @@ function shareLinkDialog(title, text, url) {
   $('#shCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); toast('Link copied'); } catch (e) { $('.share-url').select(); } };
 }
 // ---------- the workbench start screen: saved patents hang on the board, recent ones lie on the bench ----------
+// Mailbox on the start screen: friend requests, new chat messages, group invites, today's puzzle, the new Weekly Blueprint.
+// What has been read is remembered in this browser (wb-mail).
+const Mail = {
+  open: false,
+  st() { try { return JSON.parse(localStorage.getItem('wb-mail') || '{}'); } catch (e) { return {}; } },
+  put(o) { try { localStorage.setItem('wb-mail', JSON.stringify(o)); } catch (e) {} },
+  items() {
+    const out = [], me = window.Social && Social.user;
+    if (me) {
+      (Social.requestsIn || []).forEach(id => out.push({ k: 'fr-' + id, ic: '🤝', t: `${Social.name(id)} wants to be your friend`, sub: 'Friends', go: 'friends' }));
+      (Social.chats || []).forEach(c => {
+        if (c.name && c.created_by && c.created_by !== me.id) out.push({ k: 'gr-' + c.id, ic: '📨', t: `You were invited to the group “${c.name}”`, sub: 'Groups', go: 'chat-' + c.id });
+        if (c.last_at && c.my_last_read && c.last_at > c.my_last_read) out.push({ k: 'ch-' + c.id + '-' + c.last_at, ic: '💬', t: `New messages in ${Social.chatTitle(c)}`, sub: 'Chats', go: 'chat-' + c.id });
+      });
+    }
+    const g = Games.data && Games.data.wordsearch && Games.data.wordsearch.length ? Games.data.wordsearch.find(x => x.id === Games.todayIds()[0]) : null;
+    if (g) out.push({ k: 'game-' + Math.floor(Date.now() / 864e5), ic: '🧩', t: `Today’s word search is open: ${g.title}`, sub: 'Games', go: 'game-' + g.id });
+    const wk = S.weeks ? S.weeks[0] : S.rows.reduce((m, r) => (r.date && r.date > m ? r.date : m), '');
+    if (wk) out.push({ k: 'bp-' + wk, ic: '📰', t: `New Weekly Blueprint: the week of ${bpDay(wk)}`, sub: `${S.rows.filter(r => r.date === wk).length.toLocaleString()} patents`, go: 'bp-' + wk });
+    if (!me) out.push({ k: 'hello', ic: '👋', t: 'Welcome to Workbench. Sign up to get friend requests, chats and groups here.', sub: 'From the workbench', go: 'home' });
+    return out;
+  },
+  unread() { const r = this.st().read || {}; return this.items().filter(i => !r[i.k]); },
+  markRead(keys) { const st = this.st(), r = st.read || {}, live = new Set(this.items().map(i => i.k));
+    keys.forEach(k => r[k] = 1); Object.keys(r).forEach(k => { if (!live.has(k)) delete r[k]; }); st.read = r; this.put(st); },
+  html() {
+    const n = this.unread().length;
+    return `<div class="bn-mailwrap"><button class="bn-mail${n ? ' has' : ''}" id="bnMail" aria-label="Mailbox${n ? `, ${n} new` : ''}" aria-expanded="${this.open}">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="44" y="52" width="9" height="42" rx="2" fill="#5e4631"/><rect x="38" y="88" width="21" height="6" rx="2" fill="#3a291b"/>
+      <path d="M14 34a20 20 0 0 1 40 0v26H14z" fill="#3c4a5a"/><path d="M34 14h30a20 20 0 0 1 20 20v26H54V34a20 20 0 0 0-20-20z" fill="#56677a"/><path d="M14 34a20 20 0 0 1 40 0" fill="none" stroke="#7d8fa3" stroke-width="2"/>
+      <rect x="20" y="40" width="28" height="4" rx="2" fill="#7d8fa3"/><g class="flag"><rect x="80" y="24" width="4" height="30" fill="#b9332b"/><rect x="80" y="24" width="14" height="10" fill="#e0443a"/></g></svg>
+      ${n ? `<b class="bn-mailn">${n}</b>` : ''}<span class="bn-mailt">Mailbox</span></button>
+      <div class="bn-mailpop" id="bnMailPop"${this.open ? '' : ' hidden'}>${this.list()}</div></div>`;
+  },
+  list() {
+    const r = this.st().read || {}, items = this.items();
+    return `<div class="mp-head"><b>Mailbox</b>${items.some(i => !r[i.k]) ? '<button id="mpAll">Mark all read</button>' : ''}</div>` +
+      (items.length ? `<ul>${items.map(i => `<li class="${r[i.k] ? 'read' : 'new'}"><button data-mail="${esc(i.k)}" data-go="${esc(i.go)}"><span class="mp-ic">${i.ic}</span><span class="mp-t">${esc(i.t)}<small>${esc(i.sub || '')}</small></span></button></li>`).join('')}</ul>`
+        : '<p class="mp-empty">Nothing new. A fresh puzzle opens every day.</p>');
+  },
+  repaint() { const w = document.querySelector('#bench .bn-mailwrap'); if (!w) return; w.outerHTML = this.html(); this.wire(Bench.el()); },
+  wire(root) {
+    const b = root.querySelector('#bnMail'); if (!b) return;
+    if (!Games.data && !this.loading) { this.loading = true; Games.load().then(() => this.repaint()).catch(() => {}); }
+    b.onclick = e => { e.stopPropagation(); this.open = !this.open; this.repaint(); };
+    root.querySelector('#bnMailPop').onclick = e => { e.stopPropagation(); const a = e.target.closest('[data-mail]');
+      if (e.target.id === 'mpAll') { this.markRead(this.items().map(i => i.k)); this.repaint(); return; }
+      if (a) { this.markRead([a.dataset.mail]); this.open = false; Bench.away(a.dataset.go); } };
+    root.onclick = e => { if (this.open && !e.target.closest('.bn-mailwrap')) { this.open = false; this.repaint(); } };
+  },
+};
 const Bench = {
   LOAN: ['0174465', '0223898', '0821393', '2717437', '3005282', '3541541', '0381968'],
   el() { return $('#bench'); },
@@ -1351,7 +1424,7 @@ const Bench = {
       <div class="bn-bench"><div class="bn-desk">${desk}</div><div class="bn-slab"></div><div class="bn-legs"><span></span><span></span></div></div>
       <div class="bn-foot"><div class="bn-side bn-left"><h2>Every invention, sorted by the work you do.</h2></div>
         <div class="bn-pops">${me ? this.welcome() : `<button class="bn-pop go" data-bn="home" style="--d:.3s"><b>Browse →</b><span>Start looking. No account needed.</span></button>`}</div>
-        <div class="bn-side bn-right">${right}</div></div>`;
+        <div class="bn-side bn-right">${right}</div>${Mail.html()}</div>`;
   },
   // Signed in: the Browse button greets them by name, with one fresh line that changes from visit to visit.
   welcome() {
@@ -1369,6 +1442,7 @@ const Bench = {
     b.querySelectorAll('[data-bn]').forEach(a => a.onclick = e => { e.preventDefault(); this.away(a.dataset.bn); });
     b.querySelectorAll('[data-hang]').forEach(x => x.onclick = () => toggle('save', x.dataset.hang));
     requestAnimationFrame(() => { const h = b.querySelector('.bn-hang'); b.classList.toggle('many', !!h && h.scrollHeight > h.clientHeight + 4); });
+    Mail.wire(b);
     const j = $('#bnJoin'); if (j) j.onclick = () => { if (window.Social && Social.sb) Social.signIn(); else toast('Sign-in is still loading. Try again in a moment.'); };
   },
   visible() { const b = this.el(); return !!b && !b.hidden && !b.classList.contains('off'); },
@@ -1376,7 +1450,7 @@ const Bench = {
   show() {
     const b = this.el(); this.paint();
     const wasHidden = b.hidden; b.hidden = false; document.body.classList.add('benching');
-    if (wasHidden && this.seen) { b.classList.add('off'); void b.offsetWidth; b.classList.remove('off'); }   // slide back in from the right
+    if (wasHidden && this.seen) { b.classList.add('off'); void b.offsetWidth; b.classList.remove('off'); }   // slide back up from below
     this.seen = true;
     b.scrollTop = 0;
   },
@@ -1433,7 +1507,7 @@ const SideNav = {
     n.onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.route); }; },
   sync() { const n = $('#sideNav'); if (!n) return; $('#nav').querySelectorAll('.count').forEach((c, i) => { const d = n.querySelectorAll('.count')[i]; if (d) d.textContent = c.textContent; }); },
   check() {
-    const want = document.body.classList.contains('lensy') && window.innerWidth >= 1200 && (this.on ? window.scrollY > 40 : window.scrollY > 200);
+    const bc = document.body.classList, want = !bc.contains('full') && !bc.contains('wsmode') && !bc.contains('benching') && window.innerWidth >= 1200 && (this.on ? window.scrollY > 40 : window.scrollY > 200);
     if (want === this.on) return;
     const h0 = $('#bar').offsetHeight; this.on = want;
     if (want) { this.build(); setNav(S.route && S.route.name === 'home' ? 'home' : (S.route || {}).name); this.sync(); }
@@ -1456,7 +1530,7 @@ function render() {
   if (S.route.name !== 'patent' && S.route.name !== 'random') S.surprise = false;
   if (S.route.name !== 'patent') { const n = Streak.takePending(); if (n) setTimeout(() => showStreak(n), 250); }
   if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Hottest' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'Reels' : r.name === 'org' ? 'the owner' : null; }
-  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); SideNav.on = false; SavePick.hide();
+  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); document.body.classList.add('shop'); SideNav.on = false; SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
   document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name)); document.body.classList.toggle('wsmode', S.route.name === 'game'); document.body.classList.toggle('pegs', S.route.name === 'games'); measureBar(); { const wp = $('#wsPop'); if (wp) wp.remove(); }
@@ -1820,7 +1894,7 @@ function lensSaveDialog() {
   $('#lnForm').onsubmit = e => { e.preventDefault(); const p = Personas.add(inp.value); Taste.reset(); close(); toast(`Saved “${p.name}”. Fresh start.`); render(); };
 }
 function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyMsg, tasteNote, shuffle, pre = '' }) {
-  document.body.classList.toggle('lensy', !!showRail);
+  const lensy = !!showRail || ['famous', 'newest', 'org', 'today'].includes(S.route.name); document.body.classList.toggle('lensy', lensy);
   const q = $('#q').value.trim();
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
   const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${rows.length.toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn : ''}</div>`;
@@ -1828,7 +1902,7 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
     : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? '' : lensTip()}</div>${right}</div>`;
   main.innerHTML = (showRail ? rail(career) + personaStrip() : '') + heading + pre +
     (rows.length ? `<div class="wall">${shown.map(card).join('')}</div>${shown.length < rows.length ? `<button class="more" id="more">Show more (${(rows.length - shown.length).toLocaleString()} left)</button>` : ''}`
-                 : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml() + (showRail ? lensDockHtml() : '');
+                 : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml() + (lensy ? lensDockHtml() : '');
   wire(); wireDock();
   const more = $('#more'); if (more) { more.onclick = () => { S.page++; const y = window.scrollY; renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyMsg, tasteNote, shuffle, pre }); window.scrollTo(0, y); };
     if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); more.click(); } }, { rootMargin: '600px' }).observe(more); }
