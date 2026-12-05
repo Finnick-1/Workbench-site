@@ -624,17 +624,108 @@ body.benching{overflow:hidden}
   #bench{grid-template-rows:auto auto auto auto}
   .bn-peg{border-width:9px;padding:10px 0 4px}
   .bn-label{padding:0 12px}
-  .bn-swipe{display:inline}
-  .bn-hang{justify-content:flex-start;scroll-snap-type:x mandatory;gap:18px;padding:26px 16px 20px;scrollbar-width:none}
+  .bn-swipe,#bench.many .bn-swipe{display:none}
+  .bn-hang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:22px 8px;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;max-height:min(52vh,430px);padding:20px 10px 14px;scrollbar-width:thin;overscroll-behavior:contain}
   .bn-hang::-webkit-scrollbar,.bn-desk::-webkit-scrollbar{display:none}
-  .bn-sheet{width:44vw;scroll-snap-align:center}
-  .bn-name{font-size:13px}.bn-tag .yr{display:none}
+  .bn-sheet{width:auto;padding:4px 4px 6px;transform-origin:50% -8px;box-shadow:-5px 7px 12px rgba(0,0,0,.45)}
+  .bn-sheet::before{top:-13px;width:7px;height:7px;margin-left:-3.5px}
+  .bn-sheet::after{top:-7px;width:18px;height:10px;margin-left:-9px}
+  .bn-tag{display:none}
+  .bn-name{font-size:10.5px;line-height:1.2;margin-top:5px;-webkit-line-clamp:3}
   .bn-desk{overflow-x:auto;scroll-snap-type:x proximity;padding:8px 14px 0;gap:12px;scrollbar-width:none}
   .bn-paper{width:84px;scroll-snap-align:start}
   .bn-legs{height:30px}
 }
 @media (prefers-reduced-motion:reduce){#bench,.bn-sheet,.bn-pop{animation:none;transition:none}}
 /* ---------- games: word search and crossword ---------- */
+body.wsmode{background-image:radial-gradient(circle,rgba(0,0,0,.55) 2.2px,transparent 2.8px),linear-gradient(180deg,#18212c,#121922);background-size:26px 26px,auto;background-attachment:fixed}
+:root[data-theme="light"] body.wsmode{background-image:radial-gradient(circle,rgba(0,0,0,.18) 2.2px,transparent 2.8px),linear-gradient(180deg,#e7e2d8,#d9d3c6)}
+body.wsmode .bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+body.wsmode #main{padding-bottom:12px}
+.wsb{margin:0 calc(50% - 50vw) 8px;padding:12px 0 0;position:relative}
+.wsb-row{display:flex;gap:clamp(8px,1.4vw,18px);justify-content:safe center;align-items:flex-end;overflow-x:auto;padding:14px clamp(16px,3vw,40px) 0;scrollbar-width:none;position:relative;z-index:1}
+.wsb-row::-webkit-scrollbar{display:none}
+.wsb-sheet{all:unset;box-sizing:border-box;flex:none;width:clamp(56px,5.6vw,86px);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:5px 5px 6px;transform:rotate(var(--r,0deg)) translateY(6px);box-shadow:-6px 8px 14px rgba(0,0,0,.45);filter:grayscale(1) brightness(.55);opacity:.55;transition:filter .5s,opacity .5s,transform .25s,border-color .4s;position:relative}
+.wsb-sheet::after{content:"";position:absolute;top:-8px;left:50%;width:20px;height:11px;margin-left:-10px;border-radius:3px;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 3px rgba(0,0,0,.4)}
+.wsb-sheet .tile{aspect-ratio:1/1;border-radius:2px}
+.wsb-n{display:block;margin-top:4px;font-size:10px;line-height:1.2;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.wsb-dots{display:flex;gap:3px;justify-content:center;margin-top:3px}
+.wsb-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.wsb-sheet.lit{filter:none;opacity:1;cursor:pointer;border-color:var(--c,var(--accent));box-shadow:-6px 8px 14px rgba(0,0,0,.45),0 0 0 2px color-mix(in srgb,var(--c,var(--accent)) 45%,transparent)}
+.wsb-sheet.lit:hover{transform:rotate(0) translateY(0)}
+.wsb-sheet.pop{animation:wsbPop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wsbPop{0%{transform:rotate(var(--r,0deg)) translateY(6px) scale(1)}40%{transform:rotate(0) translateY(-10px) scale(1.18)}100%{transform:rotate(var(--r,0deg)) translateY(6px) scale(1)}}
+.wsb-slab{height:20px;margin-top:-2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),linear-gradient(180deg,#9a7752 0,#7a5b3e 30%,#5a412b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -4px 0 rgba(0,0,0,.25),0 14px 24px rgba(0,0,0,.45)}
+.ws-top{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:6px 0 10px}
+.ws-top h1{margin:0;font-size:clamp(20px,2.4vw,30px)}
+.ws-sub{color:var(--ink-2);font-size:13px}
+.ws-top .ws-meta{margin-left:0}
+.ws-top .ws-hard{margin-left:auto;font-size:13px;color:var(--ink-2);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.ws-top .ws-hard .sm{display:none}
+.ws-top .ws-stat{display:flex;flex-direction:row;align-items:baseline;gap:5px;padding:5px 11px;min-width:0;border-radius:10px}
+.ws-top .ws-stat b{font-size:18px}.ws-top .ws-stat span{font-size:10px}
+.game.ws{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.game.ws .ws-board{position:relative}
+.game.ws .ws-wrap{width:min(640px,calc(100vw - 420px),calc(100dvh - var(--barh,110px) - 236px));min-width:280px;max-width:none}
+.game.ws .wslist{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.game.ws .wslist li{padding:5px 10px;align-items:center;background:color-mix(in srgb,var(--paper) 92%,transparent)}
+.game.ws .wslist li i{margin-top:0}
+.game.ws .wslist li .w{font-family:var(--mono);font-weight:700;font-size:13.5px;letter-spacing:.06em;color:var(--ink)}
+.game.ws .wslist li .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.3}
+.game.ws .wslist li.found .hint{display:block}
+.game.ws .wslist li.found .w{text-decoration:line-through;text-decoration-color:var(--ink-3);color:var(--ink-2)}
+.game.ws .wslist.hard li:not(.found) .w{display:none}
+.game.ws .side .tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px}
+.game.ws .ws-done{position:absolute;inset:auto 0 0;margin:0;z-index:5}
+.ws-pop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,8,12,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s}
+.ws-pop.in{opacity:1}
+.wp-card{position:relative;width:min(560px,100%);max-height:min(86dvh,720px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(14px) scale(.96);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.ws-pop.in .wp-card{transform:none}
+.wp-x{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--ink-2);font-size:24px;cursor:pointer;z-index:1}
+.wp-word{padding:16px 20px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--paper)),var(--paper) 75%);border-bottom:1px solid var(--line)}
+.wp-word span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.wp-word b{display:block;font-family:var(--mono);font-size:26px;letter-spacing:.1em;color:var(--c)}
+.wp-word p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.wp-body{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:16px 20px 4px}
+.wp-art .tile{aspect-ratio:1/1.1;border-radius:8px;border:1px solid var(--line)}
+.wp-txt h3{margin:2px 0 6px;font-family:var(--display);font-size:19px;line-height:1.2}
+.wp-sum{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.wp-cool{padding:8px 20px 4px}
+.wp-cool ul{margin:6px 0 0;padding-left:18px;display:grid;gap:5px;font-size:14px;line-height:1.45}
+.wp-cool li::marker{color:var(--c)}
+.wp-cool li.hist{font-style:italic;color:var(--ink-2)}
+.wp-cool .sk-line{height:10px;border-radius:5px;background:var(--line);margin:8px 0;opacity:.6}
+.wp-cool .sk-line.short{width:60%}
+.wp-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px 18px}
+@media (max-width:900px){
+  .game.ws{grid-template-columns:minmax(0,1fr);gap:10px}
+  .game.ws .ws-wrap{width:min(100%,calc(100dvh - var(--barh,120px) - 330px));min-width:230px;margin:0 auto}
+  .game.ws .wslist{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+  .game.ws .wslist{gap:4px}
+  .game.ws .wslist li{padding:3px 8px;border-radius:999px;gap:5px}
+  .game.ws .wslist li i{width:7px;height:7px}
+  .game.ws .wslist li .hint,.game.ws .wslist li.found .hint{display:none}
+  .game.ws .wslist.hard li:not(.found) .hint{display:block;max-width:150px}
+  .ws-top{flex-wrap:nowrap}.ws-top h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ws-top .ws-meta{display:flex;gap:6px;width:auto;margin:0 0 0 auto;flex:none}
+  .ws-top .ws-stat{display:flex;flex-direction:row;align-items:baseline;gap:4px;padding:4px 9px;min-width:0;border-radius:10px}
+  .ws-top .ws-stat b{font-size:15px}.ws-top .ws-stat span{font-size:10px}
+  .ws-top>a.note{display:none}
+  .game.ws .wslist li .w{font-size:11px;letter-spacing:.03em}
+  .ws-top .ws-hard{font-size:12px}.ws-top .ws-hard .lg{display:none}.ws-top .ws-hard .sm{display:inline}
+  .ws-sub{display:none}
+  body.wsmode .bar .search,body.wsmode .bar .theme-btn{display:none}
+  .wsb{padding-top:4px;margin-bottom:4px}
+  .wsb-row{justify-content:flex-start;padding:12px 16px 0}
+  .wsb-sheet{width:50px;padding:3px 3px 4px}
+  .wsb-n{font-size:9px;min-height:0;-webkit-line-clamp:1}
+  .wsb-slab{height:14px}
+  .ws-top{margin:4px 0 6px}
+  .wp-body{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 16px 2px}
+  .wp-word{padding:14px 16px 12px}.wp-word b{font-size:22px}
+  .wp-cool{padding:6px 16px 2px}.wp-acts{padding:10px 16px 14px}
+  .wp-sum{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}.wp-txt h3{font-size:16.5px}.wp-cool ul{font-size:13px}
+}
 .ws-meta{display:flex;gap:10px}
 .ws-stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center;min-width:84px}
 .ws-stat b{display:block;font-family:var(--display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
@@ -740,18 +831,17 @@ body.benching{overflow:hidden}
     <button data-route="home">Browse</button>
     <button data-route="reels">Reels</button>
     <button data-route="magazine">Weekly Blueprints</button>
+    <button data-route="random" title="Open a random invention">Surprise me</button>
+    <button data-route="az">A–Z</button>
     <span class="sep" aria-hidden="true"></span>
     <button data-route="careers">Careers</button>
     <button data-route="famous">Famous</button>
     <button data-route="hottest">Hottest</button>
     <button data-route="today">Today</button>
-    <button data-route="saved">Saved<span class="count" id="savedCount"></span></button>
     <button data-route="history">History</button>
     <button data-route="friends">Friends<span class="count" id="friendCount"></span></button>
     <button data-route="chats">Chats<span class="count" id="chatCount"></span></button>
     <button data-route="forums">Forums</button>
-    <button data-route="random" title="Open a random invention">Surprise me</button>
-    <button data-route="az">A–Z</button>
   </nav>
 </div></header>
 
@@ -1008,7 +1098,7 @@ const SavePick = {
     this.paint(); },
   submit(e) { e.preventDefault(); const inp = e.target.querySelector('input'), name = inp.value.trim(); if (!name) return; const f = Folders.add(name); Folders.put(f, this.id, true); this.paint(); toast(`Added to “${f.name}”`); },
 };
-function updateSavedCount() { const n = S.saved.size; $('#savedCount').textContent = n ? n : ''; }
+function updateSavedCount() { const n = S.saved.size, el = $('#savedCount'); if (el) el.textContent = n ? n : ''; }
 function refreshButtons() {
   document.querySelectorAll('[data-like]').forEach(b => { const id = b.dataset.like, on = S.liked.has(id);
     b.setAttribute('aria-pressed', on); b.innerHTML = (on ? ICON.heartOn : ICON.heart) + (b.classList.contains('btn') ? `<span>${on ? 'Liked' : 'Like'}${countTxt(id)}</span>` : ''); });
@@ -1117,7 +1207,18 @@ const Bench = {
       <div class="bn-wall"><div class="bn-peg"><p class="bn-label"><span>${label}</span><span class="bn-swipe">swipe ›</span></p><div class="bn-hang">${hung.map((p, i) => this.sheet(p, i)).join('')}</div></div></div>
       <div class="bn-bench"><div class="bn-desk">${desk}</div><div class="bn-slab"></div><div class="bn-legs"><span></span><span></span></div></div>
       <div class="bn-foot"><div class="bn-copy"><h1>Every invention, sorted by the work you do.</h1><p>${S.meta.total.toLocaleString()} US patents with their original drawings. Browse free, or sign up and hang the ones you love on your bench.</p></div>
-        <div class="bn-pops"><button class="bn-pop go" data-bn="home" style="--d:.3s"><b>Browse →</b><span>Start looking. No account needed.</span></button>${second}</div></div>`;
+        <div class="bn-pops">${me ? this.welcome() : `<button class="bn-pop go" data-bn="home" style="--d:.3s"><b>Browse →</b><span>Start looking. No account needed.</span></button>`}${second}</div></div>`;
+  },
+  // Signed in: the Browse button greets them by name, with one fresh line that changes from visit to visit.
+  welcome() {
+    const pr = Social.profile || {}, name = String(pr.display_name || pr.username || '').trim().split(/\s+/)[0];
+    const h = new Date().getHours(), hi = h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    const fresh = S.weeks && S.weeks[0] ? S.rows.filter(p => p.date === S.weeks[0]).length : 0;
+    const last = Reads.ids.length ? S.byId.get(Reads.ids[Reads.ids.length - 1]) : null;
+    const lines = [fresh ? `${fresh.toLocaleString()} new patents landed this week.` : '', last ? `Pick up where you left off: ${shortName(last.id)}.` : '',
+      'Today’s word search is waiting in Games.', S.saved.size ? `${S.saved.size} on your bench and counting.` : 'Find something worth hanging on your bench.', 'A fresh mix is ready in Browse.'].filter(Boolean);
+    let n = 0; try { n = +(localStorage.getItem('wb-visits') || 0); if (!this.counted) { localStorage.setItem('wb-visits', n + 1); this.counted = true; } } catch (e) {}
+    return `<button class="bn-pop go hello" data-bn="home" style="--d:.3s"><b>${hi}${name ? ', ' + esc(name) : ''} →</b><span>${esc(lines[n % lines.length])}</span></button>`;
   },
   paint() {
     const b = this.el(); b.innerHTML = this.html();
@@ -1197,7 +1298,7 @@ function render() {
   document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy'); SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
-  document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name));
+  document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name)); document.body.classList.toggle('wsmode', S.route.name === 'game'); measureBar(); { const wp = $('#wsPop'); if (wp) wp.remove(); }
   document.body.classList.toggle('bp', S.route.name === 'bp');
   const r = S.route; window.scrollTo({ top: 0 });
   if (r.name === 'random') { const pool = S.rows.filter(p => p.sprite); const p = pool[Math.floor(Math.random() * pool.length)]; history.replaceState(null, '', '#p-' + p.id); S.route = { name:'patent', id:p.id }; S.surprise = true; return render(); }
@@ -1958,13 +2059,16 @@ function wordSearch(g) {
   const n = g.size, cells = []; const colorOf = w => WS_COLORS[g.words.findIndex(x => x.word === w) % WS_COLORS.length];
   const fmt = t => `${Math.floor(t / 60000)}:${String(Math.floor(t / 1000) % 60).padStart(2, '0')}`;
   const all = Games.all().filter(x => x.kind === 'wordsearch'); const next = all[(all.findIndex(x => x.id === g.id) + 1) % all.length];
-  main.innerHTML = `<div class="head"><div><a href="#games" class="note">‹ All games</a><h1>${esc(g.title)}</h1><p class="lede">${esc(g.blurb || '')} ${g.words.length} words hide in every direction, backwards too. Drag across the letters, or tap the first and last one. Each word you find opens up its definition; tap the word to read its patent.</p></div>
-      <div class="ws-meta"><div class="ws-stat"><b id="wsCount">0</b><span>of ${g.words.length}</span></div><div class="ws-stat"><b id="wsTime">${fmt(ms)}</b><span>time</span></div></div></div>
-    <div class="game ws"><div><div class="ws-wrap"><div class="wsgrid" id="ws" style="grid-template-columns:repeat(${n},minmax(0,1fr));grid-auto-rows:minmax(0,1fr)">${g.rows.map((r, y) => [...r].map((ch, x) => `<div data-x="${x}" data-y="${y}"><span>${ch}</span></div>`).join('')).join('')}</div><svg class="ws-ink" id="wsInk" viewBox="0 0 ${n} ${n}" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+  const pidOf = w => (g.from ? g.from[w] : '') || '';
+  const pats = [...new Set(g.words.map(w => pidOf(w.word)).filter(Boolean))];
+  const wordsOf = pid => g.words.filter(w => pidOf(w.word) === pid);
+  const sheetTile = pid => { const p = S.byId.get(pid); return p ? tile(p) : `<div class="tile none" aria-hidden="true"><span>${esc((Games.data.patents[pid] || '?')[0])}</span></div>`; };
+  main.innerHTML = `<div class="wsb" id="wsBench"><div class="wsb-row">${pats.map((pid, i) => `<button class="wsb-sheet" data-pid="${pid}" style="--r:${(((i * 37) % 7) - 3) * 1.2}deg" disabled aria-label="Hidden patent: find its word">${sheetTile(pid)}<span class="wsb-n">${esc(shortName(pid))}</span><span class="wsb-dots">${wordsOf(pid).map(w => `<i data-dw="${w.word}"></i>`).join('')}</span></button>`).join('')}</div><div class="wsb-slab"></div></div>
+    <div class="ws-top"><a href="#games" class="note">‹ Games</a><h1>${esc(g.title)}</h1><span class="ws-sub">Find the words to light up the patents. Drag across letters, or tap the first and last.</span><label class="ws-hard"><input type="checkbox" id="wsHard"${hard ? ' checked' : ''}> <span class="lg">Hard mode</span><span class="sm">Hard</span></label><div class="ws-meta"><div class="ws-stat"><b id="wsCount">0</b><span>of ${g.words.length}</span></div><div class="ws-stat"><b id="wsTime">${fmt(ms)}</b><span>time</span></div></div></div>
+    <div class="game ws"><div class="ws-board"><div class="ws-wrap"><div class="wsgrid" id="ws" style="grid-template-columns:repeat(${n},minmax(0,1fr));grid-auto-rows:minmax(0,1fr)">${g.rows.map((r, y) => [...r].map((ch, x) => `<div data-x="${x}" data-y="${y}"><span>${ch}</span></div>`).join('')).join('')}</div><svg class="ws-ink" id="wsInk" viewBox="0 0 ${n} ${n}" preserveAspectRatio="none" aria-hidden="true"></svg></div>
       <div class="ws-bar"><div id="wsBar" style="width:0%"></div></div></div>
-    <div class="side"><div class="tools"><label class="ws-hard"><input type="checkbox" id="wsHard"${hard ? ' checked' : ''}> Hard mode: hints only</label></div>
-      <ul class="wslist" id="wsList">${g.words.map(w => `<li data-w="${w.word}"><i style="background:${colorOf(w.word)}"></i><div><a class="w" href="#p-${g.from ? g.from[w.word] : ''}" title="Open the patent this word comes from">${w.word}</a><b class="blanks">${w.word.length} letters</b><small class="hint">${esc(g.hints[w.word] || '')}</small>${g.defs && g.defs[w.word] ? `<p class="def">${esc(g.defs[w.word])}</p>` : ''}<a class="src" href="#p-${g.from ? g.from[w.word] : ''}">From ${esc(shortName(g.from ? g.from[w.word] : ''))} ›</a></div></li>`).join('')}</ul>
-      <p class="from">Words from: ${Games.from(g)}</p></div></div>`;
+    <div class="side"><ul class="wslist" id="wsList">${g.words.map(w => `<li data-w="${w.word}" title="${esc(g.hints[w.word] || '')}"><i style="background:${colorOf(w.word)}"></i><div><span class="w">${w.word}</span><b class="blanks">${w.word.length} letters</b><small class="hint">${esc(g.hints[w.word] || '')}</small></div></li>`).join('')}</ul>
+</div></div>`;
   const grid = $('#ws'), ink = $('#wsInk'), list = $('#wsList'); grid.querySelectorAll('div').forEach(d => { cells[+d.dataset.y * n + +d.dataset.x] = d; });
   list.classList.toggle('hard', hard);
   $('#wsHard').onchange = e => { hard = e.target.checked; list.classList.toggle('hard', hard); save(); };
@@ -1972,7 +2076,9 @@ function wordSearch(g) {
   const capsule = (w, color, cls = '') => { const x1 = w.col + 0.5, y1 = w.row + 0.5, x2 = w.col + w.dc * (w.word.length - 1) + 0.5, y2 = w.row + w.dr * (w.word.length - 1) + 0.5;
     return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="0.78" stroke-linecap="round"/>`; };
   const paintFound = () => { ink.innerHTML = g.words.filter(w => found.has(w.word)).map(w => capsule(w, colorOf(w.word), 'done')).join('') + '<g id="wsSel"></g>';
-    g.words.forEach(w => { const li = list.querySelector(`[data-w="${w.word}"]`); li.classList.toggle('found', found.has(w.word)); });
+    g.words.forEach(w => { const li = list.querySelector(`[data-w="${w.word}"]`); li.classList.toggle('found', found.has(w.word)); const dot = $(`#wsBench [data-dw="${w.word}"]`); if (dot) { dot.classList.toggle('on', found.has(w.word)); dot.style.background = found.has(w.word) ? colorOf(w.word) : ''; } });
+    pats.forEach(pid => { const sh = $(`#wsBench [data-pid="${pid}"]`); const on = wordsOf(pid).some(w => found.has(w.word)); sh.classList.toggle('lit', on); sh.disabled = !on; sh.setAttribute('aria-label', on ? 'Open ' + shortName(pid) : 'Hidden patent: find its word');
+      if (on) sh.style.setProperty('--c', colorOf(wordsOf(pid).find(w => found.has(w.word)).word)); });
     $('#wsCount').textContent = found.size; $('#wsBar').style.width = `${100 * found.size / g.words.length}%`; };
   paintFound();
   // timer: runs while the puzzle is open and unsolved
@@ -1987,17 +2093,45 @@ function wordSearch(g) {
     sel.innerHTML = `<line x1="${+a.dataset.x + 0.5}" y1="${+a.dataset.y + 0.5}" x2="${+b.dataset.x + 0.5}" y2="${+b.dataset.y + 0.5}" stroke="var(--accent)" stroke-opacity=".45" stroke-width="0.78" stroke-linecap="round"/>`; };
   const finish = () => { if (!path.length) return; const word = path.map(c => c.textContent).join(''), rev = [...word].reverse().join('');
     const hit = g.words.find(w => (w.word === word || w.word === rev) && !found.has(w.word));
-    if (hit) { found.add(hit.word); save(); paintFound(); const li = list.querySelector(`[data-w="${hit.word}"]`); li.classList.add('pop'); defCard(hit.word);
-      if (found.size === g.words.length) { clearInterval(tick); save(); celebrate(); } }
+    if (hit) { found.add(hit.word); save(); paintFound(); const li = list.querySelector(`[data-w="${hit.word}"]`); li.classList.add('pop'); const sh = $(`#wsBench [data-pid="${pidOf(hit.word)}"]`); if (sh) { sh.classList.remove('pop'); void sh.offsetWidth; sh.classList.add('pop'); sh.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } defCard(hit.word, found.size === g.words.length);
+      if (found.size === g.words.length) { clearInterval(tick); save(); } }
     else if (path.length > 2) grid.classList.add('shake'), setTimeout(() => grid.classList.remove('shake'), 350);
     show([]); start = null; };
-  const defCard = w => { let d = $('#wsDef'); if (!d) { d = document.createElement('div'); d.id = 'wsDef'; d.className = 'ws-def'; grid.parentElement.parentElement.appendChild(d); }
-    const pid = g.from ? g.from[w] : ''; d.style.setProperty('--c', colorOf(w));
-    d.innerHTML = `<b>${w}</b><p>${esc((g.defs && g.defs[w]) || g.hints[w] || '')}</p><a href="#p-${pid}">Read the patent: ${esc(shortName(pid))} ›</a>`; d.classList.remove('in'); void d.offsetWidth; d.classList.add('in'); };
+  // Every find opens a medium pop-up with the patent the word came from and a few cool things about it.
+  const defCard = (w, done) => {
+    const pid = pidOf(w), p = S.byId.get(pid), c = colorOf(w);
+    let ov = $('#wsPop'); if (ov) ov.remove();
+    ov = document.createElement('div'); ov.id = 'wsPop'; ov.className = 'ws-pop'; ov.style.setProperty('--c', c);
+    const yr = p && p.date ? p.date.slice(0, 4) : '';
+    ov.innerHTML = `<div class="wp-card" role="dialog" aria-modal="true" aria-label="You found ${w}"><button class="wp-x" aria-label="Close">×</button>
+      <div class="wp-word"><span>You found</span><b>${w}</b><p>${esc((g.defs && g.defs[w]) || g.hints[w] || '')}</p></div>
+      <div class="wp-body"><div class="wp-art">${pid ? sheetTile(pid) : ''}</div><div class="wp-txt"><div class="eyebrow">${p && p.famous ? 'Famous patent' : 'Patent'}${yr ? ' · ' + yr : ''}</div><h3>${esc(p ? nameOf(p) : (Games.data.patents[pid] || ''))}</h3><p class="wp-sum" id="wpSum"></p></div></div>
+      <div class="wp-cool" id="wpCool"><div class="sk-line"></div><div class="sk-line"></div><div class="sk-line short"></div></div>
+      <div class="wp-acts">${pid ? `<a class="btn" href="#p-${pid}">Open the full patent ›</a>` : ''}<button class="btn primary" id="wpGo">${done ? 'See your time' : 'Keep searching'}</button></div></div>`;
+    document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('in'));
+    const close = () => { ov.classList.remove('in'); setTimeout(() => ov.remove(), 200); document.removeEventListener('keydown', esc_); if (done) celebrate(); };
+    const esc_ = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc_);
+    const opened = Date.now();
+    ov.onclick = e => { if (e.target === ov && Date.now() - opened < 600) return;   // the tap that found the word must not close it
+      if (e.target === ov || e.target.closest('.wp-x') || e.target.closest('#wpGo')) close(); };
+    ov.querySelector('.wp-acts a') && (ov.querySelector('.wp-acts a').onclick = () => { ov.remove(); document.removeEventListener('keydown', esc_); });
+    if (!p) { $('#wpCool').innerHTML = ''; return; }
+    detail(p).then(d => { if (!document.body.contains(ov)) return;
+      const st = S.stories.get(p.id), dp = d.deep && !d.deep.skipped ? d.deep : {};
+      const sum = (st && st.summary) || d.summary || dp.whats_new || d.abstract || '';
+      $('#wpSum').textContent = sum.length > 260 ? sum.slice(0, 250).replace(/\s+\S*$/, '') + '…' : sum;
+      const facts = [...((st && st.points) || d.points || []), ...(dp.key_things || [])];
+      if (dp.whats_new && sum !== dp.whats_new) facts.unshift(dp.whats_new);
+      const hist = dp.history ? String(dp.history).split(/(?<=\.)\s+/)[0] : '';
+      const cool = facts.filter(Boolean).slice(0, 3).map(x => { x = String(x); return x.length > 170 ? x.slice(0, 160).replace(/\s+\S*$/, '') + '…' : x; });
+      $('#wpCool').innerHTML = (cool.length || hist) ? `<div class="eyebrow">A few cool things</div><ul>${cool.map(x => `<li>${esc(x)}</li>`).join('')}${hist ? `<li class="hist">${esc(hist)}</li>` : ''}</ul>` : ''; }).catch(() => { const el = $('#wpCool'); if (el) el.innerHTML = ''; });
+  };
+  $('#wsBench').addEventListener('click', e => { const sh = e.target.closest('.wsb-sheet.lit'); if (!sh) return; const w = wordsOf(sh.dataset.pid).find(x => found.has(x.word)); if (w) defCard(w.word); });
   const celebrate = () => { confetti(); Streak.touch && Streak.touch();
     const txt = `I found all ${g.words.length} words in “${g.title}” in ${fmt(ms)} on Workbench. ${SITE_URL}#game-${g.id}`;
-    const card = document.createElement('div'); card.className = 'ws-done'; card.innerHTML = `<h3>All ${g.words.length} found</h3><p>${fmt(ms)}${hard ? ' · hard mode' : ''}. Every one of those words is a real term from a patent: tap any of them to read the invention.</p><div class="tools"><button class="btn primary" id="wsShare">Share</button><a class="btn" href="#game-${next.id}">Next: ${esc(next.title)} ›</a></div>`;
-    grid.parentElement.parentElement.appendChild(card); $('#wsShare').onclick = async () => { try { if (navigator.share) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); toast('Copied to clipboard'); } } catch {} }; };
+    if ($('.ws-done')) return; const card = document.createElement('div'); card.className = 'ws-done'; card.innerHTML = `<h3>All ${g.words.length} found</h3><p>${fmt(ms)}${hard ? ' · hard mode' : ''}. Every one of those words is a real term from a patent: tap any of them to read the invention.</p><div class="tools"><button class="btn primary" id="wsShare">Share</button><a class="btn" href="#game-${next.id}">Next: ${esc(next.title)} ›</a><button class="btn" id="wsDoneX">Look at the grid</button></div>`;
+    grid.parentElement.parentElement.appendChild(card); $('#wsDoneX').onclick = () => card.remove(); $('#wsShare').onclick = async () => { try { if (navigator.share) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); toast('Copied to clipboard'); } } catch {} }; };
   grid.addEventListener('pointerdown', e => { const c = cellAt(e.clientX, e.clientY); if (!c) return; e.preventDefault(); grid.setPointerCapture(e.pointerId); startClock();
     if (start && path.length === 1 && start !== c) { show(line(start, c)); finish(); return; } start = c; show([c]); });
   grid.addEventListener('pointermove', e => { if (!start || !(e.buttons & 1)) return; const c = cellAt(e.clientX, e.clientY); if (c) show(line(start, c)); });
