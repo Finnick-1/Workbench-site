@@ -770,6 +770,75 @@ body.wsmode #main{padding-bottom:12px}
 .game.ws .ws-hard{color:var(--ink)}
 .gcard{border-radius:6px;transform:rotate(var(--r,0deg));box-shadow:-8px 12px 24px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
 .gcard:hover{transform:rotate(0) translateY(-3px)}
+/* Daily Word and Odd One Out */
+.dw,.odd{max-width:640px;margin:0 auto;padding:6px 0 30px}
+.odd{max-width:860px}
+.dw-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.dw-top .note{color:#cdbb9f}
+:root[data-theme="light"] .dw-top .note{color:var(--ink-2)}
+.dw-board{display:grid;gap:7px;justify-content:center;padding:16px;border:12px solid transparent;border-radius:12px;width:max-content;margin:0 auto;background:radial-gradient(circle,rgba(0,0,0,.55) 2px,transparent 2.6px) 11px 11px/22px 22px padding-box,linear-gradient(180deg,#1b2430,#141b24) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;box-shadow:-12px 16px 30px rgba(0,0,0,.5)}
+.dw-row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.dw-t{width:clamp(48px,13vw,60px);aspect-ratio:1;display:grid;place-items:center;font:800 clamp(24px,6.5vw,30px) var(--display);color:#3b2a1a;border-radius:7px;background:linear-gradient(180deg,#f2dfb9,#dcc092);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.4);opacity:.35;text-transform:uppercase}
+.dw-t.fill{opacity:1;animation:dwPop .12s ease-out}
+.dw-t.ok,.dw-t.near,.dw-t.no{opacity:1;color:#fff}
+.dw-t.ok{background:linear-gradient(180deg,#3f9b62,#2c7849)}
+.dw-t.near{background:linear-gradient(180deg,#d9a53a,#b9851d)}
+.dw-t.no{background:linear-gradient(180deg,#4a525c,#353b43);color:#d7dde4}
+.dw-t.flip{animation:dwFlip .5s ease both;animation-delay:calc(var(--i) * .22s)}
+@keyframes dwFlip{0%{transform:rotateX(0);filter:brightness(1)}45%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes dwPop{0%{transform:scale(.9)}100%{transform:scale(1)}}
+.dw-row.shake{animation:dwShake .4s}
+@keyframes dwShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.dw-msg{min-height:28px;text-align:center;margin:10px 0 4px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .2s}
+.dw-msg.on{opacity:1}
+.dw-keys{display:grid;gap:7px;margin:4px auto 0;max-width:560px}
+.dw-keys div{display:flex;gap:6px;justify-content:center}
+.dw-keys button{flex:1;max-width:46px;height:54px;border-radius:8px;border:0;font:700 16px var(--body);color:#3b2a1a;background:linear-gradient(180deg,#e8d3aa,#cdb084);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.2),0 3px 6px rgba(0,0,0,.35);cursor:pointer;touch-action:manipulation}
+.dw-keys button.dwk-wide{max-width:72px;flex:1.5;font-size:13px}
+.dw-keys button.ok{background:linear-gradient(180deg,#3f9b62,#2c7849);color:#fff}
+.dw-keys button.near{background:linear-gradient(180deg,#d9a53a,#b9851d);color:#fff}
+.dw-keys button.no{background:linear-gradient(180deg,#3d444d,#2b3037);color:#8f99a4}
+.dw-keys button:active{transform:translateY(2px)}
+.dw-how{text-align:center;margin-top:16px;color:#cdbb9f}
+:root[data-theme="light"] .dw-how{color:var(--ink-2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+.sw.ok{background:#2c7849}.sw.near{background:#b9851d}.sw.no{background:#353b43}
+.dw-end{margin-top:18px}
+.dw-card{background:var(--paper);border:9px solid transparent;border-radius:14px;padding:20px;text-align:center;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;box-shadow:-12px 16px 30px rgba(0,0,0,.5)}
+.dw-card h2{font-family:var(--display);font-size:clamp(34px,7vw,52px);letter-spacing:.12em;margin:2px 0 4px}
+.dw-def{color:var(--ink-2);margin:0 0 14px}
+.dw-pat{display:flex;gap:12px;align-items:center;text-align:left;text-decoration:none;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 auto 14px;max-width:440px}
+.dw-pat .tile{width:74px;flex:none;border-radius:6px}
+.dw-pat small{display:block;color:var(--ink-3);font-size:11.5px}.dw-pat b{display:block;font-family:var(--display);line-height:1.2}.dw-pat em{font-style:normal;color:var(--accent);font-size:13px}
+.dw-stats{display:flex;justify-content:center;gap:22px;margin:6px 0 10px}
+.dw-stats div{font-size:12px;color:var(--ink-3)}.dw-stats b{display:block;font-family:var(--display);font-size:26px;color:var(--ink)}
+.dw-dist{display:grid;gap:4px;max-width:320px;margin:0 auto 14px;text-align:left}
+.dw-dist div{display:flex;gap:6px;align-items:center;font:12px var(--mono)}
+.dw-dist i{font-style:normal;background:#4a525c;color:#fff;text-align:right;padding:1px 6px;border-radius:3px;min-width:18px;box-sizing:border-box}
+.dw-dist i.me{background:#2c7849}
+.dw-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;margin:8px 0}
+.wtiles.dwprev{grid-template-columns:repeat(5,1fr)!important;width:70%}
+.wtiles.dwprev span.ok{background:linear-gradient(180deg,#3f9b62,#2c7849);color:#fff}.wtiles.dwprev span.near{background:linear-gradient(180deg,#d9a53a,#b9851d);color:#fff}.wtiles.dwprev span.no{background:linear-gradient(180deg,#4a525c,#353b43);color:#d7dde4}
+.gpats.oddprev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.odd-q{font-size:17px;margin:0 0 8px;color:var(--ink)}
+.odd-dots{display:flex;gap:6px;margin:0 0 14px}
+.odd-dots i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.15)}
+.odd-dots i.cur{background:var(--accent)}.odd-dots i.ok{background:#2c7849}.odd-dots i.no{background:#c0392b}
+.odd-dots.big{justify-content:center;margin:6px 0 14px}.odd-dots.big i{width:18px;height:18px;border-radius:5px}
+.odd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.odd-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;position:relative;text-align:left}
+body.shop .odd-card.card{margin-bottom:0}
+.odd-card .tile{aspect-ratio:1/1.05}
+.odd-name{display:block;padding:9px 10px 10px;font-family:var(--display);font-weight:700;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.odd-tag{display:block;margin:0 10px 10px;font-size:12px;padding:4px 8px;border-radius:7px;background:var(--chip);color:var(--ink-2)}
+.odd-card.right{outline:4px solid #2c7849;outline-offset:2px}.odd-card.right .odd-tag{background:#2c7849;color:#fff}
+.odd-card.wrong{outline:4px solid #c0392b;outline-offset:2px}
+.odd-card.same{opacity:.75}
+.odd-card[disabled]{cursor:default}
+.odd-after{margin-top:16px;min-height:60px}
+.odd-after p{font-size:16px;margin:0 0 6px}
+.odd-after .dw-act{justify-content:flex-start}
+@media (max-width:760px){.odd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.odd-name{font-size:13px}.dw-board{padding:8px;border-width:7px;gap:5px}.dw-row{gap:5px}.dw-t{width:clamp(36px,min(11.5vw,calc((100dvh - 520px) / 6)),56px);font-size:22px}.dw-keys{gap:6px}.dw-keys div{gap:4px}.dw-keys button{height:46px;font-size:15px}.dw-top{margin:2px 0 8px}.dw-msg{margin:4px 0 2px;min-height:22px}}
 /* Games page: one wooden shelf per category */
 .gjump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
 .gjump a{padding:6px 12px;border-radius:999px;font-size:13px;text-decoration:none;color:#fff1d6;background:linear-gradient(180deg,#8a6a48,#634832);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 8px rgba(0,0,0,.35)}
@@ -780,10 +849,10 @@ body.wsmode #main{padding-bottom:12px}
 :root[data-theme="light"] .gshelf-head .note{color:var(--ink-2)}
 .gsign{display:inline-block;margin:0;padding:5px 16px 6px;border-radius:9px;font-size:clamp(17px,2vw,22px);color:#fff1d6;text-shadow:0 -1px 0 rgba(0,0,0,.45);background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px),linear-gradient(180deg,#9a7752,#6e5038);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.4)}
 .gshelf .games{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:22px 6px 4px}
-.gshelf.today .games{grid-template-columns:minmax(0,520px)}
+.gshelf.today .games{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 .gplank{height:16px;margin:2px -6px 0;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 2px,transparent 2px 13px),linear-gradient(180deg,#b08a60 0,#8a6744 35%,#5e432c 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 12px 18px rgba(0,0,0,.5)}
 @media (min-width:1300px){.gshelf:not(.today) .games{grid-template-columns:repeat(5,minmax(0,1fr))}.gshelf:not(.today) .gcard .gpats{display:none}.gshelf:not(.today) .gcard .wtiles{width:100%}}
-@media (max-width:700px){.gshelf .games{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,80%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.gshelf .gcard{scroll-snap-align:start}.gshelf.today .games{grid-auto-columns:100%}}
+@media (max-width:700px){.gshelf .games{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,80%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.gshelf .gcard{scroll-snap-align:start}.gshelf.today .games{grid-auto-columns:minmax(230px,80%)}}
 
 .games .gcard:nth-child(3n+1){--r:-.6deg}.games .gcard:nth-child(3n+2){--r:.5deg}.games .gcard:nth-child(3n){--r:-.2deg}
 .gcard::before{content:"";position:absolute;top:-9px;left:50%;width:34px;height:16px;margin-left:-17px;border-radius:4px;background:linear-gradient(180deg,#d3dbe4,#7f8b98);box-shadow:-2px 2px 4px rgba(0,0,0,.45)}
@@ -1364,6 +1433,8 @@ const Mail = {
       });
     }
     const g = Games.data && Games.data.wordsearch && Games.data.wordsearch.length ? Games.data.wordsearch.find(x => x.id === Games.todayIds()[0]) : null;
+    out.push({ k: 'word-' + dayNum(), ic: '🔤', t: 'Today’s Daily Word is ready. Six tries to guess it.', sub: 'Games', go: 'word' });
+    out.push({ k: 'odd-' + dayNum(), ic: '🧐', t: 'A new Odd One Out set is up: spot the patent that doesn’t belong.', sub: 'Games', go: 'odd' });
     if (g) out.push({ k: 'game-' + Math.floor(Date.now() / 864e5), ic: '🧩', t: `Today’s word search is open: ${g.title}`, sub: 'Games', go: 'game-' + g.id });
     const wk = S.weeks ? S.weeks[0] : S.rows.reduce((m, r) => (r.date && r.date > m ? r.date : m), '');
     if (wk) out.push({ k: 'bp-' + wk, ic: '📰', t: `New Weekly Blueprint: the week of ${bpDay(wk)}`, sub: `${S.rows.filter(r => r.date === wk).length.toLocaleString()} patents`, go: 'bp-' + wk });
@@ -1494,7 +1565,7 @@ function parseRoute() {
   else if ((m = h.match(/^bp-(\d{4}-\d{2}-\d{2})(?:-([^~]+))?(?:~(.+))?$/))) S.route = { name:'bp', date:m[1], field:m[2] || null, sub:m[3] || null };
   else if ((m = h.match(/^join-([a-z0-9]{6,20})$/))) S.route = { name:'join', code:m[1] };
   else if (h === 'wide') S.route = { name:'home' };
-  else if (['home','newest','reels','magazine','foryou','careers','az','famous','hottest','today','saved','random','friends','chats','games','history','forums'].includes(h)) S.route = { name:h };
+  else if (['home','newest','reels','magazine','foryou','careers','az','famous','hottest','today','saved','random','friends','chats','games','history','forums','word','odd'].includes(h)) S.route = { name:h };
   else S.route = { name:'home' };
   S.page = 0;
 }
@@ -1553,6 +1624,8 @@ function render() {
   if (r.name === 'today') return renderToday();
   if (r.name === 'games') return renderGames();
   if (r.name === 'game') return renderGame(r.id);
+  if (r.name === 'word') return renderWord();
+  if (r.name === 'odd') return renderOdd();
   if (r.name === 'hottest') return renderHottest(r.kind || 'hot');
   if (r.name === 'newest') return renderNewest();
   if (r.name === 'friends') return Social.renderFriends();
@@ -2271,9 +2344,18 @@ const Games = {
     return `<div class="gprev"><div class="wtiles" style="grid-template-columns:repeat(9,1fr)">${g.rows.slice(0, 5).map(r => [...r.slice(0, 9)].map(ch => `<span>${ch}</span>`).join('')).join('')}</div>${pats.length ? `<div class="gpats">${pats.map(p => tile(p)).join('')}</div>` : ''}</div>`;
   },
 };
+function dailyCards() {
+  let w = {}, o = {}; try { w = JSON.parse(localStorage.getItem('wb-word') || '{}'); o = JSON.parse(localStorage.getItem('wb-odd') || '{}'); } catch (e) {}
+  const wDone = w.done && Daily.data && w.day === Daily.today().n, oDone = o.day === dayNum() && o.counted;
+  const pats = S.rows.filter(p => p.sprite && !p.famous).slice(0, 400); const r = seeded(dayNum()); const four = [0, 1, 2, 3].map(() => pats[Math.floor(r() * pats.length)]).filter(Boolean);
+  return `<a class="gcard ws" href="#word">${wDone ? `<span class="done">${w.won ? 'Solved' : 'Done'}</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Daily Word</div><h3>Guess the patent word</h3><p class="blurb">Six tries to find today’s 5-letter word. Every answer comes from a real patent.</p>
+      <div class="gprev"><div class="wtiles dwprev">${[...'GUESS'].map((c, i) => `<span class="${['ok', 'no', 'near', 'no', 'ok'][i]}">${c}</span>`).join('')}</div></div></a>
+    <a class="gcard ws" href="#odd">${oDone ? `<span class="done">${o.score}/10</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Odd One Out</div><h3>Which patent doesn’t belong?</h3><p class="blurb">Three were made for the same kind of worker. Spot the one that wasn’t. Ten rounds.</p>
+      <div class="gprev"><div class="gpats oddprev">${four.map(p => tile(p)).join('')}</div></div></a>`;
+}
 async function renderGames() {
   setNav('games'); main.innerHTML = '<p class="empty">Loading puzzles…</p>';
-  await Games.load(); if (S.route.name !== 'games') return;
+  await Promise.all([Games.load(), Daily.load().catch(() => {})]); if (S.route.name !== 'games') return;
   const [tw, tc] = Games.todayIds(); const all = Games.all();
   const cardOf = g => `<a class="gcard${g.kind === 'wordsearch' ? ' ws' : ''}" href="#game-${g.id}">${g.id === tw || g.id === tc ? '<span class="todayTag">Today</span>' : Games.solved(g) ? '<span class="done">Solved</span>' : ''}
     <div class="kind">${g.kind === 'wordsearch' ? 'Word search' : 'Crossword'}</div><h3>${esc(g.title)}</h3>${g.blurb ? `<p class="blurb">${esc(g.blurb)}</p>` : ''}
@@ -2285,11 +2367,152 @@ async function renderGames() {
     return `<section class="gshelf" id="shelf-${esc(c.key)}"><div class="gshelf-head"><h2 class="gsign">${esc(c.title)}</h2><span class="note">${gs.length} puzzles${done ? ` · ${done} solved` : ''}</span></div>
       <div class="games">${gs.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>`; };
   const loose = ws.filter(g => !cats.some(c => c.key === g.category));
-  main.innerHTML = `<div class="head"><div><div class="eyebrow">Games on the workbench</div><h1>Word searches</h1><p class="lede">Every word is a real term pulled from a patent on Workbench. Find it in the grid and you get a plain-English definition and a link to the invention it came from.</p></div></div>
+  main.innerHTML = `<div class="head"><div><div class="eyebrow">Games on the workbench</div><h1>Games</h1><p class="lede">Every word and every card comes from a real patent on Workbench. Three daily games, plus 25 word searches on the shelves below.</p></div></div>
     ${cats.length ? `<nav class="gjump">${cats.map(c => `<a href="#games" data-shelf="${esc(c.key)}">${esc(c.title)}</a>`).join('')}</nav>` : ''}
-    <section class="gshelf today"><div class="gshelf-head"><h2 class="gsign">Today's puzzle</h2></div><div class="games">${today.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>
+    <section class="gshelf today"><div class="gshelf-head"><h2 class="gsign">Daily games</h2><span class="note">New every day</span></div><div class="games">${today.map(cardOf).join('')}${dailyCards()}</div><div class="gplank" aria-hidden="true"></div></section>
     ${cats.map(shelf).join('')}${loose.length ? `<section class="gshelf"><div class="gshelf-head"><h2 class="gsign">More puzzles</h2></div><div class="games">${loose.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>` : ''}`;
   main.querySelectorAll('[data-shelf]').forEach(a => a.onclick = e => { e.preventDefault(); const el = document.getElementById('shelf-' + a.dataset.shelf); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+}
+// ---------------------------------------------------------------------------
+// Daily Word: guess today's 5-letter word (from a real patent) in six tries. Same word for everyone each day.
+// Odd One Out: four patents, three made for the same career; tap the one that doesn't belong. Ten rounds a day.
+// ---------------------------------------------------------------------------
+const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);   // local calendar day
+const seeded = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const Daily = {
+  data: null, set: null,
+  async load() { if (!this.data) { this.data = await loadJSON('data/daily.json'); this.set = new Set(this.data.words.split(' ')); } return this.data; },
+  index() { const s = Math.floor(new Date(this.data.start + 'T00:00:00Z') / 864e5); return Math.max(0, dayNum() - s); },
+  today() { const a = this.data.answers; const i = this.index(); const [w, pid, def, title] = a[i % a.length]; return { n: i + 1, word: w, pid, def, title }; },
+  st() { try { return JSON.parse(localStorage.getItem('wb-word') || '{}'); } catch (e) { return {}; } },
+  put(o) { try { localStorage.setItem('wb-word', JSON.stringify(o)); } catch (e) {} },
+  score(guess, word) { const res = Array(5).fill('no'), left = {};
+    for (let i = 0; i < 5; i++) { if (guess[i] === word[i]) res[i] = 'ok'; else left[word[i]] = (left[word[i]] || 0) + 1; }
+    for (let i = 0; i < 5; i++) if (res[i] !== 'ok' && left[guess[i]]) { res[i] = 'near'; left[guess[i]]--; }
+    return res; },
+};
+const untilTomorrow = () => { const t = new Date(); t.setHours(24, 0, 0, 0); const m = Math.max(0, Math.round((t - Date.now()) / 6e4)); return `${Math.floor(m / 60)}h ${m % 60}m`; };
+async function renderWord() {
+  setNav('games'); main.innerHTML = '<p class="empty">Sharpening the pencils…</p>';
+  await Daily.load(); if (S.route.name !== 'word') return;
+  const T = Daily.today(); let st = Daily.st();
+  if (st.day !== T.n) st = { day: T.n, guesses: [], done: false, won: false, stats: st.stats || { played: 0, won: 0, streak: 0, best: 0, last: 0, dist: [0, 0, 0, 0, 0, 0] } };
+  let cur = '';
+  const p = S.byId.get(T.pid);
+  main.innerHTML = `<div class="dw">
+    <div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Daily Word</h1><span class="note">No. ${T.n} · a new word from a real patent every day</span></div>
+    <div class="dw-board" id="dwBoard"></div>
+    <div class="dw-msg" id="dwMsg" role="status"></div>
+    <div class="dw-keys" id="dwKeys">${['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'].map(r => `<div>${[...r].map(k => k === '+' ? '<button data-k="Enter" class="dwk-wide">Enter</button>' : k === '-' ? '<button data-k="Backspace" class="dwk-wide" aria-label="Delete">⌫</button>' : `<button data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div>
+    <div class="dw-end" id="dwEnd" hidden></div>
+    <p class="note dw-how">Guess the 5-letter word in six tries. <span class="sw ok"></span> right letter, right spot · <span class="sw near"></span> in the word, wrong spot · <span class="sw no"></span> not in the word.</p></div>`;
+  const board = $('#dwBoard'), msg = $('#dwMsg');
+  const paint = (flipRow = -1) => {
+    board.innerHTML = Array.from({ length: 6 }, (_, r) => { const g = st.guesses[r], res = g ? Daily.score(g, T.word) : null, txt = g || (r === st.guesses.length ? cur : '');
+      return `<div class="dw-row${r === st.guesses.length && !st.done ? ' live' : ''}">${Array.from({ length: 5 }, (_, i) => `<span class="dw-t${txt[i] ? ' fill' : ''}${res ? ' ' + res[i] : ''}${r === flipRow ? ' flip' : ''}" style="--i:${i}">${txt[i] || ''}</span>`).join('')}</div>`; }).join('');
+    const best = {}; st.guesses.forEach(g => Daily.score(g, T.word).forEach((s, i) => { const k = g[i], rank = { no: 1, near: 2, ok: 3 }; if (!best[k] || rank[s] > rank[best[k]]) best[k] = s; }));
+    $('#dwKeys').querySelectorAll('[data-k]').forEach(b => { b.className = (b.classList.contains('dwk-wide') ? 'dwk-wide ' : '') + (best[b.dataset.k] || ''); });
+  };
+  const say = (t, ms = 1600) => { msg.textContent = t; msg.classList.add('on'); clearTimeout(say.t); if (ms) say.t = setTimeout(() => msg.classList.remove('on'), ms); };
+  const shake = () => { const row = board.querySelector('.dw-row.live'); if (row) { row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake'); } };
+  const end = () => {
+    const s = st.stats, grid = st.guesses.map(g => Daily.score(g, T.word).map(x => x === 'ok' ? '🟩' : x === 'near' ? '🟨' : '⬛').join('')).join('\n');
+    const share = `Workbench Daily Word No. ${T.n} ${st.won ? st.guesses.length : 'X'}/6\n${grid}\nworkbenchideas.com`;
+    const maxD = Math.max(1, ...s.dist);
+    $('#dwEnd').hidden = false;
+    $('#dwEnd').innerHTML = `<div class="dw-card"><div class="eyebrow">${st.won ? ['Genius', 'Brilliant', 'Great', 'Nice', 'Solid', 'Phew'][st.guesses.length - 1] : 'Today’s word was'}</div>
+      <h2>${T.word}</h2><p class="dw-def">${esc(T.def)}</p>
+      <a class="dw-pat" href="#p-${T.pid}">${p ? tile(p) : ''}<span><small>Found in this patent</small><b>${esc(p ? nameOf(p) : T.title)}</b><em>Read it ›</em></span></a>
+      <div class="dw-stats"><div><b>${s.played}</b>played</div><div><b>${s.played ? Math.round(100 * s.won / s.played) : 0}%</b>won</div><div><b>${s.streak}</b>streak</div><div><b>${s.best}</b>best</div></div>
+      <div class="dw-dist">${s.dist.map((v, i) => `<div><span>${i + 1}</span><i style="width:${Math.max(8, 100 * v / maxD)}%"${st.won && st.guesses.length === i + 1 ? ' class="me"' : ''}>${v}</i></div>`).join('')}</div>
+      <div class="dw-act"><button class="btn primary" id="dwShare">Share result</button><a class="btn" href="#odd">Play Odd One Out</a></div>
+      <p class="note">Next word in ${untilTomorrow()}.</p></div>`;
+    $('#dwShare').onclick = async () => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: share }); else { await navigator.clipboard.writeText(share); toast('Result copied. Paste it anywhere.'); } } catch (e) {} };
+  };
+  const submit = () => {
+    if (st.done) return;
+    if (cur.length < 5) { say('Not enough letters'); shake(); return; }
+    if (!Daily.set.has(cur.toLowerCase())) { say('Not in the word list'); shake(); return; }
+    st.guesses.push(cur); cur = ''; const won = st.guesses[st.guesses.length - 1] === T.word;
+    if (won || st.guesses.length === 6) { st.done = true; st.won = won; const s = st.stats; s.played++; if (won) { s.won++; s.dist[st.guesses.length - 1]++; s.streak = s.last === T.n - 1 ? s.streak + 1 : 1; s.best = Math.max(s.best, s.streak); } else s.streak = 0; s.last = T.n; }
+    Daily.put(st); paint(st.guesses.length - 1);
+    if (st.done) setTimeout(() => { if (!st.won) say(T.word, 0); end(); $('#dwEnd').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 1500);
+  };
+  const key = k => { if (st.done || S.route.name !== 'word') return;
+    if (k === 'Enter') return submit();
+    if (k === 'Backspace') { cur = cur.slice(0, -1); return paint(); }
+    if (/^[a-z]$/i.test(k) && cur.length < 5) { cur += k.toUpperCase(); paint(); } };
+  $('#dwKeys').onclick = e => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); };
+  if (renderWord.kd) document.removeEventListener('keydown', renderWord.kd);
+  renderWord.kd = e => { if (S.route.name !== 'word') { document.removeEventListener('keydown', renderWord.kd); return; } if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea')) return; if (e.key === 'Enter' || e.key === 'Backspace' || /^[a-z]$/i.test(e.key)) { e.preventDefault(); key(e.key); } };
+  document.addEventListener('keydown', renderWord.kd);
+  paint(); if (st.done) end();
+}
+const Odd = {
+  ROUNDS: 10,
+  st() { try { return JSON.parse(localStorage.getItem('wb-odd') || '{}'); } catch (e) { return {}; } },
+  put(o) { try { localStorage.setItem('wb-odd', JSON.stringify(o)); } catch (e) {} },
+  // Build rounds from the catalog: three patents whose main career is the same, one from a different career group and field.
+  rounds(seed) {
+    const rnd = seeded(seed), pick = a => a[Math.floor(rnd() * a.length)];
+    const good = S.rows.filter(p => p.sprite && p.careers && p.careers.length && !p.famous);
+    const by = new Map(); good.forEach(p => { const k = p.careers[0]; if (!by.has(k)) by.set(k, []); by.get(k).push(p); });
+    by.forEach((v, k) => { v.sort((a, b) => b.score - a.score); by.set(k, v.slice(0, Math.max(30, Math.ceil(v.length * 0.3)))); });
+    const keys = [...by.keys()].filter(k => by.get(k).length >= 30 && S.careers.get(k));
+    const out = [], used = new Set();
+    while (out.length < this.ROUNDS && keys.length) {
+      const k = pick(keys); if (out.some(r => r.career === k)) { if (out.length >= keys.length) break; continue; }
+      const grp = S.careers.get(k).group, pool = by.get(k).filter(p => !used.has(p.id));
+      const three = []; while (three.length < 3 && pool.length) { const p = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; if (!three.some(t => t.field === p.field && t.name === p.name)) three.push(p); }
+      const fields = new Set(three.map(p => p.field));
+      const okKeys = keys.filter(x => S.careers.get(x).group !== grp);
+      let odd = null; for (let t = 0; t < 30 && !odd; t++) { const c = by.get(pick(okKeys)); const q = c[Math.floor(rnd() * c.length)];
+        if (!used.has(q.id) && !fields.has(q.field) && !q.careers.some(x => S.careers.get(x) && S.careers.get(x).group === grp)) odd = q; }
+      if (three.length < 3 || !odd) continue;
+      [...three, odd].forEach(p => used.add(p.id));
+      const cards = [...three, odd]; for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+      out.push({ career: k, odd: odd.id, ids: cards.map(p => p.id) });
+    }
+    return out;
+  },
+};
+function renderOdd(seedArg) {
+  setNav('games');
+  const day = dayNum(); let st = Odd.st();
+  const practice = typeof seedArg === 'number';
+  if (!practice && st.day !== day) st = { day, i: 0, score: 0, picks: [], best: st.best || 0, played: st.played || 0 };
+  const run = practice ? { i: 0, score: 0, picks: [] } : st;
+  const rounds = Odd.rounds(practice ? seedArg : day * 7919 + 13);
+  const label = k => (S.careers.get(k) || {}).label || k;
+  const draw = () => {
+    if (run.i >= rounds.length) return finish();
+    const R = rounds[run.i], picked = run.picks[run.i];
+    main.innerHTML = `<div class="odd">
+      <div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Odd One Out</h1><span class="note">${practice ? 'Practice set' : 'Today’s set'} · round ${run.i + 1} of ${rounds.length} · score ${run.score}</span></div>
+      <p class="odd-q">Three of these were made for the same kind of worker. <b>Which one doesn’t belong?</b></p>
+      <div class="odd-dots">${rounds.map((_, i) => `<i class="${i < run.i ? (run.picks[i] === rounds[i].odd ? 'ok' : 'no') : i === run.i ? 'cur' : ''}"></i>`).join('')}</div>
+      <div class="odd-grid">${R.ids.map(id => { const p = S.byId.get(id); const isOdd = id === R.odd;
+        const state = picked ? (isOdd ? ' right' : id === picked ? ' wrong' : ' same') : '';
+        return `<button class="odd-card card${state}" data-id="${id}"${picked ? ' disabled' : ''}>${tile(p)}<span class="odd-name">${esc(nameOf(p))}</span>${picked ? `<span class="odd-tag">${isOdd ? 'Odd one: ' + esc(label(p.careers[0])) : esc(label(R.career))}</span>` : ''}</button>`; }).join('')}</div>
+      <div class="odd-after" id="oddAfter">${picked ? `<p><b>${picked === R.odd ? 'Right!' : 'Not quite.'}</b> Three are for a <b>${esc(label(R.career))}</b>. The odd one out is for a <b>${esc(label(S.byId.get(R.odd).careers[0]))}</b>.</p>
+        <div class="dw-act"><button class="btn primary" id="oddNext">${run.i + 1 < rounds.length ? 'Next round →' : 'See your score'}</button>${R.ids.map(id => `<a class="note" href="#p-${id}">${esc(shortName(id))}</a>`).join('')}</div>` : ''}</div></div>`;
+    main.querySelectorAll('.odd-card:not([disabled])').forEach(b => b.onclick = () => { run.picks[run.i] = b.dataset.id; if (b.dataset.id === R.odd) run.score++; if (!practice) Odd.put(st); draw(); });
+    const nx = $('#oddNext'); if (nx) nx.onclick = () => { run.i++; if (!practice) Odd.put(st); draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  };
+  const finish = () => {
+    if (!practice && !st.counted) { st.counted = true; st.played++; st.best = Math.max(st.best, run.score); Odd.put(st); }
+    const share = `Workbench Odd One Out ${run.score}/${rounds.length}\n${rounds.map((r, i) => run.picks[i] === r.odd ? '🟩' : '🟥').join('')}\nworkbenchideas.com`;
+    main.innerHTML = `<div class="odd"><div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Odd One Out</h1></div>
+      <div class="dw-card"><div class="eyebrow">${practice ? 'Practice set' : 'Today’s set'} done</div><h2>${run.score} / ${rounds.length}</h2>
+      <p class="dw-def">${run.score >= 9 ? 'You know your trades.' : run.score >= 6 ? 'A sharp eye.' : 'Patents can be sneaky. Try a practice set.'}</p>
+      <div class="odd-dots big">${rounds.map((r, i) => `<i class="${run.picks[i] === r.odd ? 'ok' : 'no'}"></i>`).join('')}</div>
+      ${practice ? '' : `<div class="dw-stats"><div><b>${st.played}</b>days played</div><div><b>${st.best}</b>best score</div></div>`}
+      <div class="dw-act"><button class="btn primary" id="oddShare">Share result</button><button class="btn" id="oddMore">Practice set</button><a class="btn" href="#word">Play Daily Word</a></div>
+      <p class="note">A new set in ${untilTomorrow()}.</p></div></div>`;
+    $('#oddShare').onclick = async () => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: share }); else { await navigator.clipboard.writeText(share); toast('Result copied. Paste it anywhere.'); } } catch (e) {} };
+    $('#oddMore').onclick = () => renderOdd(Math.floor(Math.random() * 1e9));
+  };
+  draw();
 }
 async function renderGame(id) {
   setNav('games'); main.innerHTML = '<p class="empty">Loading puzzle…</p>';
