@@ -193,7 +193,7 @@ h2{font-size:22px;font-weight:700}
 .shuffle{padding:11px 20px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .shuffle:hover{filter:brightness(1.08)}
 .shuffle:hover{border-color:var(--ink-3)}
-.shuffle.float{position:fixed;right:16px;top:calc(var(--nav-h,58px) + 12px);z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.shuffle.float{position:fixed;right:16px;top:calc(var(--barh,58px) + 12px);z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .head .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .more{display:block;margin:0 auto 60px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);font-weight:500}
 .empty{padding:40px 0 80px;color:var(--ink-2);max-width:52ch}
@@ -248,7 +248,7 @@ h2{font-size:22px;font-weight:700}
 .pts li::marker{color:var(--accent)}
 .pts b{font-weight:600}
 .reel .pts{font-size:14px}
-@media (max-width:760px){.reel{grid-template-rows:minmax(0,.9fr) minmax(0,1.1fr)}.reel .pts{font-size:13px}}
+@media (max-width:760px){.reel{grid-template-rows:minmax(0,.72fr) minmax(0,1.28fr)}.reel .pts{font-size:13px}}
 .magframe{display:block;width:100%;border:0;height:calc(100dvh - var(--barh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));background:var(--bg)}
 .story{border-left:4px solid var(--warm);padding:12px 16px;background:var(--paper);border-radius:0 var(--r) var(--r) 0;margin:14px 0;display:flex;flex-direction:column;gap:10px;max-width:70ch}
 .story h3{font-size:18px}
@@ -303,23 +303,29 @@ body.scroll-deep #nav{display:none}
 .rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px;flex:none}
 .rv-grid .rv-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rv-side{display:none}
+/* Phones: two small columns of vote buttons on each side of the drawing, sized to the drawing area */
 @media (max-width:760px){
   .rv-grid{display:none}
-  .reel .fig .tile{max-width:calc(100% - 132px)}
-  .rv-side{display:flex;flex-direction:column;justify-content:center;gap:5px;position:absolute;top:0;bottom:0;width:60px;z-index:2}
-  .rv-side.l{left:0}.rv-side.r{right:0}
-  .rv-side .rv{position:relative;flex-direction:column;justify-content:center;gap:2px;height:50px;padding:3px 2px;border-radius:11px;font-size:9.5px;line-height:1.1;text-align:center}
-  .rv-side .rv .rv-ic{font-size:17px}
-  .rv-side .rv .rv-l{white-space:nowrap;letter-spacing:-.01em}
-  .rv-side .rv .rv-n{position:absolute;top:2px;right:4px;margin:0;font-size:9px;color:var(--ink-2)}
-}
-@media (max-width:760px){
   .reel .fig{container:rvfig / size}
-  .rv-side .rv{height:40px;font-size:9px}.rv-side .rv .rv-ic{font-size:16px}
-  @container rvfig (max-height:272px){.rv-side{gap:4px}.rv-side .rv{height:34px;font-size:8.5px;gap:1px}.rv-side .rv .rv-ic{font-size:14px}}
-  @container rvfig (max-height:230px){.rv-side{width:90px;gap:3px}.reel .fig .tile{max-width:calc(100% - 192px)}.rv-side .rv{height:28px;flex-direction:row;justify-content:flex-start;gap:4px;padding:0 6px;font-size:9.5px}.rv-side .rv .rv-ic{font-size:14px}.rv-side .rv .rv-l{overflow:hidden;text-overflow:ellipsis}.rv-side .rv .rv-n{position:static;margin-left:auto}}
-  @container rvfig (max-height:198px){.rv-side{gap:3px}.rv-side .rv{height:25px}.rv-side .rv .rv-ic{font-size:13px}}
-  @container rvfig (max-height:165px){.rv-side{gap:2px}.rv-side .rv{height:21px;font-size:9px;border-radius:8px}.rv-side .rv .rv-ic{font-size:12px}}
+  .reel .fig .tile{max-width:calc(100% - 228px)}
+  .rv-side{display:grid;grid-template-columns:repeat(2,52px);grid-auto-rows:44px;align-content:center;gap:5px;position:absolute;top:0;bottom:0;z-index:2}
+  .rv-side.l{left:0}.rv-side.r{right:0}
+  .rv-side .rv{position:relative;flex-direction:column;justify-content:center;gap:1px;height:auto;min-width:0;padding:2px 1px;border-radius:10px;font-size:8.5px;line-height:1.05;text-align:center}
+  .rv-side .rv .rv-ic{font-size:16px}
+  .rv-side .rv .rv-l{display:block;max-width:100%;white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
+  .rv-side .rv .rv-n{position:absolute;top:1px;right:3px;margin:0;font-size:8px;color:var(--ink-2)}
+  @container rvfig (max-height:200px){.rv-side{grid-auto-rows:38px;gap:4px}.rv-side .rv .rv-ic{font-size:14px}}
+  @container rvfig (max-height:172px){.rv-side{grid-auto-rows:33px;gap:3px}.rv-side .rv{font-size:8px}.rv-side .rv .rv-ic{font-size:13px}}
+  @container rvfig (max-height:148px){.rv-side{grid-auto-rows:30px;gap:3px}.rv-side .rv{font-size:7.5px;gap:0;border-radius:8px}.rv-side .rv .rv-ic{font-size:12px}}
+  @container rvfig (max-height:128px){.rv-side{grid-auto-rows:26px;gap:2px}.rv-side .rv .rv-l{display:none}.rv-side .rv .rv-ic{font-size:14px}}
+}
+/* The Scroll: no account, streak or theme buttons in the top bar, so the reel gets the room */
+body[data-tab="reels"] #acctBtn,body[data-tab="reels"] #streakBtn,body[data-tab="reels"] #themeBtn{display:none}
+@media (max-width:760px){
+  body[data-tab="reels"] .bar .search{flex:1 1 100px}
+  /* the description fills whatever room is left above the buttons, fading out if it runs long */
+  body .reel .txt .sum{display:block;-webkit-line-clamp:unset;flex:1 1 auto;min-height:3em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent)}
+  body .reel .side{margin-top:0}
 }
 .card .disc{position:absolute;z-index:3;left:8px;top:8px;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#7c5cff,#2fb8ff);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
 .card .bestv{position:absolute;z-index:3;right:8px;top:8px;display:inline-flex;align-items:center;gap:3px;min-width:30px;height:28px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,20,30,.72);color:#ffd34d;font:inherit;font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
@@ -1474,8 +1480,8 @@ const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^0+/, ''
 // Community reactions: shared by everyone through the public database. One vote per reaction per browser.
 const Votes = {
   URL: 'https://evugdkbncakmgxcssptv.supabase.co/rest/v1', KEY: 'sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3',
-  KINDS: [['hot', '🔥', 'Hot', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'],
-          ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['crazy', '🤯', 'Crazy', 'Crazy'], ['genius', '🎓', 'Genius', 'Genius'], ['green', '🌱', 'Green', 'Green inventions'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
+  KINDS: [['hot', '🔥', 'Popular', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'], ['thoughtful', '💭', 'Thoughtful', 'Most thoughtful'],
+          ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['funny', '😂', 'Funny', 'Funniest'], ['crazy', '🤯', 'Crazy', 'Crazy'], ['genius', '🎓', 'Genius', 'Genius'], ['green', '🌱', 'Green', 'Green inventions'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
   mine: {}, counts: new Map(), voter: null,
   load() {
     try { this.mine = JSON.parse(localStorage.getItem('wb-votes') || '{}'); this.voter = localStorage.getItem('wb-voter'); } catch (e) {}
@@ -1551,6 +1557,8 @@ async function load() {
   $('#streakBtn').onclick = streakPopover;
   measureBar();
   window.addEventListener('resize', measureBar);
+  // the top bar changes height between tabs (The Scroll hides some buttons): keep --barh, the frame and reel heights in step
+  if ('ResizeObserver' in window) { let lastH = 0; new ResizeObserver(() => { const h = $('#bar').offsetHeight; if (h === lastH) return; lastH = h; measureBar(); window.dispatchEvent(new Event('resize')); }).observe($('#bar')); }
   window.addEventListener('hashchange', () => { parseRoute(); if (!S.showBench && Bench.visible()) Bench.slideOff(); render(); });
   parseRoute(); render();
   connect();
@@ -2612,7 +2620,7 @@ function renderWide() {
 }
 
 // Community votes on The Scroll: every category from Most popular, one tap each.
-const RV_SHORT = { hot: 'Hot', innovative: 'Innovative', revolutionary: 'Revolution', clever: 'Clever', obvious: 'Shoulda!', odd: 'Odd', crazy: 'Crazy', mad: 'Mad sci', useless: 'Useless', genius: 'Genius', green: 'Green' };
+const RV_SHORT = { thoughtful: 'Thoughtful', funny: 'Funny', hot: 'Popular', innovative: 'Innovative', revolutionary: 'Revolution', clever: 'Clever', obvious: 'Shoulda!', odd: 'Odd', crazy: 'Crazy', mad: 'Mad sci', useless: 'Useless', genius: 'Genius', green: 'Green' };
 const RV_KINDS = () => Votes.KINDS.filter(k => k[0] !== 'like');
 const rvBtn = (p, [k, icon, label], side) => { const n = Votes.count(p.id, k);
   return `<button class="rv" data-rv="${k}" data-rvid="${p.id}" aria-pressed="${Votes.has(p.id, k)}" title="${esc(label)}"><span class="rv-ic">${icon}</span><span class="rv-l">${esc(side ? RV_SHORT[k] || label : k === 'obvious' ? "Should've thought" : label)}</span><span class="rv-n">${n || ''}</span></button>`; };
@@ -2635,10 +2643,9 @@ function renderReels() {
       <div class="counter">${p.id.startsWith('D') ? 'Design patent' : 'Patent'} ${esc(p.id.replace(/^0+/, ''))}${p.date ? ' · ' + p.date.slice(0, 4) : ''}${p.famous ? ' · <span style="color:var(--warm)">Famous</span>' : ''}</div>
       <h2>${esc(nameOf(p))}</h2>
       <div class="official" data-official="${p.id}"></div>
-      <div class="sum" data-sum="${p.id}">${p.careers.slice(0, 3).map(k => `<span class="tag">${esc((S.careers.get(k) || {}).label || k)}</span>`).join(' ')}</div>
+      <div class="sum" data-sum="${p.id}"></div>
       <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>View the full patent</b><small>Drawings, plain-English story and the official record</small></span><span class="rc-go">→</span></a>
       <div class="side"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" data-share="${p.id}">${ICON.share} Share</button></div>
-      <div class="reel-subs" data-subs="${p.id}"></div>
       <div class="rv-grid" aria-label="Vote on this invention">${RV_KINDS().map(k => rvBtn(p, k, false)).join('')}</div>
     </div></article>`;
   // Subcategory buttons under Like / Save / Share: the patent's topic inside each of its careers, then the careers themselves.
@@ -2805,7 +2812,7 @@ async function renderPatent(id) {
       <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a><button class="btn" id="shareBtn">${ICON.share} Share</button></div>
       <div class="share-menu" id="shareMenu" hidden></div>
       ${p.date ? `<div class="bestbar"><button data-react="best" aria-pressed="${Votes.has(p.id, 'best')}"><span class="ic">★</span>Best of the week<span class="n" data-reactcount="best"></span></button><a class="note" href="#bp-${p.date}">Weekly Blueprint · ${esc(bpDay(p.date))} ›</a></div>` : ''}
-      <div class="react" id="react" aria-label="What the community thinks">${Votes.KINDS.filter(k => k[0] !== 'like').map(([k, icon, label]) => `<button data-react="${k}" aria-pressed="${Votes.has(p.id, k)}"><span class="ic">${icon}</span>${label}<span class="n" data-reactcount="${k}"></span></button>`).join('')}<a class="note" href="#hottest">See what's hot →</a></div>
+      <div class="react" id="react" aria-label="What the community thinks">${Votes.KINDS.filter(k => k[0] !== 'like').map(([k, icon, label]) => `<button data-react="${k}" aria-pressed="${Votes.has(p.id, k)}"><span class="ic">${icon}</span>${label}<span class="n" data-reactcount="${k}"></span></button>`).join('')}<a class="note" href="#hottest">See what's popular →</a></div>
       <div id="body"><p class="note">Loading details…</p></div>
     </div>
   </section>
