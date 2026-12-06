@@ -2006,7 +2006,7 @@ function authRedirect(raw) {
 function parseRoute() {
   const raw = location.hash.slice(1);
   if (AUTH_HASH.test(raw)) return authRedirect(raw);
-  if (raw === 'bench' || (!S.booted && !/^(p|u|join|forum|game|bp)-/.test(raw))) {   // every fresh load or refresh starts at the bench; shared patent links open directly
+  if (raw === 'bench' || (!S.booted && !/^(p|u|join|forum|game|bp|hottest)-/.test(raw))) {   // every fresh load or refresh starts at the bench; shared patent links open directly
     S.booted = true; S.page = 0; S.route = { name:'home' }; S.showBench = true; return; }
   S.booted = true;
   const h = decodeURIComponent(raw) || 'home';
@@ -2911,8 +2911,9 @@ async function renderHottest(kind) {
     const top = [...tally].sort((a, b) => b[1].n - a[1].n).slice(0, 10);
     if (top.length) board = `<div class="board"><div class="eyebrow">Maddest scientists</div><ol>${top.map(([name, t]) => `<li><span>${esc(name)}</span><span class="note">${t.n} vote${t.n === 1 ? '' : 's'} · ${t.ids.map(i => `<a href="#p-${i}">${esc(S.byId.get(i).name).slice(0, 40)}</a>`).join(', ')}</span></li>`).join('')}</ol></div>`;
   }
-  main.innerHTML = tabs + `<div class="head"><div><h1>${esc(def[3])}</h1><p class="lede">${lede}</p></div></div>${board}
+  main.innerHTML = tabs + `<div class="head"><div><h1>${esc(def[3])}</h1><p class="lede">${lede}</p></div><div class="right"><button class="btn" id="shareKind">${ICON.share} Share this page</button></div></div>${board}
     ${voted ? '' : `<div class="empty-votes">${def[1]}</div>`}<div class="wall">${rows.map(p => { const n = Votes.count(p.id, kind); return card(p).replace('<div class="acts">', `${n ? `<div class="vote-badge">${def[1]} ${n}</div>` : ''}<div class="acts">`); }).join('')}</div>` + footer();
+  $('#shareKind').onclick = () => shareLinkDialog(`${def[1]} ${def[3]} on Workbench`, `${def[3]}: inventions picked by people voting on Workbench`, `${SITE_URL}#hottest-${kind}`);
   wire();
 }
 function renderCareers() {
