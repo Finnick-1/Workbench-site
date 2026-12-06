@@ -1793,7 +1793,7 @@ function parseRoute() {
   else if ((m = h.match(/^career-([^~]+)(?:~(.+))?$/))) S.route = { name:'career', key:m[1], sub:m[2] || null };
   else if ((m = h.match(/^az-(.)$/))) S.route = { name:'az', letter:m[1].toUpperCase() };
   else if ((m = h.match(/^org-(.+)$/))) S.route = { name:'org', owner:m[1] };
-  else if ((m = h.match(/^u-([a-z0-9_]{3,20})$/i))) S.route = { name:'user', username:m[1].toLowerCase() };
+  else if ((m = h.match(/^u-([a-z0-9_]{3,20})$/i))) S.route = { name:'user', username:m[1] };
   else if ((m = h.match(/^hottest-(.+)$/))) S.route = { name:'hottest', kind:m[1] };
   else if ((m = h.match(/^chat-(.+)$/))) S.route = { name:'chat', id:m[1] };
   else if ((m = h.match(/^game-(.+)$/))) S.route = { name:'game', id:m[1] };
@@ -2398,6 +2398,9 @@ function renderReels() {
 
 // Share a patent page: the phone's own share sheet where available, otherwise a menu of ways to send it.
 const SITE_URL = 'https://workbenchideas.com/';
+// Usernames keep their capitals but are unique ignoring case; escape LIKE wildcards so "a_b" only finds "a_b".
+const likeSafe = t => String(t).replace(/[\\%_]/g, c => '\\' + c);
+const nameError = e => e.code === '23505' ? 'That username is taken (names are matched ignoring capitals).' : e.code === '23514' ? 'Use 3 to 20 letters, numbers or underscores. Some names, like admin or support, are reserved.' : e.message;
 function shareText(p) { const num = p.id.replace(/^0+/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','); return { title: `${nameOf(p)} · Workbench`, text: `${nameOf(p)} (US patent ${num}), explained in plain words on Workbench`, url: `${SITE_URL}#p-${p.id}` }; }
 async function sharePatent(p, anchor) {
   const d = shareText(p);
@@ -2624,7 +2627,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T02:24:17Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T02:24:17Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T03:20:23Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T03:20:23Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
@@ -3051,7 +3054,7 @@ const Social = {
   async renderUser(username) {
     setNav(null);
     main.innerHTML = '<p class="empty">Loading…</p>';
-    const { data: p } = await this.sb.from('profiles').select('id, username, display_name, bio, careers, color, show_shelf, created_at').eq('username', username).maybeSingle();
+    const { data: p } = await this.sb.from('profiles').select('id, username, display_name, bio, careers, color, show_shelf, created_at').ilike('username', likeSafe(username)).maybeSingle();
     if (!p) { main.innerHTML = `<div class="head"><div><h1>No one by that name</h1><p class="lede">@${esc(username)} has not joined Workbench, or changed their username.</p></div></div>` + footer(); return; }
     if (p.color) this.colors.set(p.id, p.color);
     const me = this.user && p.id === this.user.id;
@@ -3091,7 +3094,7 @@ const Social = {
     const close = this.modal(`<h2>Edit profile</h2>
       <form id="epForm">
         <input id="epName" placeholder="Display name" maxlength="40" value="${esc(p.display_name || '')}">
-        <input id="epUser" placeholder="username" pattern="[a-z0-9_]{3,20}" required value="${esc(p.username)}" aria-label="Username">
+        <input id="epUser" placeholder="username" pattern="[A-Za-z0-9_]{3,20}" required value="${esc(p.username)}" aria-label="Username">
         <textarea id="epBio" placeholder="A line about you (200 characters)" maxlength="200">${esc(p.bio || '')}</textarea>
         <div class="note">Colour</div><div class="swatches">${P.map(c => `<label><input type="radio" name="color" value="${c}" ${c === cur ? 'checked' : ''}><span style="background:${c}"></span></label>`).join('')}</div>
         <div class="note">Your careers (up to 4)</div><div class="pick" style="max-height:160px;overflow:auto">${careers}</div>
@@ -3101,9 +3104,9 @@ const Social = {
     $('#epForm').onsubmit = async e => { e.preventDefault();
       const picked = [...document.querySelectorAll('#epForm input[name=career]:checked')].map(i => i.value);
       if (picked.length > 4) { $('#epMsg').textContent = 'Pick at most 4 careers.'; return; }
-      const row = { display_name: $('#epName').value.trim() || null, username: $('#epUser').value.trim().toLowerCase(), bio: $('#epBio').value.trim() || null, color: (document.querySelector('#epForm input[name=color]:checked') || {}).value || null, careers: picked, show_shelf: $('#epShelf').checked, updated_at: new Date().toISOString() };
+      const row = { display_name: $('#epName').value.trim() || null, username: $('#epUser').value.trim(), bio: $('#epBio').value.trim() || null, color: (document.querySelector('#epForm input[name=color]:checked') || {}).value || null, careers: picked, show_shelf: $('#epShelf').checked, updated_at: new Date().toISOString() };
       const { error } = await this.sb.from('profiles').update(row).eq('id', this.user.id);
-      if (error) { $('#epMsg').textContent = error.code === '23505' ? 'That username is taken.' : error.message; return; }
+      if (error) { $('#epMsg').textContent = nameError(error); return; }
       Object.assign(this.profile, row); this.handles.set(this.user.id, row.username); this.colors.set(this.user.id, row.color); this.names.set(this.user.id, 'you');
       close(); this.paint(); toast('Profile saved'); go('u-' + row.username); if (S.route.name === 'user') render(); };
   },
@@ -3168,11 +3171,11 @@ const Social = {
       if (error) { msg(error.message); return; } close(); toast('Signed in'); };
   },
   async pickUsername() {
-    const close = this.modal(`<h2>Pick a username</h2><p class="note">Friends find you by it. Letters, numbers and underscores, 3 to 20 characters.</p>
-      <form id="unForm"><input id="unInput" required pattern="[a-z0-9_]{3,20}" placeholder="e.g. sibor_g" autocomplete="off"><input id="dnInput" placeholder="Display name (optional)" maxlength="40"><button class="btn primary" type="submit">Save</button></form><p id="unMsg" class="note"></p>`);
-    $('#unForm').onsubmit = async e => { e.preventDefault(); const username = $('#unInput').value.trim().toLowerCase(), display_name = $('#dnInput').value.trim() || null;
+    const close = this.modal(`<h2>Pick a username</h2><p class="note">Friends find you by it. Upper or lower case letters, numbers and underscores, 3 to 20 characters.</p>
+      <form id="unForm"><input id="unInput" required pattern="[A-Za-z0-9_]{3,20}" maxlength="20" placeholder="e.g. SiBorg" autocomplete="off"><input id="dnInput" placeholder="Display name (optional)" maxlength="40"><button class="btn primary" type="submit">Save</button></form><p id="unMsg" class="note"></p>`);
+    $('#unForm').onsubmit = async e => { e.preventDefault(); const username = $('#unInput').value.trim(), display_name = $('#dnInput').value.trim() || null;
       const { error } = await this.sb.from('profiles').insert({ id: this.user.id, username, display_name });
-      if (error) { $('#unMsg').textContent = error.code === '23505' ? 'That username is taken.' : error.message; return; }
+      if (error) { $('#unMsg').textContent = nameError(error); return; }
       close(); await this.loadProfile(); this.paint(); toast(`Welcome, @${username}`); render(); };
   },
   accountMenu() {
@@ -3217,7 +3220,7 @@ const Social = {
       ${this.friends.length ? this.friends.map(id => person(id, `<button class="btn primary" data-msg="${id}">Message</button><button class="btn" data-remove="${id}">Remove</button>`)).join('') : '<p class="note">No friends yet. Search for a username above, or tell a friend yours.</p>'}` + footer();
     $('#inviteFriend').onclick = () => { shareLinkDialog('Join me on Workbench', `Add @${this.profile.username} on Workbench`, `${SITE_URL}#u-${this.profile.username}`); };
     $('#findForm').onsubmit = async e => { e.preventDefault(); const q = $('#findInput').value.trim().toLowerCase().replace(/^@/, ''); if (q.length < 2) return;
-      const { data } = await this.sb.from('profiles').select('id, username, display_name, color').ilike('username', `${q}%`).neq('id', this.user.id).limit(10);
+      const { data } = await this.sb.from('profiles').select('id, username, display_name, color').ilike('username', `${likeSafe(q)}%`).neq('id', this.user.id).limit(10);
       (data || []).forEach(p => { this.names.set(p.id, p.display_name ? `${p.display_name} (@${p.username})` : '@' + p.username); this.handles.set(p.id, p.username); if (p.color) this.colors.set(p.id, p.color); });
       const known = new Set([...this.friends, ...this.requestsIn, ...this.requestsOut]);
       $('#findResults').innerHTML = (data || []).length ? (data || []).map(p => person(p.id, known.has(p.id) ? '<span class="note">already connected</span>' : `<button class="btn primary" data-add="${p.id}">Add friend</button>`)).join('') : '<p class="note">Nobody by that name yet.</p>';
