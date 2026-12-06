@@ -279,6 +279,13 @@ h2{font-size:22px;font-weight:700}
 .reel-personas{padding:6px 0 0}
 .reel-personas .personas{margin:0 0 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .reel-personas .personas::-webkit-scrollbar{display:none}
+.reel-personas .personas>*{flex:0 0 auto}
+.reel-personas .personas{gap:6px;align-items:center;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}
+.reel-personas .personas>*{scroll-snap-align:start}
+.reel-personas .persona button,.reel-personas .persona-fresh,.reel-personas .persona-save,.reel-personas .persona-merge{white-space:nowrap;line-height:1.2}
+.reel-personas .persona button[data-persona]{max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+.reel-personas .personas>.note{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+@media (max-width:640px){.reel-personas .persona,.reel-personas .persona-fresh,.reel-personas .persona-save,.reel-personas .persona-merge{font-size:12.5px}.reel-personas .persona button{padding:6px 2px 6px 11px}.reel-personas .persona .x{padding:6px 8px 6px 3px}.reel-personas .persona-fresh,.reel-personas .persona-save,.reel-personas .persona-merge{padding:6px 11px}}
 .reel-personas .persona-form{margin:0 0 8px}
 .reel-rail{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:10px}
 .reel-rail button{display:flex;flex-direction:column;align-items:center;gap:4px;width:58px;padding:10px 4px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(8px);color:var(--ink);font:inherit;font-size:11px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -1101,6 +1108,43 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
   .game.ws .wslist li:nth-child(6),.game.ws .wslist li:nth-child(12){grid-row:7}
 }
 @media (max-width:900px){.game.bpws .ws-wrap{padding:6px;margin-top:12px}.game.bpws .wsgrid,.game.bpws .ws-ink{inset:6px}.game.bpws .ws-ink{width:calc(100% - 12px);height:calc(100% - 12px)}.game.bpws .wsgrid div{font-weight:700}.game.bpws .ws-wrap::before{top:-12px;height:14px}.game.bpws .ws-bar{height:14px}.game.bpws .ws-bar div{top:5px;height:3px}}
+/* ---- word search color schemes: one per category (--h sheet hue, --a accent hue) ---- */
+.game.bpws .ws-wrap{background-color:hsl(var(--h) 56% 22%);background-image:linear-gradient(hsla(0,0%,100%,.05) 1px,transparent 1px),linear-gradient(90deg,hsla(0,0%,100%,.05) 1px,transparent 1px),radial-gradient(120% 90% at 30% 20%,hsla(var(--h),70%,45%,.35),transparent 60%);background-size:12px 12px,12px 12px,100% 100%}
+.game.bpws .wsgrid{box-shadow:0 0 0 4px hsl(var(--h) 56% 22%),0 0 0 5px hsla(0,0%,100%,.22)}
+.game.bpws .wsgrid div{text-shadow:0 0 8px hsla(var(--h),90%,80%,.4)}
+.game.bpws .wsgrid div.sel{background:hsla(var(--a),95%,66%,.26);color:hsl(var(--a) 100% 88%);box-shadow:inset 0 0 0 1px hsla(var(--a),95%,72%,.7);text-shadow:0 0 10px hsla(var(--a),100%,75%,.8)}
+.game.bpws .ws-bar div{background:linear-gradient(90deg,hsl(var(--a) 92% 62%),hsl(var(--a) 100% 86%));box-shadow:0 0 12px hsl(var(--a) 92% 62%)}
+.game.bpws .ws-board{position:relative}
+.game.bpws .ws-board::before{content:"";position:absolute;inset:-8% -12%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,hsla(var(--h),70%,45%,.28),transparent)}
+.game.bpws .wslist li{background:linear-gradient(180deg,hsl(var(--h) 42% 23%),hsl(var(--h) 48% 17%));border:1px solid hsla(0,0%,100%,.18);border-left:3px solid var(--c);border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:none}
+.game.bpws .wslist li:nth-child(even){transform:none}
+.game.bpws .wslist li .w{color:#f1f6ff}
+.game.bpws .wslist li .hint{color:hsla(0,0%,100%,.64)}
+.game.bpws .wslist li i{box-shadow:0 0 8px var(--c)}
+.game.bpws .wslist li.found{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,hsl(var(--h) 45% 20%)),color-mix(in srgb,var(--c) 14%,hsl(var(--h) 48% 16%)));border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.game.bpws .wslist li.found .w{color:color-mix(in srgb,var(--c) 60%,#fff);text-decoration-color:color-mix(in srgb,var(--c) 80%,#fff)}
+.game.bpws .wslist li.found::after{color:var(--c);text-shadow:0 0 8px var(--c)}
+.ws-top[style*="--h"] h1{color:#fff;text-shadow:0 0 14px hsla(var(--a),100%,70%,.35);background:linear-gradient(hsla(0,0%,100%,.06) 1px,transparent 1px) 0 0/100% 8px,hsl(var(--h) 56% 22%);border:1px solid hsla(0,0%,100%,.35);border-bottom:3px solid hsl(var(--a) 92% 62%);border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#wsBench[style*="--h"] .wsb-sheet.lit{box-shadow:0 0 0 2px var(--c),0 0 18px color-mix(in srgb,var(--c) 60%,transparent)}
+/* covers on the Games shelves: a small blueprint of the puzzle in its category colors */
+.gcard.ws.bpc{color:#eef4ff;border:1px solid hsla(var(--h),60%,72%,.35);background:linear-gradient(hsla(0,0%,100%,.05) 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,hsla(0,0%,100%,.05) 1px,transparent 1px) 0 0/10px 10px,radial-gradient(130% 100% at 15% 0%,hsl(var(--h) 62% 36%),hsl(var(--h) 60% 21%) 75%)}
+.gcard.ws.bpc:hover{border-color:hsl(var(--a) 92% 62%);box-shadow:-8px 12px 24px rgba(0,0,0,.45),0 0 0 1px hsl(var(--a) 92% 62%),0 0 22px hsla(var(--a),92%,62%,.25)}
+.gcard.ws.bpc .kind{color:hsl(var(--a) 95% 72%);font-family:var(--mono);letter-spacing:.12em}
+.gcard.ws.bpc h3{color:#fff}
+.gcard.ws.bpc .blurb,.gcard.ws.bpc p{color:hsla(0,0%,100%,.74)}
+.gcard.ws.bpc .todayTag{background:hsl(var(--a) 92% 62%);color:#1b1407}
+.gcard.ws.bpc{display:flex;flex-direction:column}
+.wcover{display:flex;gap:10px;align-items:stretch;margin-top:auto;padding-top:12px}
+.wc-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));flex:1 1 auto;min-width:0;border:1px solid hsla(0,0%,100%,.5);box-shadow:0 0 0 3px hsla(var(--h),56%,14%,.6)}
+.wc-grid span{aspect-ratio:1;display:grid;place-items:center;font:600 clamp(8px,.8vw,10.5px) var(--mono);color:#e9f2ff;border-right:1px solid hsla(0,0%,100%,.13);border-bottom:1px solid hsla(0,0%,100%,.13);text-shadow:0 0 6px hsla(var(--h),90%,80%,.45)}
+.wc-grid span:nth-child(10n){border-right:0}.wc-grid span:nth-last-child(-n+10){border-bottom:0}
+.wc-grid span.hl{background:hsla(var(--a),95%,66%,.3);color:hsl(var(--a) 100% 88%);text-shadow:0 0 8px hsla(var(--a),100%,72%,.9)}
+.wc-pats{display:grid;grid-template-rows:1fr 1fr;gap:6px;width:30%;flex:none}
+.wc-pats .tile{border-radius:3px;aspect-ratio:auto;height:100%;border:1px solid hsla(0,0%,100%,.25);filter:grayscale(1) contrast(1.1);mix-blend-mode:screen;opacity:.85}
+.wc-tb{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid hsla(0,0%,100%,.28);font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:hsla(0,0%,100%,.7)}
+.wc-tb span:last-child{color:hsl(var(--a) 95% 74%)}
+@media (min-width:1300px){.gshelf:not(.today) .gcard .wc-pats{display:none}}
+@media (max-width:900px){.game.bpws .wslist li{border-left-width:1px;border-color:color-mix(in srgb,var(--c) 55%,transparent)}}
 .ws-meta{display:flex;gap:10px}
 .ws-stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:center;min-width:84px}
 .ws-stat b{display:block;font-family:var(--display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
@@ -1206,7 +1250,7 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
   <nav class="nav" id="nav" aria-label="Ways to browse">
     <button data-route="games">Games</button>
     <button data-route="home">Browse</button>
-    <button data-route="hottest">Hottest</button>
+    <button data-route="hottest">Most popular</button>
     <button data-route="reels">Reels</button>
     <button data-route="magazine">Weekly Blueprints</button>
     <button data-route="random" title="Open a random invention">Surprise me</button>
@@ -1253,7 +1297,7 @@ const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^0+/, ''
 // Community reactions: shared by everyone through the public database. One vote per reaction per browser.
 const Votes = {
   URL: 'https://evugdkbncakmgxcssptv.supabase.co/rest/v1', KEY: 'sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3',
-  KINDS: [['hot', '🔥', 'Hot', 'Hottest'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'],
+  KINDS: [['hot', '🔥', 'Hot', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'],
           ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['crazy', '🤯', 'Craziest', 'Craziest'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
   mine: {}, counts: new Map(), voter: null,
   load() {
@@ -1781,7 +1825,7 @@ function render() {
   if (S.route.name !== 'chat') Social.leaveChat();
   if (S.route.name !== 'patent' && S.route.name !== 'random') S.surprise = false;
   if (S.route.name !== 'patent') { const n = Streak.takePending(); if (n) setTimeout(() => showStreak(n), 250); }
-  if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Hottest' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'Reels' : r.name === 'org' ? 'the owner' : null; }
+  if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Most popular' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'Reels' : r.name === 'org' ? 'the owner' : null; }
   document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); document.body.classList.add('shop'); SideNav.on = false; SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
@@ -2555,7 +2599,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-05T22:56:41Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-05T22:56:41Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T01:30:05Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T01:30:05Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
@@ -2599,8 +2643,13 @@ const Games = {
   solved(g) { const p = this.prog[g.id]; if (!p) return false; return g.kind === 'wordsearch' ? (p.found || []).length >= g.words.length : !!p.solved; },
   mini(g) {
     if (g.kind === 'crossword') return `<div class="mini" style="grid-template-columns:repeat(${g.rows[0].length},9px)">${g.rows.map(r => [...r].map(ch => `<span class="${ch === '#' ? 'b' : ''}"></span>`).join('')).join('')}</div>`;
-    const pats = (g.patents || []).slice(0, 4).map(id => S.byId.get(id)).filter(Boolean);
-    return `<div class="gprev"><div class="wtiles" style="grid-template-columns:repeat(9,1fr)">${g.rows.slice(0, 5).map(r => [...r.slice(0, 9)].map(ch => `<span>${ch}</span>`).join('')).join('')}</div>${pats.length ? `<div class="gpats">${pats.map(p => tile(p)).join('')}</div>` : ''}</div>`;
+    const R = 6, C = 10, pats = (g.patents || []).slice(0, 2).map(id => S.byId.get(id)).filter(Boolean);
+    // light up one real answer that fits inside the preview, like a word already circled on the sheet
+    const fits = w => { const L = w.word.length - 1, r2 = w.row + w.dr * L, c2 = w.col + w.dc * L; return Math.min(w.row, r2) >= 0 && Math.max(w.row, r2) < R && Math.min(w.col, c2) >= 0 && Math.max(w.col, c2) < C; };
+    const hw = g.words.find(fits), hl = new Set(hw ? Array.from({ length: hw.word.length }, (_, i) => (hw.row + hw.dr * i) * C + hw.col + hw.dc * i) : []);
+    const found = ((this.prog[g.id] || {}).found || []).length;
+    return `<div class="wcover"><div class="wc-grid">${g.rows.slice(0, R).map((r, y) => [...r.slice(0, C)].map((ch, x) => `<span${hl.has(y * C + x) ? ' class="hl"' : ''}>${ch}</span>`).join('')).join('')}</div>${pats.length ? `<div class="wc-pats">${pats.map(p => tile(p)).join('')}</div>` : ''}</div>
+      <div class="wc-tb"><span>${g.words.length} words · ${g.size}×${g.size}</span><span>${found ? `${found}/${g.words.length} found` : `${g.patents.length} patents`}</span></div>`;
   },
 };
 function dailyCards() {
@@ -2616,10 +2665,9 @@ async function renderGames() {
   setNav('games'); main.innerHTML = '<p class="empty">Loading puzzles…</p>';
   await Promise.all([Games.load(), Daily.load().catch(() => {})]); if (S.route.name !== 'games') return;
   const [tw, tc] = Games.todayIds(); const all = Games.all();
-  const cardOf = g => `<a class="gcard${g.kind === 'wordsearch' ? ' ws' : ''}" href="#game-${g.id}">${g.id === tw || g.id === tc ? '<span class="todayTag">Today</span>' : Games.solved(g) ? '<span class="done">Solved</span>' : ''}
+  const cardOf = g => `<a class="gcard${g.kind === 'wordsearch' ? ' ws bpc' : ''}" href="#game-${g.id}"${g.kind === 'wordsearch' ? ` style="${wsVars(g.category)}"` : ''}>${g.id === tw || g.id === tc ? '<span class="todayTag">Today</span>' : Games.solved(g) ? '<span class="done">Solved</span>' : ''}
     <div class="kind">${g.kind === 'wordsearch' ? 'Word search' : 'Crossword'}</div><h3>${esc(g.title)}</h3>${g.blurb ? `<p class="blurb">${esc(g.blurb)}</p>` : ''}
-    <p>${g.kind === 'wordsearch' ? `${g.words.length} words in a ${g.size} × ${g.size} grid${(Games.prog[g.id] || {}).found ? `, ${(Games.prog[g.id].found || []).length} found` : ''}.` : `${g.across.length} across, ${g.down.length} down.`}</p>
-    <p class="from" style="margin-top:6px;font-size:12px">From ${g.patents.length} patents</p>${Games.mini(g)}</a>`;
+    ${g.kind === 'wordsearch' ? '' : `<p>${g.across.length} across, ${g.down.length} down.</p><p class="from" style="margin-top:6px;font-size:12px">From ${g.patents.length} patents</p>`}${Games.mini(g)}</a>`;
   const today = all.filter(g => g.id === tw || g.id === tc), ws = all.filter(g => g.kind === 'wordsearch');
   const cats = (Games.data.categories || []).filter(c => ws.some(g => g.category === c.key));
   const shelf = c => { const gs = ws.filter(g => g.category === c.key), done = gs.filter(g => Games.solved(g)).length;
@@ -2780,21 +2828,28 @@ async function renderGame(id) {
   g.kind === 'wordsearch' ? wordSearch(g) : crossword(g);
 }
 // ---- word search: drag (or tap start, tap end) along a straight line; capsules mark each found word ----
-const WS_COLORS = ['#4da3ff', '#ff8a4c', '#2fbf71', '#e256c9', '#f5c542', '#28c7c7', '#a97bff', '#ff5e7a', '#8fd14f', '#ff9f1c', '#5ec8ff', '#d98cff', '#4ade80', '#fb7185'];
+let WS_COLORS = ['#4da3ff', '#ff8a4c', '#2fbf71', '#e256c9', '#f5c542', '#28c7c7', '#a97bff', '#ff5e7a', '#8fd14f', '#ff9f1c', '#5ec8ff', '#d98cff', '#4ade80', '#fb7185'];
+// One color scheme per word-search category: h = blueprint sheet hue, a = accent hue (selection, glow, title).
+const WS_THEMES = { famous: { h: 222, a: 42 }, hottest: { h: 350, a: 28 }, health: { h: 186, a: 8 }, home: { h: 150, a: 50 }, science: { h: 262, a: 158 } };
+const wsTheme = cat => WS_THEMES[cat] || { h: 205, a: 42 };
+const wsVars = cat => { const t = wsTheme(cat); return `--h:${t.h};--a:${t.a}`; };
+// found-word colors: the accent and its neighbours and complements, all equally bright, so every set looks planned
+const wsPalette = cat => { const { h, a } = wsTheme(cat), far = x => Math.min(Math.abs(x - h), 360 - Math.abs(x - h)) >= 48;   // never close to the sheet's own color
+  return [0, 180, 90, 270, 45, 225, 135, 315, 30, 210, 120, 300, 60, 240, 150, 330, 15, 195, 105, 285].map(o => (a + o) % 360).filter(far).slice(0, 14).map(x => `hsl(${x} 88% 68%)`); };
 function wordSearch(g) {
   const prog = Games.prog[g.id] || { found: [], ms: 0, hard: false }; const found = new Set(prog.found); let ms = prog.ms || 0, hard = !!prog.hard;
-  const n = g.size, cells = []; const colorOf = w => WS_COLORS[g.words.findIndex(x => x.word === w) % WS_COLORS.length];
+  const n = g.size, cells = []; WS_COLORS = wsPalette(g.category); const colorOf = w => WS_COLORS[g.words.findIndex(x => x.word === w) % WS_COLORS.length];
   const fmt = t => `${Math.floor(t / 60000)}:${String(Math.floor(t / 1000) % 60).padStart(2, '0')}`;
   const all = Games.all().filter(x => x.kind === 'wordsearch'); const next = all[(all.findIndex(x => x.id === g.id) + 1) % all.length];
   const pidOf = w => (g.from ? g.from[w] : '') || '';
   const pats = [...new Set(g.words.map(w => pidOf(w.word)).filter(Boolean))];
   const wordsOf = pid => g.words.filter(w => pidOf(w.word) === pid);
   const sheetTile = pid => { const p = S.byId.get(pid); return p ? tile(p) : `<div class="tile none" aria-hidden="true"><span>${esc((Games.data.patents[pid] || '?')[0])}</span></div>`; };
-  main.innerHTML = `<div class="wsb" id="wsBench"><div class="wsb-row">${pats.map((pid, i) => `<button class="wsb-sheet" data-pid="${pid}" style="--r:${(((i * 37) % 7) - 3) * 1.2}deg" disabled aria-label="Hidden patent: find its word">${sheetTile(pid)}<span class="wsb-n">${esc(shortName(pid))}</span><span class="wsb-dots">${wordsOf(pid).map(w => `<i data-dw="${w.word}"></i>`).join('')}</span></button>`).join('')}</div><div class="wsb-slab"></div></div>
-    <div class="ws-top"><a href="#games" class="note">‹ Games</a><h1>${esc(g.title)}</h1><span class="ws-sub">Find the words to light up the patents. Drag across letters, or tap the first and last.</span><label class="ws-hard"><input type="checkbox" id="wsHard"${hard ? ' checked' : ''}> <span class="lg">Hard mode</span><span class="sm">Hard</span></label><div class="ws-meta"><div class="ws-stat"><b id="wsCount">0</b><span>of ${g.words.length}</span></div><div class="ws-stat"><b id="wsTime">${fmt(ms)}</b><span>time</span></div></div></div>
-    <div class="game ws bpws" style="--h:${({ famous: 218, hottest: 168, health: 194, home: 146, science: 248 })[g.category] || 205}"><div class="ws-board"><div class="ws-wrap"><div class="wsgrid" id="ws" style="grid-template-columns:repeat(${n},minmax(0,1fr));grid-auto-rows:minmax(0,1fr)">${g.rows.map((r, y) => [...r].map((ch, x) => `<div data-x="${x}" data-y="${y}"><span>${ch}</span></div>`).join('')).join('')}</div><svg class="ws-ink" id="wsInk" viewBox="0 0 ${n} ${n}" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+  main.innerHTML = `<div class="wsb" id="wsBench" style="${wsVars(g.category)}"><div class="wsb-row">${pats.map((pid, i) => `<button class="wsb-sheet" data-pid="${pid}" style="--r:${(((i * 37) % 7) - 3) * 1.2}deg" disabled aria-label="Hidden patent: find its word">${sheetTile(pid)}<span class="wsb-n">${esc(shortName(pid))}</span><span class="wsb-dots">${wordsOf(pid).map(w => `<i data-dw="${w.word}"></i>`).join('')}</span></button>`).join('')}</div><div class="wsb-slab"></div></div>
+    <div class="ws-top" style="${wsVars(g.category)}"><a href="#games" class="note">‹ Games</a><h1>${esc(g.title)}</h1><span class="ws-sub">Find the words to light up the patents. Drag across letters, or tap the first and last.</span><label class="ws-hard"><input type="checkbox" id="wsHard"${hard ? ' checked' : ''}> <span class="lg">Hard mode</span><span class="sm">Hard</span></label><div class="ws-meta"><div class="ws-stat"><b id="wsCount">0</b><span>of ${g.words.length}</span></div><div class="ws-stat"><b id="wsTime">${fmt(ms)}</b><span>time</span></div></div></div>
+    <div class="game ws bpws" style="${wsVars(g.category)}"><div class="ws-board"><div class="ws-wrap"><div class="wsgrid" id="ws" style="grid-template-columns:repeat(${n},minmax(0,1fr));grid-auto-rows:minmax(0,1fr)">${g.rows.map((r, y) => [...r].map((ch, x) => `<div data-x="${x}" data-y="${y}"><span>${ch}</span></div>`).join('')).join('')}</div><svg class="ws-ink" id="wsInk" viewBox="0 0 ${n} ${n}" preserveAspectRatio="none" aria-hidden="true"></svg></div>
       <div class="ws-bar"><div id="wsBar" style="width:0%"></div></div></div>
-    <div class="side"><ul class="wslist" id="wsList">${g.words.map(w => `<li data-w="${w.word}" title="${esc(g.hints[w.word] || '')}"><i style="background:${colorOf(w.word)}"></i><div><span class="w">${w.word}</span><b class="blanks">${w.word.length} letters</b><small class="hint">${esc(g.hints[w.word] || '')}</small></div></li>`).join('')}</ul>
+    <div class="side"><ul class="wslist" id="wsList">${g.words.map(w => `<li data-w="${w.word}" style="--c:${colorOf(w.word)}" title="${esc(g.hints[w.word] || '')}"><i style="background:${colorOf(w.word)}"></i><div><span class="w">${w.word}</span><b class="blanks">${w.word.length} letters</b><small class="hint">${esc(g.hints[w.word] || '')}</small></div></li>`).join('')}</ul>
 </div></div>`;
   const grid = $('#ws'), ink = $('#wsInk'), list = $('#wsList'); grid.querySelectorAll('div').forEach(d => { cells[+d.dataset.y * n + +d.dataset.x] = d; });
   list.classList.toggle('hard', hard);
