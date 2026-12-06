@@ -1310,7 +1310,7 @@ const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^0+/, ''
 const Votes = {
   URL: 'https://evugdkbncakmgxcssptv.supabase.co/rest/v1', KEY: 'sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3',
   KINDS: [['hot', '🔥', 'Hot', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'],
-          ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['crazy', '🤯', 'Craziest', 'Craziest'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
+          ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['crazy', '🤯', 'Craziest', 'Craziest'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
   mine: {}, counts: new Map(), voter: null,
   load() {
     try { this.mine = JSON.parse(localStorage.getItem('wb-votes') || '{}'); this.voter = localStorage.getItem('wb-voter'); } catch (e) {}
@@ -2591,7 +2591,8 @@ async function renderHottest(kind) {
   const voted = rows.length;
   if (rows.length < 24) {                                   // early days: top up with the highest interest scores
     const seen = new Set(rows.map(p => p.id));
-    const fill = S.rows.filter(p => p.sprite && !seen.has(p.id)).sort((a, b) => (b.score || 0) - (a.score || 0) || hash(a.id + salt) - hash(b.id + salt)).slice(0, 24 - rows.length);
+    const oddish = kind === 'odd' ? (p => /\b(pet|dog|cat|bird|toy|novelty|costume|wig|beard|hat|sock|shoe|toilet|prank|joke|gag|chicken|banana|umbrella|selfie|mustache|moustache|zombie|ghost|alien|robot pet|singing|talking|fart|nose|ear|tongue)s?\b/i.test(nameOf(p) + ' ' + (p.name || '')) ? 3 : 0) : () => 0;
+    const fill = S.rows.filter(p => p.sprite && !seen.has(p.id)).sort((a, b) => (oddish(b) + (b.score || 0)) - (oddish(a) + (a.score || 0)) || hash(a.id + salt) - hash(b.id + salt)).slice(0, 24 - rows.length);
     rows = rows.concat(fill);
   }
   const lede = voted ? `${voted.toLocaleString()} invention${voted === 1 ? '' : 's'} voted ${esc(def[2].toLowerCase())} by people on Workbench.` + (voted < 24 ? ' The rest are high-interest picks until more votes come in.' : '')
@@ -2627,7 +2628,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T03:20:23Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T03:20:23Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T03:24:40Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T03:24:40Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
