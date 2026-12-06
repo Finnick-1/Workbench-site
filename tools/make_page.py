@@ -19,16 +19,18 @@ doc = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Explore 111,000+ US patents with their original drawings, sorted by the jobs that use them.">
-<meta property="og:title" content="Workbench Ideas: inventions sorted by the work you do">
+<meta property="og:title" content="Download WorkBench">
+<meta name="twitter:title" content="Download WorkBench">
+<meta name="apple-mobile-web-app-title" content="WorkBench">
 <meta property="og:description" content="Explore 111,000+ US patents with their original drawings, sorted by the jobs that use them.">
 <meta property="og:url" content="https://workbenchideas.com/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://workbenchideas.com/">
 <meta name="theme-color" content="#0a0e13">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=3" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="icon" href="icon.svg?v=4" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 {head}</head>
 <body>
 {body}</body>
