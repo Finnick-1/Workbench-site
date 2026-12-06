@@ -262,6 +262,14 @@ h2{font-size:22px;font-weight:700}
 .site-foot{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:76ch;line-height:1.55}
 .site-foot p{margin:0 0 8px}
 @media (min-width:761px){.reel .txt{overflow:hidden}.reel .txt>*{flex:none}.reel .txt .sum{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:6px}}
+.prof-lenses{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 18px}
+.prof-lens{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.prof-lens:hover{border-color:var(--accent);transform:translateY(-2px)}
+.prof-lens b{font-size:15px}
+.prof-lens span{font-size:12px;color:var(--ink-3)}
+.prof-lens em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:4px}
+.prof-lens.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--chip))}
+@media (max-width:640px){.prof-lenses{grid-template-columns:1fr 1fr;gap:8px}.prof-lens{padding:10px 12px}.prof-lens b{font-size:14px}.prof-lens span{font-size:11.5px}}
 .reel-subs{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .reel-subs:empty{display:none}
 .reel-subs .topic{font-size:12.5px;padding:5px 11px;max-width:min(320px,70vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
@@ -1957,6 +1965,18 @@ const Personas = {
   },
   suggest() { return Taste.top(3).map(([k]) => (S.careers.get(k) || {}).label || k).map(l => l.split(' & ')[0]).join(' · ') || 'My mix'; },
   use(id) { const p = this.list.find(x => x.id === id); if (!p) return; Taste.w = JSON.parse(JSON.stringify(p.w)); Taste.n = Math.max(4, p.n || 4); Taste.seen = {}; Taste.persona = id; Taste.save(); },
+  // Copy someone else's lens (from their profile). Their data is untrusted: keep only numbers under known headings.
+  borrow(l, owner) {
+    const from = owner.id + ':' + String(l.id || ''), have = this.list.find(x => x.from === from);
+    if (have) return have;
+    if (this.list.length >= 12) { toast('You have 12 lenses already. Remove or combine one first, then try again.'); return null; }
+    const w = {};
+    ['careers', 'fields', 'owners', 'era', 'kind'].forEach(c => { w[c] = {}; const src = l && l.w && typeof l.w[c] === 'object' && !Array.isArray(l.w[c]) ? l.w[c] : {};
+      Object.keys(src).slice(0, 400).forEach(k => { const v = Number(src[k]); if (k.length <= 120 && Number.isFinite(v)) w[c][k] = Math.max(-1000, Math.min(1000, v)); }); });
+    const top = (Array.isArray(l.top) ? l.top : []).filter(k => typeof k === 'string' && S.careers.has(k)).slice(0, 3);
+    const lens = { id: Math.random().toString(36).slice(2, 9), name: String(l.name || 'Lens').replace(/\s+/g, ' ').trim().slice(0, 44) + ' (@' + owner.username + ')', at: Date.now(), w, n: Math.max(4, Math.min(10000, Number(l.n) || 4)), top, from };
+    this.list.unshift(lens); this.save(); return lens;
+  },
   remove(id) { this.list = this.list.filter(x => x.id !== id); if (Taste.persona === id) Taste.persona = null; this.save(); },
   vec(p) { const v = {}; for (const c in p.w || {}) for (const k in p.w[c]) v[c + ':' + k] = p.w[c][k]; return v; },
   sim(a, b) { const x = this.vec(a), y = this.vec(b); let d = 0, nx = 0, ny = 0; for (const k in x) { nx += x[k] * x[k]; if (k in y) d += x[k] * y[k]; } for (const k in y) ny += y[k] * y[k]; return nx && ny ? d / Math.sqrt(nx * ny) : 0; },
@@ -3062,9 +3082,15 @@ const Social = {
         ${careerChips ? `<div class="prof-careers">${careerChips}</div>` : ''}
         <div class="pacts">${acts}</div></div></div>
       ${hidden ? '<p class="note" style="margin:0 0 18px">This person keeps their shelf and stats private.</p>' : `<div class="stats">${stat(st.count || 0, 'day streak')}${stat(st.best || 0, 'best streak')}${stat(reads || 0, 'pages read')}${stat(saved.length, 'saved')}${stat(lenses.length, lenses.length === 1 ? 'lens' : 'lenses')}</div>`}
-      ${!hidden && lenses.length ? `<h2 class="h2">Lenses</h2><div class="personas" style="margin-bottom:16px">${lenses.map(l => `<span class="persona"><button disabled>${esc(l.name)}</button></span>`).join('')}</div>` : ''}
+      ${!hidden && lenses.length ? `<h2 class="h2">${me ? 'Your lenses' : 'Lenses'} <span class="note">${me ? 'tap one to switch your feed to it' : `tap one to see the feed through @${esc(p.username)}'s eyes`}</span></h2><div class="prof-lenses">${lenses.slice(0, 12).map((l, i) => { const tops = (Array.isArray(l.top) ? l.top : []).slice(0, 3).map(k => ((S.careers.get(k) || {}).label || '').split(' & ')[0]).filter(Boolean);
+          const on = me ? Taste.persona === l.id : Personas.list.some(x => x.from === p.id + ':' + l.id && Taste.persona === x.id);
+          return `<button class="prof-lens${on ? ' on' : ''}" data-borrow="${i}"><b>${esc(String(l.name || 'Lens').slice(0, 60))}</b>${tops.length ? `<span>${esc(tops.join(' · '))}</span>` : ''}<em>${on ? '✓ In use' : me ? 'Use this lens' : 'Use this lens →'}</em></button>`; }).join('')}</div>` : ''}
       ${!hidden ? `<h2 class="h2">${me ? 'Your shelf' : 'Shelf'} <span class="note">${saved.length}</span></h2>${saved.length ? `<div class="wall">${saved.slice(0, 60).map(card).join('')}</div>` : `<p class="note">${me ? 'Nothing saved yet. Tap the bookmark on any invention.' : 'Nothing on the shelf yet.'}</p>`}` : ''}` + footer();
     wire(); this.wireFriends();
+    main.querySelectorAll('[data-borrow]').forEach(b => b.onclick = () => { const l = lenses[+b.dataset.borrow]; if (!l) return;
+      if (me) { Personas.use(l.id); toast(`Using your lens “${l.name}”`); return go('home'); }
+      const lens = Personas.borrow(l, p); if (!lens) return;
+      Personas.use(lens.id); toast(`Using @${p.username}'s lens “${String(l.name || 'Lens').slice(0, 44)}”. It's now in your lenses too.`); go('home'); });
     const e = $('#editProfile'); if (e) e.onclick = () => this.editProfile();
     const o = $('#openSettings'); if (o) o.onclick = () => this.settings();
     const si = $('#siNow'); if (si) si.onclick = () => this.signIn();
