@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://evugdkbncakmgxcssptv.supabase.co wss://evugdkbncakmgxcssptv.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://evugdkbncakmgxcssptv.supabase.co wss://evugdkbncakmgxcssptv.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Explore 111,000+ US patents with their original drawings, sorted by the jobs that use them.">
@@ -2955,7 +2955,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T21:16:06Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T21:16:06Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T21:24:31Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T21:24:31Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
@@ -3568,17 +3568,30 @@ const Social = {
     m.querySelectorAll('[data-close]').forEach(b => b.onclick = dismiss);
     return close;
   },
+  // Cloudflare Turnstile bot check: the sign-in service refuses to send a code without a fresh token.
+  // Shown only when Cloudflare is unsure (interaction-only); tokens are single-use, so reset after each try.
+  // Local copies (localhost) use Cloudflare's always-pass test key.
+  TS_KEY: /(^|\.)workbenchideas\.com$/.test(location.hostname) ? '0x4AAAAAAGjLz4cas6asW_U_' : '1x00000000000000000000AA',
+  tsLoad() { if (!this._ts) this._ts = new Promise((ok, no) => { if (window.turnstile) return ok(window.turnstile);
+    const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true;
+    sc.onload = () => ok(window.turnstile); sc.onerror = () => { this._ts = null; no(new Error('The robot check did not load. Check your connection and try again.')); }; document.head.appendChild(sc); }); return this._ts; },
+  async tsMount(el) { const ts = await this.tsLoad(); let token = '', wait = null;
+    const id = ts.render(el, { sitekey: this.TS_KEY, appearance: 'interaction-only', action: 'signin',
+      callback: t => { token = t; if (wait) { wait(t); wait = null; } }, 'expired-callback': () => { token = ''; ts.reset(id); },
+      'error-callback': () => { token = ''; } });
+    return { get: () => token || new Promise(r => { wait = r; }), reset: () => { token = ''; ts.reset(id); }, remove: () => ts.remove(id) }; },
   // Is texting a code switched on in the sign-in service? (needs an SMS company connected in Supabase)
   phoneOn() { if (!this._phone) this._phone = fetch(Votes.URL.replace('/rest/v1', '/auth/v1/settings'), { headers: { apikey: Votes.KEY } }).then(r => r.json()).then(d => !!(d.external && d.external.phone)).catch(() => false); return this._phone; },
   async signIn() {
     const phone = await this.phoneOn();
     const close = this.modal(`<h2>Sign in to Workbench</h2><p class="note" id="siLede">Friends, chats, and your streak and saves across devices. We send you a 6-digit code; no password.</p>
       ${phone ? `<div class="si-tabs" role="tablist"><button type="button" role="tab" data-si="email" aria-selected="true">Email</button><button type="button" role="tab" data-si="phone" aria-selected="false">Phone number</button></div>` : ''}
-      <form id="signinForm"><input id="siEmail" type="email" required placeholder="you@example.com" autocomplete="email"><input id="siPhone" type="tel" placeholder="(555) 123-4567 or +44 7700 900123" autocomplete="tel" hidden><button class="btn primary" type="submit">Send code</button></form>
+      <form id="signinForm"><input id="siEmail" type="email" required placeholder="you@example.com" autocomplete="email"><input id="siPhone" type="tel" placeholder="(555) 123-4567 or +44 7700 900123" autocomplete="tel" hidden><div id="siBot"></div><button class="btn primary" type="submit">Send code</button></form>
       <form id="codeForm" hidden><p class="note" id="siWhere"></p><input id="siCode" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="6-digit code" autocomplete="one-time-code"><button class="btn primary" type="submit">Sign in</button></form>
       <p id="siMsg" class="note"></p><button class="btn" data-close>Cancel</button>`);
-    const msg = t => { $('#siMsg').textContent = t; };
-    let mode = 'email', who = '';
+    const msg = t => { const m = $('#siMsg'); if (m) m.textContent = t; };
+    let mode = 'email', who = '', bot = null;
+    const botReady = this.tsMount($('#siBot')).then(b => bot = b).catch(e => msg(e.message));
     document.querySelectorAll('[data-si]').forEach(b => b.onclick = () => { mode = b.dataset.si;
       document.querySelectorAll('[data-si]').forEach(x => x.setAttribute('aria-selected', x === b));
       $('#siEmail').hidden = mode !== 'email'; $('#siEmail').required = mode === 'email'; $('#siPhone').hidden = mode !== 'phone'; $('#siPhone').required = mode === 'phone';
@@ -3586,11 +3599,15 @@ const Social = {
     // US numbers can be typed any way; other countries need the + and country code.
     const e164 = v => { const plus = v.trim().startsWith('+'), d = v.replace(/\D/g, ''); return plus ? '+' + d : d.length === 10 ? '+1' + d : d.length === 11 && d[0] === '1' ? '+' + d : ''; };
     $('#signinForm').onsubmit = async e => { e.preventDefault();
-      let res;
+      let res; await botReady; if (!bot) { msg('The robot check did not load. Close this and try again.'); return; }
+      msg('Checking you are not a robot…');
+      const captchaToken = await Promise.race([bot.get(), new Promise(r => setTimeout(() => r(''), 30000))]);
+      if (!captchaToken) { msg('The robot check did not finish. Tick the box above if it shows one, then press Send code again.'); return; }
       if (mode === 'phone') { who = e164($('#siPhone').value); if (who.length < 9) { msg('Type your number with its area code, or start with + and the country code.'); return; }
-        msg('Texting…'); res = await this.sb.auth.signInWithOtp({ phone: who, options: { shouldCreateUser: true } }); }
-      else { who = $('#siEmail').value.trim(); msg('Sending…'); res = await this.sb.auth.signInWithOtp({ email: who, options: { shouldCreateUser: true, emailRedirectTo: SITE_URL } }); }
-      if (res.error) { msg(res.error.message); return; }
+        msg('Texting…'); res = await this.sb.auth.signInWithOtp({ phone: who, options: { shouldCreateUser: true, captchaToken } }); }
+      else { who = $('#siEmail').value.trim(); msg('Sending…'); res = await this.sb.auth.signInWithOtp({ email: who, options: { shouldCreateUser: true, emailRedirectTo: SITE_URL, captchaToken } }); }
+      bot.reset();
+      if (res.error) { msg(/captcha/i.test(res.error.message) ? 'The robot check failed. Please press Send code again.' : res.error.message); return; }
       $('#signinForm').hidden = true; document.querySelectorAll('.si-tabs').forEach(t => t.hidden = true); $('#codeForm').hidden = false;
       $('#siWhere').textContent = mode === 'phone' ? `We texted a code to ${who}. It can take a minute.` : 'Check your email for the code (and the spam folder the first time).';
       $('#siCode').focus(); msg(''); };
