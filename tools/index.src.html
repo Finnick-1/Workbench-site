@@ -333,6 +333,38 @@ body.scroll-deep #nav{display:none}
 .bestbar button[aria-pressed="true"]{background:#ffd34d;color:#3a2a00;border-color:#ffd34d}.bestbar button[aria-pressed="true"] .ic,.bestbar button[aria-pressed="true"] .n{color:#3a2a00}
 .bp-best{border:1px solid rgba(255,211,77,.45);background:rgba(255,211,77,.07);border-radius:12px;padding:12px 16px;margin:0 0 16px}
 .bp-best ol{margin:6px 0 4px;padding-left:22px}.bp-best li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.bp-best li a{color:var(--ink);font-weight:600}.bp-best .n{color:#e0b11d;white-space:nowrap;font-weight:700}
+.game.ws .wslist.hard li:not(.found) .hint{display:block;white-space:normal;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;line-clamp:unset;max-width:none;font-size:12px;line-height:1.35}
+.game.ws .wslist.hard li:not(.found){align-items:flex-start;height:auto;min-height:0}
+@media (max-width:760px){.game.ws .wslist.hard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.game.ws .wslist.hard li{border-radius:10px;padding:6px 9px}.game.ws .wslist.hard li:not(.found) *{max-width:none}.game.ws .wslist.hard li:not(.found) .hint{font-size:11.5px}}
+.pg-q{font-size:15px;color:var(--ink-2);margin:4px 0 14px;max-width:640px}
+.pg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:720px}
+.pg-grid.wait{opacity:.45}
+.pg-grid.shake{animation:pgShake .4s}
+@keyframes pgShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.pg-card{display:flex;flex-direction:column;gap:6px;padding:7px 7px 9px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.pg-card .tile{aspect-ratio:16/10;border-radius:6px}
+.pg-card .pg-name{font-family:var(--display);font-weight:700;font-size:13.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pg-card:hover{transform:translateY(-2px)}
+.pg-card.on{border-color:#ffd34d;box-shadow:0 0 0 3px rgba(255,211,77,.35);transform:translateY(-3px)}
+.pg-card[disabled]{cursor:default;transform:none}
+.pg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;max-width:720px}
+.pg-bar .btn[disabled]{opacity:.45;cursor:default}
+.pg-lives{display:inline-flex;align-items:center;gap:5px;margin-right:auto;font-size:13px;color:var(--ink-2)}
+.pg-lives i{width:11px;height:11px;border-radius:50%;background:var(--line)}.pg-lives i.on{background:#ffd34d}
+.pg-msg{min-height:1.4em;font-weight:600;color:var(--ink)}
+.pg-band{max-width:720px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:hsla(var(--h),75%,55%,.16);border:1px solid hsla(var(--h),75%,60%,.55)}
+.pg-bh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pg-bh b{font-family:var(--display);font-size:16px;color:hsl(var(--h),85%,72%)}
+:root[data-theme="light"] .pg-bh b{color:hsl(var(--h),70%,32%)}
+.pg-ok{font-size:12px;font-weight:700;color:#3fbf6a}.pg-no{font-size:12px;color:var(--ink-3)}
+.pg-bi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pg-bi a{display:flex;gap:7px;align-items:center;color:var(--ink);text-decoration:none;font-size:12.5px;line-height:1.25}
+.pg-bi .tile{width:46px;min-width:46px;aspect-ratio:1;border-radius:5px}
+.pg-bi span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pg-guess{max-width:720px;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:2px dashed hsla(var(--h),75%,60%,.8);background:hsla(var(--h),75%,55%,.08)}
+.pg-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.pg-opts .btn{white-space:normal;text-align:left;line-height:1.25}
+@media (max-width:760px){.pg-grid{gap:7px}.pg-card{padding:5px 5px 7px;border-radius:8px}.pg-card .pg-name{font-size:11.5px}.pg-bi{grid-template-columns:1fr;gap:6px}.pg-opts{grid-template-columns:1fr}.pg-q{font-size:14px}}
 .empty-votes{font-size:56px;text-align:center;opacity:.35;margin:30px 0 10px}
 .reel-subs{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .reel-subs:empty{display:none}
@@ -1515,7 +1547,7 @@ async function load() {
   S.rows.forEach(p => S.byId.set(p.id, p));
   meta.careers.forEach(c => S.careers.set(c.key, c));
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
-  restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Votes.loadBest(); Streak.load(); Reads.load(); Seen.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games };   // console and tests
+  restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Votes.loadBest(); Streak.load(); Reads.load(); Seen.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games, Odd: () => Odd };   // console and tests
   $('#streakBtn').onclick = streakPopover;
   measureBar();
   window.addEventListener('resize', measureBar);
@@ -1835,7 +1867,7 @@ const Mail = {
     }
     const g = Games.data && Games.data.wordsearch && Games.data.wordsearch.length ? Games.data.wordsearch.find(x => x.id === Games.todayIds()[0]) : null;
     out.push({ k: 'word-' + dayNum(), ic: '🔤', t: 'Today’s Patent Word of the Day is ready. Six tries to guess it.', sub: 'Games', go: 'word' });
-    out.push({ k: 'odd-' + dayNum(), ic: '🧐', t: 'A new Odd One Out set is up: spot the patent that doesn’t belong.', sub: 'Games', go: 'odd' });
+    out.push({ k: 'odd-' + dayNum(), ic: '🧩', t: 'A new Patent Groups board is up: sort nine patents into three groups.', sub: 'Games', go: 'odd' });
     if (g) out.push({ k: 'game-' + Math.floor(Date.now() / 864e5), ic: '🧩', t: `Today’s word search is open: ${g.title}`, sub: 'Games', go: 'game-' + g.id });
     const wk = S.weeks ? S.weeks[0] : S.rows.reduce((m, r) => (r.date && r.date > m ? r.date : m), '');
     if (wk) out.push({ k: 'bp-' + wk, ic: '📰', t: `New Weekly Blueprint: the week of ${bpDay(wk)}`, sub: `${S.rows.filter(r => r.date === wk).length.toLocaleString()} patents`, go: 'bp-' + wk });
@@ -2947,7 +2979,7 @@ function dailyCards() {
   const pats = S.rows.filter(p => p.sprite && !p.famous).slice(0, 400); const r = seeded(dayNum()); const four = [0, 1, 2, 3].map(() => pats[Math.floor(r() * pats.length)]).filter(Boolean);
   return `<a class="gcard ws" href="#word">${wDone ? `<span class="done">${w.won ? 'Solved' : 'Done'}</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Patent Word of the Day</div><h3>Guess the patent word</h3><p class="blurb">Six tries to find today’s 5-letter word. Every answer comes from a real patent.</p>
       <div class="gprev"><div class="wtiles dwprev">${[...'GUESS'].map((c, i) => `<span class="${['ok', 'no', 'near', 'no', 'ok'][i]}">${c}</span>`).join('')}</div></div></a>
-    <a class="gcard ws" href="#odd">${oDone ? `<span class="done">${o.score}/10</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Odd One Out</div><h3>Which patent doesn’t belong?</h3><p class="blurb">Three were made for the same kind of worker. Spot the one that wasn’t. Ten rounds.</p>
+    <a class="gcard ws" href="#odd">${oDone && o.v === 3 ? `<span class="done">${o.score}/9</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Patent Groups</div><h3>Sort nine patents into three groups</h3><p class="blurb">Each group of three was made for the same kind of worker. Find the groups, then guess their themes.</p>
       <div class="gprev"><div class="gpats oddprev">${four.map(p => tile(p)).join('')}</div></div></a>`;
 }
 async function renderGames() {
@@ -2971,7 +3003,7 @@ async function renderGames() {
 }
 // ---------------------------------------------------------------------------
 // Daily Word: guess today's 5-letter word (from a real patent) in six tries. Same word for everyone each day.
-// Odd One Out: four patents, three made for the same career; tap the one that doesn't belong. Ten rounds a day.
+// Daily games: Patent Word of the Day and Patent Groups (route #odd).
 // ---------------------------------------------------------------------------
 const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);   // local calendar day
 const seeded = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -3035,7 +3067,7 @@ async function renderWord() {
       <a class="dw-pat" href="#p-${T.pid}">${p ? tile(p) : ''}<span><small>Found in this patent</small><b>${esc(p ? nameOf(p) : T.title)}</b><em>Read it ›</em></span></a>
       <div class="dw-stats"><div><b>${s.played}</b>played</div><div><b>${s.played ? Math.round(100 * s.won / s.played) : 0}%</b>won</div><div><b>${s.streak}</b>streak</div><div><b>${s.best}</b>best</div></div>
       <div class="dw-dist">${s.dist.map((v, i) => `<div><span>${i + 1}</span><i style="width:${Math.max(8, 100 * v / maxD)}%"${st.won && st.guesses.length === i + 1 ? ' class="me"' : ''}>${v}</i></div>`).join('')}</div>
-      <div class="dw-act"><button class="btn primary" id="dwShare">Share result</button>${LB.nudge()}<a class="btn" href="#odd">Play Odd One Out</a></div>
+      <div class="dw-act"><button class="btn primary" id="dwShare">Share result</button>${LB.nudge()}<a class="btn" href="#odd">Play Patent Groups</a></div>
       <p class="note">Next word in ${untilTomorrow()}.</p></div>`;
     $('#dwShare').onclick = async () => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: share }); else { await navigator.clipboard.writeText(share); toast('Result copied. Paste it anywhere.'); } } catch (e) {} };
   };
@@ -3059,97 +3091,104 @@ async function renderWord() {
   document.addEventListener('keydown', renderWord.kd);
   paint(); if (st.done) end();
 }
+// Patent Groups (route #odd): nine patents, three hidden groups of three. Each group was made for the same kind of worker.
+// Find a group, then guess what it has in common for a bonus point. Two points per group plus one per theme: 9 a day.
 const Odd = {
-  ROUNDS: 10,
+  MAX_MISTAKES: 4, HUES: [42, 168, 275],
   st() { try { return JSON.parse(localStorage.getItem('wb-odd') || '{}'); } catch (e) { return {}; } },
   put(o) { try { localStorage.setItem('wb-odd', JSON.stringify(o)); } catch (e) {} },
-  // Build rounds from the catalog. Three patents share a main career and, where possible, the same kind of technology;
-  // the odd one is from that same technology (same CPC class) but made for a different worker. Later rounds get closer.
-  level(i) { return i < 3 ? 0 : i < 7 ? 1 : 2; },
-  LEVELS: ['Warm-up', 'Tricky', 'Expert'],
-  rounds(seed) {
-    const rnd = seeded(seed), pick = a => a[Math.floor(rnd() * a.length)];
+  board(seed) {
+    const rnd = seeded(seed), shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const good = S.rows.filter(p => p.sprite && p.careers && p.careers.length && !p.famous && S.careers.get(p.careers[0]));
     const by = new Map(); good.forEach(p => { const k = p.careers[0]; if (!by.has(k)) by.set(k, []); by.get(k).push(p); });
-    by.forEach((v, k) => { v.sort((a, b) => b.score - a.score); by.set(k, v.slice(0, Math.max(40, Math.ceil(v.length * 0.35)))); });
-    const idx = (n) => { const m = new Map(); good.forEach(p => { const t = n ? (p.topic || '').slice(0, n) : p.field; if (!t) return; if (!m.has(t)) m.set(t, []); m.get(t).push(p); }); return m; };
-    const sub4 = idx(4), sub3 = idx(3), byField = idx(0);
-    const keys = [...by.keys()].filter(k => by.get(k).length >= 30);
-    const out = [], used = new Set(), usedCareer = new Set();
-    let guard = 0;
-    while (out.length < this.ROUNDS && guard++ < 400) {
-      const lvl = this.level(out.length), k = pick(keys); if (usedCareer.has(k) && usedCareer.size < keys.length) continue;
-      const grp = S.careers.get(k).group, pool = by.get(k).filter(p => !used.has(p.id));
-      if (pool.length < 3) continue;
-      // anchor + two more of the same career, closest technology first
-      const anchor = pool[Math.floor(rnd() * pool.length)], at = anchor.topic || '';
-      const near = n => pool.filter(p => p !== anchor && at && (p.topic || '').slice(0, n) === at.slice(0, n));
-      let mates = near(4); if (mates.length < 2) mates = near(3); if (mates.length < 2) mates = pool.filter(p => p !== anchor && p.field === anchor.field); if (mates.length < 2) mates = pool.filter(p => p !== anchor);
-      const three = [anchor]; mates = mates.slice(); while (three.length < 3 && mates.length) { const q = mates.splice(Math.floor(rnd() * mates.length), 1)[0]; if (!three.some(t => t.name === q.name)) three.push(q); }
-      if (three.length < 3) continue;
-      // the odd one: not made for this career at all, and from the same technology the trio comes from
-      // fair: the odd one shares no career with the trio and comes from a different line of work
-      const trioCareers = new Set(three.flatMap(t => t.careers));
-      const clean = q => !used.has(q.id) && !three.includes(q) && !q.careers.some(c => trioCareers.has(c)) && S.careers.get(q.careers[0]).group !== grp;
-      const tries = lvl === 2 ? [[sub4, 4], [sub3, 3]] : lvl === 1 ? [[sub4, 4], [sub3, 3], [byField, 0]] : [[sub3, 3], [byField, 0]];
-      let odd = null;
-      for (const [m, n] of tries) {
-        const keysT = [...new Set(three.map(p => n ? (p.topic || '').slice(0, n) : p.field))].filter(Boolean);
-        let cands = keysT.flatMap(t => m.get(t) || []).filter(clean);
-        if (cands.length) { cands.sort((x, y) => y.score - x.score); odd = cands[Math.floor(rnd() * Math.min(cands.length, 25))]; break; }
+    by.forEach((v, k) => { v.sort((a, b) => b.score - a.score); by.set(k, v.slice(0, Math.max(30, Math.ceil(v.length * 0.3)))); });
+    const keys = [...by.keys()].filter(k => by.get(k).length >= 20);
+    for (let t = 0; t < 300; t++) {
+      // three careers from three different lines of work, so every patent fits only one group
+      const ks = [], grps = new Set();
+      for (let g = 0; g < 200 && ks.length < 3; g++) { const k = keys[Math.floor(rnd() * keys.length)], grp = S.careers.get(k).group; if (!ks.includes(k) && !grps.has(grp)) { ks.push(k); grps.add(grp); } }
+      if (ks.length < 3) continue;
+      const names = new Set(), groups = [];
+      for (const k of ks) {
+        const others = ks.filter(x => x !== k), all = by.get(k).filter(p => !p.careers.some(c => others.includes(c))), clear = all.filter(p => p.careers.length <= 2);
+        const pool = clear.length >= 8 ? clear : all;   // prefer patents that plainly belong to one trade
+        const three = []; const cp = pool.slice();
+        while (three.length < 3 && cp.length) { const q = cp.splice(Math.floor(rnd() * Math.min(cp.length, 40)), 1)[0]; if (!names.has(q.name)) { names.add(q.name); three.push(q.id); } }
+        if (three.length < 3) break;
+        groups.push({ career: k, ids: three });
       }
-      if (!odd) continue;
-      [...three, odd].forEach(p => used.add(p.id)); usedCareer.add(k);
-      const cards = [...three, odd]; for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
-      const shared = (() => { const t4 = cards.map(p => (p.topic || '').slice(0, 4)); if (t4[0] && t4.every(t => t === t4[0])) return t4[0]; const t3 = cards.map(p => (p.topic || '').slice(0, 3)); return t3[0] && t3.every(t => t === t3[0]) ? t3[0] : null; })();
-      out.push({ career: k, odd: odd.id, ids: cards.map(p => p.id), lvl, shared, field: odd.field });
+      if (groups.length < 3) continue;
+      const decoys = keys.filter(k => !ks.includes(k) && !grps.has(S.careers.get(k).group));
+      groups.forEach(g => { const o = [g.career]; for (let n = 0; o.length < 4 && n < 200; n++) { const d = decoys[Math.floor(rnd() * decoys.length)]; if (d && !o.includes(d)) o.push(d); } g.opts = shuffle(o); });
+      return { groups, ids: shuffle(groups.flatMap(g => g.ids)) };
     }
-    return out;
+    return null;
   },
+  score(r) { return r.found.length * 2 + Object.values(r.themes || {}).filter(Boolean).length; },
 };
 function renderOdd(seedArg) {
   setNav('games');
-  const day = dayNum(); let st = Odd.st();
-  const practice = typeof seedArg === 'number';
-  if (!practice && (st.day !== day || st.v !== 2)) st = { v: 2, day, i: 0, score: 0, picks: [], best: st.best || 0, played: st.played || 0 };
-  const run = practice ? { i: 0, score: 0, picks: [] } : st;
-  const rounds = Odd.rounds(practice ? seedArg : day * 7919 + 13);
-  const label = k => (S.careers.get(k) || {}).label || k;
-  const an = t => (/^(hvac|[aeiou])/i.test(t) ? 'an ' : 'a ') + t;
+  const day = dayNum(), practice = typeof seedArg === 'number';
+  const B = Odd.board(practice ? seedArg : day * 7919 + 13);
+  if (!B) { main.innerHTML = '<p class="empty">Could not build today’s board. Try again in a moment.</p>'; return; }
+  let st = Odd.st();
+  if (!practice && (st.day !== day || st.v !== 3)) st = { v: 3, day, found: [], themes: {}, mistakes: 0, guess: null, order: B.ids.slice(), done: false, best: st.best || 0, played: st.played || 0 };
+  const run = practice ? { found: [], themes: {}, mistakes: 0, guess: null, order: B.ids.slice(), done: false } : st;
+  let sel = [], msg = '';
+  const label = k => ((S.careers.get(k) || {}).label || k), low = t => /^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+  const save = () => { if (!practice) Odd.put(st); };
+  const groupOf = id => B.groups.findIndex(g => g.ids.includes(id));
+  const band = gi => { const g = B.groups[gi], th = run.themes[gi];
+    return `<div class="pg-band" style="--h:${Odd.HUES[gi]}"><div class="pg-bh"><b>${run.guess === gi ? 'Group found! What’s the theme?' : 'For ' + esc(low(label(g.career)))}</b>${th === true ? '<span class="pg-ok">Theme guessed ✓ +1</span>' : th === false ? '<span class="pg-no">Theme missed</span>' : ''}</div>
+      <div class="pg-bi">${g.ids.map(id => { const p = S.byId.get(id); return `<a href="#p-${id}">${tile(p)}<span>${esc(nameOf(p))}</span></a>`; }).join('')}</div></div>`; };
   const draw = () => {
-    if (run.i >= rounds.length) return finish();
-    const R = rounds[run.i], picked = run.picks[run.i];
-    main.innerHTML = `<div class="odd">
-      <div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Odd One Out</h1><span class="note">${practice ? 'Practice set' : 'Today’s set'} · round ${run.i + 1} of ${rounds.length} · score ${run.score}</span></div>
-      <div class="odd-banner"><span class="odd-lvl l${R.lvl}">${Odd.LEVELS[R.lvl]}</span><p class="odd-q">Three of these were made for the same kind of worker. <b>Which one doesn’t belong?</b></p></div>
-      <div class="odd-dots">${rounds.map((_, i) => `<i class="${i < run.i ? (run.picks[i] === rounds[i].odd ? 'ok' : 'no') : i === run.i ? 'cur' : ''}">${i + 1}</i>`).join('')}</div>
-      <div class="odd-grid">${R.ids.map(id => { const p = S.byId.get(id); const isOdd = id === R.odd;
-        const state = picked ? (isOdd ? ' right' : id === picked ? ' wrong' : ' same') : '';
-        return `<button class="odd-card card${state}" data-id="${id}"${picked ? ' disabled' : ''}><span class="odd-key">${'ABCD'[R.ids.indexOf(id)]}</span>${tile(p)}<span class="odd-name">${esc(nameOf(p))}</span>${picked ? `<span class="odd-tag">${isOdd ? 'Odd one: ' + esc(label(p.careers[0])) : esc(label(R.career))}</span>` : ''}</button>`; }).join('')}</div>
-      <div class="odd-after" id="oddAfter">${picked ? `<p><b>${picked === R.odd ? 'Right!' : 'Not quite.'}</b> Three are for ${an('<b>' + esc(label(R.career)) + '</b>').replace(/^an? /, m => /^(hvac|[aeiou])/i.test(label(R.career)) ? 'an ' : 'a ')}. The odd one out is for ${/^(hvac|[aeiou])/i.test(label(S.byId.get(R.odd).careers[0])) ? 'an' : 'a'} <b>${esc(label(S.byId.get(R.odd).careers[0]))}</b>.</p>
-        <div class="dw-act"><button class="btn primary" id="oddNext">${run.i + 1 < rounds.length ? 'Next round →' : 'See your score'}</button>${R.ids.map(id => `<a class="note" href="#p-${id}">${esc(shortName(id))}</a>`).join('')}</div>` : ''}</div></div>`;
-    main.querySelectorAll('.odd-card:not([disabled])').forEach(b => b.onclick = () => { run.picks[run.i] = b.dataset.id; if (b.dataset.id === R.odd) run.score++; if (!practice) Odd.put(st); draw(); });
-    const nx = $('#oddNext'); if (nx) nx.onclick = () => { run.i++; if (!practice) Odd.put(st); draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    const left = run.order.filter(id => !run.found.includes(groupOf(id)));
+    const lives = Odd.MAX_MISTAKES - run.mistakes;
+    const guess = run.guess != null ? B.groups[run.guess] : null;
+    main.innerHTML = `<div class="odd pg">
+      <div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Patent Groups</h1><span class="note">${practice ? 'Practice board' : 'Today’s board'} · score ${Odd.score(run)} of 9</span></div>
+      <p class="pg-q">Nine patents, <b>three hidden groups of three</b>. Each group was made for the same kind of worker. Tap three that go together.</p>
+      ${run.found.map(band).join('')}
+      ${guess ? `<div class="pg-guess" style="--h:${Odd.HUES[run.guess]}"><p><b>You found a group!</b> What do these three have in common? Guess right for a bonus point.</p>
+        <div class="pg-opts">${guess.opts.map(k => `<button class="btn" data-pgtheme="${esc(k)}">For ${esc(low(label(k)))}</button>`).join('')}</div></div>` : ''}
+      ${left.length && !run.done ? `<div class="pg-grid${guess ? ' wait' : ''}">${left.map(id => { const p = S.byId.get(id); return `<button class="pg-card${sel.includes(id) ? ' on' : ''}" data-id="${id}"${guess ? ' disabled' : ''}>${tile(p)}<span class="pg-name">${esc(nameOf(p))}</span></button>`; }).join('')}</div>
+      <div class="pg-bar"><span class="pg-lives" aria-label="${lives} mistakes left">Mistakes left ${Array.from({ length: Odd.MAX_MISTAKES }, (_, i) => `<i class="${i < lives ? 'on' : ''}"></i>`).join('')}</span>
+        <button class="btn" id="pgShuffle"${guess ? ' disabled' : ''}>Shuffle</button><button class="btn" id="pgClear"${sel.length && !guess ? '' : ' disabled'}>Deselect</button><button class="btn primary" id="pgCheck"${sel.length === 3 && !guess ? '' : ' disabled'}>Check group</button></div>
+      <p class="pg-msg" aria-live="polite">${msg}</p>` : ''}</div>`;
+    main.querySelectorAll('.pg-card:not([disabled])').forEach(b => b.onclick = () => { const id = b.dataset.id; msg = ''; sel = sel.includes(id) ? sel.filter(x => x !== id) : sel.length < 3 ? sel.concat(id) : sel; draw(); });
+    main.querySelectorAll('[data-pgtheme]').forEach(b => b.onclick = () => { const gi = run.guess, ok = b.dataset.pgtheme === B.groups[gi].career; run.themes[gi] = ok; run.guess = null;
+      msg = ok ? 'Right theme! +1' : `Not quite: they are all for ${esc(low(label(B.groups[gi].career)))}.`; toast(ok ? 'Right theme! +1' : 'Not that one'); autoLast(); save(); after(); });
+    const sh = $('#pgShuffle'); if (sh) sh.onclick = () => { for (let i = run.order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [run.order[i], run.order[j]] = [run.order[j], run.order[i]]; } save(); draw(); };
+    const cl = $('#pgClear'); if (cl) cl.onclick = () => { sel = []; draw(); };
+    const ck = $('#pgCheck'); if (ck) ck.onclick = () => {
+      const gs = sel.map(groupOf), gi = gs[0];
+      if (gs.every(g => g === gi)) { run.found.push(gi); run.guess = gi; sel = []; msg = ''; save(); draw(); return; }
+      run.mistakes++; const most = Math.max(...[0, 1, 2].map(g => gs.filter(x => x === g).length));
+      msg = most === 2 ? 'One away! Two of those belong together.' : 'Those three don’t share a group.'; sel = [];
+      ck.closest('.odd').querySelector('.pg-grid').classList.add('shake');
+      if (run.mistakes >= Odd.MAX_MISTAKES) { run.done = true; run.mine = run.found.slice(); [0, 1, 2].forEach(g => { if (!run.found.includes(g)) run.found.push(g); run.themes[g] = run.themes[g] ?? false; }); run.lost = true; }
+      save(); setTimeout(after, 420);
+    };
   };
-  if (renderOdd.kd) document.removeEventListener('keydown', renderOdd.kd);
-  renderOdd.kd = e => { if (S.route.name !== 'odd') { document.removeEventListener('keydown', renderOdd.kd); return; } if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea')) return;
-    const n = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
-    if (n >= 0 && e.key.length === 1) { const b = main.querySelectorAll('.odd-card')[n]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
-    else if (e.key === 'Enter') { const nx = $('#oddNext'); if (nx) { e.preventDefault(); nx.click(); } } };
-  document.addEventListener('keydown', renderOdd.kd);
+  // with two groups found, the last three are the third group: hand it over and ask for its theme
+  const autoLast = () => { if (run.found.length === 2 && !run.done) { const gi = [0, 1, 2].find(g => !run.found.includes(g)); run.found.push(gi); run.guess = gi; msg = 'The last three make the final group.'; } };
+  const after = () => { if (run.found.length === 3 && run.guess == null) { run.done = true; save(); return finish(); } if (run.done) return finish(); draw(); };
   const finish = () => {
-    if (!practice && !st.counted) { st.counted = true; st.played++; st.best = Math.max(st.best, run.score); Odd.put(st); LB.submit('odd', day, run.score); }
-    const share = `Workbench Odd One Out ${run.score}/${rounds.length}\n${rounds.map((r, i) => run.picks[i] === r.odd ? '🟩' : '🟥').join('')}\nworkbenchideas.com`;
-    main.innerHTML = `<div class="odd"><div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Odd One Out</h1></div>
-      <div class="dw-card"><div class="eyebrow">${practice ? 'Practice set' : 'Today’s set'} done</div><h2>${run.score} / ${rounds.length}</h2>
-      <p class="dw-def">${run.score >= 9 ? 'You know your trades.' : run.score >= 6 ? 'A sharp eye.' : 'Patents can be sneaky. Try a practice set.'}</p>
-      <div class="odd-dots big">${rounds.map((r, i) => `<i class="${run.picks[i] === r.odd ? 'ok' : 'no'}"></i>`).join('')}</div>
+    const sc = Odd.score(run);
+    if (!practice && !st.counted) { st.counted = true; st.score = sc; st.played++; st.best = Math.max(st.best, sc); Odd.put(st); LB.submit('odd', day, sc); }
+    const sq = ['🟨', '🟩', '🟪'];
+    const share = `Workbench Patent Groups ${sc}/9\n${[0, 1, 2].map(g => (run.lost && !(run.mine || []).includes(g) ? '⬛' : sq[g]) + (run.themes[g] ? '✓' : '·')).join(' ')}${run.lost ? `\n${run.mistakes} mistakes` : ''}\nworkbenchideas.com`;
+    main.innerHTML = `<div class="odd pg"><div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Patent Groups</h1></div>
+      <div class="dw-card"><div class="eyebrow">${practice ? 'Practice board' : 'Today’s board'} ${run.lost ? 'over' : 'solved'}</div><h2>${sc} / 9</h2>
+      <p class="dw-def">${run.lost ? 'Out of tries. Here are the three groups.' : sc >= 8 ? 'You know your trades.' : sc >= 6 ? 'A sharp eye.' : 'All three groups found.'}</p>
       ${practice ? '' : `<div class="dw-stats"><div><b>${st.played}</b>days played</div><div><b>${st.best}</b>best score</div></div>`}
-      <div class="dw-act"><button class="btn primary" id="oddShare">Share result</button><button class="btn" id="oddMore">Practice set</button>${practice ? '' : LB.nudge()}<a class="btn" href="#word">Play Patent Word of the Day</a></div>
-      <p class="note">A new set in ${untilTomorrow()}.</p></div></div>`;
+      <div class="dw-act"><button class="btn primary" id="oddShare">Share result</button><button class="btn" id="oddMore">Practice board</button>${practice ? '' : LB.nudge()}<a class="btn" href="#word">Play Patent Word of the Day</a></div>
+      <p class="note">A new board in ${untilTomorrow()}.</p></div>${[0, 1, 2].map(band).join('')}</div>`;
     $('#oddShare').onclick = async () => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: share }); else { await navigator.clipboard.writeText(share); toast('Result copied. Paste it anywhere.'); } } catch (e) {} };
     $('#oddMore').onclick = () => renderOdd(Math.floor(Math.random() * 1e9));
   };
+  if (renderOdd.kd) { document.removeEventListener('keydown', renderOdd.kd); renderOdd.kd = null; }
+  if (run.done) return finish();
   draw();
 }
 // ---- public leaderboard: daily boards for the two daily games, plus a week / all-time table across every game ----
@@ -3183,14 +3222,14 @@ async function renderLeaderboard(tab) {
     const d = String(dayNum()); const [w, o] = await Promise.all([LB.rpc('leaderboard', { p_game: 'word', p_key: d }), LB.rpc('leaderboard', { p_game: 'odd', p_key: d })]);
     if (S.route.name !== 'leaderboard') return;
     body = `<div class="lb-grid">${board('Patent Word of the Day', '🔤', w, r => r.score ? `<b>${r.score}</b>/6` : '<span class="lb-x">X</span>/6', 'Nobody has solved today’s word yet. Be the first.', '#word')}
-      ${board('Odd One Out', '🧩', o, r => `<b>${r.score}</b>/10`, 'No scores for today’s set yet.', '#odd')}</div>
+      ${board('Patent Groups', '🧩', o, r => `<b>${r.score}</b>/9`, 'No scores for today’s board yet.', '#odd')}</div>
       <p class="note lb-how">Ranked by fewest guesses and best score; ties go to whoever finished first. Only your first try of the day counts.</p>`;
   } else {
     const rows = await LB.rpc('leaderboard_overall', { p_days: tab === 'week' ? 7 : null }); if (S.route.name !== 'leaderboard') return;
     body = rows.length ? `<section class="lb-board wide"><h2><span>🏆</span>${tab === 'week' ? 'Top players this week' : 'Top players of all time'}</h2>
-      <div class="lb-table" role="table"><div class="lb-tr lb-th" role="row"><span></span><span>Player</span><span title="Patent Word wins">🔤 Wins</span><span title="Odd One Out points">🧩 Points</span><span title="Word searches solved">🔎 Solved</span><span>Total</span></div>
+      <div class="lb-table" role="table"><div class="lb-tr lb-th" role="row"><span></span><span>Player</span><span title="Patent Word wins">🔤 Wins</span><span title="Patent Groups points">🧩 Points</span><span title="Word searches solved">🔎 Solved</span><span>Total</span></div>
       ${rows.map((r, i) => `<div class="lb-tr${me && r.username.toLowerCase() === me ? ' me' : ''}" role="row">${medal(i)}${who(r)}<span>${r.word_wins}</span><span>${r.odd_pts}</span><span>${r.ws_solved}</span><span class="lb-score"><b>${r.total.toLocaleString()}</b></span></div>`).join('')}</div></section>
-      <p class="note lb-how">Points: a Patent Word win earns 7 minus your guesses (6 for a first-try solve), each Odd One Out answer you get right earns 1, and each word search you finish earns 3.</p>`
+      <p class="note lb-how">Points: a Patent Word win earns 7 minus your guesses (6 for a first-try solve), each Patent Groups point earns 1, and each word search you finish earns 3.</p>`
       : '<p class="note">No scores yet. Play any game while signed in to be first on the board.</p>';
   }
   main.innerHTML = `<div class="lb">${head}${tabs}${me ? '' : `<div class="lb-join"><b>Want your name up here?</b> Sign in and pick a username. Games you already finished today count too. <button class="btn primary" data-lbsign="1">Sign in</button></div>`}${body}</div>` + footer();
