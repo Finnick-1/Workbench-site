@@ -261,6 +261,16 @@ h2{font-size:22px;font-weight:700}
 .owner-tabs button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
 .site-foot{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:76ch;line-height:1.55}
 .site-foot p{margin:0 0 8px}
+@media (min-width:761px){.reel .txt{overflow:hidden}.reel .txt>*{flex:none}.reel .txt .sum{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:6px}}
+.reel-subs{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.reel-subs:empty{display:none}
+.reel-subs .topic{font-size:12.5px;padding:5px 11px;max-width:min(320px,70vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.reel-subs .rs-career{display:inline-flex}
+.reel-subs .rs-sub{font-weight:600;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.reel-subs .rs-sub::before{content:'#';opacity:.55;margin-right:2px}
+.reel-subs .rs-career{color:var(--ink-2)}
+.reel-subs .rs-career::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--g1,var(--ink-3));box-shadow:0 0 6px var(--g1,transparent)}
+@media (max-width:760px){.reel-subs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none}.reel-subs::-webkit-scrollbar{display:none}.reel-subs .topic{flex:0 0 auto;font-size:12px;padding:4px 10px}}
 .reel-personas{padding:6px 0 0}
 .reel-personas .personas{margin:0 0 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .reel-personas .personas::-webkit-scrollbar{display:none}
@@ -2321,7 +2331,18 @@ function renderReels() {
       <div class="sum" data-sum="${p.id}">${p.careers.slice(0, 3).map(k => `<span class="tag">${esc((S.careers.get(k) || {}).label || k)}</span>`).join(' ')}</div>
       <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>View the full patent</b><small>Drawings, plain-English story and the official record</small></span><span class="rc-go">→</span></a>
       <div class="side"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" data-share="${p.id}">${ICON.share} Share</button></div>
+      <div class="reel-subs" data-subs="${p.id}"></div>
     </div></article>`;
+  // Subcategory buttons under Like / Save / Share: the patent's topic inside each of its careers, then the careers themselves.
+  const groups = new Map();
+  const groupOf = k => { if (!groups.has(k)) { const rows = filtered(S.rows.filter(x => x.careers.includes(k))); groups.set(k, rows.length >= 40 ? Topics.group(rows).of : null); } return groups.get(k); };
+  const subsHtml = p => {
+    const cs = (p.careers || []).filter(k => S.careers.has(k)).slice(0, 2), seen = new Set(), out = [];
+    cs.forEach(k => { const of = groupOf(k), g = of && of.get(p.id); if (!g || g === 'other') return; const label = Topics.name(g).replace(/[,;]?\s*(not (covered|provided|otherwise)|other than|e\.g\.|i\.e\.).*$/i, '').replace(/\s*\[[^\]]*\]|\s*\([^)]*\)/g, '').trim(); if (!label || label === g || /\d{2}[A-Z]?\/|\b[A-H]\d{2}[A-Z]\b/.test(label) || seen.has(label)) return; seen.add(label);
+      out.push(`<a class="topic rs-sub" href="#career-${esc(k)}~${encodeURIComponent(g)}" title="More ${esc(label.toLowerCase())} for ${esc(S.careers.get(k).label)}">${esc(label)}</a>`); });
+    cs.forEach(k => out.push(`<a class="topic rs-career g-${GROUP_KEY[S.careers.get(k).group] || 'tech'}" href="#career-${esc(k)}">${esc(S.careers.get(k).label.split(' & ')[0])}</a>`));
+    return out.join('');
+  };
   let count = 0;
   const append = () => { const frag = document.createElement('div'); frag.innerHTML = S.feed.slice(count).map((p, i) => reelHtml(p, count + i)).join(''); count = S.feed.length;
     [...frag.children].forEach(el => { reels.appendChild(el); io.observe(el); }); wire(); };
@@ -2334,6 +2355,8 @@ function renderReels() {
       if (!en.isIntersecting) return;
       if (active !== en.target) { leave(); active = en.target; since = Date.now(); $('#hint').hidden = +en.target.dataset.i > 0; }
       const p = S.byId.get(en.target.dataset.id);
+      const subEl = en.target.querySelector('[data-subs]');
+      if (subEl && !subEl.dataset.loaded) { subEl.dataset.loaded = 1; await Topics.load(); subEl.innerHTML = subsHtml(p); }
       const sumEl = en.target.querySelector('[data-sum]');
       if (sumEl && !sumEl.dataset.loaded) { sumEl.dataset.loaded = 1; const d = await detail(p); const st = S.stories.get(p.id);
         const text = (st && st.summary) || d.summary || d.abstract || '';
