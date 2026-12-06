@@ -100,6 +100,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-w
 .msg .bubble{display:inline-block;padding:9px 13px;border-radius:16px;background:var(--paper);border:1px solid var(--line);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.mine .bubble{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .msg .when{font-size:11px;color:var(--ink-3);margin-top:3px}
+.msg .who{display:flex;align-items:center;gap:4px}
+.msg-more{border:0;background:none;color:var(--ink-3);cursor:pointer;padding:0 6px;font-size:16px;line-height:1;border-radius:6px}
+.msg-more:hover,.msg-more:focus-visible{background:var(--line);color:var(--ink)}
+.msg:not(.mine) .when{display:flex;gap:8px}
+.rep-list{display:grid;gap:6px;margin:10px 0}.rep-list label{display:flex;gap:8px;align-items:center;font-size:15px}
+#repDetails{width:100%;min-height:70px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.btn.quiet{background:none;border-color:transparent;color:var(--ink-3)}.btn.quiet:hover{color:var(--ink);border-color:var(--line)}
 .msg .pcard{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink);text-align:left;margin-bottom:4px;max-width:360px}
 .msg .pcard .tile{border-radius:8px;aspect-ratio:4/5}
 .composer{display:flex;gap:8px;padding:10px 0 4px;border-top:1px solid var(--line)}
@@ -2948,7 +2955,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T05:59:07Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T05:59:07Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-06T21:16:06Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-06T21:16:06Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
@@ -3481,10 +3488,12 @@ const Social = {
     const isFriend = this.friends.includes(p.id), pendingOut = this.requestsOut.includes(p.id), pendingIn = this.requestsIn.includes(p.id);
     const acts = me ? `<button class="btn primary" id="editProfile">Edit profile</button><a class="btn" href="#saved">Your shelf</a><button class="btn" id="openSettings">Settings</button>`
       : !this.user ? `<button class="btn primary" id="siNow">Sign in to add as a friend</button>`
+      : this.isBlocked(p.id) ? `<span class="note">You blocked this person</span><button class="btn" data-unblock="${p.id}">Unblock</button>`
       : isFriend ? `<button class="btn primary" data-msg="${p.id}">Message</button><button class="btn" data-remove="${p.id}">Remove friend</button>`
       : pendingIn ? `<button class="btn primary" data-accept="${p.id}">Accept friend request</button><button class="btn" data-decline="${p.id}">Decline</button>`
       : pendingOut ? `<span class="note">Friend request sent</span><button class="btn" data-cancel="${p.id}">Cancel</button>`
       : `<button class="btn primary" data-add="${p.id}">Add friend</button>`;
+    const safety = !me && this.user && !this.isBlocked(p.id) ? `<button class="btn quiet" data-block="${p.id}">Block</button><button class="btn quiet" data-report-user="${p.id}">Report</button>` : '';
     const since = p.created_at ? new Date(p.created_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : '';
     const careerChips = (p.careers || []).map(k => { const c = S.careers.get(k); return c ? `<a class="tag" href="#career-${esc(k)}">${esc(c.label)}</a>` : ''; }).join('');
     const stat = (v, l) => v === null || v === undefined ? '' : `<div class="stat"><b>${typeof v === 'number' ? v.toLocaleString() : esc(String(v))}</b><span>${l}</span></div>`;
@@ -3492,7 +3501,7 @@ const Social = {
     main.innerHTML = `<div class="prof-head">${this.avatar(p, 'prof-avatar')}<div style="flex:1;min-width:200px"><h1>${esc(p.display_name || '@' + p.username)}</h1><div class="handle">@${esc(p.username)}${since ? ' · joined ' + esc(since) : ''}</div>
         ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : me ? '<p class="bio note">Add a line about yourself and the careers you care about.</p>' : ''}
         ${careerChips ? `<div class="prof-careers">${careerChips}</div>` : ''}
-        <div class="pacts">${acts}</div></div></div>
+        <div class="pacts">${acts}${safety}</div></div></div>
       ${hidden ? '<p class="note" style="margin:0 0 18px">This person keeps their shelf and stats private.</p>' : `<div class="stats">${stat(st.count || 0, 'day streak')}${stat(st.best || 0, 'best streak')}${stat(reads || 0, 'pages read')}${stat(saved.length, 'saved')}${stat(lenses.length, lenses.length === 1 ? 'lens' : 'lenses')}</div>`}
       ${!hidden && lenses.length ? `<h2 class="h2">${me ? 'Your lenses' : 'Lenses'} <span class="note">${me ? 'tap one to switch your feed to it' : `tap one to see the feed through @${esc(p.username)}'s eyes`}</span></h2><div class="prof-lenses">${lenses.slice(0, 12).map((l, i) => { const tops = (Array.isArray(l.top) ? l.top : []).slice(0, 3).map(k => ((S.careers.get(k) || {}).label || '').split(' & ')[0]).filter(Boolean);
           const on = me ? Taste.persona === l.id : Personas.list.some(x => x.from === p.id + ':' + l.id && Taste.persona === x.id);
@@ -3618,7 +3627,9 @@ const Social = {
     this.friends = rows.filter(r => r.status === 'accepted').map(r => r.requester === me ? r.addressee : r.requester);
     this.requestsIn = rows.filter(r => r.status === 'pending' && r.addressee === me).map(r => r.requester);
     this.requestsOut = rows.filter(r => r.status === 'pending' && r.requester === me).map(r => r.addressee);
-    this.blocked = rows.filter(r => r.status === 'blocked').map(r => r.requester === me ? r.addressee : r.requester);
+    const { data: bl } = await this.sb.from('blocks').select('blocked');
+    this.blocks = new Set((bl || []).map(r => r.blocked)); this.blocked = [...this.blocks];
+    if (this.blocked.length) await this.fetchNames(this.blocked);
   },
   async fetchNames(ids) {
     const need = ids.filter(i => !this.names.has(i)); if (!need.length) return;
@@ -3637,17 +3648,21 @@ const Social = {
       ${this.requestsIn.length ? `<h2 class="h2">Requests for you</h2>${this.requestsIn.map(id => person(id, `<button class="btn primary" data-accept="${id}">Accept</button><button class="btn" data-decline="${id}">Decline</button>`)).join('')}` : ''}
       ${this.requestsOut.length ? `<h2 class="h2">Waiting on them</h2>${this.requestsOut.map(id => person(id, `<button class="btn" data-cancel="${id}">Cancel</button>`)).join('')}` : ''}
       <h2 class="h2">Your friends <span class="note">${this.friends.length}</span></h2>
-      ${this.friends.length ? this.friends.map(id => person(id, `<button class="btn primary" data-msg="${id}">Message</button><button class="btn" data-remove="${id}">Remove</button>`)).join('') : '<p class="note">No friends yet. Search for a username above, or tell a friend yours.</p>'}` + footer();
+      ${this.friends.length ? this.friends.map(id => person(id, `<button class="btn primary" data-msg="${id}">Message</button><button class="btn" data-remove="${id}">Remove</button>`)).join('') : '<p class="note">No friends yet. Search for a username above, or tell a friend yours.</p>'}
+      ${(this.blocked || []).length ? `<h2 class="h2">Blocked <span class="note">they can't message you or send requests, and you don't see their posts</span></h2>${this.blocked.map(id => person(id, `<button class="btn" data-unblock="${id}">Unblock</button>`)).join('')}` : ''}` + footer();
     $('#inviteFriend').onclick = () => { shareLinkDialog('Join me on Workbench', `Add @${this.profile.username} on Workbench`, `${SITE_URL}#u-${this.profile.username}`); };
     $('#findForm').onsubmit = async e => { e.preventDefault(); const q = $('#findInput').value.trim().toLowerCase().replace(/^@/, ''); if (q.length < 2) return;
       const { data } = await this.sb.from('profiles').select('id, username, display_name, color').ilike('username', `${likeSafe(q)}%`).neq('id', this.user.id).limit(10);
       (data || []).forEach(p => { this.names.set(p.id, p.display_name ? `${p.display_name} (@${p.username})` : '@' + p.username); this.handles.set(p.id, p.username); if (p.color) this.colors.set(p.id, p.color); });
-      const known = new Set([...this.friends, ...this.requestsIn, ...this.requestsOut]);
+      const known = new Set([...this.friends, ...this.requestsIn, ...this.requestsOut, ...(this.blocked || [])]);
       $('#findResults').innerHTML = (data || []).length ? (data || []).map(p => person(p.id, known.has(p.id) ? '<span class="note">already connected</span>' : `<button class="btn primary" data-add="${p.id}">Add friend</button>`)).join('') : '<p class="note">Nobody by that name yet.</p>';
       this.wireFriends(); };
     this.wireFriends();
   },
   wireFriends() {
+    main.querySelectorAll('[data-block]').forEach(b => b.onclick = () => this.block(b.dataset.block));
+    main.querySelectorAll('[data-unblock]').forEach(b => b.onclick = () => this.unblock(b.dataset.unblock));
+    main.querySelectorAll('[data-report-user]').forEach(b => b.onclick = () => this.report({ target_user: b.dataset.reportUser }));
     const act = async (fn, msg) => { const { error } = await fn(); if (error) { toast(error.message); return; } await this.loadFriends(); this.paint(); toast(msg); if (S.route.name === 'user') render(); else { this._friendsFresh = true; this.renderFriends(); } };
     main.querySelectorAll('[data-add]').forEach(b => b.onclick = () => act(() => this.sb.from('friendships').insert({ requester: this.user.id, addressee: b.dataset.add }), 'Request sent'));
     main.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => act(() => this.sb.from('friendships').update({ status: 'accepted' }).eq('requester', b.dataset.accept).eq('addressee', this.user.id), 'Friend added'));
@@ -3730,11 +3745,45 @@ const Social = {
   },
   paintMessages(list, reset) {
     const box = $('#msgs'); if (!box) return; if (reset) box.innerHTML = list.length ? '' : '<p class="note">Say hello, or share a patent here from its Share button.</p>';
-    list.forEach(m => { if (box.querySelector(`[data-mid="${m.id}"]`)) return; const mine = !!this.user && m.user_id === this.user.id; const p = m.patent_id ? S.byId.get(m.patent_id) : null;
+    list.forEach(m => { if (box.querySelector(`[data-mid="${m.id}"]`) || this.isBlocked(m.user_id) || (this.hiddenMsgs && this.hiddenMsgs.has(m.id))) return; const mine = !!this.user && m.user_id === this.user.id; const p = m.patent_id ? S.byId.get(m.patent_id) : null;
       const el = document.createElement('div'); el.className = 'msg' + (mine ? ' mine' : ''); el.dataset.mid = m.id;
-      el.innerHTML = `${mine ? '' : `<div class="who">${esc(this.name(m.user_id))}</div>`}${p ? `<a class="pcard" href="#p-${p.id}">${tile(p)}<div><b>${esc(nameOf(p))}</b><div class="note">${esc(whenLabel(p).replace(/<[^>]+>/g, ''))}</div></div></a>` : ''}${m.body ? `<div class="bubble">${esc(m.body)}</div>` : ''}<div class="when">${new Date(m.created_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</div>`;
+      el.innerHTML = `${mine ? '' : `<div class="who">${esc(this.name(m.user_id))}${this.user ? `<button class="msg-more" type="button" aria-label="Report or block" title="Report or block">⋯</button>` : ''}</div>`}${p ? `<a class="pcard" href="#p-${p.id}">${tile(p)}<div><b>${esc(nameOf(p))}</b><div class="note">${esc(whenLabel(p).replace(/<[^>]+>/g, ''))}</div></div></a>` : ''}${m.body ? `<div class="bubble">${esc(m.body)}</div>` : ''}<div class="when">${new Date(m.created_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</div>`;
+      const more = el.querySelector('.msg-more'); if (more) more.onclick = () => this.msgMenu(m);
       box.appendChild(el); });
     box.scrollTop = box.scrollHeight;
+  },
+  // ---- safety: report and block ----
+  isBlocked(id) { return !!(this.blocks && this.blocks.has(id)); },
+  msgMenu(m) {
+    const who = this.name(m.user_id);
+    const close = this.modal(`<h2>${esc(who)}</h2><p class="note">Something wrong with this message?</p><div class="modal-actions" style="flex-direction:column;align-items:stretch"><button class="btn" id="mmReport">Report this message</button><button class="btn" id="mmBlock">Block ${esc(who)}</button><button class="btn quiet" data-close>Cancel</button></div>`);
+    $('#mmReport').onclick = () => { close(); this.report({ message_id: m.id }); };
+    $('#mmBlock').onclick = () => { close(); this.block(m.user_id); };
+  },
+  report(t) {
+    if (!this.user) return this.signIn();
+    const what = t.message_id ? 'this message' : esc(this.name(t.target_user));
+    const R = [['spam', 'Spam or advertising'], ['harassment', 'Harassment or bullying'], ['inappropriate', 'Inappropriate or offensive'], ['other', 'Something else']];
+    const close = this.modal(`<h2>Report ${what}</h2><p class="note">Only the Workbench team sees reports. The person is not told who reported them.</p><form id="repForm"><div class="rep-list">${R.map(([k, l], i) => `<label><input type="radio" name="repReason" value="${k}" ${i ? '' : 'checked'}> ${l}</label>`).join('')}</div><textarea id="repDetails" maxlength="500" placeholder="Anything we should know? (optional)"></textarea><div class="modal-actions"><button class="btn primary" type="submit">Send report</button><button class="btn" type="button" data-close>Cancel</button></div></form><p class="note" id="repMsg"></p>`);
+    $('#repForm').onsubmit = async e => { e.preventDefault();
+      const reason = ($('#repForm').querySelector('input[name=repReason]:checked') || {}).value || 'other';
+      const row = { reason, details: $('#repDetails').value.trim() || null }; if (t.message_id) row.message_id = t.message_id; else row.target_user = t.target_user;
+      const { error } = await this.sb.from('reports').insert(row);
+      if (error) { $('#repMsg').textContent = error.message; return; }
+      close(); toast('Thanks. Your report was sent and will be reviewed.');
+      if (t.message_id) { (this.hiddenMsgs = this.hiddenMsgs || new Set()).add(t.message_id); const el = document.querySelector(`[data-mid="${t.message_id}"]`); if (el) el.remove(); } };
+  },
+  async block(id) {
+    if (!this.user) return this.signIn();
+    if (!confirm(`Block ${this.name(id)}? They won't be able to message you or send you friend requests, any friendship ends, and you won't see their posts. You can unblock them later from Friends.`)) return;
+    const { error } = await this.sb.from('blocks').insert({ blocked: id });
+    if (error && !/duplicate/i.test(error.message)) { toast(error.message); return; }
+    (this.blocks = this.blocks || new Set()).add(id); await this.loadFriends(); this.paint(); toast('Blocked'); render();
+  },
+  async unblock(id) {
+    const { error } = await this.sb.from('blocks').delete().eq('blocker', this.user.id).eq('blocked', id);
+    if (error) { toast(error.message); return; }
+    if (this.blocks) this.blocks.delete(id); await this.loadFriends(); this.paint(); toast('Unblocked'); render();
   },
   invite(c) {
     const out = this.friends.filter(f => !(c.members || []).includes(f));
