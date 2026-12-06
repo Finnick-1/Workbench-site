@@ -933,6 +933,59 @@ body.wsmode #main{padding-bottom:12px}
 .dw-dist i.me{background:#2c7849}
 .dw-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;margin:8px 0}
 .wtiles.dwprev{grid-template-columns:repeat(5,1fr)!important;width:70%}
+/* ---- Patent Word of the Day: a lit blueprint board, chalk-white letters, a big glowing Enter key ---- */
+.dw{max-width:900px}
+.dw-top{justify-content:center;text-align:center}
+.dw-top .gsign{font-size:clamp(20px,4.6vw,28px)}
+.dw-stage{display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.dw .dw-board{position:relative;margin:0;background:linear-gradient(rgba(140,200,255,.10) 1px,transparent 1px) 0 0/22px 22px padding-box,linear-gradient(90deg,rgba(140,200,255,.10) 1px,transparent 1px) 0 0/22px 22px padding-box,radial-gradient(120% 90% at 50% 0%,#1d4f8f,#0f2d55 60%,#0a2140) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;box-shadow:-14px 18px 34px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.35)}
+.dw .dw-board::after{content:"PATENT WORD · SHEET 1 OF 1";position:absolute;right:10px;bottom:-1px;transform:translateY(100%);font:600 9px var(--mono);letter-spacing:.16em;color:rgba(220,235,255,.55);padding-top:3px}
+.dw .dw-t{background:rgba(10,30,60,.55);border:2px dashed rgba(170,215,255,.28);box-shadow:none;color:#eaf4ff;opacity:1;text-shadow:0 0 10px rgba(160,210,255,.6)}
+.dw .dw-row.live .dw-t{border-color:rgba(190,225,255,.45)}
+.dw .dw-t.fill{background:linear-gradient(180deg,#f7fbff,#d9e8f7);color:#0f2d55;border:2px solid #fff;text-shadow:none;box-shadow:0 0 0 3px rgba(120,190,255,.25),0 6px 14px rgba(0,0,0,.35)}
+.dw .dw-t.ok,.dw .dw-t.near,.dw .dw-t.no{border:0;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.dw .dw-t.ok{background:linear-gradient(180deg,#4cc27a,#2c8a52);color:#fff;box-shadow:0 0 18px rgba(76,194,122,.55),inset 0 2px 0 rgba(255,255,255,.3)}
+.dw .dw-t.near{background:linear-gradient(180deg,#f0bd4a,#c8901f);color:#fff;box-shadow:0 0 18px rgba(240,189,74,.5),inset 0 2px 0 rgba(255,255,255,.3)}
+.dw .dw-t.no{background:linear-gradient(180deg,#3a4656,#283240);color:#b9c6d4}
+.dw-row.win .dw-t{animation:dwJump .5s ease both;animation-delay:calc(var(--i) * .09s)}
+@keyframes dwJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}70%{transform:translateY(3px)}}
+.dw-side{width:min(250px,100%);display:flex;flex-direction:column;gap:10px}
+.dw-chips{display:flex;gap:8px;flex-wrap:wrap}
+.dw-chip{font-size:12.5px;padding:6px 11px;border-radius:999px;background:rgba(10,30,60,.6);border:1px solid rgba(140,200,255,.25);color:#cfe4ff}
+.dw-chip b{color:#fff;font-family:var(--display)}
+.dw-clue{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:-8px 10px 20px rgba(0,0,0,.35);animation:dwPop .25s ease-out}
+.dw-clue small{display:block;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f0bd4a;margin-bottom:4px}
+.dw-clue p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.dw-pic .tile{width:100%;border-radius:8px}
+.dw-hint{font:700 14px var(--body);padding:11px 14px;border-radius:12px;border:1px solid rgba(240,189,74,.6);background:linear-gradient(180deg,rgba(240,189,74,.22),rgba(240,189,74,.08));color:#ffe3a3;cursor:pointer;text-align:left}
+.dw-hint:hover{background:rgba(240,189,74,.28)}
+.dw-lock{margin:0;font-size:12.5px;color:#9fb6cf}
+.dw .dw-keys{max-width:600px;margin-top:6px}
+.dw .dw-keys button{height:56px}
+.dw .dw-keys button.dwk-enter{flex:2.4;max-width:128px;font:800 15px var(--display);letter-spacing:.04em;color:#fff;background:linear-gradient(180deg,#5fa8ff,#2f6fe0 55%,#2557c2);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 2px rgba(95,168,255,.35),0 6px 16px rgba(47,111,224,.5)}
+.dw .dw-keys button.dwk-enter span{font-size:17px;margin-left:2px}
+.dw .dw-keys button.dwk-enter.ready{background:linear-gradient(180deg,#5fe39a,#2fb36a 55%,#23944f);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 3px rgba(95,227,154,.4),0 0 22px rgba(47,179,106,.65);animation:dwReady 1.4s ease-in-out infinite}
+@keyframes dwReady{50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25),0 0 0 5px rgba(95,227,154,.25),0 0 30px rgba(47,179,106,.8)}}
+.dw-confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.dw-confetti i{position:absolute;top:-20px;left:var(--x);width:9px;height:14px;border-radius:2px;transform:scale(var(--s));animation:dwFall 2.6s cubic-bezier(.2,.6,.4,1) var(--d) forwards}
+@keyframes dwFall{to{transform:translateY(105vh) rotate(var(--r)) scale(var(--s));opacity:.2}}
+@media (max-width:760px){.dw-stage{gap:12px}.dw-side{width:100%;order:2}.dw-pic .tile{max-width:180px;margin:0 auto}.dw .dw-keys button{height:52px}.dw .dw-keys button.dwk-enter{font-size:13px;max-width:96px}.dw .dw-board::after{display:none}}
+@media (max-width:420px){.dw .dw-keys div{gap:4px}.dw .dw-keys button.dwk-enter{flex:2;font-size:12.5px;letter-spacing:0}.dw .dw-keys button.dwk-enter span{display:none}}
+/* ---- Odd One Out: level badge, lettered cards, numbered progress ---- */
+.odd-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;margin:0 0 12px;background:linear-gradient(90deg,rgba(29,79,143,.55),rgba(15,45,85,.35));border:1px solid rgba(140,200,255,.25)}
+.odd-banner .odd-q{margin:0;flex:1;min-width:220px;color:#eaf4ff}
+.odd-lvl{font:800 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:8px;color:#fff}
+.odd-lvl.l0{background:#2c8a52}.odd-lvl.l1{background:#c8901f}.odd-lvl.l2{background:#c0392b;box-shadow:0 0 14px rgba(192,57,43,.6)}
+.odd-dots i{display:grid;place-items:center;width:26px;height:22px;border-radius:6px;font:700 11px var(--mono);font-style:normal;color:rgba(255,255,255,.55)}
+.odd-dots i.cur{color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}.odd-dots i.ok,.odd-dots i.no{color:#fff}
+.odd-key{position:absolute;z-index:3;top:14px;left:14px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 14px var(--display);color:#0f2d55;background:#eaf4ff;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.odd-card.right .odd-key{background:#2c8a52;color:#fff}.odd-card.wrong .odd-key{background:#c0392b;color:#fff}
+.odd-card.wrong{animation:dwShake .4s}
+.odd-card.right{animation:dwPop .35s ease-out}
+.odd-shared{display:block;margin-top:4px;color:var(--ink-2);font-size:14px}
+.odd .odd-dots{margin-bottom:34px;flex-wrap:wrap}
+@media (max-width:760px){.odd-banner{padding:10px 12px}.odd-banner .odd-q{min-width:0;font-size:15.5px}.odd-dots i{width:22px;height:20px;font-size:10px}}
+
 .wtiles.dwprev span.ok{background:linear-gradient(180deg,#3f9b62,#2c7849);color:#fff}.wtiles.dwprev span.near{background:linear-gradient(180deg,#d9a53a,#b9851d);color:#fff}.wtiles.dwprev span.no{background:linear-gradient(180deg,#4a525c,#353b43);color:#d7dde4}
 .gpats.oddprev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
 .odd-q{font-size:17px;margin:0 0 8px;color:var(--ink)}
@@ -1252,7 +1305,7 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
     <button data-route="games">Games</button>
     <button data-route="home">Browse</button>
     <button data-route="hottest">Most popular</button>
-    <button data-route="reels">Reels</button>
+    <button data-route="reels">The Scroll</button>
     <button data-route="magazine">Weekly Blueprints</button>
     <button data-route="random" title="Open a random invention">Surprise me</button>
     <button data-route="az">A–Z</button>
@@ -1658,7 +1711,7 @@ const Mail = {
       });
     }
     const g = Games.data && Games.data.wordsearch && Games.data.wordsearch.length ? Games.data.wordsearch.find(x => x.id === Games.todayIds()[0]) : null;
-    out.push({ k: 'word-' + dayNum(), ic: '🔤', t: 'Today’s Daily Word is ready. Six tries to guess it.', sub: 'Games', go: 'word' });
+    out.push({ k: 'word-' + dayNum(), ic: '🔤', t: 'Today’s Patent Word of the Day is ready. Six tries to guess it.', sub: 'Games', go: 'word' });
     out.push({ k: 'odd-' + dayNum(), ic: '🧐', t: 'A new Odd One Out set is up: spot the patent that doesn’t belong.', sub: 'Games', go: 'odd' });
     if (g) out.push({ k: 'game-' + Math.floor(Date.now() / 864e5), ic: '🧩', t: `Today’s word search is open: ${g.title}`, sub: 'Games', go: 'game-' + g.id });
     const wk = S.weeks ? S.weeks[0] : S.rows.reduce((m, r) => (r.date && r.date > m ? r.date : m), '');
@@ -1826,7 +1879,7 @@ function render() {
   if (S.route.name !== 'chat') Social.leaveChat();
   if (S.route.name !== 'patent' && S.route.name !== 'random') S.surprise = false;
   if (S.route.name !== 'patent') { const n = Streak.takePending(); if (n) setTimeout(() => showStreak(n), 250); }
-  if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Most popular' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'Reels' : r.name === 'org' ? 'the owner' : null; }
+  if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Most popular' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'The Scroll' : r.name === 'org' ? 'the owner' : null; }
   document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); document.body.classList.add('shop'); SideNav.on = false; SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
@@ -2339,7 +2392,7 @@ function renderWide() {
 function renderReels() {
   const exclude = new Set();
   S.feed = forYou(12, exclude); S.feed.forEach(p => exclude.add(p.id));
-  main.innerHTML = `<div class="reel-personas">${personaStrip() || '<div class="personas"><span class="note">Lenses appear here once the feed has learned your taste. A lens is a saved way of seeing the feed.</span></div>'}</div><div class="reels" id="reels" tabindex="0" aria-label="Reels: one invention per screen"></div><div class="reels-hint" id="hint">Swipe or press ↓ for the next one</div><button class="shuffle float" id="shuffle" title="Start a fresh feed">⟳ Shuffle</button>`;
+  main.innerHTML = `<div class="reel-personas">${personaStrip() || '<div class="personas"><span class="note">Lenses appear here once the feed has learned your taste. A lens is a saved way of seeing the feed.</span></div>'}</div><div class="reels" id="reels" tabindex="0" aria-label="The Scroll: one invention per screen"></div><div class="reels-hint" id="hint">Swipe or press ↓ for the next one</div><button class="shuffle float" id="shuffle" title="Start a fresh feed">⟳ Shuffle</button>`;
   $('#shuffle').onclick = reshuffle;
   const reels = $('#reels');
   const reelHtml = (p, i) => `<article class="reel" data-id="${p.id}" data-i="${i}">
@@ -2686,7 +2739,7 @@ function dailyCards() {
   let w = {}, o = {}; try { w = JSON.parse(localStorage.getItem('wb-word') || '{}'); o = JSON.parse(localStorage.getItem('wb-odd') || '{}'); } catch (e) {}
   const wDone = w.done && Daily.data && w.day === Daily.today().n, oDone = o.day === dayNum() && o.counted;
   const pats = S.rows.filter(p => p.sprite && !p.famous).slice(0, 400); const r = seeded(dayNum()); const four = [0, 1, 2, 3].map(() => pats[Math.floor(r() * pats.length)]).filter(Boolean);
-  return `<a class="gcard ws" href="#word">${wDone ? `<span class="done">${w.won ? 'Solved' : 'Done'}</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Daily Word</div><h3>Guess the patent word</h3><p class="blurb">Six tries to find today’s 5-letter word. Every answer comes from a real patent.</p>
+  return `<a class="gcard ws" href="#word">${wDone ? `<span class="done">${w.won ? 'Solved' : 'Done'}</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Patent Word of the Day</div><h3>Guess the patent word</h3><p class="blurb">Six tries to find today’s 5-letter word. Every answer comes from a real patent.</p>
       <div class="gprev"><div class="wtiles dwprev">${[...'GUESS'].map((c, i) => `<span class="${['ok', 'no', 'near', 'no', 'ok'][i]}">${c}</span>`).join('')}</div></div></a>
     <a class="gcard ws" href="#odd">${oDone ? `<span class="done">${o.score}/10</span>` : '<span class="todayTag">Today</span>'}<div class="kind">Odd One Out</div><h3>Which patent doesn’t belong?</h3><p class="blurb">Three were made for the same kind of worker. Spot the one that wasn’t. Ten rounds.</p>
       <div class="gprev"><div class="gpats oddprev">${four.map(p => tile(p)).join('')}</div></div></a>`;
@@ -2728,6 +2781,10 @@ const Daily = {
     for (let i = 0; i < 5; i++) if (res[i] !== 'ok' && left[guess[i]]) { res[i] = 'near'; left[guess[i]]--; }
     return res; },
 };
+// A short burst of confetti in the game's colors when you win.
+function dwConfetti() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const box = document.createElement('div'); box.className = 'dw-confetti'; box.setAttribute('aria-hidden', 'true');
+  const C = ['#3f9b62', '#d9a53a', '#4da3ff', '#ff6b8a', '#f2dfb9', '#a97bff']; box.innerHTML = Array.from({ length: 70 }, (_, i) => `<i style="--x:${(Math.random() * 100).toFixed(1)}vw;--d:${(Math.random() * .6).toFixed(2)}s;--r:${Math.round(Math.random() * 720 - 360)}deg;--s:${(0.7 + Math.random() * .8).toFixed(2)};background:${C[i % C.length]}"></i>`).join('');
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3200); }
 const untilTomorrow = () => { const t = new Date(); t.setHours(24, 0, 0, 0); const m = Math.max(0, Math.round((t - Date.now()) / 6e4)); return `${Math.floor(m / 60)}h ${m % 60}m`; };
 async function renderWord() {
   setNav('games'); main.innerHTML = '<p class="empty">Sharpening the pencils…</p>';
@@ -2737,10 +2794,10 @@ async function renderWord() {
   let cur = '';
   const p = S.byId.get(T.pid);
   main.innerHTML = `<div class="dw">
-    <div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Daily Word</h1><span class="note">No. ${T.n} · a new word from a real patent every day</span></div>
-    <div class="dw-board" id="dwBoard"></div>
+    <div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Patent Word of the Day</h1><span class="note">No. ${T.n} · a new word from a real patent every day</span></div>
+    <div class="dw-stage"><div class="dw-board" id="dwBoard"></div><div class="dw-side" id="dwSide"></div></div>
     <div class="dw-msg" id="dwMsg" role="status"></div>
-    <div class="dw-keys" id="dwKeys">${['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'].map(r => `<div>${[...r].map(k => k === '+' ? '<button data-k="Enter" class="dwk-wide">Enter</button>' : k === '-' ? '<button data-k="Backspace" class="dwk-wide" aria-label="Delete">⌫</button>' : `<button data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div>
+    <div class="dw-keys" id="dwKeys">${['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'].map(r => `<div>${[...r].map(k => k === '+' ? '<button data-k="Enter" class="dwk-wide dwk-enter" aria-label="Enter">Enter <span aria-hidden="true">↵</span></button>' : k === '-' ? '<button data-k="Backspace" class="dwk-wide" aria-label="Delete">⌫</button>' : `<button data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div>
     <div class="dw-end" id="dwEnd" hidden></div>
     <p class="note dw-how">Guess the 5-letter word in six tries. <span class="sw ok"></span> right letter, right spot · <span class="sw near"></span> in the word, wrong spot · <span class="sw no"></span> not in the word.</p></div>`;
   const board = $('#dwBoard'), msg = $('#dwMsg');
@@ -2748,15 +2805,24 @@ async function renderWord() {
     board.innerHTML = Array.from({ length: 6 }, (_, r) => { const g = st.guesses[r], res = g ? Daily.score(g, T.word) : null, txt = g || (r === st.guesses.length ? cur : '');
       return `<div class="dw-row${r === st.guesses.length && !st.done ? ' live' : ''}">${Array.from({ length: 5 }, (_, i) => `<span class="dw-t${txt[i] ? ' fill' : ''}${res ? ' ' + res[i] : ''}${r === flipRow ? ' flip' : ''}" style="--i:${i}">${txt[i] || ''}</span>`).join('')}</div>`; }).join('');
     const best = {}; st.guesses.forEach(g => Daily.score(g, T.word).forEach((s, i) => { const k = g[i], rank = { no: 1, near: 2, ok: 3 }; if (!best[k] || rank[s] > rank[best[k]]) best[k] = s; }));
-    $('#dwKeys').querySelectorAll('[data-k]').forEach(b => { b.className = (b.classList.contains('dwk-wide') ? 'dwk-wide ' : '') + (best[b.dataset.k] || ''); });
+    $('#dwKeys').querySelectorAll('[data-k]').forEach(b => { b.className = b.dataset.k === 'Enter' ? 'dwk-wide dwk-enter' + (cur.length === 5 && !st.done ? ' ready' : '') : (b.classList.contains('dwk-wide') ? 'dwk-wide ' : '') + (best[b.dataset.k] || ''); });
+    side();
   };
+  // Clues: the meaning after two guesses, the patent's drawing after four.
+  let shown = 0;
+  const side = () => { const el = $('#dwSide'); if (!el) return; const g = st.guesses.length, can = st.done ? 2 : g >= 4 ? 2 : g >= 2 ? 1 : 0;
+    const clue = shown >= 1 || st.done ? `<div class="dw-clue"><small>Clue</small><p>${esc(T.def)}</p></div>` : '';
+    const pic = (shown >= 2 || st.done) && p && p.sprite ? `<div class="dw-clue dw-pic"><small>Seen in this drawing</small>${tile(p)}</div>` : '';
+    const next = st.done ? '' : shown < can ? `<button class="dw-hint" id="dwHint">💡 ${shown === 0 ? 'Show a clue' : 'Show the patent drawing'}</button>` : shown < 2 ? `<p class="dw-lock">💡 ${shown === 0 ? 'A clue unlocks after 2 guesses' : 'The patent drawing unlocks after 4 guesses'}</p>` : '';
+    el.innerHTML = `<div class="dw-chips"><span class="dw-chip"><b>${6 - g}</b> ${6 - g === 1 ? 'try' : 'tries'} left</span><span class="dw-chip">🔥 <b>${(st.stats || {}).streak || 0}</b> day streak</span></div>${clue}${pic}${next}`;
+    const h = $('#dwHint'); if (h) h.onclick = () => { shown++; side(); }; };
   const say = (t, ms = 1600) => { msg.textContent = t; msg.classList.add('on'); clearTimeout(say.t); if (ms) say.t = setTimeout(() => msg.classList.remove('on'), ms); };
   const shake = () => { const row = board.querySelector('.dw-row.live'); if (row) { row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake'); } };
   const end = () => {
     const s = st.stats, grid = st.guesses.map(g => Daily.score(g, T.word).map(x => x === 'ok' ? '🟩' : x === 'near' ? '🟨' : '⬛').join('')).join('\n');
-    const share = `Workbench Daily Word No. ${T.n} ${st.won ? st.guesses.length : 'X'}/6\n${grid}\nworkbenchideas.com`;
+    const share = `Workbench Patent Word No. ${T.n} ${st.won ? st.guesses.length : 'X'}/6\n${grid}\nworkbenchideas.com`;
     const maxD = Math.max(1, ...s.dist);
-    $('#dwEnd').hidden = false;
+    $('#dwEnd').hidden = false; if (st.won) dwConfetti();
     $('#dwEnd').innerHTML = `<div class="dw-card"><div class="eyebrow">${st.won ? ['Genius', 'Brilliant', 'Great', 'Nice', 'Solid', 'Phew'][st.guesses.length - 1] : 'Today’s word was'}</div>
       <h2>${T.word}</h2><p class="dw-def">${esc(T.def)}</p>
       <a class="dw-pat" href="#p-${T.pid}">${p ? tile(p) : ''}<span><small>Found in this patent</small><b>${esc(p ? nameOf(p) : T.title)}</b><em>Read it ›</em></span></a>
@@ -2773,6 +2839,7 @@ async function renderWord() {
     st.guesses.push(cur); cur = ''; const won = st.guesses[st.guesses.length - 1] === T.word;
     if (won || st.guesses.length === 6) { st.done = true; st.won = won; const s = st.stats; s.played++; if (won) { s.won++; s.dist[st.guesses.length - 1]++; s.streak = s.last === T.n - 1 ? s.streak + 1 : 1; s.best = Math.max(s.best, s.streak); } else s.streak = 0; s.last = T.n; }
     Daily.put(st); paint(st.guesses.length - 1);
+    if (st.won && st.done) setTimeout(() => { const r = board.querySelectorAll('.dw-row')[st.guesses.length - 1]; if (r) r.classList.add('win'); }, 1250);
     if (st.done) setTimeout(() => { if (!st.won) say(T.word, 0); end(); $('#dwEnd').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 1500);
   };
   const key = k => { if (st.done || S.route.name !== 'word') return;
@@ -2789,26 +2856,46 @@ const Odd = {
   ROUNDS: 10,
   st() { try { return JSON.parse(localStorage.getItem('wb-odd') || '{}'); } catch (e) { return {}; } },
   put(o) { try { localStorage.setItem('wb-odd', JSON.stringify(o)); } catch (e) {} },
-  // Build rounds from the catalog: three patents whose main career is the same, one from a different career group and field.
+  // Build rounds from the catalog. Three patents share a main career and, where possible, the same kind of technology;
+  // the odd one is from that same technology (same CPC class) but made for a different worker. Later rounds get closer.
+  level(i) { return i < 3 ? 0 : i < 7 ? 1 : 2; },
+  LEVELS: ['Warm-up', 'Tricky', 'Expert'],
   rounds(seed) {
     const rnd = seeded(seed), pick = a => a[Math.floor(rnd() * a.length)];
-    const good = S.rows.filter(p => p.sprite && p.careers && p.careers.length && !p.famous);
+    const good = S.rows.filter(p => p.sprite && p.careers && p.careers.length && !p.famous && S.careers.get(p.careers[0]));
     const by = new Map(); good.forEach(p => { const k = p.careers[0]; if (!by.has(k)) by.set(k, []); by.get(k).push(p); });
-    by.forEach((v, k) => { v.sort((a, b) => b.score - a.score); by.set(k, v.slice(0, Math.max(30, Math.ceil(v.length * 0.3)))); });
-    const keys = [...by.keys()].filter(k => by.get(k).length >= 30 && S.careers.get(k));
-    const out = [], used = new Set();
-    while (out.length < this.ROUNDS && keys.length) {
-      const k = pick(keys); if (out.some(r => r.career === k)) { if (out.length >= keys.length) break; continue; }
+    by.forEach((v, k) => { v.sort((a, b) => b.score - a.score); by.set(k, v.slice(0, Math.max(40, Math.ceil(v.length * 0.35)))); });
+    const idx = (n) => { const m = new Map(); good.forEach(p => { const t = n ? (p.topic || '').slice(0, n) : p.field; if (!t) return; if (!m.has(t)) m.set(t, []); m.get(t).push(p); }); return m; };
+    const sub4 = idx(4), sub3 = idx(3), byField = idx(0);
+    const keys = [...by.keys()].filter(k => by.get(k).length >= 30);
+    const out = [], used = new Set(), usedCareer = new Set();
+    let guard = 0;
+    while (out.length < this.ROUNDS && guard++ < 400) {
+      const lvl = this.level(out.length), k = pick(keys); if (usedCareer.has(k) && usedCareer.size < keys.length) continue;
       const grp = S.careers.get(k).group, pool = by.get(k).filter(p => !used.has(p.id));
-      const three = []; while (three.length < 3 && pool.length) { const p = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; if (!three.some(t => t.field === p.field && t.name === p.name)) three.push(p); }
-      const fields = new Set(three.map(p => p.field));
-      const okKeys = keys.filter(x => S.careers.get(x).group !== grp);
-      let odd = null; for (let t = 0; t < 30 && !odd; t++) { const c = by.get(pick(okKeys)); const q = c[Math.floor(rnd() * c.length)];
-        if (!used.has(q.id) && !fields.has(q.field) && !q.careers.some(x => S.careers.get(x) && S.careers.get(x).group === grp)) odd = q; }
-      if (three.length < 3 || !odd) continue;
-      [...three, odd].forEach(p => used.add(p.id));
+      if (pool.length < 3) continue;
+      // anchor + two more of the same career, closest technology first
+      const anchor = pool[Math.floor(rnd() * pool.length)], at = anchor.topic || '';
+      const near = n => pool.filter(p => p !== anchor && at && (p.topic || '').slice(0, n) === at.slice(0, n));
+      let mates = near(4); if (mates.length < 2) mates = near(3); if (mates.length < 2) mates = pool.filter(p => p !== anchor && p.field === anchor.field); if (mates.length < 2) mates = pool.filter(p => p !== anchor);
+      const three = [anchor]; mates = mates.slice(); while (three.length < 3 && mates.length) { const q = mates.splice(Math.floor(rnd() * mates.length), 1)[0]; if (!three.some(t => t.name === q.name)) three.push(q); }
+      if (three.length < 3) continue;
+      // the odd one: not made for this career at all, and from the same technology the trio comes from
+      // fair: the odd one shares no career with the trio and comes from a different line of work
+      const trioCareers = new Set(three.flatMap(t => t.careers));
+      const clean = q => !used.has(q.id) && !three.includes(q) && !q.careers.some(c => trioCareers.has(c)) && S.careers.get(q.careers[0]).group !== grp;
+      const tries = lvl === 2 ? [[sub4, 4], [sub3, 3]] : lvl === 1 ? [[sub4, 4], [sub3, 3], [byField, 0]] : [[sub3, 3], [byField, 0]];
+      let odd = null;
+      for (const [m, n] of tries) {
+        const keysT = [...new Set(three.map(p => n ? (p.topic || '').slice(0, n) : p.field))].filter(Boolean);
+        let cands = keysT.flatMap(t => m.get(t) || []).filter(clean);
+        if (cands.length) { cands.sort((x, y) => y.score - x.score); odd = cands[Math.floor(rnd() * Math.min(cands.length, 25))]; break; }
+      }
+      if (!odd) continue;
+      [...three, odd].forEach(p => used.add(p.id)); usedCareer.add(k);
       const cards = [...three, odd]; for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
-      out.push({ career: k, odd: odd.id, ids: cards.map(p => p.id) });
+      const shared = (() => { const t4 = cards.map(p => (p.topic || '').slice(0, 4)); if (t4[0] && t4.every(t => t === t4[0])) return t4[0]; const t3 = cards.map(p => (p.topic || '').slice(0, 3)); return t3[0] && t3.every(t => t === t3[0]) ? t3[0] : null; })();
+      out.push({ career: k, odd: odd.id, ids: cards.map(p => p.id), lvl, shared, field: odd.field });
     }
     return out;
   },
@@ -2817,25 +2904,32 @@ function renderOdd(seedArg) {
   setNav('games');
   const day = dayNum(); let st = Odd.st();
   const practice = typeof seedArg === 'number';
-  if (!practice && st.day !== day) st = { day, i: 0, score: 0, picks: [], best: st.best || 0, played: st.played || 0 };
+  if (!practice && (st.day !== day || st.v !== 2)) st = { v: 2, day, i: 0, score: 0, picks: [], best: st.best || 0, played: st.played || 0 };
   const run = practice ? { i: 0, score: 0, picks: [] } : st;
   const rounds = Odd.rounds(practice ? seedArg : day * 7919 + 13);
   const label = k => (S.careers.get(k) || {}).label || k;
+  const an = t => (/^(hvac|[aeiou])/i.test(t) ? 'an ' : 'a ') + t;
   const draw = () => {
     if (run.i >= rounds.length) return finish();
     const R = rounds[run.i], picked = run.picks[run.i];
     main.innerHTML = `<div class="odd">
       <div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Odd One Out</h1><span class="note">${practice ? 'Practice set' : 'Today’s set'} · round ${run.i + 1} of ${rounds.length} · score ${run.score}</span></div>
-      <p class="odd-q">Three of these were made for the same kind of worker. <b>Which one doesn’t belong?</b></p>
-      <div class="odd-dots">${rounds.map((_, i) => `<i class="${i < run.i ? (run.picks[i] === rounds[i].odd ? 'ok' : 'no') : i === run.i ? 'cur' : ''}"></i>`).join('')}</div>
+      <div class="odd-banner"><span class="odd-lvl l${R.lvl}">${Odd.LEVELS[R.lvl]}</span><p class="odd-q">Three of these were made for the same kind of worker. <b>Which one doesn’t belong?</b></p></div>
+      <div class="odd-dots">${rounds.map((_, i) => `<i class="${i < run.i ? (run.picks[i] === rounds[i].odd ? 'ok' : 'no') : i === run.i ? 'cur' : ''}">${i + 1}</i>`).join('')}</div>
       <div class="odd-grid">${R.ids.map(id => { const p = S.byId.get(id); const isOdd = id === R.odd;
         const state = picked ? (isOdd ? ' right' : id === picked ? ' wrong' : ' same') : '';
-        return `<button class="odd-card card${state}" data-id="${id}"${picked ? ' disabled' : ''}>${tile(p)}<span class="odd-name">${esc(nameOf(p))}</span>${picked ? `<span class="odd-tag">${isOdd ? 'Odd one: ' + esc(label(p.careers[0])) : esc(label(R.career))}</span>` : ''}</button>`; }).join('')}</div>
-      <div class="odd-after" id="oddAfter">${picked ? `<p><b>${picked === R.odd ? 'Right!' : 'Not quite.'}</b> Three are for a <b>${esc(label(R.career))}</b>. The odd one out is for a <b>${esc(label(S.byId.get(R.odd).careers[0]))}</b>.</p>
+        return `<button class="odd-card card${state}" data-id="${id}"${picked ? ' disabled' : ''}><span class="odd-key">${'ABCD'[R.ids.indexOf(id)]}</span>${tile(p)}<span class="odd-name">${esc(nameOf(p))}</span>${picked ? `<span class="odd-tag">${isOdd ? 'Odd one: ' + esc(label(p.careers[0])) : esc(label(R.career))}</span>` : ''}</button>`; }).join('')}</div>
+      <div class="odd-after" id="oddAfter">${picked ? `<p><b>${picked === R.odd ? 'Right!' : 'Not quite.'}</b> Three are for ${an('<b>' + esc(label(R.career)) + '</b>').replace(/^an? /, m => /^(hvac|[aeiou])/i.test(label(R.career)) ? 'an ' : 'a ')}. The odd one out is for ${/^(hvac|[aeiou])/i.test(label(S.byId.get(R.odd).careers[0])) ? 'an' : 'a'} <b>${esc(label(S.byId.get(R.odd).careers[0]))}</b>.</p>
         <div class="dw-act"><button class="btn primary" id="oddNext">${run.i + 1 < rounds.length ? 'Next round →' : 'See your score'}</button>${R.ids.map(id => `<a class="note" href="#p-${id}">${esc(shortName(id))}</a>`).join('')}</div>` : ''}</div></div>`;
     main.querySelectorAll('.odd-card:not([disabled])').forEach(b => b.onclick = () => { run.picks[run.i] = b.dataset.id; if (b.dataset.id === R.odd) run.score++; if (!practice) Odd.put(st); draw(); });
     const nx = $('#oddNext'); if (nx) nx.onclick = () => { run.i++; if (!practice) Odd.put(st); draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   };
+  if (renderOdd.kd) document.removeEventListener('keydown', renderOdd.kd);
+  renderOdd.kd = e => { if (S.route.name !== 'odd') { document.removeEventListener('keydown', renderOdd.kd); return; } if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea')) return;
+    const n = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+    if (n >= 0 && e.key.length === 1) { const b = main.querySelectorAll('.odd-card')[n]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+    else if (e.key === 'Enter') { const nx = $('#oddNext'); if (nx) { e.preventDefault(); nx.click(); } } };
+  document.addEventListener('keydown', renderOdd.kd);
   const finish = () => {
     if (!practice && !st.counted) { st.counted = true; st.played++; st.best = Math.max(st.best, run.score); Odd.put(st); }
     const share = `Workbench Odd One Out ${run.score}/${rounds.length}\n${rounds.map((r, i) => run.picks[i] === r.odd ? '🟩' : '🟥').join('')}\nworkbenchideas.com`;
@@ -2844,7 +2938,7 @@ function renderOdd(seedArg) {
       <p class="dw-def">${run.score >= 9 ? 'You know your trades.' : run.score >= 6 ? 'A sharp eye.' : 'Patents can be sneaky. Try a practice set.'}</p>
       <div class="odd-dots big">${rounds.map((r, i) => `<i class="${run.picks[i] === r.odd ? 'ok' : 'no'}"></i>`).join('')}</div>
       ${practice ? '' : `<div class="dw-stats"><div><b>${st.played}</b>days played</div><div><b>${st.best}</b>best score</div></div>`}
-      <div class="dw-act"><button class="btn primary" id="oddShare">Share result</button><button class="btn" id="oddMore">Practice set</button><a class="btn" href="#word">Play Daily Word</a></div>
+      <div class="dw-act"><button class="btn primary" id="oddShare">Share result</button><button class="btn" id="oddMore">Practice set</button><a class="btn" href="#word">Play Patent Word of the Day</a></div>
       <p class="note">A new set in ${untilTomorrow()}.</p></div></div>`;
     $('#oddShare').onclick = async () => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: share }); else { await navigator.clipboard.writeText(share); toast('Result copied. Paste it anywhere.'); } } catch (e) {} };
     $('#oddMore').onclick = () => renderOdd(Math.floor(Math.random() * 1e9));
