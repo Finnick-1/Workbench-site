@@ -164,7 +164,7 @@ h2{font-size:22px;font-weight:700}
 .note button{color:var(--accent);font-weight:500}
 
 /* masonry wall */
-.wall{columns:5 220px;column-gap:14px;padding-bottom:40px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(220px,calc((100% - 56px) / 5)),1fr));column-gap:14px;align-items:start;padding-bottom:40px}
 .card{break-inside:avoid;display:block;margin:0 0 14px;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;position:relative;text-decoration:none;transition:transform .15s ease}
 @media (hover:hover){.card:hover{transform:translateY(-2px)}}
 .tile{display:block;width:100%;aspect-ratio:4/5;max-width:100%;background:var(--tile-bg);position:relative;overflow:hidden}
@@ -262,6 +262,21 @@ h2{font-size:22px;font-weight:700}
 .site-foot{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:76ch;line-height:1.55}
 .site-foot p{margin:0 0 8px}
 @media (min-width:761px){.reel .txt{overflow:hidden}.reel .txt>*{flex:none}.reel .txt .sum{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:6px}}
+.hbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
+.hfilt{display:flex;gap:6px;flex-wrap:wrap}
+.hbar input{flex:1;min-width:180px;max-width:320px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
+.hday{margin:18px 0 8px;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#cdbb9f}
+:root[data-theme="light"] .hday{color:var(--ink-2)}
+.hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 12px}
+.hlist .hday,.hlist>.note{grid-column:1/-1}
+.hrow{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;background:var(--paper);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.hrow:hover{border-color:var(--accent);transform:translateY(-1px)}
+.hthumb{width:56px;flex:none}.hthumb .tile{border-radius:6px}
+.htxt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.htxt b{font-family:var(--display);font-size:14.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.htxt span{font-size:12px;color:var(--ink-3)}
+.hsaved{margin-left:auto;color:var(--warm);font-size:16px}
+@media (max-width:640px){.hlist{grid-template-columns:1fr}.hbar input{max-width:none}}
 .prof-lenses{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 18px}
 .prof-lens{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
 .prof-lens:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -270,6 +285,43 @@ h2{font-size:22px;font-weight:700}
 .prof-lens em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--accent);margin-top:4px}
 .prof-lens.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--chip))}
 @media (max-width:640px){.prof-lenses{grid-template-columns:1fr 1fr;gap:8px}.prof-lens{padding:10px 12px}.prof-lens b{font-size:14px}.prof-lens span{font-size:11.5px}}
+.shuffle.float.scroll-reset{right:150px;background:var(--paper);color:var(--ink);border-color:var(--line)}
+body.scroll-deep #nav{display:none}
+@media (max-width:760px){.shuffle.float.scroll-reset{display:none}}
+.scroll-reset-chip{display:none}
+@media (max-width:760px){.reel-personas .scroll-reset-chip{display:inline-flex}}
+/* vote buttons on The Scroll */
+.reel .fig{position:relative}
+.rv{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font:600 12.5px var(--body);cursor:pointer;transition:transform .12s,border-color .15s,background .15s;touch-action:manipulation}
+.rv:hover{border-color:var(--accent)}
+.rv .rv-ic{font-size:16px;line-height:1}
+.rv .rv-n{margin-left:auto;font:700 11.5px var(--mono);color:var(--ink-3)}
+.rv[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--paper));box-shadow:0 0 12px color-mix(in srgb,var(--accent) 35%,transparent)}
+.rv[aria-pressed="true"] .rv-n{color:var(--ink)}
+.rv.pop{animation:rvPop .35s ease-out}
+@keyframes rvPop{40%{transform:scale(1.15)}}
+.rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px;flex:none}
+.rv-grid .rv-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-side{display:none}
+@media (max-width:760px){
+  .rv-grid{display:none}
+  .reel .fig .tile{max-width:calc(100% - 132px)}
+  .rv-side{display:flex;flex-direction:column;justify-content:center;gap:5px;position:absolute;top:0;bottom:0;width:60px;z-index:2}
+  .rv-side.l{left:0}.rv-side.r{right:0}
+  .rv-side .rv{position:relative;flex-direction:column;justify-content:center;gap:2px;height:50px;padding:3px 2px;border-radius:11px;font-size:9.5px;line-height:1.1;text-align:center}
+  .rv-side .rv .rv-ic{font-size:17px}
+  .rv-side .rv .rv-l{white-space:nowrap;letter-spacing:-.01em}
+  .rv-side .rv .rv-n{position:absolute;top:2px;right:4px;margin:0;font-size:9px;color:var(--ink-2)}
+}
+@media (max-width:760px){
+  .reel .fig{container:rvfig / size}
+  .rv-side .rv{height:40px;font-size:9px}.rv-side .rv .rv-ic{font-size:16px}
+  @container rvfig (max-height:272px){.rv-side{gap:4px}.rv-side .rv{height:34px;font-size:8.5px;gap:1px}.rv-side .rv .rv-ic{font-size:14px}}
+  @container rvfig (max-height:230px){.rv-side{width:90px;gap:3px}.reel .fig .tile{max-width:calc(100% - 192px)}.rv-side .rv{height:28px;flex-direction:row;justify-content:flex-start;gap:4px;padding:0 6px;font-size:9.5px}.rv-side .rv .rv-ic{font-size:14px}.rv-side .rv .rv-l{overflow:hidden;text-overflow:ellipsis}.rv-side .rv .rv-n{position:static;margin-left:auto}}
+  @container rvfig (max-height:198px){.rv-side{gap:3px}.rv-side .rv{height:25px}.rv-side .rv .rv-ic{font-size:13px}}
+  @container rvfig (max-height:165px){.rv-side{gap:2px}.rv-side .rv{height:21px;font-size:9px;border-radius:8px}.rv-side .rv .rv-ic{font-size:12px}}
+}
+.empty-votes{font-size:56px;text-align:center;opacity:.35;margin:30px 0 10px}
 .reel-subs{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .reel-subs:empty{display:none}
 .reel-subs .topic{font-size:12.5px;padding:5px 11px;max-width:min(320px,70vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
@@ -471,7 +523,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:500}
 
 /* Phones: three compact columns, no tags or hover buttons on cards, icon-only dock. Kept last so it wins. */
 @media (max-width:760px){
-  .wall{columns:3;column-gap:8px}
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
   .card{margin:0 0 8px;border-radius:8px}
   .card .body{padding:6px 7px 8px}
   .card .t{font-size:11.5px;line-height:1.25;display:block;-webkit-line-clamp:unset;overflow:visible;margin-bottom:2px}   /* whole title on phones */
@@ -933,6 +985,33 @@ body.wsmode #main{padding-bottom:12px}
 .dw-dist i.me{background:#2c7849}
 .dw-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;margin:8px 0}
 .wtiles.dwprev{grid-template-columns:repeat(5,1fr)!important;width:70%}
+/* ---- leaderboard ---- */
+.lb{max-width:980px;margin:0 auto;padding:6px 0 30px}
+.lb .dw-top{justify-content:center;text-align:center}
+.lb-tabs{justify-content:center;margin:0 0 14px}
+.lb-join{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;text-align:center;padding:12px 16px;border-radius:14px;margin:0 0 14px;background:linear-gradient(90deg,rgba(29,79,143,.55),rgba(15,45,85,.35));border:1px solid rgba(140,200,255,.25);color:#eaf4ff}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.lb-board{position:relative;background:var(--paper);border:9px solid transparent;border-radius:14px;padding:14px 16px 44px;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;box-shadow:-12px 16px 30px rgba(0,0,0,.45)}
+.lb-board h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 19px var(--display)}
+.lb-board ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lb-board li,.lb-tr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:var(--chip)}
+.lb-board li:nth-child(1){background:linear-gradient(90deg,rgba(240,189,74,.28),var(--chip))}
+.lb-board li.me,.lb-tr.me{outline:2px solid var(--accent)}
+.lb-rank{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);font:700 12px var(--mono);color:var(--ink-2)}
+.lb-name{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none;color:var(--ink);font-weight:600}
+.lb-name span:not(.lb-av){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-name em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.lb-av{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px var(--display)}
+.lb-score{font:600 14px var(--mono);color:var(--ink-2);text-align:right}.lb-score b{color:var(--ink);font-size:16px}
+.lb-x{color:#e06a5a;font-weight:800}
+.lb-play{position:absolute;right:14px;bottom:12px;font-weight:700;color:var(--accent);text-decoration:none}
+.lb-how{text-align:center;margin-top:14px}
+.lb-board.wide{padding-bottom:16px}
+.lb-table{display:flex;flex-direction:column;gap:6px}
+.lb-tr{grid-template-columns:34px minmax(0,1fr) 70px 80px 80px 80px;text-align:center}
+.lb-tr .lb-name{text-align:left}
+.lb-th{background:none;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+@media (max-width:640px){.lb-tr{grid-template-columns:30px minmax(0,1fr) 44px 50px 50px 56px;font-size:13px;padding:7px 6px}.lb-th{font-size:9.5px;letter-spacing:0}.lb-board{padding:12px 10px 42px}}
 /* ---- Patent Word of the Day: a lit blueprint board, chalk-white letters, a big glowing Enter key ---- */
 .dw{max-width:900px}
 .dw-top{justify-content:center;text-align:center}
@@ -1352,7 +1431,7 @@ const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^0+/, ''
 const Votes = {
   URL: 'https://evugdkbncakmgxcssptv.supabase.co/rest/v1', KEY: 'sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3',
   KINDS: [['hot', '🔥', 'Hot', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'],
-          ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['crazy', '🤯', 'Craziest', 'Craziest'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
+          ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['crazy', '🤯', 'Crazy', 'Crazy'], ['genius', '🎓', 'Genius', 'Genius'], ['green', '🌱', 'Green', 'Green inventions'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
   mine: {}, counts: new Map(), voter: null,
   load() {
     try { this.mine = JSON.parse(localStorage.getItem('wb-votes') || '{}'); this.voter = localStorage.getItem('wb-voter'); } catch (e) {}
@@ -1421,7 +1500,7 @@ async function load() {
   S.rows.forEach(p => S.byId.set(p.id, p));
   meta.careers.forEach(c => S.careers.set(c.key, c));
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
-  restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Streak.load(); Reads.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games };   // console and tests
+  restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Streak.load(); Reads.load(); Seen.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games };   // console and tests
   $('#streakBtn').onclick = streakPopover;
   measureBar();
   window.addEventListener('resize', measureBar);
@@ -1839,6 +1918,7 @@ function parseRoute() {
   else if ((m = h.match(/^hottest-(.+)$/))) S.route = { name:'hottest', kind:m[1] };
   else if ((m = h.match(/^chat-(.+)$/))) S.route = { name:'chat', id:m[1] };
   else if ((m = h.match(/^game-(.+)$/))) S.route = { name:'game', id:m[1] };
+  else if ((m = h.match(/^leaderboard(?:-(today|week|all))?$/))) S.route = { name:'leaderboard', tab:m[1] || 'today' };
   else if ((m = h.match(/^saved-(.+)$/))) S.route = { name:'saved', folder:m[1] };
   else if ((m = h.match(/^forum-(.+)$/))) S.route = { name:'forum', id:m[1] };
   else if ((m = h.match(/^bp-(\d{4}-\d{2}-\d{2})(?:-([^~]+))?(?:~(.+))?$/))) S.route = { name:'bp', date:m[1], field:m[2] || null, sub:m[3] || null };
@@ -1885,7 +1965,7 @@ function render() {
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
   document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name)); document.body.classList.toggle('wsmode', S.route.name === 'game'); document.body.classList.toggle('pegs', S.route.name === 'games'); measureBar(); { const wp = $('#wsPop'); if (wp) wp.remove(); }
   document.body.classList.toggle('bp', S.route.name === 'bp');
-  { const n = S.route.name; document.body.dataset.tab = ['home', 'career', 'foryou', 'liked', 'saved', 'newest', 'org', 'today', 'search'].includes(n) ? 'browse' : n === 'famous' ? 'famous' : n === 'hottest' ? 'hottest' : n === 'reels' ? 'reels' : ['magazine', 'bp'].includes(n) ? 'blueprint' : ['games', 'game', 'word', 'odd'].includes(n) ? 'games' : 'plain'; }
+  { const n = S.route.name; document.body.dataset.tab = ['home', 'career', 'foryou', 'liked', 'saved', 'newest', 'org', 'today', 'search'].includes(n) ? 'browse' : n === 'famous' ? 'famous' : n === 'hottest' ? 'hottest' : n === 'reels' ? 'reels' : ['magazine', 'bp'].includes(n) ? 'blueprint' : ['games', 'game', 'word', 'odd', 'leaderboard'].includes(n) ? 'games' : 'plain'; }
   const r = S.route; window.scrollTo({ top: 0 });
   if (r.name === 'random') { const pool = S.rows.filter(p => p.sprite); const p = pool[Math.floor(Math.random() * pool.length)]; history.replaceState(null, '', '#p-' + p.id); S.route = { name:'patent', id:p.id }; S.surprise = true; return render(); }
   setNav(r.name === 'patent' ? '' : (r.name === 'career' || r.name === 'foryou') ? 'home' : r.name);
@@ -1906,6 +1986,7 @@ function render() {
   if (r.name === 'game') return renderGame(r.id);
   if (r.name === 'word') return renderWord();
   if (r.name === 'odd') return renderOdd();
+  if (r.name === 'leaderboard') return renderLeaderboard(r.tab);
   if (r.name === 'hottest') return renderHottest(r.kind || 'hot');
   if (r.name === 'newest') return renderNewest();
   if (r.name === 'friends') return Social.renderFriends();
@@ -1950,7 +2031,25 @@ const Streak = {
 const Reads = {
   n: 0, ids: [],
   load() { try { const x = JSON.parse(localStorage.getItem('wb-reads') || 'null'); if (x) { this.n = x.n || 0; this.ids = x.ids || []; } } catch (e) {} },
-  bump(id) { if (this.ids.includes(id)) return; this.ids.push(id); if (this.ids.length > 500) this.ids.shift(); this.n++; try { localStorage.setItem('wb-reads', JSON.stringify({ n: this.n, ids: this.ids })); } catch (e) {} persistTaste(); },
+  bump(id) { const had = this.ids.indexOf(id); if (had >= 0) this.ids.splice(had, 1); else this.n++; this.ids.push(id); if (this.ids.length > 500) this.ids.shift(); try { localStorage.setItem('wb-reads', JSON.stringify({ n: this.n, ids: this.ids })); } catch (e) {} persistTaste(); },
+};
+// Everything you have seen: pages you opened and inventions you lingered on in The Scroll. Newest last; synced to your account.
+const Seen = {
+  m: new Map(), KEY: 'wb-seen', MAX: 5000,
+  now() { return Math.floor(Date.now() / 60000); },          // minutes keep the stored list small
+  load() { try { const a = JSON.parse(localStorage.getItem(this.KEY) || 'null'); if (Array.isArray(a)) a.forEach(r => { if (Array.isArray(r) && typeof r[0] === 'string') this.m.set(r[0], [+r[1] || 0, +r[2] || 0, +r[3] || 0]); }); } catch (e) {}
+    if (!this.m.size && Reads.ids.length) { const t = this.now() - Reads.ids.length; Reads.ids.forEach((id, i) => this.m.set(id, [t + i, 1, 0])); } },
+  mark(id, k) { if (!id) return; const r = this.m.get(id) || [0, 0, 0]; r[0] = this.now(); if (k === 'o') r[1]++; else r[2]++; this.m.delete(id); this.m.set(id, r);
+    while (this.m.size > this.MAX) this.m.delete(this.m.keys().next().value); this.save(); },
+  rows() { return [...this.m].map(([id, r]) => [id, r[0], r[1], r[2]]); },
+  write() { try { localStorage.setItem(this.KEY, JSON.stringify(this.rows())); } catch (e) {} },
+  save() { clearTimeout(this._t); this._t = setTimeout(() => { this.write(); persistTaste(); }, 400); },
+  merge(a) { if (!Array.isArray(a)) return;
+    a.forEach(x => { if (!Array.isArray(x) || typeof x[0] !== 'string' || x[0].length > 20) return; const t = +x[1] || 0, o = +x[2] || 0, sc = +x[3] || 0, r = this.m.get(x[0]);
+      if (!r) this.m.set(x[0], [t, o, sc]); else { r[0] = Math.max(r[0], t); r[1] = Math.max(r[1], o); r[2] = Math.max(r[2], sc); } });
+    this.m = new Map([...this.m].sort((x, y) => x[1][0] - y[1][0]).slice(-this.MAX)); this.write(); },
+  clear() { this.m.clear(); this.write(); persistTaste(); },
+  list() { return [...this.m].reverse(); },
 };
 const STREAK_LINES = [
   'Every inventor started with one page.', 'Curiosity compounds. Keep stacking.', 'Another day, another idea in your head.',
@@ -2117,12 +2216,34 @@ const Searches = {
     this.list = [{ q, t: Date.now() }, ...this.list.filter(x => x.q.toLowerCase() !== k)].slice(0, 60); this.save(); },
 };
 function ago(t) { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; }
+// History: every page you opened and everything you lingered on in The Scroll, newest first, grouped by day.
+const HIST = { f: 'all', q: '', n: 80 };
+function dayLabel(min) {
+  const d = new Date(min * 60000), t = new Date(); t.setHours(0, 0, 0, 0); const diff = Math.round((t - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  return diff <= 0 ? 'Today' : diff === 1 ? 'Yesterday' : diff < 7 ? d.toLocaleDateString(undefined, { weekday: 'long' }) : d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: d.getFullYear() === t.getFullYear() ? undefined : 'numeric' });
+}
 function renderHistory() {
   setNav('history');
-  const recent = Reads.ids.slice().reverse().map(id => S.byId.get(id)).filter(Boolean);
+  const all = Seen.list().map(([id, r]) => ({ p: S.byId.get(id), t: r[0], o: r[1], s: r[2] })).filter(x => x.p);
+  const opened = all.filter(x => x.o).length, scrolled = all.filter(x => x.s).length;
+  const q = HIST.q.trim().toLowerCase();
+  const rows = all.filter(x => (HIST.f === 'all' || (HIST.f === 'o' ? x.o : x.s)) && (!q || (nameOf(x.p) + ' ' + (x.p.name || '') + ' ' + x.p.id).toLowerCase().includes(q)));
   const qs = Searches.list.length ? `<div class="hist-q">${Searches.list.map(x => `<button class="chip" data-hq="${esc(x.q)}">⌕ ${esc(x.q)} <span class="n">${ago(x.t)}</span></button>`).join('')}</div>` : '<p class="note">No searches yet. Anything you type in the search box shows up here.</p>';
-  renderWall({ title: 'History', lede: 'Lost your place? Your recent searches and every patent you opened, newest first. Kept in this browser only.', rows: recent, emptyMsg: 'You have not opened any patents yet.',
-    pre: `<h2 class="hist-h">Searches${Searches.list.length ? ' <button class="linkish" data-hclear="q">Clear</button>' : ''}</h2>${qs}<h2 class="hist-h">Patents you opened${recent.length ? ' <button class="linkish" data-hclear="p">Clear</button>' : ''}</h2>` });
+  let last = '', list = '';
+  rows.slice(0, HIST.n).forEach(x => { const dl = dayLabel(x.t); if (dl !== last) { list += `<h3 class="hday">${esc(dl)}</h3>`; last = dl; }
+    const time = x.t ? new Date(x.t * 60000).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
+    const how = [x.o ? `Opened${x.o > 1 ? ' ' + x.o + '×' : ''}` : '', x.s ? `Seen on The Scroll${x.s > 1 ? ' ' + x.s + '×' : ''}` : ''].filter(Boolean).join(' · ');
+    list += `<a class="hrow" href="#p-${x.p.id}" data-open="${x.p.id}"><span class="hthumb">${tile(x.p)}</span><span class="htxt"><b>${esc(nameOf(x.p))}</b><span>${esc(how)}${time ? ' · ' + esc(time) : ''}</span></span>${S.saved.has(x.p.id) ? '<span class="hsaved" title="Saved">★</span>' : ''}</a>`; });
+  main.innerHTML = `<div class="head"><div><h1>History</h1><p class="lede">${all.length ? `You have seen <b>${all.length.toLocaleString()}</b> inventions: ${opened.toLocaleString()} opened and ${scrolled.toLocaleString()} on The Scroll. Newest first.` : 'Every patent you open, and every invention you stop on in The Scroll, shows up here.'} ${Social.user ? 'Kept with your account on every device.' : 'Kept in this browser. Sign in to keep it on every device.'}</p></div></div>
+    <h2 class="hist-h">Searches${Searches.list.length ? ' <button class="linkish" data-hclear="q">Clear</button>' : ''}</h2>${qs}
+    <h2 class="hist-h">Inventions you've seen${all.length ? ' <button class="linkish" data-hclear="p">Clear</button>' : ''}</h2>
+    ${all.length ? `<div class="hbar"><div class="hfilt">${[['all', 'All', all.length], ['o', 'Opened', opened], ['s', 'On The Scroll', scrolled]].map(([k, l, n]) => `<button class="chip" data-hf="${k}" aria-pressed="${HIST.f === k}">${l} <span class="n">${n.toLocaleString()}</span></button>`).join('')}</div><input id="hq" type="search" placeholder="Find in your history" value="${esc(HIST.q)}" aria-label="Find in your history"></div>` : ''}
+    <div class="hlist">${list || (all.length ? '<p class="note">Nothing matches.</p>' : '<p class="note">Nothing yet. Open any invention or try The Scroll.</p>')}</div>
+    ${rows.length > HIST.n ? `<div class="more"><button class="btn" id="hmore">Show more (${(rows.length - HIST.n).toLocaleString()} left)</button></div>` : ''}` + footer();
+  main.querySelectorAll('[data-hf]').forEach(b => b.onclick = () => { HIST.f = b.dataset.hf; HIST.n = 80; renderHistory(); });
+  const hq = $('#hq'); if (hq) hq.oninput = () => { clearTimeout(hq._t); hq._t = setTimeout(() => { HIST.q = hq.value; HIST.n = 80; const pos = hq.selectionStart; renderHistory(); const h2 = $('#hq'); if (h2) { h2.focus(); h2.setSelectionRange(pos, pos); } }, 200); };
+  const hm = $('#hmore'); if (hm) hm.onclick = () => { HIST.n += 120; const y = window.scrollY; renderHistory(); window.scrollTo(0, y); };
+  wire();
 }
 // one delegated listener for the buttons above, which survive "Show more" re-renders
 document.addEventListener('click', e => {
@@ -2136,7 +2257,7 @@ document.addEventListener('click', e => {
   if (t.dataset.fact) return folderAction(t.dataset.fact);
   if (t.dataset.hq) { $('#q').value = t.dataset.hq; S.page = 0; if (S.route.name === 'home') render(); else go('home'); window.scrollTo({ top: 0 }); return; }
   if (t.dataset.hclear === 'q') { Searches.list = []; Searches.save(); render(); }
-  if (t.dataset.hclear === 'p') { Reads.ids = []; try { localStorage.setItem('wb-reads', JSON.stringify({ n: Reads.n, ids: [] })); } catch (e) {} render(); }
+  if (t.dataset.hclear === 'p') { if (!confirm('Clear everything in your History? Saved patents stay saved.')) return; Seen.clear(); Reads.ids = []; try { localStorage.setItem('wb-reads', JSON.stringify({ n: Reads.n, ids: [] })); } catch (e) {} render(); }
 });
 function personaStrip() {
   if (!Personas.list.length && !Taste.active()) return '';
@@ -2388,15 +2509,26 @@ function renderWide() {
   reelCleanup = () => window.removeEventListener('resize', fit);
 }
 
+// Community votes on The Scroll: every category from Most popular, one tap each.
+const RV_SHORT = { hot: 'Hot', innovative: 'Innovative', revolutionary: 'Revolution', clever: 'Clever', obvious: 'Shoulda!', odd: 'Odd', crazy: 'Crazy', mad: 'Mad sci', useless: 'Useless', genius: 'Genius', green: 'Green' };
+const RV_KINDS = () => Votes.KINDS.filter(k => k[0] !== 'like');
+const rvBtn = (p, [k, icon, label], side) => { const n = Votes.count(p.id, k);
+  return `<button class="rv" data-rv="${k}" data-rvid="${p.id}" aria-pressed="${Votes.has(p.id, k)}" title="${esc(label)}"><span class="rv-ic">${icon}</span><span class="rv-l">${esc(side ? RV_SHORT[k] || label : k === 'obvious' ? "Should've thought" : label)}</span><span class="rv-n">${n || ''}</span></button>`; };
+const rvSide = p => { const K = RV_KINDS(), half = Math.ceil(K.length / 2); return `<div class="rv-side l">${K.slice(0, half).map(k => rvBtn(p, k, true)).join('')}</div><div class="rv-side r">${K.slice(half).map(k => rvBtn(p, k, true)).join('')}</div>`; };
+function rvPaint(root, id) { (root || document).querySelectorAll(`[data-rvid="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', Votes.has(id, b.dataset.rv)); const n = Votes.count(id, b.dataset.rv); b.querySelector('.rv-n').textContent = n || ''; }); }
 // Reels: one invention per screen. Swipe or arrow down for the next. Time spent on each one is a signal.
 function renderReels() {
   const exclude = new Set();
   S.feed = forYou(12, exclude); S.feed.forEach(p => exclude.add(p.id));
-  main.innerHTML = `<div class="reel-personas">${personaStrip() || '<div class="personas"><span class="note">Lenses appear here once the feed has learned your taste. A lens is a saved way of seeing the feed.</span></div>'}</div><div class="reels" id="reels" tabindex="0" aria-label="The Scroll: one invention per screen"></div><div class="reels-hint" id="hint">Swipe or press ↓ for the next one</div><button class="shuffle float" id="shuffle" title="Start a fresh feed">⟳ Shuffle</button>`;
+  main.innerHTML = `<div class="reel-personas">${personaStrip() || '<div class="personas"><span class="note">Lenses appear here once the feed has learned your taste. A lens is a saved way of seeing the feed.</span></div>'}</div><div class="reels" id="reels" tabindex="0" aria-label="The Scroll: one invention per screen"></div><div class="reels-hint" id="hint">Swipe or press ↓ for the next one</div><button class="shuffle float" id="shuffle" title="Start a fresh feed">⟳ Shuffle</button><button class="shuffle float scroll-reset" id="scrollReset" title="Forget what The Scroll learned and start over">↺ Reset</button>`;
   $('#shuffle').onclick = reshuffle;
+  { const strip = main.querySelector('.reel-personas .personas'); if (strip) strip.insertAdjacentHTML('afterbegin', '<button class="persona-fresh scroll-reset-chip" data-scroll-reset="1">↺ Reset</button>'); }
+  main.querySelectorAll('[data-scroll-reset]').forEach(b => b.onclick = () => $('#scrollReset').click());
+  $('#scrollReset').onclick = () => { if (!Taste.active() && !Personas.list.length) { reshuffle(); toast('Nothing learned yet to reset, so here is a fresh mix'); return; }
+    if (confirm('Reset The Scroll? It forgets what it has learned about you and starts a brand-new mix. Saved lenses, saves and your streak are kept.')) freshStart(); };
   const reels = $('#reels');
   const reelHtml = (p, i) => `<article class="reel" data-id="${p.id}" data-i="${i}">
-    <div class="fig">${tile(p)}</div>
+    <div class="fig">${rvSide(p)}${tile(p)}</div>
     <div class="txt">
       <div class="counter">${p.id.startsWith('D') ? 'Design patent' : 'Patent'} ${esc(p.id.replace(/^0+/, ''))}${p.date ? ' · ' + p.date.slice(0, 4) : ''}${p.famous ? ' · <span style="color:var(--warm)">Famous</span>' : ''}</div>
       <h2>${esc(nameOf(p))}</h2>
@@ -2405,6 +2537,7 @@ function renderReels() {
       <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>View the full patent</b><small>Drawings, plain-English story and the official record</small></span><span class="rc-go">→</span></a>
       <div class="side"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" data-share="${p.id}">${ICON.share} Share</button></div>
       <div class="reel-subs" data-subs="${p.id}"></div>
+      <div class="rv-grid" aria-label="Vote on this invention">${RV_KINDS().map(k => rvBtn(p, k, false)).join('')}</div>
     </div></article>`;
   // Subcategory buttons under Like / Save / Share: the patent's topic inside each of its careers, then the careers themselves.
   const groups = new Map();
@@ -2416,17 +2549,23 @@ function renderReels() {
     cs.forEach(k => out.push(`<a class="topic rs-career g-${GROUP_KEY[S.careers.get(k).group] || 'tech'}" href="#career-${esc(k)}">${esc(S.careers.get(k).label.split(' & ')[0])}</a>`));
     return out.join('');
   };
+  reels.addEventListener('click', async e => { const b = e.target.closest('[data-rv]'); if (!b) return; e.preventDefault(); const id = b.dataset.rvid, k = b.dataset.rv;
+    const on = await Votes.toggle(id, k); rvPaint(reels, id); const def = Votes.KINDS.find(x => x[0] === k); if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+    const p = S.byId.get(id); if (p && on) Taste.signal(p, 'like'); toast(on ? `Counted: ${def[1]} ${def[2]}` : 'Vote removed'); });
   let count = 0;
   const append = () => { const frag = document.createElement('div'); frag.innerHTML = S.feed.slice(count).map((p, i) => reelHtml(p, count + i)).join(''); count = S.feed.length;
-    [...frag.children].forEach(el => { reels.appendChild(el); io.observe(el); }); wire(); };
+    [...frag.children].forEach(el => { reels.appendChild(el); io.observe(el); }); wire();
+    const ids = S.feed.map(x => x.id); Votes.fetchCounts(ids).then(() => ids.forEach(id => rvPaint(reels, id))); };
   // dwell timing
   let active = null, since = 0;
   const leave = () => { if (!active) return; const ms = Date.now() - since; const p = S.byId.get(active.dataset.id);
-    if (p) Taste.signal(p, ms < 1200 ? 'skip' : ms < 4000 ? 'glance' : ms < 10000 ? 'dwell' : 'linger'); active = null; };
+    if (p) { Taste.signal(p, ms < 1200 ? 'skip' : ms < 4000 ? 'glance' : ms < 10000 ? 'dwell' : 'linger'); if (ms >= 1200) Seen.mark(p.id, 's'); } active = null; };
   const io = new IntersectionObserver(es => {
     es.forEach(async en => {
       if (!en.isIntersecting) return;
-      if (active !== en.target) { leave(); active = en.target; since = Date.now(); $('#hint').hidden = +en.target.dataset.i > 0; }
+      if (active !== en.target) { leave(); active = en.target; since = Date.now(); $('#hint').hidden = +en.target.dataset.i > 0;
+        const i = +en.target.dataset.i, deep = i >= 2;   // past the 2nd invention the tabs step aside for more room; back near the top they return
+        if (deep !== document.body.classList.contains('scroll-deep')) { document.body.classList.toggle('scroll-deep', deep); requestAnimationFrame(() => { measureBar(); fitReels(); reels.scrollTop = i * reels.clientHeight; }); } }
       const p = S.byId.get(en.target.dataset.id);
       const subEl = en.target.querySelector('[data-subs]');
       if (subEl && !subEl.dataset.loaded) { subEl.dataset.loaded = 1; await Topics.load(); subEl.innerHTML = subsHtml(p); }
@@ -2447,7 +2586,7 @@ function renderReels() {
                      if (e.key === 'l' && active) toggle('like', active.dataset.id); if (e.key === 's' && active) toggle('save', active.dataset.id); };
   document.addEventListener('keydown', key);
   reels.focus({ preventScroll: true });
-  reelCleanup = () => { leave(); io.disconnect(); document.removeEventListener('keydown', key); window.removeEventListener('resize', fitReels); };
+  reelCleanup = () => { leave(); io.disconnect(); document.removeEventListener('keydown', key); window.removeEventListener('resize', fitReels); if (document.body.classList.contains('scroll-deep')) { document.body.classList.remove('scroll-deep'); requestAnimationFrame(measureBar); } };
 }
 
 // Share a patent page: the phone's own share sheet where available, otherwise a menu of ways to send it.
@@ -2577,6 +2716,7 @@ async function renderPatent(id) {
   const paintReact = () => { main.querySelectorAll('[data-reactcount]').forEach(el => { const n = Votes.count(p.id, el.dataset.reactcount); el.textContent = n ? n : ''; }); };
   main.querySelectorAll('[data-react]').forEach(b => b.onclick = async () => { const on = await Votes.toggle(p.id, b.dataset.react); b.setAttribute('aria-pressed', on); paintReact(); toast(on ? 'Counted' : 'Taken back'); });
   Votes.fetchCounts([p.id]).then(() => { if (S.route.id === id) paintReact(); });
+  Seen.mark(p.id, 'o');
   wire();
   const d = await detail(p);
   if (S.route.id !== id) return;
@@ -2642,15 +2782,10 @@ async function renderHottest(kind) {
   const ids = await Votes.top(kind, 80);
   if (S.route.name !== 'hottest') return;
   let rows = ids.map(i => S.byId.get(i)).filter(Boolean);
-  const voted = rows.length;
-  if (rows.length < 24) {                                   // early days: top up with the highest interest scores
-    const seen = new Set(rows.map(p => p.id));
-    const oddish = kind === 'odd' ? (p => /\b(pet|dog|cat|bird|toy|novelty|costume|wig|beard|hat|sock|shoe|toilet|prank|joke|gag|chicken|banana|umbrella|selfie|mustache|moustache|zombie|ghost|alien|robot pet|singing|talking|fart|nose|ear|tongue)s?\b/i.test(nameOf(p) + ' ' + (p.name || '')) ? 3 : 0) : () => 0;
-    const fill = S.rows.filter(p => p.sprite && !seen.has(p.id)).sort((a, b) => (oddish(b) + (b.score || 0)) - (oddish(a) + (a.score || 0)) || hash(a.id + salt) - hash(b.id + salt)).slice(0, 24 - rows.length);
-    rows = rows.concat(fill);
-  }
-  const lede = voted ? `${voted.toLocaleString()} invention${voted === 1 ? '' : 's'} voted ${esc(def[2].toLowerCase())} by people on Workbench.` + (voted < 24 ? ' The rest are high-interest picks until more votes come in.' : '')
-                     : `Nobody has voted here yet. Open any invention and tap ${def[1]} ${esc(def[2])}. Until then, these are high-interest picks.`;
+  const voted = rows.length;                                // only inventions people actually voted for
+  const blurb = kind === 'green' ? ' A collection of inventions that help the environment.' : '';
+  const lede = voted ? `${voted.toLocaleString()} invention${voted === 1 ? '' : 's'} voted ${esc(def[2].toLowerCase())} by people on Workbench.${blurb}`
+                     : `Nobody has voted here yet.${blurb} Open any invention, or scroll <a href="#reels">The Scroll</a>, and tap ${def[1]} ${esc(def[2])} to put it here.`;
   let board = '';
   if (kind === 'mad' && voted) {                           // the inventors behind the maddest ideas
     const tally = new Map();
@@ -2660,7 +2795,7 @@ async function renderHottest(kind) {
     if (top.length) board = `<div class="board"><div class="eyebrow">Maddest scientists</div><ol>${top.map(([name, t]) => `<li><span>${esc(name)}</span><span class="note">${t.n} vote${t.n === 1 ? '' : 's'} · ${t.ids.map(i => `<a href="#p-${i}">${esc(S.byId.get(i).name).slice(0, 40)}</a>`).join(', ')}</span></li>`).join('')}</ol></div>`;
   }
   main.innerHTML = tabs + `<div class="head"><div><h1>${esc(def[3])}</h1><p class="lede">${lede}</p></div></div>${board}
-    <div class="wall">${rows.map(p => { const n = Votes.count(p.id, kind); return card(p).replace('<div class="acts">', `${n ? `<div class="vote-badge">${def[1]} ${n}</div>` : ''}<div class="acts">`); }).join('')}</div>` + footer();
+    ${voted ? '' : `<div class="empty-votes">${def[1]}</div>`}<div class="wall">${rows.map(p => { const n = Votes.count(p.id, kind); return card(p).replace('<div class="acts">', `${n ? `<div class="vote-badge">${def[1]} ${n}</div>` : ''}<div class="acts">`); }).join('')}</div>` + footer();
   wire();
 }
 function renderCareers() {
@@ -2757,7 +2892,7 @@ async function renderGames() {
     return `<section class="gshelf" id="shelf-${esc(c.key)}"><div class="gshelf-head"><h2 class="gsign">${esc(c.title)}</h2><span class="note">${gs.length} puzzles${done ? ` · ${done} solved` : ''}</span></div>
       <div class="games">${gs.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>`; };
   const loose = ws.filter(g => !cats.some(c => c.key === g.category));
-  main.innerHTML = `<div class="head"><div><div class="eyebrow">Games on the workbench</div><h1>Games</h1><p class="lede">Every word and every card comes from a real patent on Workbench. Three daily games, plus 25 word searches on the shelves below.</p></div></div>
+  main.innerHTML = `<div class="head"><div><div class="eyebrow">Games on the workbench</div><h1>Games</h1><p class="lede">Every word and every card comes from a real patent on Workbench. Three daily games, plus 25 word searches on the shelves below.</p></div><div class="right"><a class="btn primary" href="#leaderboard">🏆 Leaderboard</a></div></div>
     ${cats.length ? `<nav class="gjump">${cats.map(c => `<a href="#games" data-shelf="${esc(c.key)}">${esc(c.title)}</a>`).join('')}</nav>` : ''}
     <section class="gshelf today"><div class="gshelf-head"><h2 class="gsign">Daily games</h2><span class="note">New every day</span></div><div class="games">${today.map(cardOf).join('')}${dailyCards()}</div><div class="gplank" aria-hidden="true"></div></section>
     ${cats.map(shelf).join('')}${loose.length ? `<section class="gshelf"><div class="gshelf-head"><h2 class="gsign">More puzzles</h2></div><div class="games">${loose.map(cardOf).join('')}</div><div class="gplank" aria-hidden="true"></div></section>` : ''}`;
@@ -2823,12 +2958,13 @@ async function renderWord() {
     const share = `Workbench Patent Word No. ${T.n} ${st.won ? st.guesses.length : 'X'}/6\n${grid}\nworkbenchideas.com`;
     const maxD = Math.max(1, ...s.dist);
     $('#dwEnd').hidden = false; if (st.won) dwConfetti();
+    if (!st.lb) { st.lb = 1; Daily.put(st); LB.submit('word', dayNum(), st.won ? st.guesses.length : 0); }
     $('#dwEnd').innerHTML = `<div class="dw-card"><div class="eyebrow">${st.won ? ['Genius', 'Brilliant', 'Great', 'Nice', 'Solid', 'Phew'][st.guesses.length - 1] : 'Today’s word was'}</div>
       <h2>${T.word}</h2><p class="dw-def">${esc(T.def)}</p>
       <a class="dw-pat" href="#p-${T.pid}">${p ? tile(p) : ''}<span><small>Found in this patent</small><b>${esc(p ? nameOf(p) : T.title)}</b><em>Read it ›</em></span></a>
       <div class="dw-stats"><div><b>${s.played}</b>played</div><div><b>${s.played ? Math.round(100 * s.won / s.played) : 0}%</b>won</div><div><b>${s.streak}</b>streak</div><div><b>${s.best}</b>best</div></div>
       <div class="dw-dist">${s.dist.map((v, i) => `<div><span>${i + 1}</span><i style="width:${Math.max(8, 100 * v / maxD)}%"${st.won && st.guesses.length === i + 1 ? ' class="me"' : ''}>${v}</i></div>`).join('')}</div>
-      <div class="dw-act"><button class="btn primary" id="dwShare">Share result</button><a class="btn" href="#odd">Play Odd One Out</a></div>
+      <div class="dw-act"><button class="btn primary" id="dwShare">Share result</button>${LB.nudge()}<a class="btn" href="#odd">Play Odd One Out</a></div>
       <p class="note">Next word in ${untilTomorrow()}.</p></div>`;
     $('#dwShare').onclick = async () => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: share }); else { await navigator.clipboard.writeText(share); toast('Result copied. Paste it anywhere.'); } } catch (e) {} };
   };
@@ -2931,19 +3067,62 @@ function renderOdd(seedArg) {
     else if (e.key === 'Enter') { const nx = $('#oddNext'); if (nx) { e.preventDefault(); nx.click(); } } };
   document.addEventListener('keydown', renderOdd.kd);
   const finish = () => {
-    if (!practice && !st.counted) { st.counted = true; st.played++; st.best = Math.max(st.best, run.score); Odd.put(st); }
+    if (!practice && !st.counted) { st.counted = true; st.played++; st.best = Math.max(st.best, run.score); Odd.put(st); LB.submit('odd', day, run.score); }
     const share = `Workbench Odd One Out ${run.score}/${rounds.length}\n${rounds.map((r, i) => run.picks[i] === r.odd ? '🟩' : '🟥').join('')}\nworkbenchideas.com`;
     main.innerHTML = `<div class="odd"><div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Odd One Out</h1></div>
       <div class="dw-card"><div class="eyebrow">${practice ? 'Practice set' : 'Today’s set'} done</div><h2>${run.score} / ${rounds.length}</h2>
       <p class="dw-def">${run.score >= 9 ? 'You know your trades.' : run.score >= 6 ? 'A sharp eye.' : 'Patents can be sneaky. Try a practice set.'}</p>
       <div class="odd-dots big">${rounds.map((r, i) => `<i class="${run.picks[i] === r.odd ? 'ok' : 'no'}"></i>`).join('')}</div>
       ${practice ? '' : `<div class="dw-stats"><div><b>${st.played}</b>days played</div><div><b>${st.best}</b>best score</div></div>`}
-      <div class="dw-act"><button class="btn primary" id="oddShare">Share result</button><button class="btn" id="oddMore">Practice set</button><a class="btn" href="#word">Play Patent Word of the Day</a></div>
+      <div class="dw-act"><button class="btn primary" id="oddShare">Share result</button><button class="btn" id="oddMore">Practice set</button>${practice ? '' : LB.nudge()}<a class="btn" href="#word">Play Patent Word of the Day</a></div>
       <p class="note">A new set in ${untilTomorrow()}.</p></div></div>`;
     $('#oddShare').onclick = async () => { try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: share }); else { await navigator.clipboard.writeText(share); toast('Result copied. Paste it anywhere.'); } } catch (e) {} };
     $('#oddMore').onclick = () => renderOdd(Math.floor(Math.random() * 1e9));
   };
   draw();
+}
+// ---- public leaderboard: daily boards for the two daily games, plus a week / all-time table across every game ----
+const LB = {
+  KEY: 'wb-lb-pending',
+  pending() { try { return JSON.parse(localStorage.getItem(this.KEY) || '[]'); } catch (e) { return []; } },
+  keep(list) { try { localStorage.setItem(this.KEY, JSON.stringify(list.slice(-40))); } catch (e) {} },
+  // Scores need an account with a username. Until then they wait in this browser and go up after sign-in.
+  async submit(game, key, score) {
+    key = String(key).toLowerCase(); const item = { game, key, score: Math.round(score) };
+    if (!(window.Social && Social.user && Social.profile && Social.sb)) { const l = this.pending().filter(x => !(x.game === game && x.key === key)); l.push(item); this.keep(l); return false; }
+    try { const { data, error } = await Social.sb.rpc('submit_score', { p_game: game, p_key: key, p_score: item.score }); return !error && !!data; } catch (e) { return false; }
+  },
+  async flush() { if (!(window.Social && Social.user && Social.profile)) return; const l = this.pending(); if (!l.length) return; this.keep([]); for (const x of l) await this.submit(x.game, x.key, x.score); },
+  async rpc(fn, args) { try { const r = await fetch(`${Votes.URL}/rpc/${fn}`, { method: 'POST', headers: { apikey: Votes.KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) }); return r.ok ? await r.json() : []; } catch (e) { return []; } },
+  nudge() { return window.Social && Social.user && Social.profile ? '<a class="btn" href="#leaderboard">🏆 Leaderboard</a>' : '<button class="btn" data-lbsign="1">🏆 Sign in to join the leaderboard</button>'; },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-lbsign]'); if (b && window.Social) { e.preventDefault(); Social.user ? (Social.profile ? go('leaderboard') : Social.pickUsername()) : Social.signIn(); } });
+async function renderLeaderboard(tab) {
+  setNav('games'); tab = ['today', 'week', 'all'].includes(tab) ? tab : 'today';
+  const me = window.Social && Social.profile ? Social.profile.username.toLowerCase() : null;
+  const tabs = `<div class="rail lb-tabs" role="tablist">${[['today', 'Today'], ['week', 'This week'], ['all', 'All time']].map(([k, l]) => `<a class="chip" role="tab" href="#leaderboard-${k}" aria-pressed="${k === tab}">${l}</a>`).join('')}</div>`;
+  const head = `<div class="dw-top"><a href="#games" class="note">‹ Games</a><h1 class="gsign">Leaderboard</h1><span class="note">Real players, real scores. ${me ? `You are <b>@${esc(Social.profile.username)}</b>.` : 'Sign in to put your name on it.'}</span></div>`;
+  main.innerHTML = `<div class="lb">${head}${tabs}<p class="empty">Counting scores…</p></div>`;
+  const av = r => `<span class="lb-av" style="background:${/^#[0-9a-f]{6}$/i.test(r.color || '') ? r.color : Social.color(null, r.username)}">${esc((r.username || '?')[0].toUpperCase())}</span>`;
+  const who = r => `<a class="lb-name" href="#u-${esc(r.username)}">${av(r)}<span>@${esc(r.username)}</span>${me && r.username.toLowerCase() === me ? '<em>you</em>' : ''}</a>`;
+  const medal = i => i < 3 ? ['🥇', '🥈', '🥉'][i] : `<span class="lb-rank">${i + 1}</span>`;
+  const board = (title, icon, rows, cell, empty, href) => `<section class="lb-board"><h2><span>${icon}</span>${title}</h2>${rows.length ? `<ol>${rows.map((r, i) => `<li class="${me && r.username.toLowerCase() === me ? 'me' : ''}">${medal(i)}${who(r)}<span class="lb-score">${cell(r)}</span></li>`).join('')}</ol>` : `<p class="note">${empty}</p>`}<a class="lb-play" href="${href}">Play ›</a></section>`;
+  let body = '';
+  if (tab === 'today') {
+    const d = String(dayNum()); const [w, o] = await Promise.all([LB.rpc('leaderboard', { p_game: 'word', p_key: d }), LB.rpc('leaderboard', { p_game: 'odd', p_key: d })]);
+    if (S.route.name !== 'leaderboard') return;
+    body = `<div class="lb-grid">${board('Patent Word of the Day', '🔤', w, r => r.score ? `<b>${r.score}</b>/6` : '<span class="lb-x">X</span>/6', 'Nobody has solved today’s word yet. Be the first.', '#word')}
+      ${board('Odd One Out', '🧩', o, r => `<b>${r.score}</b>/10`, 'No scores for today’s set yet.', '#odd')}</div>
+      <p class="note lb-how">Ranked by fewest guesses and best score; ties go to whoever finished first. Only your first try of the day counts.</p>`;
+  } else {
+    const rows = await LB.rpc('leaderboard_overall', { p_days: tab === 'week' ? 7 : null }); if (S.route.name !== 'leaderboard') return;
+    body = rows.length ? `<section class="lb-board wide"><h2><span>🏆</span>${tab === 'week' ? 'Top players this week' : 'Top players of all time'}</h2>
+      <div class="lb-table" role="table"><div class="lb-tr lb-th" role="row"><span></span><span>Player</span><span title="Patent Word wins">🔤 Wins</span><span title="Odd One Out points">🧩 Points</span><span title="Word searches solved">🔎 Solved</span><span>Total</span></div>
+      ${rows.map((r, i) => `<div class="lb-tr${me && r.username.toLowerCase() === me ? ' me' : ''}" role="row">${medal(i)}${who(r)}<span>${r.word_wins}</span><span>${r.odd_pts}</span><span>${r.ws_solved}</span><span class="lb-score"><b>${r.total.toLocaleString()}</b></span></div>`).join('')}</div></section>
+      <p class="note lb-how">Points: a Patent Word win earns 7 minus your guesses (6 for a first-try solve), each Odd One Out answer you get right earns 1, and each word search you finish earns 3.</p>`
+      : '<p class="note">No scores yet. Play any game while signed in to be first on the board.</p>';
+  }
+  main.innerHTML = `<div class="lb">${head}${tabs}${me ? '' : `<div class="lb-join"><b>Want your name up here?</b> Sign in and pick a username. Games you already finished today count too. <button class="btn primary" data-lbsign="1">Sign in</button></div>`}${body}</div>` + footer();
 }
 async function renderGame(id) {
   setNav('games'); main.innerHTML = '<p class="empty">Loading puzzle…</p>';
@@ -3038,7 +3217,7 @@ function wordSearch(g) {
   $('#wsBench').addEventListener('click', e => { const sh = e.target.closest('.wsb-sheet.lit'); if (!sh) return; const w = wordsOf(sh.dataset.pid).find(x => found.has(x.word)); if (w) defCard(w.word); });
   const celebrate = () => { confetti(); Streak.touch && Streak.touch();
     const txt = `I found all ${g.words.length} words in “${g.title}” in ${fmt(ms)} on Workbench. ${SITE_URL}#game-${g.id}`;
-    if ($('.ws-done')) return; const card = document.createElement('div'); card.className = 'ws-done'; card.innerHTML = `<h3>All ${g.words.length} found</h3><p>${fmt(ms)}${hard ? ' · hard mode' : ''}. Every one of those words is a real term from a patent: tap any of them to read the invention.</p><div class="tools"><button class="btn primary" id="wsShare">Share</button><a class="btn" href="#game-${next.id}">Next: ${esc(next.title)} ›</a><button class="btn" id="wsDoneX">Look at the grid</button></div>`;
+    if ($('.ws-done')) return; if (ms >= 15000) LB.submit('ws', g.id, ms / 1000); const card = document.createElement('div'); card.className = 'ws-done'; card.innerHTML = `<h3>All ${g.words.length} found</h3><p>${fmt(ms)}${hard ? ' · hard mode' : ''}. Every one of those words is a real term from a patent: tap any of them to read the invention.</p><div class="tools"><button class="btn primary" id="wsShare">Share</button><a class="btn" href="#game-${next.id}">Next: ${esc(next.title)} ›</a><button class="btn" id="wsDoneX">Look at the grid</button></div>`;
     grid.parentElement.parentElement.appendChild(card); $('#wsDoneX').onclick = () => card.remove(); $('#wsShare').onclick = async () => { try { if (navigator.share) await navigator.share({ text: txt }); else { await navigator.clipboard.writeText(txt); toast('Copied to clipboard'); } } catch {} }; };
   grid.addEventListener('pointerdown', e => { const c = cellAt(e.clientX, e.clientY); if (!c) return; e.preventDefault(); grid.setPointerCapture(e.pointerId); startClock();
     if (start && path.length === 1 && start !== c) { show(line(start, c)); finish(); return; } start = c; show([c]); });
@@ -3107,7 +3286,7 @@ const Social = {
     this.sb = window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     // Supabase holds a lock while it calls this listener: do the database work on the next tick or page load deadlocks.
     this.sb.auth.onAuthStateChange((_e, session) => { const u = session ? session.user : null; if (u && this.user && u.id === this.user.id && this.profile) return;
-      this.user = u; this.stateReady = false; setTimeout(async () => { await this.loadProfile(); this.paint(); Bench.refresh(); if (['friends', 'chats', 'chat', 'user', 'join'].includes(S.route.name)) render();
+      this.user = u; this.stateReady = false; setTimeout(async () => { await this.loadProfile(); this.paint(); Bench.refresh(); LB.flush(); if (['friends', 'chats', 'chat', 'user', 'join'].includes(S.route.name)) render();
         if (S.authRedirect && u) { S.authRedirect = false; if (AUTH_HASH.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); toast('Signed in'); } }, 0); });
     $('#acctBtn').onclick = () => this.user ? this.accountMenu() : this.signIn();
   },
@@ -3132,6 +3311,7 @@ const Social = {
       if (Array.isArray(data.personas)) { const have = new Set(Personas.list.map(p => p.id)); data.personas.forEach(p => { if (!have.has(p.id)) Personas.list.push(p); }); Personas.list = Personas.list.slice(0, 12); }
       if (data.taste && (data.taste.n || 0) > Taste.n) { Taste.w = data.taste.w; Taste.seen = data.taste.seen || {}; Taste.n = data.taste.n; }
       Reads.n = Math.max(Reads.n, data.read_count || 0);
+      Seen.merge(data.history);
       try { localStorage.setItem('wb-personas', JSON.stringify(Personas.list)); localStorage.setItem('wb-taste', JSON.stringify({ w: Taste.w, seen: Taste.seen, n: Taste.n })); localStorage.setItem('wb-streak', JSON.stringify({ count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started })); localStorage.setItem('wb-reads', JSON.stringify({ n: Reads.n, ids: Reads.ids })); } catch (e) {}
       persistLocal(); updateSavedCount(); refreshButtons(); paintStreak();
     }
@@ -3140,7 +3320,7 @@ const Social = {
   saveState() {
     if (!this.user || !this.stateReady) return;
     clearTimeout(this._st); this._st = setTimeout(async () => {
-      const row = { user_id: this.user.id, saved: [...S.saved], liked: [...S.liked], folders: Folders.list, taste: { w: Taste.w, seen: Taste.seen, n: Taste.n }, personas: Personas.list, streak: { count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started }, read_count: Reads.n, updated_at: new Date().toISOString() };
+      const row = { user_id: this.user.id, saved: [...S.saved], liked: [...S.liked], folders: Folders.list, taste: { w: Taste.w, seen: Taste.seen, n: Taste.n }, personas: Personas.list, streak: { count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started }, read_count: Reads.n, history: Seen.rows().slice(-2000), updated_at: new Date().toISOString() };
       const { error } = await this.sb.from('user_state').upsert(row); if (error) console.warn('sync', error.message);
     }, 1500);
   },
@@ -3278,7 +3458,7 @@ const Social = {
     $('#unForm').onsubmit = async e => { e.preventDefault(); const username = $('#unInput').value.trim(), display_name = $('#dnInput').value.trim() || null;
       const { error } = await this.sb.from('profiles').insert({ id: this.user.id, username, display_name });
       if (error) { $('#unMsg').textContent = nameError(error); return; }
-      close(); await this.loadProfile(); this.paint(); toast(`Welcome, @${username}`); render(); };
+      close(); await this.loadProfile(); this.paint(); LB.flush(); toast(`Welcome, @${username}`); render(); };
   },
   accountMenu() {
     const close = this.modal(`<h2>@${esc(this.profile ? this.profile.username : '')}</h2><p class="note">${esc(this.user.email || '')}</p>
