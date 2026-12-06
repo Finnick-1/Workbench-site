@@ -321,6 +321,18 @@ body.scroll-deep #nav{display:none}
   @container rvfig (max-height:198px){.rv-side{gap:3px}.rv-side .rv{height:25px}.rv-side .rv .rv-ic{font-size:13px}}
   @container rvfig (max-height:165px){.rv-side{gap:2px}.rv-side .rv{height:21px;font-size:9px;border-radius:8px}.rv-side .rv .rv-ic{font-size:12px}}
 }
+.card .disc{position:absolute;z-index:3;left:8px;top:8px;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#7c5cff,#2fb8ff);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
+.card .bestv{position:absolute;z-index:3;right:8px;top:8px;display:inline-flex;align-items:center;gap:3px;min-width:30px;height:28px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,20,30,.72);color:#ffd34d;font:inherit;font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
+.card .bestv span{font-size:11px;color:#fff}.card .bestv span:empty{display:none}
+.card .bestv[aria-pressed="true"]{background:#ffd34d;color:#3a2a00;border-color:#ffd34d}.card .bestv[aria-pressed="true"] span{color:#3a2a00}
+.card .bestv.pop{animation:rvPop .35s ease-out}
+@media (max-width:760px){.card .disc{left:5px;top:5px;font-size:8.5px;padding:1px 5px}.card .bestv{right:5px;top:5px;height:24px;min-width:26px;padding:0 6px;font-size:13px}}
+.bestbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.bestbar button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid #c9a227;background:rgba(255,211,77,.12);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.bestbar button .ic{color:#e0b11d;font-size:16px}.bestbar button .n{font-weight:600;color:var(--ink-2)}
+.bestbar button[aria-pressed="true"]{background:#ffd34d;color:#3a2a00;border-color:#ffd34d}.bestbar button[aria-pressed="true"] .ic,.bestbar button[aria-pressed="true"] .n{color:#3a2a00}
+.bp-best{border:1px solid rgba(255,211,77,.45);background:rgba(255,211,77,.07);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.bp-best ol{margin:6px 0 4px;padding-left:22px}.bp-best li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.bp-best li a{color:var(--ink);font-weight:600}.bp-best .n{color:#e0b11d;white-space:nowrap;font-weight:700}
 .empty-votes{font-size:56px;text-align:center;opacity:.35;margin:30px 0 10px}
 .reel-subs{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .reel-subs:empty{display:none}
@@ -1458,9 +1470,12 @@ const Votes = {
       const r = await fetch(`${this.URL}/rpc/react`, { method: 'POST', headers: { apikey: this.KEY, 'Content-Type': 'application/json' },
                                                         body: JSON.stringify({ p_patent: id, p_kind: kind, p_voter: this.voter, p_on: on }) });
       if (r.ok) this.counts.set(id + '|' + kind, await r.json());
+      if (kind === 'best') this.best.set(id, this.count(id, 'best'));
     } catch (e) { toast("Couldn't reach the community tally; your vote is kept here."); }
     return on;
   },
+  best: new Map(),
+  loadBest() { if (!this._best) this._best = this.top('best', 600).then(ids => { ids.forEach(id => this.best.set(id, this.count(id, 'best'))); return this.best; }); return this._best; },
   async top(kind, n = 60) {
     try {
       const r = await fetch(`${this.URL}/reaction_counts?kind=eq.${kind}&order=n.desc&limit=${n}`, { headers: { apikey: this.KEY } });
@@ -1500,7 +1515,7 @@ async function load() {
   S.rows.forEach(p => S.byId.set(p.id, p));
   meta.careers.forEach(c => S.careers.set(c.key, c));
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
-  restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Streak.load(); Reads.load(); Seen.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games };   // console and tests
+  restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Votes.loadBest(); Streak.load(); Reads.load(); Seen.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games };   // console and tests
   $('#streakBtn').onclick = streakPopover;
   measureBar();
   window.addEventListener('resize', measureBar);
@@ -1558,8 +1573,8 @@ function forYou(n, exclude = new Set(), pool = null) {
   const base = (pool || S.rows).filter(p => p.sprite && !exclude.has(p.id));
   const fresh = base.filter(p => !Taste.seen[p.id]);
   const cands = fresh.length >= n * 3 ? fresh : base;
-  const explore = Math.max(2, Math.round(n * (Taste.active() ? 0.25 : 0.5)));
-  const ranked = cands.map(p => ({ p, s: Taste.nudge(p) + (p.famous ? 1.2 : 0) + (p.hasSummary ? 0.4 : 0) + (p.score || 0) * 0.9 + heatOf(p) + hash(p.id + salt) * 1.8 }))
+  const explore = Math.max(2, Math.round(n * (Taste.active() ? 0.2 : 0.5)));
+  const ranked = cands.map(p => ({ p, s: Taste.nudge(p) + (p.famous ? 1.2 : 0) + (p.hasSummary ? 0.4 : 0) + (p.score || 0) * 0.9 + heatOf(p) + bestOf(p) + hash(p.id + salt) * 1.8 }))
                       .sort((a, b) => b.s - a.s);
   const picks = [], used = new Set(), seenCareer = {};
   for (const { p } of ranked) { // best first, but no career hogs the whole screen
@@ -1567,8 +1582,13 @@ function forYou(n, exclude = new Set(), pool = null) {
     const k = p.careers[0] || p.field; if ((seenCareer[k] || 0) >= Math.ceil(n / 4)) continue;
     seenCareer[k] = (seenCareer[k] || 0) + 1; picks.push(p); used.add(p.id);
   }
-  const rest = cands.filter(p => !used.has(p.id));
-  for (let i = 0; i < explore && rest.length; i++) { const j = Math.floor(Math.random() * rest.length); picks.splice(Math.floor(Math.random() * (picks.length + 1)), 0, rest.splice(j, 1)[0]); }
+  const rest = cands.filter(p => !used.has(p.id)), finds = Taste.active() ? Discover.pool(rest, used).slice(0, explore * 4) : [];
+  if (!Taste.active()) Discover.ids = new Set();
+  for (let i = 0; i < explore && (finds.length || rest.length); i++) {
+    const src = finds.length ? finds : rest, j = Math.floor(Math.random() * src.length), p = src.splice(j, 1)[0];
+    if (src === finds) { Discover.ids.add(p.id); const k = rest.indexOf(p); if (k >= 0) rest.splice(k, 1); }
+    picks.splice(Math.floor(Math.random() * (picks.length + 1)), 0, p);
+  }
   return picks;
 }
 
@@ -1698,6 +1718,25 @@ const Track = {
   },
 };
 // patents visitors keep opening, staying on, liking and saving float up; ones they skip sink
+function bestOf(p) { const n = Votes.best.get(p.id); return n ? Math.min(1.6, Math.log2(1 + n) * 0.6) : 0; }
+// Fresh finds: good patents (grade 5+) from corners of the archive the reader's taste has not reached yet.
+// About 1 in 5 places once a taste exists, so favourites still lead but new ideas keep turning up.
+const Discover = {
+  ids: new Set(),
+  pool(rows, avoid) { return rows.filter(p => p.sprite && ((p.score || 0) >= 5 || p.famous) && !avoid.has(p.id) && !recent.has(p.id) && !Taste.seen[p.id] && Taste.nudge(p) <= 0.3)
+                                 .map(p => [p, (p.score || 0) + hash(p.id + salt + 'd') * 4]).sort((a, b) => b[1] - a[1]).map(x => x[0]); },
+  weave(list, every = 5, upto = 240) {
+    this.ids = new Set(); if (!Taste.active() || list.length < every * 2) return list;
+    const head = list.slice(0, upto), seen = new Set(head.slice(0, upto).map(p => p.id)), want = Math.floor(head.length / every);
+    const fresh = this.pool(list.slice(upto), new Set()).concat(this.pool(head.slice(Math.floor(head.length / 2)), new Set())).filter((p, i, a) => a.findIndex(q => q.id === p.id) === i);
+    const fields = new Map(), picks = [];
+    for (const p of fresh) { if (picks.length >= want) break; const c = fields.get(p.field) || 0; if (c >= 2) continue; fields.set(p.field, c + 1); picks.push(p); }
+    if (!picks.length) return list;
+    const pickIds = new Set(picks.map(p => p.id)), rest = list.filter(p => !pickIds.has(p.id)), out = [];
+    let i = 0; while (rest.length || picks.length) { if (out.length % every === every - 2 && picks.length) { const p = picks.shift(); this.ids.add(p.id); out.push(p); } else if (rest.length) out.push(rest.shift()); else { const p = picks.shift(); this.ids.add(p.id); out.push(p); } if (++i > list.length + 5) break; }
+    return out;
+  },
+};
 function heatOf(p) { const h = S.heat && S.heat.get(p.id); return h == null ? 0 : Math.max(-1, Math.min(2.5, (h - 0.1) * 6)); }
 // ---------- Weekly Blueprints: each Tuesday's grants rolled into one scroll ----------
 function bpWeeks() {
@@ -1753,7 +1792,12 @@ function renderBlueprint(date, field, sub) {
   const inField = field ? all.filter(p => p.field === field) : all;
   sub = sub ? decodeURIComponent(sub) : null;
   const rows = personalize(Topics.filter(inField, sub));
-  const pre = `<div class="bp-front"><div class="bp-picks"><div class="eyebrow">On the cover</div>${picks.map(p => `<a class="bp-pick${p.sprite ? '' : ' plain'}" href="#p-${p.id}">${p.sprite ? tile(p) : ''}<span>${esc(nameOf(p))}</span></a>`).join('')}</div>
+  const voted = all.filter(p => Votes.best.get(p.id)).sort((a, b) => Votes.best.get(b.id) - Votes.best.get(a.id)).slice(0, 5);
+  if (!Votes._bestDone) Votes.loadBest().then(() => { Votes._bestDone = true; if (S.route.name === 'bp' && S.route.date === date) renderBlueprint(date, field, sub); });
+  const readers = `<div class="bp-best"><div class="eyebrow">★ Readers’ best of the week</div>${voted.length
+      ? `<ol>${voted.map(p => `<li><a href="#p-${p.id}">${esc(nameOf(p))}</a><span class="n">★ ${Votes.best.get(p.id)}</span></li>`).join('')}</ol>`
+      : '<p class="note">No votes yet this week.</p>'}<p class="note">Tap ★ on any patent below to vote it the best of the week. Votes lift it in everyone’s feed.</p></div>`;
+  const pre = readers + `<div class="bp-front"><div class="bp-picks"><div class="eyebrow">On the cover</div>${picks.map(p => `<a class="bp-pick${p.sprite ? '' : ' plain'}" href="#p-${p.id}">${p.sprite ? tile(p) : ''}<span>${esc(nameOf(p))}</span></a>`).join('')}</div>
     <div class="bp-toc"><div class="eyebrow">Contents · ${toc.length} sections</div><ol>${toc.map(([k, n], i) => `<li><a href="#bp-${date}-${k}" class="${k === field ? 'on' : ''}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${esc(fieldLabel(k))}</span><span class="dots"></span><span class="ct">${n.toLocaleString()}</span></a></li>`).join('')}</ol></div></div>
     <h2 class="bp-browse" id="bpBrowse">${field ? esc(fieldLabel(field)) + (sub ? ' · ' + esc(Topics.name(sub === 'other' ? '' : sub) || 'Everything else') : '') : 'The whole week'} <span class="note">${rows.length.toLocaleString()} patents</span>${field ? ` <a class="linkish" href="#bp-${date}">Show the whole week</a>` : ''}</h2>
     ${field ? Topics.chips(inField, `bp-${date}-${field}`, sub, `Topics in ${fieldLabel(field)}`) : ''}`;
@@ -1828,7 +1872,17 @@ const Mail = {
   },
 };
 const Bench = {
-  LOAN: ['0174465', '0223898', '0821393', '2717437', '3005282', '3541541', '0381968'],
+  // New visitors: famous icons plus the most eye-catching recent inventions, a fresh 12 every day.
+  FAMOUS: ['0821393', '0223898', '0200521', '2717437', 'D048160', 'D593087', '3005282', '3541541', 'D011023', '2495429', '0174465', '0504038', '0139121', '4136359'],
+  WOW: ['12709343', '12780606', '12815219', '12742139', '12728551', '12816560', '12710769', '12714005', '12722785', '12741165', '12767328', '12770590', '12775176', '12731567', '12806466',
+        '12815327', '12817398', '12807289', '12782946', '12741493', '12779315', '12790036', '12815353', '12735167', '12789397', '12759683', '12784630', '12765683', '12741579', '12722766'],
+  loan() {
+    const pick = (ids, n, seed) => ids.map(id => S.byId.get(id)).filter(p => p && p.sprite).map(p => [hash(p.id + seed), p]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
+    const seed = 'bench' + Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+    const famous = pick(this.FAMOUS, 4, seed), wow = pick(this.WOW, 8, seed), out = [];
+    while (famous.length || wow.length) { [wow, famous, wow].forEach(a => { if (a.length) out.push(a.shift()); }); }
+    return out;
+  },
   el() { return $('#bench'); },
   num(id) { return /^\d+$/.test(id) ? 'US ' + Number(id).toLocaleString('en-US') : 'US ' + id; },
   sheet(p, i) { const r = ((i * 37) % 7 - 3) * 1.1;
@@ -1836,9 +1890,9 @@ const Bench = {
   html() {
     const me = window.Social && Social.user, handle = me && Social.profile ? '@' + Social.profile.username : (me ? 'signed in' : '');
     const mine = [...S.saved].reverse().map(id => S.byId.get(id)).filter(Boolean);
-    const hung = mine.length ? mine.slice(0, 30) : this.LOAN.map(id => S.byId.get(id)).filter(Boolean);
+    const hung = mine.length ? mine.slice(0, 30) : this.loan();
     const tabs = `<nav class="bn-tabs" aria-label="Your things"><a href="#saved" data-bn="saved">Folders${mine.length ? `<span>${mine.length}</span>` : ''}</a><a href="#magazine" data-bn="magazine">Weekly Blueprints</a><a href="#liked" data-bn="liked">Liked${S.liked.size ? `<span>${S.liked.size}</span>` : ''}</a><a href="#history" data-bn="history">Last viewed</a></nav>`;
-    const label = mine.length ? '' : '<span class="bn-loan">On loan from the archive. Save any patent and it hangs here instead.</span>';
+    const label = mine.length ? '' : '<span class="bn-loan">Today’s coolest picks from the archive. Save any patent to hang yours here.</span>';
     const recent = Reads.ids.slice().reverse().filter(id => !S.saved.has(id)).map(id => S.byId.get(id)).filter(Boolean).slice(0, 12);
     const desk = recent.length ? recent.map((p, i) => `<div class="bn-paper" style="--r:${(((i * 53) % 9) - 4) * 1.4}deg"><a href="#p-${p.id}" data-bn="p-${p.id}" title="${esc(nameOf(p))}">${tile(p)}</a><button data-hang="${p.id}">Hang it</button></div>`).join('')
       : `<span class="bn-deskhint">Patents you open land here on the bench.</span>`;
@@ -2129,6 +2183,11 @@ const Personas = {
     const lens = { id: Math.random().toString(36).slice(2, 9), name: String(l.name || 'Lens').replace(/\s+/g, ' ').trim().slice(0, 44) + ' (@' + owner.username + ')', at: Date.now(), w, n: Math.max(4, Math.min(10000, Number(l.n) || 4)), top, from };
     this.list.unshift(lens); this.save(); return lens;
   },
+  // Undo a combine: put the original lenses back where the combined one was.
+  split(id) {
+    const at = this.list.findIndex(x => x.id === id), m = this.list[at]; if (!m || !Array.isArray(m.parts) || !m.parts.length) return null;
+    this.list.splice(at, 1, ...m.parts); this.list = this.list.slice(0, 12); if (Taste.persona === id) Taste.persona = m.parts[0].id; this.save(); return m.parts;
+  },
   remove(id) { this.list = this.list.filter(x => x.id !== id); if (Taste.persona === id) Taste.persona = null; this.save(); },
   vec(p) { const v = {}; for (const c in p.w || {}) for (const k in p.w[c]) v[c + ':' + k] = p.w[c][k]; return v; },
   sim(a, b) { const x = this.vec(a), y = this.vec(b); let d = 0, nx = 0, ny = 0; for (const k in x) { nx += x[k] * x[k]; if (k in y) d += x[k] * y[k]; } for (const k in y) ny += y[k] * y[k]; return nx && ny ? d / Math.sqrt(nx * ny) : 0; },
@@ -2138,20 +2197,20 @@ const Personas = {
     const w = { careers: {}, fields: {}, owners: {}, era: {}, kind: {} }, tot = ps.reduce((t, p) => t + (p.n || 1), 0);
     ps.forEach(p => { for (const c in p.w || {}) { w[c] = w[c] || {}; for (const k in p.w[c]) w[c][k] = (w[c][k] || 0) + p.w[c][k] * (p.n || 1) / tot; } });
     const top = Object.entries(w.careers).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
-    const merged = { id: Math.random().toString(36).slice(2, 9), name: (name || ps.map(p => p.name).join(' + ')).slice(0, 60), at: Date.now(), w, n: tot, top };
+    const merged = { id: Math.random().toString(36).slice(2, 9), name: (name || ps.map(p => p.name).join(' + ')).slice(0, 60), at: Date.now(), w, n: tot, top, parts: ps };   // parts: so Redo can split it back
     const at = this.list.findIndex(x => ids.includes(x.id)); this.list = this.list.filter(x => !ids.includes(x.id)); this.list.splice(at, 0, merged);
     if (ids.includes(Taste.persona)) Taste.persona = merged.id; this.save(); return merged;
   },
 };
-function mergeDialog() {
-  const pair = Personas.similar(), pre = pair ? [pair.a.id, pair.b.id] : [];
-  const close = Social.modal(`<h2>Combine lenses</h2><p class="note">${pair ? `“${esc(pair.a.name)}” and “${esc(pair.b.name)}” are ${Math.round(pair.s * 100)}% alike, so they are ticked. ` : ''}Pick two or more. They merge into one lens that keeps what each one learned, and you get the free slots back for new lenses.</p>
+function mergeDialog(redo) {
+  const pair = redo ? null : Personas.similar(), pre = redo ? redo.map(p => p.id) : pair ? [pair.a.id, pair.b.id] : [];
+  const close = Social.modal(`<h2>${redo ? 'Redo this combination' : 'Combine lenses'}</h2><p class="note">${redo ? `Your combined lens is split back into ${redo.map(p => `“${esc(p.name)}”`).join(' and ')}. Tick a new mix and press Combine, or press Keep apart to leave them separate. ` : ''}${pair ? `“${esc(pair.a.name)}” and “${esc(pair.b.name)}” are ${Math.round(pair.s * 100)}% alike, so they are ticked. ` : ''}Pick two or more. They merge into one lens that keeps what each one learned, and you get the free slots back for new lenses.</p>
     <form id="mgForm"><div class="pick">${Personas.list.map(p => `<label><input type="checkbox" value="${p.id}"${pre.includes(p.id) ? ' checked' : ''}> ${esc(p.name)}</label>`).join('')}</div>
     <input id="mgName" maxlength="60" placeholder="Name for the combined lens (optional)">
-    <div class="modal-actions"><button class="btn primary" type="submit">Combine</button><button class="btn" type="button" data-close>Cancel</button></div></form><p id="mgMsg" class="note"></p>`);
+    <div class="modal-actions"><button class="btn primary" type="submit">Combine</button><button class="btn" type="button" data-close>${redo ? 'Keep apart' : 'Cancel'}</button></div></form><p id="mgMsg" class="note"></p>`, () => { if (redo) render(); });
   $('#mgForm').onsubmit = e => { e.preventDefault(); const ids = [...$('#mgForm').querySelectorAll('input:checked')].map(i => i.value);
     if (ids.length < 2) { $('#mgMsg').textContent = 'Pick at least two lenses.'; return; }
-    const m = Personas.combine(ids, $('#mgName').value.trim()); close(); if (m) { toast(`Combined into “${m.name}”`); render(); } };
+    const m = Personas.combine(ids, $('#mgName').value.trim()); close(); if (m) { toast(`Combined into “${m.name}”. Tap ↺ on it to redo.`); render(); } };
 }
 // ---- saved folders ----
 const Folders = {
@@ -2245,10 +2304,18 @@ function renderHistory() {
   const hm = $('#hmore'); if (hm) hm.onclick = () => { HIST.n += 120; const y = window.scrollY; renderHistory(); window.scrollTo(0, y); };
   wire();
 }
+// Best of the week star on Weekly Blueprint cards (inside the card link: don't open the patent)
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-best]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.best, on = await Votes.toggle(id, 'best'), p = S.byId.get(id);
+  b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = Votes.best.get(id) || ''; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  if (p && on) Taste.signal(p, 'like'); toast(on ? '★ Voted best of the week' : 'Vote taken back');
+}, true);
 // one delegated listener for the buttons above, which survive "Show more" re-renders
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-fact],[data-hq],[data-hclear],#personaMerge,[data-fresh],[data-persona-ren]'); if (!t) return;
+  const t = e.target.closest('[data-go],[data-fact],[data-hq],[data-hclear],#personaMerge,[data-fresh],[data-persona-ren],[data-persona-redo]'); if (!t) return;
   if (t.id === 'personaMerge') return mergeDialog();
+  if (t.dataset.personaRedo) { const parts = Personas.split(t.dataset.personaRedo); if (parts) mergeDialog(parts); return; }
   if (t.dataset.fresh) { if (Taste.active() && !Taste.persona && !confirm('Start a fresh lens? What the feed learned since your last save will be cleared. Tip: press + Save this lens first to keep it.')) return; Taste.persona = null; freshStart(); toast('Fresh lens: browse, like and save, and it will learn a new taste'); return; }
   if (t.dataset.personaRen) { const p = Personas.list.find(x => x.id === t.dataset.personaRen); if (!p) return;
     const close = Social.modal(`<h2>Rename lens</h2><form id="lnForm"><input id="lnName" maxlength="60" required value="${esc(p.name)}"><div class="modal-actions"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
@@ -2261,7 +2328,7 @@ document.addEventListener('click', e => {
 });
 function personaStrip() {
   if (!Personas.list.length && !Taste.active()) return '';
-  const chips = Personas.list.map(p => `<span class="persona${Taste.persona === p.id ? ' on' : ''}"><button data-persona="${p.id}" title="Look through this lens again">${esc(p.name)}</button><button class="x ren" data-persona-ren="${p.id}" aria-label="Rename ${esc(p.name)}" title="Rename">✎</button><button class="x" data-persona-del="${p.id}" aria-label="Forget ${esc(p.name)}">×</button></span>`).join('');
+  const chips = Personas.list.map(p => `<span class="persona${Taste.persona === p.id ? ' on' : ''}"><button data-persona="${p.id}" title="Look through this lens again">${esc(p.name)}</button>${p.parts && p.parts.length ? `<button class="x redo" data-persona-redo="${p.id}" aria-label="Redo the combination ${esc(p.name)}" title="Redo this combination">↺</button>` : ''}<button class="x ren" data-persona-ren="${p.id}" aria-label="Rename ${esc(p.name)}" title="Rename">✎</button><button class="x" data-persona-del="${p.id}" aria-label="Forget ${esc(p.name)}">×</button></span>`).join('');
   const saveBtn = Taste.active() ? `<button class="persona-save" id="personaSave">+ Save this lens</button>` : '';
   const pair = Personas.similar();
   const mergeBtn = Personas.list.length >= 2 ? `<button class="persona-merge${pair ? ' hot' : ''}" id="personaMerge" title="${pair ? 'Two of your lenses are starting to look alike' : 'Merge lenses into one'}">⇆ Combine${pair ? ' · 2 look alike' : ''}</button>` : '';
@@ -2297,9 +2364,10 @@ function personalize(rows) {
   // Quality first: each point of the enjoyment grade (1-10) is worth 0.9, so a 8 sits about 5 points above a 2.
   // Taste adds up to about 3, a little luck keeps every visit different, and pages you already opened sink.
   const t = Taste.active(), rnd = shuffles ? 4 : (t ? 1.6 : 2.2);
-  const ranked = rows.map(p => [p, (t ? Taste.nudge(p) : 0) + (p.sprite ? 1 : -2) + (p.famous ? 0.8 : 0) + (p.hasSummary ? 0.3 : 0) + (p.score || 0) * 0.9 + heatOf(p) + hash(p.id + salt) * rnd - (recent.has(p.id) ? 5 : 0) - (Taste.seen[p.id] ? 1.5 : 0)])
+  const ranked = rows.map(p => [p, (t ? Taste.nudge(p) : 0) + (p.sprite ? 1 : -2) + (p.famous ? 0.8 : 0) + (p.hasSummary ? 0.3 : 0) + (p.score || 0) * 0.9 + heatOf(p) + bestOf(p) + hash(p.id + salt) * rnd - (recent.has(p.id) ? 5 : 0) - (Taste.seen[p.id] ? 1.5 : 0)])
              .sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  return spread(ranked);
+  if ($('#q').value.trim()) { Discover.ids = new Set(); return spread(ranked); }   // searches stay plain
+  return Discover.weave(spread(ranked));
 }
 // No field hogs the first screens: keep the ranked order, but once a field has filled its share of the
 // first n places (1 in 8), its next patents wait until after them. Quality order is kept within that rule.
@@ -2395,7 +2463,9 @@ function card(p) {
   const year = whenLabel(p);
   const tags = p.careers.slice(0, 2).map(k => { const c = S.careers.get(k) || {}; return `<span class="tag gtag g-${GROUP_KEY[c.group] || 'tech'}">${esc(c.label || k)}</span>`; }).join('') + (p.famous ? '<span class="tag star">Famous</span>' : '') + (p.kind === 'd' ? '<span class="tag">Design</span>' : '');
   const tilt = ((hash(p.id) * 7 | 0) % 7 - 3) * 0.55;
-  return `<a class="card" href="#p-${p.id}" data-open="${p.id}" style="--r:${tilt.toFixed(2)}deg">${tile(p)}
+  const disc = Discover.ids.has(p.id) ? '<span class="disc" title="Something new: outside what you usually look at">✦ New for you</span>' : '';
+  const star = S.route.name === 'bp' ? `<button class="bestv" data-best="${p.id}" aria-pressed="${Votes.has(p.id, 'best')}" aria-label="Vote best of the week" title="Best of the week">★<span>${Votes.best.get(p.id) || ''}</span></button>` : '';
+  return `<a class="card${disc ? ' is-disc' : ''}" href="#p-${p.id}" data-open="${p.id}" style="--r:${tilt.toFixed(2)}deg">${disc}${star}${tile(p)}
     <div class="acts"><button class="ib" data-like="${p.id}" aria-label="Like"></button><button class="ib save" data-save="${p.id}" aria-label="Save"></button><button class="ib" data-share="${p.id}" aria-label="Share">${ICON.share}</button></div>
     <div class="body"><p class="t">${esc(nameOf(p))}</p>
     <div class="m"><span class="y">${year}${p.id.startsWith('D') ? ' · design' : ''}</span><span data-likecount="${p.id}"></span></div>
@@ -2702,6 +2772,7 @@ async function renderPatent(id) {
       <div class="tags">${p.careers.map(k => `<a class="tag" href="#career-${k}">${esc((S.careers.get(k) || {}).label || k)}</a>`).join(' ')} ${p.famous ? '<span class="tag star">Famous</span>' : ''}</div>
       <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a><button class="btn" id="shareBtn">${ICON.share} Share</button></div>
       <div class="share-menu" id="shareMenu" hidden></div>
+      ${p.date ? `<div class="bestbar"><button data-react="best" aria-pressed="${Votes.has(p.id, 'best')}"><span class="ic">★</span>Best of the week<span class="n" data-reactcount="best"></span></button><a class="note" href="#bp-${p.date}">Weekly Blueprint · ${esc(bpDay(p.date))} ›</a></div>` : ''}
       <div class="react" id="react" aria-label="What the community thinks">${Votes.KINDS.filter(k => k[0] !== 'like').map(([k, icon, label]) => `<button data-react="${k}" aria-pressed="${Votes.has(p.id, k)}"><span class="ic">${icon}</span>${label}<span class="n" data-reactcount="${k}"></span></button>`).join('')}<a class="note" href="#hottest">See what's hot →</a></div>
       <div id="body"><p class="note">Loading details…</p></div>
     </div>
@@ -3413,12 +3484,12 @@ const Social = {
   name(id) { return this.names.get(id) || (id === (this.user || {}).id ? 'you' : 'someone'); },
   link(id) { const h = this.handles.get(id); const n = esc(this.name(id)); return h ? `<a href="#u-${esc(h)}">${n}</a>` : n; },
   // --- modal helpers -------------------------------------------------------
-  modal(html) {
+  modal(html, onDismiss) {
     let m = $('#modal'); if (!m) { m = document.createElement('div'); m.id = 'modal'; document.body.appendChild(m); }
     m.innerHTML = `<div class="modal-card">${html}</div>`; m.hidden = false;
-    const close = () => { m.hidden = true; m.innerHTML = ''; };
-    m.onclick = e => { if (e.target === m) close(); };
-    m.querySelectorAll('[data-close]').forEach(b => b.onclick = close);
+    const close = () => { m.hidden = true; m.innerHTML = ''; }, dismiss = () => { close(); if (onDismiss) onDismiss(); };
+    m.onclick = e => { if (e.target === m) dismiss(); };
+    m.querySelectorAll('[data-close]').forEach(b => b.onclick = dismiss);
     return close;
   },
   // Is texting a code switched on in the sign-in service? (needs an SMS company connected in Supabase)
