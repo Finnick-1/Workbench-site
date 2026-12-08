@@ -505,6 +505,7 @@ body.full .reels{height:calc(100dvh - var(--barh) - 48px - env(safe-area-inset-t
 #lightbox .lb-x{position:absolute;top:14px;right:14px}
 details summary{cursor:pointer;color:var(--accent);font-weight:500}
 .acts2{display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+.send-h{font-size:13px;font-weight:600;color:var(--ink-3);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.06em}
 .share-menu{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--shadow)}
 .share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
 .share-grid a,.share-grid button{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
@@ -926,7 +927,7 @@ body.shop{background:#12161b;background-image:none}
 :root[data-theme="light"] body.shop{background:#cfc8bb;background-image:none}
 body.shop{--fw:linear-gradient(160deg,#7d5f43,#4b3624);--fi:radial-gradient(circle,rgba(0,0,0,.55) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#1b2430,#141b24);--fx:linear-gradient(transparent,transparent);--fb:11px;--fbb:11px}
 :root[data-theme="light"] body.shop{--fi:radial-gradient(circle,rgba(0,0,0,.2) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#e7e2d8,#d9d3c6)}
-body.shop::after{content:"";position:fixed;z-index:-1;pointer-events:none;left:4px;right:4px;top:calc(var(--barh,58px) + 10px);bottom:4px;border:solid transparent;border-width:var(--fb) var(--fb) var(--fbb);border-radius:12px;
+body.shop::after{content:"";position:fixed;z-index:-1;pointer-events:none;left:4px;right:4px;top:calc(var(--frametop,var(--barh,58px)) + 10px);bottom:4px;border:solid transparent;border-width:var(--fb) var(--fb) var(--fbb);border-radius:12px;
   background:var(--fi) padding-box,var(--fx) border-box,repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px) border-box,var(--fw) border-box;box-shadow:inset 0 10px 22px rgba(0,0,0,.38),0 10px 30px rgba(0,0,0,.4)}
 body.shop.navside::after{top:10px}
 /* Browse and its walls: a shelf along the bottom, like the start-screen bench */
@@ -945,7 +946,7 @@ body.shop[data-tab="blueprint"]{--fw:linear-gradient(160deg,#b38d5f,#7a5a3a);--f
 body.shop[data-tab="games"]{--fw:repeating-linear-gradient(0deg,#cfae80 0 3px,#b8946a 3px 5px);--fi:radial-gradient(circle,rgba(0,0,0,.5) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#1b2129,#151a21)}
 :root[data-theme="light"] body.shop[data-tab="famous"],:root[data-theme="light"] body.shop[data-tab="hottest"],:root[data-theme="light"] body.shop[data-tab="reels"],:root[data-theme="light"] body.shop[data-tab="games"]{--fi:radial-gradient(circle,rgba(0,0,0,.2) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#e7e2d8,#d9d3c6)}
 :root[data-theme="light"] body.shop[data-tab="blueprint"]{--fi:linear-gradient(rgba(30,80,160,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(30,80,160,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(180deg,#dfe8f3,#d2deec)}
-@media (max-width:760px){body.shop{--fb:7px;--fbb:7px}body.shop[data-tab="browse"]{--fbb:14px;--fx:linear-gradient(0deg,#5a412b,#7a5b3e 70%,#9a7752 calc(100% - 1px)) bottom/100% 14px no-repeat}body.shop[data-tab="famous"],body.shop[data-tab="reels"]{--fb:8px;--fbb:8px}body.shop::after{left:3px;right:3px;bottom:3px;top:calc(var(--barh,58px) + 8px);border-radius:9px}}
+@media (max-width:760px){body.shop{--fb:7px;--fbb:7px}body.shop[data-tab="browse"]{--fbb:14px;--fx:linear-gradient(0deg,#5a412b,#7a5b3e 70%,#9a7752 calc(100% - 1px)) bottom/100% 14px no-repeat}body.shop[data-tab="famous"],body.shop[data-tab="reels"]{--fb:8px;--fbb:8px}body.shop::after{left:3px;right:3px;bottom:3px;top:calc(var(--frametop,var(--barh,58px)) + 8px);border-radius:9px}}
 
 body.wsmode #main{padding-bottom:12px}
 .wsb{margin:0 calc(50% - 50vw) 8px;padding:12px 0 0;position:relative}
@@ -1467,6 +1468,7 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON = {
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
   heartOn: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
@@ -1483,7 +1485,10 @@ const S = { meta: null, rows: [], byId: new Map(), careers: new Map(), details: 
             liked: new Set(), saved: new Set(), likeCounts: new Map(), db: null, uid: null, page: 0, feed: [], wideRows: 2 };
 const PAGE = 60;
 const USPTO = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${id}`;
-const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^0+/, '')}`;
+const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^(D?)0+/, '$1')}`;
+const USPTO_PDF = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${encodeURIComponent(id)}`;
+// Google Patents adds new grants about 10 weeks late (checked 2026-12-08: weeks from 2026-09-29 on were still 404), so its button waits 12 weeks
+const onGoogle = p => !p.date || (Date.now() - new Date(p.date + 'T00:00:00Z').getTime()) > 84 * 864e5;
 // Community reactions: shared by everyone through the public database. One vote per reaction per browser.
 const Votes = {
   URL: 'https://evugdkbncakmgxcssptv.supabase.co/rest/v1', KEY: 'sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3',
@@ -1570,7 +1575,12 @@ async function load() {
   parseRoute(); render();
   connect();
 }
-function measureBar() { document.documentElement.style.setProperty('--barh', $('#bar').offsetHeight + 'px'); }
+function measureBar() { document.documentElement.style.setProperty('--barh', $('#bar').offsetHeight + 'px'); Frame.set(); }
+// The wooden frame starts just under the top bar. The bar slides away once you scroll past the first screen, so the frame follows its real bottom edge.
+const Frame = { raf: 0, last: -1,
+  set() { this.raf = 0; const b = $('#bar'); const t = b ? Math.max(0, Math.round(b.getBoundingClientRect().bottom)) : 0; if (t === this.last) return; this.last = t; document.documentElement.style.setProperty('--frametop', t + 'px'); },
+  kick() { if (!this.raf) this.raf = requestAnimationFrame(() => this.set()); } };
+window.addEventListener('scroll', () => Frame.kick(), { passive: true });
 async function detail(p) {
   if (!S.details.has(p.chunk)) S.details.set(p.chunk, loadJSON(`data/detail-${p.chunk}.json`));
   return (await S.details.get(p.chunk))[p.id] || {};
@@ -1890,8 +1900,10 @@ const Mail = {
     return out;
   },
   unread() { const r = this.st().read || {}; return this.items().filter(i => !r[i.k]); },
-  markRead(keys) { const st = this.st(), r = st.read || {}, live = new Set(this.items().map(i => i.k));
-    keys.forEach(k => r[k] = 1); Object.keys(r).forEach(k => { if (!live.has(k)) delete r[k]; }); st.read = r; this.put(st); },
+  // read keys carry the time they were seen and are kept 60 days (not pruned against what is loaded right now, or an item came back before the games loaded)
+  markRead(keys) { const st = this.st(), r = st.read || {}, now = Date.now();
+    keys.forEach(k => r[k] = now); Object.keys(r).forEach(k => { if (r[k] === 1) r[k] = now; else if (now - r[k] > 60 * 864e5) delete r[k]; }); st.read = r; this.put(st); },
+  shown: [],
   html() {
     const n = this.unread().length;
     return `<div class="bn-mailwrap"><button class="bn-mail${n ? ' has' : ''}" id="bnMail" aria-label="Mailbox${n ? `, ${n} new` : ''}" aria-expanded="${this.open}">
@@ -1902,20 +1914,23 @@ const Mail = {
       <div class="bn-mailpop" id="bnMailPop"${this.open ? '' : ' hidden'}>${this.list()}</div></div>`;
   },
   list() {
-    const r = this.st().read || {}, items = this.items();
-    return `<div class="mp-head"><b>Mailbox</b>${items.some(i => !r[i.k]) ? '<button id="mpAll">Mark all read</button>' : ''}</div>` +
-      (items.length ? `<ul>${items.map(i => `<li class="${r[i.k] ? 'read' : 'new'}"><button data-mail="${esc(i.k)}" data-go="${esc(i.go)}"><span class="mp-ic">${i.ic}</span><span class="mp-t">${esc(i.t)}<small>${esc(i.sub || '')}</small></span></button></li>`).join('')}</ul>`
+    const items = this.unread(); if (this.open) this.shown = [...new Set([...this.shown, ...items.map(i => i.k)])];
+    return `<div class="mp-head"><b>Mailbox</b>${items.length ? '<button id="mpAll">Mark all read</button>' : ''}</div>` +
+      (items.length ? `<ul>${items.map(i => `<li class="new"><button data-mail="${esc(i.k)}" data-go="${esc(i.go)}"><span class="mp-ic">${i.ic}</span><span class="mp-t">${esc(i.t)}<small>${esc(i.sub || '')}</small></span></button></li>`).join('')}</ul>`
         : '<p class="mp-empty">Nothing new. A fresh puzzle opens every day.</p>');
   },
   repaint() { const w = document.querySelector('#bench .bn-mailwrap'); if (!w) return; w.outerHTML = this.html(); this.wire(Bench.el()); },
   wire(root) {
     const b = root.querySelector('#bnMail'); if (!b) return;
     if (!Games.data && !this.loading) { this.loading = true; Games.load().then(() => this.repaint()).catch(() => {}); }
-    b.onclick = e => { e.stopPropagation(); this.open = !this.open; this.repaint(); };
+    b.onclick = e => { e.stopPropagation(); this.open = !this.open; if (!this.open) this.seen(); this.repaint(); };
     root.querySelector('#bnMailPop').onclick = e => { e.stopPropagation(); const a = e.target.closest('[data-mail]');
       if (e.target.id === 'mpAll') { this.markRead(this.items().map(i => i.k)); this.repaint(); return; }
-      if (a) { this.markRead([a.dataset.mail]); this.open = false; Bench.away(a.dataset.go); } };
-    root.onclick = e => { if (this.open && !e.target.closest('.bn-mailwrap')) { this.open = false; this.repaint(); } };
+      if (a) { this.markRead([a.dataset.mail]); this.open = false; this.seen(); Bench.away(a.dataset.go); } };
+    root.onclick = e => { if (this.open && !e.target.closest('.bn-mailwrap')) { this.open = false; this.seen(); this.repaint(); } };
+  },
+  // everything that was on show when the mailbox closes counts as read: it will not come back
+  seen() { if (this.shown.length) this.markRead(this.shown); this.shown = [];
   },
 };
 const Bench = {
@@ -2758,7 +2773,7 @@ function builtOnHtml(refs) {
   const patLi = pats.slice(0, 12).map(r => {
     const id = S.byId.has(r.num) ? r.num : null;
     const label = `${esc(r.country)} ${esc(r.num)}${r.name ? ` · ${esc(r.name)}` : ''}${r.year ? ` · ${esc(r.year)}` : ''}`;
-    return `<li>${id ? `<a href="#p-${id}">${esc(S.byId.get(id).name)}</a> <span class="note">${label}</span>` : `<a href="https://patents.google.com/patent/${esc(r.country)}${esc(r.num)}" target="_blank" rel="noopener">${label}</a>`}${r.examiner ? ' <span class="pill">cited by the examiner</span>' : ''}</li>`;
+    return `<li>${id ? `<a href="#p-${id}">${esc(S.byId.get(id).name)}</a> <span class="note">${label}</span>` : `<a href="https://patents.google.com/patent/${esc(r.country)}${esc(r.country === 'US' ? String(r.num).replace(/^(D?)0+/, '$1') : r.num)}" target="_blank" rel="noopener">${label}</a>`}${r.examiner ? ' <span class="pill">cited by the examiner</span>' : ''}</li>`;
   }).join('');
   const papLi = papers.slice(0, 6).map(r => `<li>${esc(r.text)}</li>`).join('');
   return `<section class="dp k-refs" id="dp-refs"><div class="dp-h"><span class="dp-ic" aria-hidden="true">⟲</span><h3>What it built on</h3></div><p class="note" style="margin-bottom:8px">${pats.length} earlier patent${pats.length === 1 ? '' : 's'}${papers.length ? ` and ${papers.length} paper${papers.length === 1 ? '' : 's'}` : ''} cited in the patent${pats.length > 12 ? ', the first 12 shown' : ''}.</p><ul class="pts refs">${patLi}${papLi}</ul></section>`;
@@ -2816,7 +2831,7 @@ async function renderPatent(id) {
       <h1>${esc(nameOf(p))}</h1>
       <p class="official-title" id="officialTitle" hidden></p>
       <div class="tags">${p.careers.map(k => `<a class="tag" href="#career-${k}">${esc((S.careers.get(k) || {}).label || k)}</a>`).join(' ')} ${p.famous ? '<span class="tag star">Famous</span>' : ''}</div>
-      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a><button class="btn" id="shareBtn">${ICON.share} Share</button></div>
+      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" id="sendBtn">${ICON.send} Send to a friend</button><button class="btn" id="shareBtn">${ICON.share} Share</button><a class="btn" href="${USPTO_PDF(p.id)}" target="_blank" rel="noopener">${ICON.ext} Original patent (PDF)</a>${onGoogle(p) ? `<a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a>` : ''}</div>
       <div class="share-menu" id="shareMenu" hidden></div>
       ${p.date ? `<div class="bestbar"><button data-react="best" aria-pressed="${Votes.has(p.id, 'best')}"><span class="ic">★</span>Best of the week<span class="n" data-reactcount="best"></span></button><a class="note" href="#bp-${p.date}">Weekly Blueprint · ${esc(bpDay(p.date))} ›</a></div>` : ''}
       <div class="react" id="react" aria-label="What the community thinks">${Votes.KINDS.filter(k => k[0] !== 'like').map(([k, icon, label]) => `<button data-react="${k}" aria-pressed="${Votes.has(p.id, k)}"><span class="ic">${icon}</span>${label}<span class="n" data-reactcount="${k}"></span></button>`).join('')}<a class="note" href="#hottest">See what's popular →</a></div>
@@ -2826,6 +2841,7 @@ async function renderPatent(id) {
   <section id="deeper"></section>
   <section id="related"></section>`;
   $('#shareBtn').onclick = () => sharePatent(p);
+  $('#sendBtn').onclick = () => window.Social ? Social.sendPatent(p) : toast('Sign in to send patents to your friends');
   const goBack = e => { e.preventDefault(); if (history.length > 1) history.back(); else go('home'); };
   $('#back').onclick = goBack; $('#backFab').onclick = goBack;
   const esc_ = e => { if (e.key === 'Escape' && S.route.name === 'patent') { document.removeEventListener('keydown', esc_); goBack(e); } };
@@ -3852,12 +3868,25 @@ const Social = {
   },
   leaveChat() { if (this.channel) { this.sb.removeChannel(this.channel); this.channel = null; } this.chatId = null; },
   async sendPatent(p) {
-    if (!this.user || !this.profile) { toast('Sign in to send patents to a chat'); return this.signIn(); }
-    await this.loadChats();
-    if (!this.chats.length) { toast('No chats yet. Add a friend and start one.'); return go('friends'); }
-    const close = this.modal(`<h2>Send to a chat</h2><p class="note">${esc(nameOf(p))}</p><div class="pick">${this.chats.map(c => `<button class="btn" data-chat="${c.id}">${esc(this.chatTitle(c))}</button>`).join('')}</div><input id="sendNote" placeholder="Add a note (optional)" maxlength="500"><div class="modal-actions"><button class="btn" data-close>Cancel</button></div>`);
-    $('#modal').querySelectorAll('[data-chat]').forEach(b => b.onclick = async () => { const note = $('#sendNote').value.trim();
-      const { error } = await this.sb.from('messages').insert({ chat_id: b.dataset.chat, user_id: this.user.id, body: note || null, patent_id: p.id }); close(); toast(error ? error.message : 'Sent'); });
+    if (!this.user) { toast('Sign in to send patents to your friends'); return this.signIn(); }
+    if (!this.profile) { toast('Pick a username first'); return this.pickUsername(); }
+    await Promise.all([this.loadChats(), this.loadFriends()]);
+    const friends = this.friends.filter(id => !this.isBlocked(id)), groups = this.chats.filter(c => c.name || (c.members || []).length !== 2);
+    const direct = id => this.chats.find(c => !c.name && c.members && c.members.length === 2 && c.members.includes(id));
+    if (!friends.length && !groups.length) { toast('Add a friend first, then you can send them patents'); return go('friends'); }
+    const close = this.modal(`<h2>Send to a friend</h2><p class="note">${esc(nameOf(p))}</p>
+      ${friends.length ? `<h3 class="send-h">Friends</h3><div class="pick">${friends.map(id => `<button class="btn" data-sendto="f:${id}">${esc(this.name(id))}</button>`).join('')}</div>` : ''}
+      ${groups.length ? `<h3 class="send-h">Groups and chats</h3><div class="pick">${groups.map(c => `<button class="btn" data-sendto="c:${c.id}">${esc(this.chatTitle(c))}</button>`).join('')}</div>` : ''}
+      <input id="sendNote" placeholder="Add a note (optional)" maxlength="500"><div class="modal-actions"><button class="btn" data-close>Cancel</button></div>`);
+    $('#modal').querySelectorAll('[data-sendto]').forEach(b => b.onclick = async () => {
+      const note = $('#sendNote').value.trim(), kind = b.dataset.sendto[0], id = b.dataset.sendto.slice(2), who = b.textContent.replace(/\s*\(@.*\)$/, '');
+      $('#modal').querySelectorAll('[data-sendto]').forEach(x => x.disabled = true);
+      let chatId = kind === 'c' ? id : (direct(id) || {}).id;
+      if (!chatId) chatId = await this.createChat(null, [id]);
+      if (!chatId) { $('#modal').querySelectorAll('[data-sendto]').forEach(x => x.disabled = false); return; }
+      const { error } = await this.sb.from('messages').insert({ chat_id: chatId, user_id: this.user.id, body: note || null, patent_id: p.id });
+      close(); toast(error ? error.message : `Sent to ${who}`); if (!error) Taste.signal(p, 'open');
+    });
   },
 };
 
