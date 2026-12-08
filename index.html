@@ -347,7 +347,7 @@ body.scroll-deep #nav{display:none}
   @container rvfig (max-height:128px){.rv-side{grid-auto-rows:26px;gap:2px}.rv-side .rv .rv-l{display:none}.rv-side .rv .rv-ic{font-size:14px}}
 }
 /* The Scroll: no account, streak or theme buttons in the top bar, so the reel gets the room */
-body[data-tab="reels"] #acctBtn,body[data-tab="reels"] #streakBtn,body[data-tab="reels"] #themeBtn{display:none}
+body[data-tab="reels"] #acctBtn,body[data-tab="reels"] #barMail,body[data-tab="reels"] #streakBtn,body[data-tab="reels"] #themeBtn{display:none}
 @media (max-width:760px){
   body[data-tab="reels"] .bar .search{flex:1 1 100px}
   /* the description fills whatever room is left above the buttons, fading out if it runs long */
@@ -811,9 +811,26 @@ body.benching{overflow:hidden}
 .bn-right{padding-right:96px}
 .bn-mail{all:unset;cursor:pointer;position:relative;display:block;width:84px;text-align:center;transition:transform .2s}
 .bn-mail:hover{transform:translateY(-2px)}
-.bn-mail svg{width:84px;height:84px;display:block;filter:drop-shadow(-6px 8px 10px rgba(0,0,0,.5))}
-.bn-mail .flag{transform-origin:82px 54px;transform:rotate(90deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.bn-mail.has .flag{transform:none}
+.bn-mail svg.mbx{width:84px;height:84px;display:block;filter:drop-shadow(-6px 8px 10px rgba(0,0,0,.5))}
+.mbx .flag{transform:rotate(var(--fr,-90deg));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.has .mbx .flag{transform:none}
+.mbx .letter{opacity:0;transform:translateY(9px);transition:opacity .3s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.has .mbx .letter{opacity:1;transform:none}
+.bar-mail{flex:none;position:relative;width:40px;height:36px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.bar-mail .mbx{width:30px;height:30px;display:block}
+.bar-mail:hover{border-color:var(--accent)}
+.bm-n{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#e0443a;color:#fff;font:700 11px/18px var(--body);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.bn-mailpop.bar-mailpop{right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--barh) + 6px);bottom:auto;z-index:30}
+.bar-mailpop[hidden]{display:none}
+/* phones: mailbox, streak and theme sit beside the name; search and sign-in share the next row */
+@media (max-width:760px){.bar .wrap{gap:10px}.bar .brand{order:0;margin-right:auto}#barMail,#streakBtn,#themeBtn{order:1}.bar .search{order:2}#acctBtn{order:3}.bar .nav{order:4}}
+.mp-style{margin:10px 2px 2px;padding-top:9px;border-top:1px solid var(--line)}
+.mp-style>span{display:block;font-size:11.5px;color:var(--ink-3);margin:0 4px 6px}
+.mp-style div{display:flex;gap:6px;flex-wrap:wrap}
+.mp-style button{all:unset;cursor:pointer;box-sizing:border-box;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--chip);display:flex;align-items:center;justify-content:center}
+.mp-style button svg{width:38px;height:38px}
+.mp-style button.on{border:2px solid var(--accent)}
+.mp-style button:hover{border-color:var(--accent)}
 .bn-mailn{position:absolute;top:2px;left:4px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:#e0443a;color:#fff;font:700 12px/22px var(--body);box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .bn-mailt{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:-2px}
 .bn-mailpop{position:absolute;right:0;bottom:calc(100% + 10px);width:min(360px,calc(100vw - 24px));max-height:min(60vh,460px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:-12px 18px 40px rgba(0,0,0,.55);padding:10px;animation:bnPop .35s cubic-bezier(.3,1.5,.5,1) both}
@@ -827,7 +844,7 @@ body.benching{overflow:hidden}
 .mp-ic{font-size:18px;line-height:1}
 .mp-t small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
 .mp-empty{margin:4px 6px 8px;color:var(--ink-2);font-size:13px}
-@media (max-width:900px){.bn-right{padding-right:0}.bn-pops{margin-right:78px}.bn-mailwrap{bottom:max(14px,env(safe-area-inset-bottom,0px))}.bn-mail,.bn-mail svg{width:68px}.bn-mail svg{height:68px}}
+@media (max-width:900px){.bn-right{padding-right:0}.bn-pops{margin-right:78px}.bn-mailwrap{bottom:max(14px,env(safe-area-inset-bottom,0px))}.bn-mail,.bn-mail svg.mbx{width:68px}.bn-mail svg.mbx{height:68px}}
 /* tabs along the top of the start-screen board */
 .bn-tabs{display:flex;justify-content:safe center;gap:6px;margin:-14px 0 10px;padding:0 4px;flex-wrap:wrap}
 .bn-mtop{display:none}
@@ -1456,9 +1473,11 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search inventions" autocomplete="off" aria-label="Search inventions"></label>
     <button class="acct" id="acctBtn" title="Your account">Sign in</button>
+    <button class="bar-mail" id="barMail" title="Mailbox" aria-label="Mailbox" aria-expanded="false"></button>
     <button class="streak" id="streakBtn" title="Your daily streak" aria-label="Daily streak"><span class="flame">🔥</span><b id="streakN">0</b></button>
     <button class="theme-btn" id="themeBtn" title="Switch between dark and light" aria-label="Switch theme">☾</button>
     <div class="streak-pop" id="streakPop" hidden></div>
+    <div class="bn-mailpop bar-mailpop" id="barMailPop" hidden></div>
   <nav class="nav" id="nav" aria-label="Ways to browse">
     <button data-route="games">Games</button>
     <button data-route="home">Browse</button>
@@ -1593,6 +1612,7 @@ async function load() {
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
   restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Votes.loadBest(); Streak.load(); Reads.load(); Seen.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games, Odd: () => Odd };   // console and tests
   $('#streakBtn').onclick = streakPopover;
+  Mail.barWire();
   measureBar(); Frame.watch();
   window.addEventListener('resize', measureBar);
   // the top bar changes height between tabs (The Scroll hides some buttons): keep --barh, the frame and reel heights in step
@@ -1904,6 +1924,16 @@ function shareLinkDialog(title, text, url) {
   const n = $('#shNative'); if (n) n.onclick = async () => { try { await navigator.share({ title, text, url }); close(); } catch (e) {} };
   $('#shCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); toast('Link copied'); } catch (e) { $('.share-url').select(); } };
 }
+// Mailbox designs (pick one from the mailbox pop-up; remembered in this browser as wb-mailbox). PNG copies: img/mailbox/.
+// .flag goes up and .letter peeks out when there is new mail.
+const MAILBOXES = {
+  steel: { name: 'Steel', svg: `<rect x="44" y="52" width="9" height="42" rx="2" fill="#5e4631"/><rect x="38" y="88" width="21" height="6" rx="2" fill="#3a291b"/> <path d="M14 34a20 20 0 0 1 40 0v26H14z" fill="#3c4a5a"/><path d="M34 14h30a20 20 0 0 1 20 20v26H54V34a20 20 0 0 0-20-20z" fill="#56677a"/><path d="M14 34a20 20 0 0 1 40 0" fill="none" stroke="#7d8fa3" stroke-width="2"/> <rect x="20" y="40" width="28" height="4" rx="2" fill="#7d8fa3"/><g class="flag" style="transform-origin:82px 54px;--fr:90deg"><rect x="80" y="24" width="4" height="30" fill="#b9332b"/><rect x="80" y="24" width="14" height="10" fill="#e0443a"/></g>` },
+  rural: { name: 'Red rural', svg: `<rect x="43" y="56" width="10" height="38" rx="2" fill="#7a5a3c"/><rect x="45" y="56" width="2.5" height="38" fill="#94714e"/><rect x="36" y="88" width="24" height="6" rx="2" fill="#4a3424"/> <rect x="30" y="52" width="36" height="6" rx="1.5" fill="#5c432d"/> <path d="M34 16h32a20 20 0 0 1 20 20v18H54V36a20 20 0 0 0-20-20z" fill="#c8372d"/> <path d="M40 16h26a20 20 0 0 1 20 20v3H60V36a20 20 0 0 0-20-20z" fill="#e0574a" opacity=".55"/> <path d="M12 36a21 21 0 0 1 42 0v20H12z" fill="#962820"/><path d="M12 36a21 21 0 0 1 42 0" fill="none" stroke="#e8786c" stroke-width="2"/> <rect x="29" y="41" width="8" height="5" rx="2" fill="#e9e3d6"/><circle cx="33" cy="43.5" r="1.2" fill="#962820"/> <g class="flag" style="transform-origin:78px 50px"><rect x="76" y="20" width="4" height="30" rx="1" fill="#d9a521"/><rect x="76" y="20" width="15" height="10" rx="1" fill="#ffc93c"/></g>` },
+  birdhouse: { name: 'Wooden birdhouse', svg: `<rect x="43" y="60" width="10" height="34" rx="2" fill="#6b4c30"/><rect x="34" y="88" width="28" height="6" rx="2" fill="#40301f"/> <path d="M44 66l-9 8M52 66l9 8" stroke="#6b4c30" stroke-width="4" stroke-linecap="round"/> <rect x="18" y="34" width="60" height="28" rx="2" fill="#c98f55"/> <path d="M18 41h60M18 48h60M18 55h60" stroke="#a87444" stroke-width="1.2"/> <path d="M10 37L48 12l38 25z" fill="#7a3f2a"/><path d="M10 37L48 12l38 25" fill="none" stroke="#5a2c1d" stroke-width="3" stroke-linejoin="round"/> <path d="M17 34L48 14l31 20" fill="none" stroke="#9b5638" stroke-width="1.5"/> <rect x="30" y="44" width="36" height="6" rx="3" fill="#3a2a1c"/><rect x="31" y="45" width="34" height="2" rx="1" fill="#5a3f2a"/> <circle cx="48" cy="27" r="3.2" fill="#3a2a1c"/> <g class="flag" style="transform-origin:80px 58px"><rect x="78" y="30" width="4" height="28" rx="1" fill="#8f2a22"/><rect x="78" y="30" width="14" height="9" rx="1" fill="#e0443a"/></g>` },
+  blueprint: { name: 'Blueprint', svg: `<rect x="4" y="4" width="88" height="88" rx="10" fill="#1f5fa8"/> <path d="M4 20h88M4 36h88M4 52h88M4 68h88M4 84h88M20 4v88M36 4v88M52 4v88M68 4v88M84 4v88" stroke="#3b7cc4" stroke-width=".7"/> <g fill="none" stroke="#eaf3ff" stroke-width="2" stroke-linejoin="round"> <path d="M16 38a17 17 0 0 1 34 0v20H16z"/><path d="M33 21h28a17 17 0 0 1 17 17v20H50"/><path d="M45 58v26M51 58v26M39 84h18"/></g> <rect x="24" y="42" width="18" height="3" rx="1.5" fill="#eaf3ff"/> <path d="M16 64v4M50 64v4M16 66h34" stroke="#9cc4f0" stroke-width="1"/><path d="M12 38h-2M12 58h-2M11 38v20" stroke="#9cc4f0" stroke-width="1"/> <g class="flag" style="transform-origin:73px 54px"><path d="M73 54V26h13v9h-13" fill="none" stroke="#ff9f43" stroke-width="2.4" stroke-linejoin="round"/></g>` },
+  door: { name: 'Front door slot', svg: `<rect x="10" y="6" width="76" height="86" rx="6" fill="#2f6b4f"/> <rect x="18" y="14" width="60" height="26" rx="3" fill="#285c44" stroke="#3f8462" stroke-width="1.5"/> <rect x="18" y="62" width="60" height="24" rx="3" fill="#285c44" stroke="#3f8462" stroke-width="1.5"/> <rect x="20" y="44" width="56" height="16" rx="3" fill="#c9a043"/><rect x="20" y="44" width="56" height="4" rx="2" fill="#e8c66a"/> <rect x="26" y="50" width="44" height="5" rx="2.5" fill="#2a2116"/> <g class="letter"><path d="M31 36h34l-2 17H33z" fill="#f6f1e6"/><path d="M31 36l17 10 17-10" fill="none" stroke="#c9bfa8" stroke-width="1.4"/><rect x="56" y="38" width="6" height="5" fill="#e0443a"/></g> <rect x="26" y="50" width="44" height="2.5" rx="1.2" fill="#2a2116" opacity=".6"/> <circle cx="24" cy="52" r="1.6" fill="#8a6a26"/><circle cx="72" cy="52" r="1.6" fill="#8a6a26"/> <circle cx="74" cy="72" r="3.4" fill="#c9a043"/><circle cx="74" cy="72" r="1.4" fill="#8a6a26"/>` },
+  inventor: { name: 'Inventor’s copper', svg: `<rect x="42" y="58" width="12" height="32" fill="#6f7780"/><rect x="44" y="58" width="3" height="32" fill="#8d959e"/> <rect x="38" y="64" width="20" height="5" rx="1.5" fill="#575e66"/><rect x="34" y="86" width="28" height="7" rx="2" fill="#454b52"/> <path d="M34 16h32a20 20 0 0 1 20 20v22H54V36a20 20 0 0 0-20-20z" fill="#b8693a"/> <path d="M60 18v40M72 22v36" stroke="#8f4f2a" stroke-width="1.5"/> <g fill="#e3a16b"><circle cx="64" cy="22" r="1.3"/><circle cx="76" cy="27" r="1.3"/><circle cx="82" cy="54" r="1.3"/><circle cx="64" cy="54" r="1.3"/></g> <path d="M12 36a21 21 0 0 1 42 0v22H12z" fill="#8f4f2a"/><path d="M12 36a21 21 0 0 1 42 0" fill="none" stroke="#e3a16b" stroke-width="2"/> <g transform="translate(33 42)"><path d="M-1.6-9h3.2l.6 2.6 2.4 1 2.3-1.4 2.3 2.3-1.4 2.3 1 2.4 2.6.6v3.2l-2.6.6-1 2.4 1.4 2.3-2.3 2.3-2.3-1.4-2.4 1-.6 2.6h-3.2l-.6-2.6-2.4-1-2.3 1.4-2.3-2.3 1.4-2.3-1-2.4-2.6-.6v-3.2l2.6-.6 1-2.4-1.4-2.3 2.3-2.3 2.3 1.4 2.4-1z" fill="#d9a35c"/><circle r="3" fill="#8f4f2a"/></g> <g fill="#e3a16b"><circle cx="16" cy="54" r="1.3"/><circle cx="50" cy="54" r="1.3"/></g> <g class="flag" style="transform-origin:78px 52px"><rect x="76" y="22" width="4" height="30" rx="1" fill="#575e66"/><path d="M76 22h15l-4 5 4 5H76z" fill="#e0443a"/></g>` }
+};
 // ---------- the workbench start screen: saved patents hang on the board, recent ones lie on the bench ----------
 // Mailbox on the start screen: friend requests, new chat messages, group invites, today's puzzle, the new Weekly Blueprint.
 // What has been read is remembered in this browser (wb-mail).
@@ -1938,27 +1968,51 @@ const Mail = {
     Object.entries(remote).forEach(([k, v]) => { if (typeof v === 'number' && !(r[k] >= v)) r[k] = v; }); st.read = r; this.put(st); this.repaint(); },
   synced() { const r = this.st().read || {}, keep = {}; Object.keys(r).slice(-300).forEach(k => keep[k] = r[k]); return keep; },
   shown: [],
+  style() { let k = 'steel'; try { k = localStorage.getItem('wb-mailbox') || 'steel'; } catch (e) {} return MAILBOXES[k] ? k : 'steel'; },
+  icon(k) { return `<svg class="mbx" viewBox="0 0 96 96" aria-hidden="true">${MAILBOXES[k || this.style()].svg}</svg>`; },
+  pick(k) { try { localStorage.setItem('wb-mailbox', k); } catch (e) {} this.repaint(); if (this.barOpen) this.barFill(); },
+  // the same mailbox in the top bar of every page
+  barPaint() { const b = $('#barMail'); if (!b) return; const n = this.unread().length;
+    b.classList.toggle('has', !!n); b.innerHTML = this.icon() + (n ? `<b class="bm-n">${n > 9 ? '9+' : n}</b>` : '');
+    b.setAttribute('aria-label', 'Mailbox' + (n ? `, ${n} new` : '')); b.setAttribute('aria-expanded', String(!!this.barOpen)); },
+  barFill() { const pop = $('#barMailPop'); pop.innerHTML = this.list(); },
+  barShut() { if (!this.barOpen) return; this.barOpen = false; $('#barMailPop').hidden = true; this.seen(); this.barPaint(); document.removeEventListener('click', this.barAway); },
+  barWire() {
+    const b = $('#barMail'), pop = $('#barMailPop'); if (!b || !pop) return;
+    this.barAway = e => { if (!pop.contains(e.target) && !b.contains(e.target)) this.barShut(); };
+    b.onclick = e => { e.stopPropagation();
+      if (this.barOpen) { this.barShut(); return; }
+      const sp = $('#streakPop'); if (sp) sp.hidden = true;
+      this.barOpen = true; this.shown = []; pop.hidden = false; this.barFill(); this.barPaint();
+      if (!Games.data && !this.loading) { this.loading = true; Games.load().then(() => { if (this.barOpen) this.barFill(); this.barPaint(); }).catch(() => {}); }
+      setTimeout(() => document.addEventListener('click', this.barAway), 0); };
+    pop.onclick = e => { const a = e.target.closest('[data-mail]'), st = e.target.closest('[data-mbx]');
+      if (st) { e.stopPropagation(); this.pick(st.dataset.mbx); return; }
+      if (e.target.id === 'mpAll') { e.stopPropagation(); this.markRead(this.items().map(i => i.k)); this.barFill(); this.barPaint(); return; }
+      if (a) { this.markRead([a.dataset.mail]); this.barShut(); go(a.dataset.go); } };
+    this.barPaint();
+  },
   html() {
     const n = this.unread().length;
     return `<div class="bn-mailwrap"><button class="bn-mail${n ? ' has' : ''}" id="bnMail" aria-label="Mailbox${n ? `, ${n} new` : ''}" aria-expanded="${this.open}">
-      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="44" y="52" width="9" height="42" rx="2" fill="#5e4631"/><rect x="38" y="88" width="21" height="6" rx="2" fill="#3a291b"/>
-      <path d="M14 34a20 20 0 0 1 40 0v26H14z" fill="#3c4a5a"/><path d="M34 14h30a20 20 0 0 1 20 20v26H54V34a20 20 0 0 0-20-20z" fill="#56677a"/><path d="M14 34a20 20 0 0 1 40 0" fill="none" stroke="#7d8fa3" stroke-width="2"/>
-      <rect x="20" y="40" width="28" height="4" rx="2" fill="#7d8fa3"/><g class="flag"><rect x="80" y="24" width="4" height="30" fill="#b9332b"/><rect x="80" y="24" width="14" height="10" fill="#e0443a"/></g></svg>
+      ${this.icon()}
       ${n ? `<b class="bn-mailn">${n}</b>` : ''}<span class="bn-mailt">Mailbox</span></button>
       <div class="bn-mailpop" id="bnMailPop"${this.open ? '' : ' hidden'}>${this.list()}</div></div>`;
   },
   list() {
-    const items = this.unread(); if (this.open) this.shown = [...new Set([...this.shown, ...items.map(i => i.k)])];
+    const items = this.unread(); if (this.open || this.barOpen) this.shown = [...new Set([...this.shown, ...items.map(i => i.k)])];
     return `<div class="mp-head"><b>Mailbox</b>${items.length ? '<button id="mpAll">Mark all read</button>' : ''}</div>` +
       (items.length ? `<ul>${items.map(i => `<li class="new"><button data-mail="${esc(i.k)}" data-go="${esc(i.go)}"><span class="mp-ic">${i.ic}</span><span class="mp-t">${esc(i.t)}<small>${esc(i.sub || '')}</small></span></button></li>`).join('')}</ul>`
-        : '<p class="mp-empty">Nothing new. A fresh puzzle opens every day.</p>');
+        : '<p class="mp-empty">Nothing new. A fresh puzzle opens every day.</p>') +
+      `<div class="mp-style"><span>Mailbox style</span><div>${Object.entries(MAILBOXES).map(([k, m]) => `<button data-mbx="${k}" class="${k === this.style() ? 'on' : ''}" title="${esc(m.name)}" aria-label="${esc(m.name)} mailbox">${this.icon(k)}</button>`).join('')}</div></div>`;
   },
-  repaint() { const w = document.querySelector('#bench .bn-mailwrap'); if (!w) return; w.outerHTML = this.html(); this.wire(Bench.el()); },
+  repaint() { this.barPaint(); const w = document.querySelector('#bench .bn-mailwrap'); if (!w) return; w.outerHTML = this.html(); this.wire(Bench.el()); },
   wire(root) {
     const b = root.querySelector('#bnMail'); if (!b) return;
     if (!Games.data && !this.loading) { this.loading = true; Games.load().then(() => this.repaint()).catch(() => {}); }
     b.onclick = e => { e.stopPropagation(); this.open = !this.open; if (!this.open) this.seen(); this.repaint(); };
-    root.querySelector('#bnMailPop').onclick = e => { e.stopPropagation(); const a = e.target.closest('[data-mail]');
+    root.querySelector('#bnMailPop').onclick = e => { e.stopPropagation(); const a = e.target.closest('[data-mail]'), st = e.target.closest('[data-mbx]');
+      if (st) { this.pick(st.dataset.mbx); return; }
       if (e.target.id === 'mpAll') { this.markRead(this.items().map(i => i.k)); this.repaint(); return; }
       if (a) { this.markRead([a.dataset.mail]); this.open = false; this.seen(); Bench.away(a.dataset.go); } };
     root.onclick = e => { if (this.open && !e.target.closest('.bn-mailwrap')) { this.open = false; this.seen(); this.repaint(); } };
@@ -3026,7 +3080,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-08T21:01:27Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-08T21:01:27Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-08T22:31:17Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-08T22:31:17Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
@@ -3626,6 +3680,7 @@ const Social = {
     const b = $('#acctBtn'); if (b) { b.textContent = this.profile ? '@' + this.profile.username : this.user ? 'Finish setup' : 'Sign in'; b.classList.toggle('on', !!this.user); }
     const fc = $('#friendCount'); if (fc) fc.textContent = this.requestsIn.length ? this.requestsIn.length : '';
     const cc = $('#chatCount'); if (cc) cc.textContent = this.unread() || '';
+    Mail.barPaint();
   },
   unread() { return this.chats.filter(c => c.last_at && c.my_last_read && c.last_at > c.my_last_read).length; },
   name(id) { return this.names.get(id) || (id === (this.user || {}).id ? 'you' : 'someone'); },
