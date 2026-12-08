@@ -1490,6 +1490,9 @@ const USPTO_PDF = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/do
 // Google Patents adds new grants about 10 weeks late (checked 2026-12-08: weeks from 2026-09-29 on were still 404), so its button waits 12 weeks
 // patents the USPTO withdrew after granting them: no official copy exists, so no link (list from tools/withdrawn.py)
 const WITHDRAWN = new Set(/*WITHDRAWN_IDS*/[]);
+// very long patents (often chemistry) whose PDF the USPTO will not build (tools/nopdf.json, from the link check)
+const NOPDF = new Set(/*NOPDF_IDS*/[]);
+const PPUBS = 'https://ppubs.uspto.gov/pubwebapp/';
 const onGoogle = p => !p.date || (Date.now() - new Date(p.date + 'T00:00:00Z').getTime()) > 84 * 864e5;
 // Community reactions: shared by everyone through the public database. One vote per reaction per browser.
 const Votes = {
@@ -2874,13 +2877,14 @@ async function renderPatent(id) {
   main.innerHTML = `<a class="back" href="javascript:history.back()" id="back">${ICON.back} Back</a>
   <a class="back-fab" href="javascript:history.back()" id="backFab" title="${esc(fromLabel)} (Esc)" aria-label="${esc(fromLabel)}">${ICON.back}<span>${esc(fromLabel)}</span></a>
   <section class="detail">
-    <div class="figure">${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
+    <div class="figure">${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
     <div class="info">
       <div class="num"><span>${kind} ${num}</span>${date ? `<span>Granted ${esc(date)}</span>` : ''}</div>
       <h1>${esc(nameOf(p))}</h1>
       <p class="official-title" id="officialTitle" hidden></p>
       <div class="tags">${p.careers.map(k => `<a class="tag" href="#career-${k}">${esc((S.careers.get(k) || {}).label || k)}</a>`).join(' ')} ${p.famous ? '<span class="tag star">Famous</span>' : ''}</div>
-      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" id="sendBtn">${ICON.send} Send</button><button class="btn" id="shareBtn">${ICON.share} Share</button>${WITHDRAWN.has(p.id) ? '' : `<a class="btn" href="${USPTO_PDF(p.id)}" target="_blank" rel="noopener">${ICON.ext} Original patent (PDF)</a>${onGoogle(p) ? `<a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a>` : ''}`}</div>
+      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" id="sendBtn">${ICON.send} Send</button><button class="btn" id="shareBtn">${ICON.share} Share</button>${WITHDRAWN.has(p.id) ? '' : `${NOPDF.has(p.id) ? (onGoogle(p) ? '' : `<a class="btn" href="${PPUBS}" target="_blank" rel="noopener">${ICON.ext} Search the USPTO</a>`) : `<a class="btn" href="${USPTO_PDF(p.id)}" target="_blank" rel="noopener">${ICON.ext} Original patent (PDF)</a>`}${onGoogle(p) ? `<a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a>` : ''}`}</div>
+      ${NOPDF.has(p.id) && !WITHDRAWN.has(p.id) ? `<p class="note withdrawn">This patent is too long for the Patent Office to turn into a PDF. ${onGoogle(p) ? 'Read it on Google Patents above.' : `Use Search the USPTO and type ${esc(p.id.replace(/^0+/, ''))} to read it; Google Patents usually adds it about 10 weeks after it was granted.`}</p>` : ''}
       ${WITHDRAWN.has(p.id) ? '<p class="note withdrawn">⚠ The US Patent Office withdrew this patent after granting it, so there is no official copy to open. Withdrawn patents are not in force.</p>' : ''}
       <div class="share-menu" id="shareMenu" hidden></div>
       ${p.date ? `<div class="bestbar"><button data-react="best" aria-pressed="${Votes.has(p.id, 'best')}"><span class="ic">★</span>Best of the week<span class="n" data-reactcount="best"></span></button><a class="note" href="#bp-${p.date}">Weekly Blueprint · ${esc(bpDay(p.date))} ›</a></div>` : ''}

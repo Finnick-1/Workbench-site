@@ -13,6 +13,9 @@ page = open(src, encoding="utf-8").read().replace("BUILD_ISO", datetime.datetime
 # patents the USPTO withdrew after grant (no official copy exists): written by withdrawn.py
 _wd = os.path.join(os.path.dirname(os.path.abspath(__file__)), "withdrawn.json")
 page = page.replace("/*WITHDRAWN_IDS*/[]", open(_wd).read().strip() if os.path.exists(_wd) else "[]")
+# patents whose USPTO PDF fails (422: too long for the PDF builder), found by the link check
+_np = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nopdf.json")
+page = page.replace("/*NOPDF_IDS*/[]", open(_np).read().strip() if os.path.exists(_np) else "[]")
 cut = page.index("<header")
 head, body = page[:cut], page[cut:]
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
