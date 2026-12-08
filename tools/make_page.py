@@ -5,11 +5,14 @@ Wrap app/index.html (written for the Claude artifact, which adds its own
 
 Usage: python3 make_page.py app/index.html OUT/index.html
 """
-import sys
+import os, sys
 
 src, out = sys.argv[1], sys.argv[2]
 import datetime
 page = open(src, encoding="utf-8").read().replace("BUILD_ISO", datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+# patents the USPTO withdrew after grant (no official copy exists): written by withdrawn.py
+_wd = os.path.join(os.path.dirname(os.path.abspath(__file__)), "withdrawn.json")
+page = page.replace("/*WITHDRAWN_IDS*/[]", open(_wd).read().strip() if os.path.exists(_wd) else "[]")
 cut = page.index("<header")
 head, body = page[:cut], page[cut:]
 head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")

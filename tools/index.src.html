@@ -927,9 +927,8 @@ body.shop{background:#12161b;background-image:none}
 :root[data-theme="light"] body.shop{background:#cfc8bb;background-image:none}
 body.shop{--fw:linear-gradient(160deg,#7d5f43,#4b3624);--fi:radial-gradient(circle,rgba(0,0,0,.55) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#1b2430,#141b24);--fx:linear-gradient(transparent,transparent);--fb:11px;--fbb:11px}
 :root[data-theme="light"] body.shop{--fi:radial-gradient(circle,rgba(0,0,0,.2) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#e7e2d8,#d9d3c6)}
-body.shop::after{content:"";position:fixed;z-index:-1;pointer-events:none;left:4px;right:4px;top:calc(var(--frametop,var(--barh,58px)) + 10px);bottom:4px;border:solid transparent;border-width:var(--fb) var(--fb) var(--fbb);border-radius:12px;
+body.shop::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:4px;right:4px;top:var(--ft,calc(var(--barh,58px) + 10px));height:var(--fh,calc(100vh - var(--barh,58px) - 14px));border:solid transparent;border-width:var(--fb) var(--fb) var(--fbb);border-radius:12px;
   background:var(--fi) padding-box,var(--fx) border-box,repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px) border-box,var(--fw) border-box;box-shadow:inset 0 10px 22px rgba(0,0,0,.38),0 10px 30px rgba(0,0,0,.4)}
-body.shop.navside::after{top:10px}
 /* Browse and its walls: a shelf along the bottom, like the start-screen bench */
 body.shop[data-tab="browse"]{--fbb:22px;--fx:linear-gradient(0deg,#5a412b,#7a5b3e 70%,#9a7752 calc(100% - 1px)) bottom/100% 22px no-repeat}
 /* Famous: dark mahogany with brass corner plates */
@@ -946,7 +945,7 @@ body.shop[data-tab="blueprint"]{--fw:linear-gradient(160deg,#b38d5f,#7a5a3a);--f
 body.shop[data-tab="games"]{--fw:repeating-linear-gradient(0deg,#cfae80 0 3px,#b8946a 3px 5px);--fi:radial-gradient(circle,rgba(0,0,0,.5) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#1b2129,#151a21)}
 :root[data-theme="light"] body.shop[data-tab="famous"],:root[data-theme="light"] body.shop[data-tab="hottest"],:root[data-theme="light"] body.shop[data-tab="reels"],:root[data-theme="light"] body.shop[data-tab="games"]{--fi:radial-gradient(circle,rgba(0,0,0,.2) 2px,transparent 2.7px) 13px 13px/26px 26px,linear-gradient(180deg,#e7e2d8,#d9d3c6)}
 :root[data-theme="light"] body.shop[data-tab="blueprint"]{--fi:linear-gradient(rgba(30,80,160,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(30,80,160,.12) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(180deg,#dfe8f3,#d2deec)}
-@media (max-width:760px){body.shop{--fb:7px;--fbb:7px}body.shop[data-tab="browse"]{--fbb:14px;--fx:linear-gradient(0deg,#5a412b,#7a5b3e 70%,#9a7752 calc(100% - 1px)) bottom/100% 14px no-repeat}body.shop[data-tab="famous"],body.shop[data-tab="reels"]{--fb:8px;--fbb:8px}body.shop::after{left:3px;right:3px;bottom:3px;top:calc(var(--frametop,var(--barh,58px)) + 8px);border-radius:9px}}
+@media (max-width:760px){body.shop{--fb:7px;--fbb:7px}body.shop[data-tab="browse"]{--fbb:14px;--fx:linear-gradient(0deg,#5a412b,#7a5b3e 70%,#9a7752 calc(100% - 1px)) bottom/100% 14px no-repeat}body.shop[data-tab="famous"],body.shop[data-tab="reels"]{--fb:8px;--fbb:8px}body.shop::after{left:3px;right:3px;border-radius:9px}}
 
 body.wsmode #main{padding-bottom:12px}
 .wsb{margin:0 calc(50% - 50vw) 8px;padding:12px 0 0;position:relative}
@@ -1488,6 +1487,8 @@ const USPTO = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downlo
 const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^(D?)0+/, '$1')}`;
 const USPTO_PDF = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${encodeURIComponent(id)}`;
 // Google Patents adds new grants about 10 weeks late (checked 2026-12-08: weeks from 2026-09-29 on were still 404), so its button waits 12 weeks
+// patents the USPTO withdrew after granting them: no official copy exists, so no link (list from tools/withdrawn.py)
+const WITHDRAWN = new Set(/*WITHDRAWN_IDS*/[]);
 const onGoogle = p => !p.date || (Date.now() - new Date(p.date + 'T00:00:00Z').getTime()) > 84 * 864e5;
 // Community reactions: shared by everyone through the public database. One vote per reaction per browser.
 const Votes = {
@@ -1567,7 +1568,7 @@ async function load() {
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
   restoreLocal(); Taste.load(); Personas.load(); Votes.load(); Votes.loadBest(); Streak.load(); Reads.load(); Seen.load(); Folders.load(); Searches.load(); Track.init(); paintStreak(); Social.init(); window.WB = { S, Reads, Streak, Taste, Personas, Games, Odd: () => Odd };   // console and tests
   $('#streakBtn').onclick = streakPopover;
-  measureBar();
+  measureBar(); Frame.watch();
   window.addEventListener('resize', measureBar);
   // the top bar changes height between tabs (The Scroll hides some buttons): keep --barh, the frame and reel heights in step
   if ('ResizeObserver' in window) { let lastH = 0; new ResizeObserver(() => { const h = $('#bar').offsetHeight; if (h === lastH) return; lastH = h; measureBar(); window.dispatchEvent(new Event('resize')); }).observe($('#bar')); }
@@ -1575,12 +1576,16 @@ async function load() {
   parseRoute(); render();
   connect();
 }
-function measureBar() { document.documentElement.style.setProperty('--barh', $('#bar').offsetHeight + 'px'); Frame.set(); }
-// The wooden frame starts just under the top bar. The bar slides away once you scroll past the first screen, so the frame follows its real bottom edge.
-const Frame = { raf: 0, last: -1,
-  set() { this.raf = 0; const b = $('#bar'); const t = b ? Math.max(0, Math.round(b.getBoundingClientRect().bottom)) : 0; if (t === this.last) return; this.last = t; document.documentElement.style.setProperty('--frametop', t + 'px'); },
-  kick() { if (!this.raf) this.raf = requestAnimationFrame(() => this.set()); } };
-window.addEventListener('scroll', () => Frame.kick(), { passive: true });
+function measureBar() { document.documentElement.style.setProperty('--barh', $('#bar').offsetHeight + 'px'); Frame.kick(); }
+// The wooden frame is part of the page: it wraps #main from just under the top bar to the end of the page and scrolls with it
+// (top rail scrolls away, bottom rail arrives at the end). Measured in page coordinates whenever #main or the bar changes size.
+const Frame = { raf: 0, last: '',
+  set() { this.raf = 0; const m = $('#main'); if (!m) return; const r = m.getBoundingClientRect(), y = window.scrollY, ph = innerWidth <= 760;
+    const top = Math.round(r.top + y) + (ph ? 8 : 10), bottom = Math.max(Math.round(r.bottom + y), innerHeight) - (ph ? 3 : 4);
+    const k = top + ':' + bottom; if (k === this.last) return; this.last = k;
+    const st = document.documentElement.style; st.setProperty('--ft', top + 'px'); st.setProperty('--fh', Math.max(0, bottom - top) + 'px'); },
+  kick() { if (!this.raf) this.raf = requestAnimationFrame(() => this.set()); },
+  watch() { if ('ResizeObserver' in window) new ResizeObserver(() => this.kick()).observe($('#main')); window.addEventListener('resize', () => this.kick()); this.kick(); } };
 async function detail(p) {
   if (!S.details.has(p.chunk)) S.details.set(p.chunk, loadJSON(`data/detail-${p.chunk}.json`));
   return (await S.details.get(p.chunk))[p.id] || {};
@@ -1891,9 +1896,8 @@ const Mail = {
       });
     }
     const g = Games.data && Games.data.wordsearch && Games.data.wordsearch.length ? Games.data.wordsearch.find(x => x.id === Games.todayIds()[0]) : null;
-    out.push({ k: 'word-' + dayNum(), ic: '🔤', t: 'Today’s Patent Word of the Day is ready. Six tries to guess it.', sub: 'Games', go: 'word' });
-    out.push({ k: 'odd-' + dayNum(), ic: '🧩', t: 'A new Patent Groups board is up: sort nine patents into three groups.', sub: 'Games', go: 'odd' });
-    if (g) out.push({ k: 'game-' + Math.floor(Date.now() / 864e5), ic: '🧩', t: `Today’s word search is open: ${g.title}`, sub: 'Games', go: 'game-' + g.id });
+    // one note a day for all of today's games (it used to be three)
+    out.push({ k: 'daily-' + dayNum(), ic: '🧩', t: `Today’s games are ready: Patent Word of the Day, Patent Groups${g ? ` and the word search “${g.title}”` : ' and a new word search'}.`, sub: 'Games', go: 'games' });
     const wk = S.weeks ? S.weeks[0] : S.rows.reduce((m, r) => (r.date && r.date > m ? r.date : m), '');
     if (wk) out.push({ k: 'bp-' + wk, ic: '📰', t: `New Weekly Blueprint: the week of ${bpDay(wk)}`, sub: `${S.rows.filter(r => r.date === wk).length.toLocaleString()} patents`, go: 'bp-' + wk });
     if (!me) out.push({ k: 'hello', ic: '👋', t: 'Welcome to Workbench. Sign up to get friend requests, chats and groups here.', sub: 'From the workbench', go: 'home' });
@@ -1902,7 +1906,12 @@ const Mail = {
   unread() { const r = this.st().read || {}; return this.items().filter(i => !r[i.k]); },
   // read keys carry the time they were seen and are kept 60 days (not pruned against what is loaded right now, or an item came back before the games loaded)
   markRead(keys) { const st = this.st(), r = st.read || {}, now = Date.now();
-    keys.forEach(k => r[k] = now); Object.keys(r).forEach(k => { if (r[k] === 1) r[k] = now; else if (now - r[k] > 60 * 864e5) delete r[k]; }); st.read = r; this.put(st); },
+    keys.forEach(k => r[k] = now); Object.keys(r).forEach(k => { if (r[k] === 1) r[k] = now; else if (now - r[k] > 60 * 864e5) delete r[k]; }); st.read = r; this.put(st);
+    if (window.Social && Social.user) Social.saveState(); },
+  // read state from the account (another device): a note seen anywhere is seen everywhere
+  merge(remote) { if (!remote || typeof remote !== 'object') return; const st = this.st(), r = st.read || {};
+    Object.entries(remote).forEach(([k, v]) => { if (typeof v === 'number' && !(r[k] >= v)) r[k] = v; }); st.read = r; this.put(st); this.repaint(); },
+  synced() { const r = this.st().read || {}, keep = {}; Object.keys(r).slice(-300).forEach(k => keep[k] = r[k]); return keep; },
   shown: [],
   html() {
     const n = this.unread().length;
@@ -2373,6 +2382,8 @@ document.addEventListener('click', async e => {
   b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = Votes.best.get(id) || ''; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
   if (p && on) Taste.signal(p, 'like'); toast(on ? '★ Voted best of the week' : 'Vote taken back');
 }, true);
+// Send (to a friend, group or forum) on reels and anywhere else a data-send button appears
+document.addEventListener('click', e => { const b = e.target.closest('[data-send]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const p = S.byId.get(b.dataset.send); if (p) window.Social ? Social.sendPatent(p) : toast('Sign in to send patents'); });
 // one delegated listener for the buttons above, which survive "Show more" re-renders
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-fact],[data-hq],[data-hclear],#personaMerge,[data-fresh],[data-persona-ren],[data-persona-redo]'); if (!t) return;
@@ -2667,7 +2678,7 @@ function renderReels() {
       <div class="official" data-official="${p.id}"></div>
       <div class="sum" data-sum="${p.id}"></div>
       <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>View the full patent</b><small>Drawings, plain-English story and the official record</small></span><span class="rc-go">→</span></a>
-      <div class="side"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" data-share="${p.id}">${ICON.share} Share</button></div>
+      <div class="side"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" data-send="${p.id}">${ICON.send} Send</button><button class="btn" data-share="${p.id}">${ICON.share} Share</button></div>
       <div class="rv-grid" aria-label="Vote on this invention">${RV_KINDS().map(k => rvBtn(p, k, false)).join('')}</div>
     </div></article>`;
   // Subcategory buttons under Like / Save / Share: the patent's topic inside each of its careers, then the careers themselves.
@@ -2744,7 +2755,7 @@ async function sharePatent(p, anchor) {
     ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${enc(d.url)}`, '💼'],
     ['Reddit', `https://www.reddit.com/submit?url=${enc(d.url)}&title=${enc(d.title)}`, '🟠'],
   ];
-  menu.innerHTML = `<div class="share-grid"><button id="sendChat"><span>💬</span>Workbench chat</button>${ways.map(([label, href, icon]) => `<a href="${href}" target="_blank" rel="noopener"><span>${icon}</span>${label}</a>`).join('')}<button id="copyLink"><span>🔗</span>Copy link</button>${navigator.share ? '<button id="nativeShare"><span>⤴</span>More…</button>' : ''}</div><div class="note">Share ${esc(nameOf(p))}</div>`;
+  menu.innerHTML = `<div class="share-grid"><button id="sendChat"><span>📨</span>Friend, group or forum</button>${ways.map(([label, href, icon]) => `<a href="${href}" target="_blank" rel="noopener"><span>${icon}</span>${label}</a>`).join('')}<button id="copyLink"><span>🔗</span>Copy link</button>${navigator.share ? '<button id="nativeShare"><span>⤴</span>More…</button>' : ''}</div><div class="note">Share ${esc(nameOf(p))}</div>`;
   menu.hidden = false;
   $('#sendChat').onclick = () => { menu.hidden = true; Social.sendPatent(p); };
   $('#copyLink').onclick = async () => { try { await navigator.clipboard.writeText(d.url); toast('Link copied'); } catch (e) { prompt('Copy this link', d.url); } menu.hidden = true; };
@@ -2825,13 +2836,14 @@ async function renderPatent(id) {
   main.innerHTML = `<a class="back" href="javascript:history.back()" id="back">${ICON.back} Back</a>
   <a class="back-fab" href="javascript:history.back()" id="backFab" title="${esc(fromLabel)} (Esc)" aria-label="${esc(fromLabel)}">${ICON.back}<span>${esc(fromLabel)}</span></a>
   <section class="detail">
-    <div class="figure">${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span><a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a></div></div>
+    <div class="figure">${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
     <div class="info">
       <div class="num"><span>${kind} ${num}</span>${date ? `<span>Granted ${esc(date)}</span>` : ''}</div>
       <h1>${esc(nameOf(p))}</h1>
       <p class="official-title" id="officialTitle" hidden></p>
       <div class="tags">${p.careers.map(k => `<a class="tag" href="#career-${k}">${esc((S.careers.get(k) || {}).label || k)}</a>`).join(' ')} ${p.famous ? '<span class="tag star">Famous</span>' : ''}</div>
-      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" id="sendBtn">${ICON.send} Send to a friend</button><button class="btn" id="shareBtn">${ICON.share} Share</button><a class="btn" href="${USPTO_PDF(p.id)}" target="_blank" rel="noopener">${ICON.ext} Original patent (PDF)</a>${onGoogle(p) ? `<a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a>` : ''}</div>
+      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" id="sendBtn">${ICON.send} Send</button><button class="btn" id="shareBtn">${ICON.share} Share</button>${WITHDRAWN.has(p.id) ? '' : `<a class="btn" href="${USPTO_PDF(p.id)}" target="_blank" rel="noopener">${ICON.ext} Original patent (PDF)</a>${onGoogle(p) ? `<a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a>` : ''}`}</div>
+      ${WITHDRAWN.has(p.id) ? '<p class="note withdrawn">⚠ The US Patent Office withdrew this patent after granting it, so there is no official copy to open. Withdrawn patents are not in force.</p>' : ''}
       <div class="share-menu" id="shareMenu" hidden></div>
       ${p.date ? `<div class="bestbar"><button data-react="best" aria-pressed="${Votes.has(p.id, 'best')}"><span class="ic">★</span>Best of the week<span class="n" data-reactcount="best"></span></button><a class="note" href="#bp-${p.date}">Weekly Blueprint · ${esc(bpDay(p.date))} ›</a></div>` : ''}
       <div class="react" id="react" aria-label="What the community thinks">${Votes.KINDS.filter(k => k[0] !== 'like').map(([k, icon, label]) => `<button data-react="${k}" aria-pressed="${Votes.has(p.id, k)}"><span class="ic">${icon}</span>${label}<span class="n" data-reactcount="${k}"></span></button>`).join('')}<a class="note" href="#hottest">See what's popular →</a></div>
@@ -3452,7 +3464,7 @@ const Social = {
       if (Array.isArray(data.personas)) { const have = new Set(Personas.list.map(p => p.id)); data.personas.forEach(p => { if (!have.has(p.id)) Personas.list.push(p); }); Personas.list = Personas.list.slice(0, 12); }
       if (data.taste && (data.taste.n || 0) > Taste.n) { Taste.w = data.taste.w; Taste.seen = data.taste.seen || {}; Taste.n = data.taste.n; }
       Reads.n = Math.max(Reads.n, data.read_count || 0);
-      Seen.merge(data.history);
+      Seen.merge(data.history); Mail.merge(data.mail);
       try { localStorage.setItem('wb-personas', JSON.stringify(Personas.list)); localStorage.setItem('wb-taste', JSON.stringify({ w: Taste.w, seen: Taste.seen, n: Taste.n })); localStorage.setItem('wb-streak', JSON.stringify({ count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started })); localStorage.setItem('wb-reads', JSON.stringify({ n: Reads.n, ids: Reads.ids })); } catch (e) {}
       persistLocal(); updateSavedCount(); refreshButtons(); paintStreak();
     }
@@ -3461,7 +3473,7 @@ const Social = {
   saveState() {
     if (!this.user || !this.stateReady) return;
     clearTimeout(this._st); this._st = setTimeout(async () => {
-      const row = { user_id: this.user.id, saved: [...S.saved], liked: [...S.liked], folders: Folders.list, taste: { w: Taste.w, seen: Taste.seen, n: Taste.n }, personas: Personas.list, streak: { count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started }, read_count: Reads.n, history: Seen.rows().slice(-2000), updated_at: new Date().toISOString() };
+      const row = { user_id: this.user.id, saved: [...S.saved], liked: [...S.liked], folders: Folders.list, taste: { w: Taste.w, seen: Taste.seen, n: Taste.n }, personas: Personas.list, streak: { count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started }, read_count: Reads.n, history: Seen.rows().slice(-2000), mail: Mail.synced(), updated_at: new Date().toISOString() };
       const { error } = await this.sb.from('user_state').upsert(row); if (error) console.warn('sync', error.message);
     }, 1500);
   },
@@ -3870,14 +3882,19 @@ const Social = {
   async sendPatent(p) {
     if (!this.user) { toast('Sign in to send patents to your friends'); return this.signIn(); }
     if (!this.profile) { toast('Pick a username first'); return this.pickUsername(); }
-    await Promise.all([this.loadChats(), this.loadFriends()]);
-    const friends = this.friends.filter(id => !this.isBlocked(id)), groups = this.chats.filter(c => c.name || (c.members || []).length !== 2);
+    const [, , fr] = await Promise.all([this.loadChats(), this.loadFriends(),
+      this.sb.from('chats').select('id,name').eq('is_public', true).order('created_at', { ascending: false }).limit(200)]);
+    const forums = (fr && fr.data) || [], forumIds = new Set(forums.map(f => f.id));
+    const friends = this.friends.filter(id => !this.isBlocked(id)), groups = this.chats.filter(c => !forumIds.has(c.id) && (c.name || (c.members || []).length !== 2));
     const direct = id => this.chats.find(c => !c.name && c.members && c.members.length === 2 && c.members.includes(id));
-    if (!friends.length && !groups.length) { toast('Add a friend first, then you can send them patents'); return go('friends'); }
-    const close = this.modal(`<h2>Send to a friend</h2><p class="note">${esc(nameOf(p))}</p>
-      ${friends.length ? `<h3 class="send-h">Friends</h3><div class="pick">${friends.map(id => `<button class="btn" data-sendto="f:${id}">${esc(this.name(id))}</button>`).join('')}</div>` : ''}
-      ${groups.length ? `<h3 class="send-h">Groups and chats</h3><div class="pick">${groups.map(c => `<button class="btn" data-sendto="c:${c.id}">${esc(this.chatTitle(c))}</button>`).join('')}</div>` : ''}
-      <input id="sendNote" placeholder="Add a note (optional)" maxlength="500"><div class="modal-actions"><button class="btn" data-close>Cancel</button></div>`);
+    const sec = (title, list) => list.length ? `<h3 class="send-h">${title}</h3><div class="pick">${list.join('')}</div>` : '';
+    const close = this.modal(`<h2>Send this patent</h2><p class="note">${esc(nameOf(p))}</p>
+      <input id="sendNote" placeholder="Add a note first (optional), then tap who to send it to" maxlength="500">
+      ${sec('Friends', friends.map(id => `<button class="btn" data-sendto="f:${id}">${esc(this.name(id))}</button>`))}
+      ${sec('Groups and chats', groups.map(c => `<button class="btn" data-sendto="c:${c.id}">${esc(this.chatTitle(c))}</button>`))}
+      ${sec('Forums', forums.map(f => `<button class="btn" data-sendto="c:${f.id}">${esc(f.name || 'Forum')}</button>`))}
+      ${friends.length ? '' : '<p class="note">No friends yet. <a href="#friends" data-close>Add friends</a> to send patents straight to them.</p>'}
+      <div class="modal-actions"><button class="btn" data-close>Cancel</button></div>`);
     $('#modal').querySelectorAll('[data-sendto]').forEach(b => b.onclick = async () => {
       const note = $('#sendNote').value.trim(), kind = b.dataset.sendto[0], id = b.dataset.sendto.slice(2), who = b.textContent.replace(/\s*\(@.*\)$/, '');
       $('#modal').querySelectorAll('[data-sendto]').forEach(x => x.disabled = true);
