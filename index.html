@@ -132,6 +132,7 @@ body.noscroll{overflow:hidden}
 @keyframes spark{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:1}100%{transform:translateY(-150px) translateX(10px) scale(.2);opacity:0}}
 .ss-card h2{margin:8px 0 6px;font-size:30px;color:#fff;font-family:var(--display)}
 .ss-card p{margin:0 auto;max-width:34ch;font-size:17px;line-height:1.45;color:#e6ebf2}
+.ss-today{margin:10px auto 0;max-width:32ch;font-size:13px;color:#c9d2dd;line-height:1.4}.ss-today b{color:#fff}
 .ss-meta{margin:12px 0 18px;font-family:var(--mono);font-size:12px;color:#a9b4c2}
 .ss-btn{padding:14px 26px;border-radius:999px;border:0;background:#ff8a3d;color:#1a0d04;font:700 16px var(--body);cursor:pointer;box-shadow:0 12px 30px -10px rgba(255,138,61,.8)}
 .ss-btn:hover{filter:brightness(1.06)}
@@ -2104,7 +2105,7 @@ function render() {
   if (reelCleanup) { reelCleanup(); reelCleanup = null; }
   if (S.route.name !== 'chat') Social.leaveChat();
   if (S.route.name !== 'patent' && S.route.name !== 'random') S.surprise = false;
-  if (S.route.name !== 'patent') { const n = Streak.takePending(); if (n) setTimeout(() => showStreak(n), 250); }
+  if (S.route.name !== 'patent') { const x = Streak.takePending(); if (x) setTimeout(() => showStreak(x.n, x), 250); }
   if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Most popular' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'The Scroll' : r.name === 'org' ? 'the owner' : null; }
   document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); document.body.classList.add('shop'); SideNav.on = false; SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
@@ -2158,20 +2159,23 @@ const Streak = {
   count: 0, best: 0, last: null, started: null,
   day(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; },
   load() { try { const x = JSON.parse(localStorage.getItem('wb-streak') || 'null'); if (x) Object.assign(this, x); } catch (e) {} this.lapse(); },
-  save() { try { localStorage.setItem('wb-streak', JSON.stringify({ count: this.count, best: this.best, last: this.last, started: this.started })); } catch (e) {} persistTaste(); },
+  save() { try { localStorage.setItem('wb-streak', JSON.stringify({ count: this.count, best: this.best, last: this.last, started: this.started, rec0: this.rec0 })); } catch (e) {} persistTaste(); },
   lapse() { if (this.last && this.last !== this.day() && this.last !== this.day(new Date(Date.now() - 864e5)) && this.count) { this.count = 0; this.save(); } },
   touch() {
     const today = this.day(), yesterday = this.day(new Date(Date.now() - 864e5));
     if (this.last === today) return { increased: false };
+    const prevBest = this.best;
     this.count = this.last === yesterday ? this.count + 1 : 1;
-    if (this.count === 1) this.started = today;
+    if (this.count === 1) { this.started = today; this.rec0 = prevBest; }   // rec0: the record this streak is chasing
     this.last = today; this.best = Math.max(this.best, this.count); this.save();
-    return { increased: true, first: this.count === 1 };
+    return { increased: true, first: this.count === 1, prevBest };
   },
   doneToday() { return this.last === this.day(); },
   // The celebration waits until the reader closes the first patent page of the day; it survives a reload.
-  setPending(n) { try { localStorage.setItem('wb-streak-pending', String(n)); } catch (e) {} },
-  takePending() { let n = 0; try { n = +localStorage.getItem('wb-streak-pending') || 0; localStorage.removeItem('wb-streak-pending'); } catch (e) {} return n; },
+  // pending = {n, pb: best before today, id: the patent that kept the streak}; an old plain number still works
+  setPending(n, pb, id) { try { localStorage.setItem('wb-streak-pending', JSON.stringify({ n, pb, id })); } catch (e) {} },
+  takePending() { let x = null; try { x = JSON.parse(localStorage.getItem('wb-streak-pending') || 'null'); localStorage.removeItem('wb-streak-pending'); } catch (e) {}
+    return typeof x === 'number' ? { n: x } : x && x.n ? x : null; },
 };
 // Pages read: a count plus the last 500 ids, so a page only counts once
 const Reads = {
@@ -2197,23 +2201,56 @@ const Seen = {
   clear() { this.m.clear(); this.write(); persistTaste(); },
   list() { return [...this.m].reverse(); },
 };
-const STREAK_LINES = [
-  'Every inventor started with one page.', 'Curiosity compounds. Keep stacking.', 'Another day, another idea in your head.',
-  'You now know something most people never will.', 'Small daily habits build big workshops.', 'The patent office never sleeps. Neither does your streak.',
-  'One idea a day keeps the boredom away.', 'Edison tried a thousand filaments. You showed up again.', 'Reading one patent a day is a quiet superpower.',
-  'Your brain just filed a new claim.', 'Inventors notice things. You are becoming one.', 'The streak is the invention. Protect it.',
-  'Day by day, the world makes more sense.', 'Somewhere an engineer is proud of you.', 'Keep the flame. Tomorrow has 7,000 new patents in it.',
-  'Consistency is the mother of invention.', 'That is another page the future owes you.', 'You came back. That is the whole trick.',
+// Streak messages. Priority: coming back after a lost streak, milestones, a new personal best, closing in on the
+// best, then a daily rotation of true invention-history notes, encouragement and the reader's own numbers.
+// History notes are kept to well-documented facts; no made-up statistics.
+const STREAK_HISTORY = [
+  'James Dyson built 5,127 prototypes before his bagless vacuum worked. You are on day {n}.',
+  'The Wright brothers tested about 200 wing shapes in a homemade wind tunnel. Small tests, every day, add up.',
+  'Post-it Notes took about 12 years to get from a weak glue to store shelves. Patience is part of inventing.',
+  'Edison’s lab tested thousands of materials before finding a light bulb filament that lasted. Showing up is the method.',
+  'George de Mestral spent years turning burrs stuck to his dog into Velcro. Ideas need daily attention.',
+  'Every patent you open was once one person’s stubborn idea. Day {n} of seeing how they think.',
 ];
-function streakLine(n) {
-  if (n === 1) return 'Day one. Come back tomorrow to keep your streak going.';
-  if (n === 7) return 'A full week. That is a habit now.';
-  if (n === 30) return 'Thirty days. You have read more patents than most engineers do in a year.';
-  if (n % 100 === 0) return `${n} days. Legendary.`;
-  const day = Math.floor(Date.now() / 864e5);
-  return STREAK_LINES[(n + day) % STREAK_LINES.length];
+const STREAK_CHEERS = [
+  'Day {n}. One new idea in your head every single day.',
+  '{n} days in a row. Curiosity is a habit, and you have it.',
+  'Day {n}. Inventors notice things other people walk past. You are training that eye.',
+  'Day {n} done. Tomorrow’s patent is waiting.',
+  'Day {n}. The best way to have a good idea is to see a lot of them.',
+  '{n} straight days. Keep the flame lit.',
+];
+const STREAK_MILESTONES = {
+  2: 'Two days in a row. That is how habits start.',
+  3: 'Three days straight. You are officially on a streak.',
+  5: 'Five days. A whole work week of new ideas.',
+  7: 'One full week. This is a habit now.',
+  10: 'Ten days. Double digits.',
+  14: 'Two weeks without missing a day.',
+  21: 'Three weeks. They say that is how long a habit takes to stick.',
+  30: 'Thirty days. A month of inventions, one a day.',
+  50: 'Fifty days. Half way to a hundred.',
+  75: 'Seventy-five days. Three quarters of the way to triple digits.',
+  100: 'One hundred days. Triple digits. That is rare.',
+  150: '150 days. Five months of daily curiosity.',
+  200: '200 days. You could teach a class on this by now.',
+  365: 'One full year, every single day. Remarkable.',
+};
+function streakLine(n, ctx = {}) {
+  // pb: best before today (for the welcome back); rec: the record from earlier streaks that this one is chasing
+  const pb = ctx.pb || 0, rec = Streak.rec0 != null ? Streak.rec0 : 0, fill = t => t.replace(/\{n\}/g, n);
+  if (n === 1 && pb > 1) return `Welcome back. Your record is ${pb} days. Today starts the climb back to it.`;
+  if (n === 1) return 'Day one. Open any patent tomorrow to make it two.';
+  if (STREAK_MILESTONES[n]) return STREAK_MILESTONES[n] + (n === rec + 1 && rec >= 2 ? ' A new personal best, too.' : '');
+  if (n > 365 && n % 100 === 0) return `${n} days. Legendary.`;
+  if (n === rec + 1 && rec >= 3) return `New personal best: ${n} days. Your old record was ${rec}.`;
+  if (rec > n && rec - n <= 3) { const k = rec - n + 1; return `Day ${n}. ${k} more day${k === 1 ? '' : 's'} and you beat your record of ${rec}.`; }
+  const day = Math.floor(Date.now() / 864e5), r = (n + day) % 4;
+  if (r === 0 && Reads.n >= 10) return `Day ${n}. That makes ${Reads.n.toLocaleString()} patents you have opened on Workbench.`;
+  if (r === 1 || r === 3) return fill(STREAK_HISTORY[(n + day) % STREAK_HISTORY.length]);
+  return fill(STREAK_CHEERS[(n + day) % STREAK_CHEERS.length]);
 }
-function showStreak(n) {
+function showStreak(n, ctx = {}) {
   let box = $('#streakShow'); if (!box) { box = document.createElement('div'); box.id = 'streakShow'; document.body.appendChild(box); }
   const sparks = Array.from({ length: 14 }, (_, i) => `<i style="left:${8 + (i * 61) % 84}%;animation-delay:${(i * .37) % 2.2}s;animation-duration:${1.8 + (i % 4) * .4}s"></i>`).join('');
   box.innerHTML = `<div class="ss-card" role="dialog" aria-modal="true" aria-label="Daily streak">
@@ -2224,7 +2261,8 @@ function showStreak(n) {
       </svg>
       <div class="ss-num">${n}</div></div>
     <h2>Day ${n} streak</h2>
-    <p>${esc(streakLine(n))}</p>
+    <p>${esc(streakLine(n, ctx))}</p>
+    ${ctx.id && S.byId.get(ctx.id) ? `<div class="ss-today">Today’s patent: <b>${esc(nameOf(S.byId.get(ctx.id)))}</b></div>` : ''}
     <div class="ss-meta">Best ${Math.max(Streak.best, n)} · ${n === 1 ? 'Started today' : 'Keep it alive by opening any patent tomorrow'}</div>
     <button class="ss-btn" id="streakClose">Keep going</button>
   </div>`;
@@ -2886,7 +2924,7 @@ async function renderPatent(id) {
   wire();
   const d = await detail(p);
   if (S.route.id !== id) return;
-  { const r = Streak.touch(); paintStreak(); if (r.increased) Streak.setPending(Streak.count); }   // the flame shows when they leave this page
+  { const r = Streak.touch(); paintStreak(); if (r.increased) Streak.setPending(Streak.count, r.prevBest, p.id); }   // the flame shows when they leave this page
   Reads.bump(p.id);
   if (d.title && d.title !== p.name) { const ot = $('#officialTitle'); ot.textContent = 'Official title: ' + d.title; ot.hidden = false; }
   p.owner = d.owner || p.owner; p.title = d.title || p.title;
@@ -2984,7 +3022,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-08T13:43:13Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-08T13:43:13Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-08T13:51:45Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-08T13:51:45Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
