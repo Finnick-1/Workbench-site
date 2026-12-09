@@ -1,160 +1,160 @@
 {
- "generated": "2026-12-05 21:20 UTC",
- "total": 111549,
- "with_drawing": 108485,
- "with_summary": 111215,
+ "generated": "2026-12-09 20:00 UTC",
+ "total": 117339,
+ "with_drawing": 114145,
+ "with_summary": 116987,
  "sheets": 0,
  "per_row": 10,
  "fields": [
   {
    "key": "dental",
    "label": "Dental",
-   "n": 223
+   "n": 240
   },
   {
    "key": "devices",
    "label": "Medical devices",
-   "n": 7473
+   "n": 7894
   },
   {
    "key": "drugs",
    "label": "Drugs & biotech",
-   "n": 5080
+   "n": 5289
   },
   {
    "key": "personal-care",
    "label": "Personal care",
-   "n": 260
+   "n": 274
   },
   {
    "key": "plants",
    "label": "Plants & breeding",
-   "n": 277
+   "n": 292
   },
   {
    "key": "farming-food",
    "label": "Farming & food",
-   "n": 1976
+   "n": 2069
   },
   {
    "key": "home",
    "label": "Home & furniture",
-   "n": 1080
+   "n": 1162
   },
   {
    "key": "apparel",
    "label": "Clothing & footwear",
-   "n": 521
+   "n": 546
   },
   {
    "key": "sports",
    "label": "Sports & games",
-   "n": 1138
+   "n": 1203
   },
   {
    "key": "safety",
    "label": "Safety & firefighting",
-   "n": 184
+   "n": 191
   },
   {
    "key": "robotics",
    "label": "Robotics",
-   "n": 654
+   "n": 699
   },
   {
    "key": "tools",
    "label": "Tools & manufacturing",
-   "n": 2445
+   "n": 2566
   },
   {
    "key": "materials",
    "label": "Chemistry & materials",
-   "n": 5728
+   "n": 5965
   },
   {
    "key": "packaging",
    "label": "Printing & packaging",
-   "n": 2659
+   "n": 2805
   },
   {
    "key": "aerospace",
    "label": "Aerospace",
-   "n": 771
+   "n": 817
   },
   {
    "key": "vehicles",
    "label": "Vehicles & transport",
-   "n": 5513
+   "n": 5760
   },
   {
    "key": "textiles",
    "label": "Textiles & paper",
-   "n": 519
+   "n": 543
   },
   {
    "key": "construction",
    "label": "Construction & mining",
-   "n": 2449
+   "n": 2553
   },
   {
    "key": "engines",
    "label": "Engines & machinery",
-   "n": 3218
+   "n": 3399
   },
   {
    "key": "heating",
    "label": "Heating, lighting & cooling",
-   "n": 1691
+   "n": 1798
   },
   {
    "key": "weapons",
    "label": "Weapons & explosives",
-   "n": 417
+   "n": 447
   },
   {
    "key": "ai",
    "label": "AI & machine learning",
-   "n": 1538
+   "n": 1624
   },
   {
    "key": "computing",
    "label": "Computing & software",
-   "n": 17898
+   "n": 18898
   },
   {
    "key": "measurement",
    "label": "Measurement & optics",
-   "n": 9156
+   "n": 9591
   },
   {
    "key": "control",
    "label": "Control, signals & displays",
-   "n": 4328
+   "n": 4576
   },
   {
    "key": "nuclear",
    "label": "Nuclear",
-   "n": 103
+   "n": 110
   },
   {
    "key": "energy",
    "label": "Energy & batteries",
-   "n": 4801
+   "n": 5019
   },
   {
    "key": "chips",
    "label": "Semiconductors & electronics",
-   "n": 12974
+   "n": 13623
   },
   {
    "key": "telecom",
    "label": "Telecommunications",
-   "n": 15865
+   "n": 16758
   },
   {
    "key": "other",
    "label": "Other",
-   "n": 545
+   "n": 563
   }
  ],
  "careers": [
@@ -162,241 +162,241 @@
    "key": "dentist",
    "label": "Dentist & dental hygienist",
    "group": "Healthcare",
-   "n": 556
+   "n": 590
   },
   {
    "key": "physician",
    "label": "Physician & surgeon",
    "group": "Healthcare",
-   "n": 11559
+   "n": 12247
   },
   {
    "key": "nurse",
    "label": "Nurse",
    "group": "Healthcare",
-   "n": 4684
+   "n": 4966
   },
   {
    "key": "pharmacist",
    "label": "Pharmacist & drug researcher",
    "group": "Healthcare",
-   "n": 4636
+   "n": 4846
   },
   {
    "key": "physical-therapist",
    "label": "Physical therapist",
    "group": "Healthcare",
-   "n": 1179
+   "n": 1256
   },
   {
    "key": "optometrist",
    "label": "Optometrist & eye doctor",
    "group": "Healthcare",
-   "n": 882
+   "n": 941
   },
   {
    "key": "veterinarian",
    "label": "Veterinarian",
    "group": "Healthcare",
-   "n": 438
+   "n": 463
   },
   {
    "key": "lab-scientist",
    "label": "Lab scientist & biologist",
    "group": "Healthcare",
-   "n": 9341
+   "n": 9734
   },
   {
    "key": "biomedical-engineer",
    "label": "Biomedical engineer",
    "group": "Healthcare",
-   "n": 10404
+   "n": 11086
   },
   {
    "key": "electrician",
    "label": "Electrician",
    "group": "Skilled trades",
-   "n": 3390
+   "n": 3556
   },
   {
    "key": "plumber",
    "label": "Plumber & pipefitter",
    "group": "Skilled trades",
-   "n": 1448
+   "n": 1531
   },
   {
    "key": "hvac",
    "label": "HVAC technician",
    "group": "Skilled trades",
-   "n": 1523
+   "n": 1605
   },
   {
    "key": "carpenter",
    "label": "Carpenter & woodworker",
    "group": "Skilled trades",
-   "n": 1564
+   "n": 1660
   },
   {
    "key": "machinist",
    "label": "Welder & machinist",
    "group": "Skilled trades",
-   "n": 5229
+   "n": 5454
   },
   {
    "key": "mechanic",
    "label": "Auto mechanic",
    "group": "Skilled trades",
-   "n": 5518
+   "n": 5747
   },
   {
    "key": "builder",
    "label": "Construction worker & builder",
    "group": "Skilled trades",
-   "n": 4128
+   "n": 4392
   },
   {
    "key": "chef",
    "label": "Chef & food service",
    "group": "Food & land",
-   "n": 1346
+   "n": 1445
   },
   {
    "key": "farmer",
    "label": "Farmer & grower",
    "group": "Food & land",
-   "n": 2361
+   "n": 2468
   },
   {
    "key": "software-engineer",
    "label": "Software engineer",
    "group": "Engineering & tech",
-   "n": 31360
+   "n": 32785
   },
   {
    "key": "ai-engineer",
    "label": "AI & data scientist",
    "group": "Engineering & tech",
-   "n": 14018
+   "n": 14680
   },
   {
    "key": "electrical-engineer",
    "label": "Electrical & chip engineer",
    "group": "Engineering & tech",
-   "n": 38916
+   "n": 40822
   },
   {
    "key": "telecom-engineer",
    "label": "Network & telecom engineer",
    "group": "Engineering & tech",
-   "n": 16117
+   "n": 16898
   },
   {
    "key": "mechanical-engineer",
    "label": "Mechanical engineer",
    "group": "Engineering & tech",
-   "n": 21712
+   "n": 22919
   },
   {
    "key": "robotics-engineer",
    "label": "Robotics engineer",
    "group": "Engineering & tech",
-   "n": 6536
+   "n": 6884
   },
   {
    "key": "chemical-engineer",
    "label": "Chemist & chemical engineer",
    "group": "Engineering & tech",
-   "n": 11766
+   "n": 12242
   },
   {
    "key": "materials-scientist",
    "label": "Materials scientist",
    "group": "Engineering & tech",
-   "n": 16968
+   "n": 17687
   },
   {
    "key": "civil-engineer",
    "label": "Civil engineer & architect",
    "group": "Engineering & tech",
-   "n": 1724
+   "n": 1825
   },
   {
    "key": "aerospace-engineer",
    "label": "Aerospace engineer & pilot",
    "group": "Engineering & tech",
-   "n": 2724
+   "n": 2902
   },
   {
    "key": "automotive-engineer",
    "label": "Automotive engineer",
    "group": "Engineering & tech",
-   "n": 11885
+   "n": 12539
   },
   {
    "key": "energy-engineer",
    "label": "Energy & battery engineer",
    "group": "Engineering & tech",
-   "n": 9288
+   "n": 9770
   },
   {
    "key": "firefighter",
    "label": "Firefighter & safety officer",
    "group": "Public safety",
-   "n": 1258
+   "n": 1340
   },
   {
    "key": "defense",
    "label": "Police & military",
    "group": "Public safety",
-   "n": 1702
+   "n": 1816
   },
   {
    "key": "teacher",
    "label": "Teacher & trainer",
    "group": "Creative & service",
-   "n": 1093
+   "n": 1158
   },
   {
    "key": "athlete",
    "label": "Athlete & coach",
    "group": "Creative & service",
-   "n": 1713
+   "n": 1824
   },
   {
    "key": "game-designer",
    "label": "Game designer",
    "group": "Creative & service",
-   "n": 2290
+   "n": 2424
   },
   {
    "key": "musician",
    "label": "Musician & audio engineer",
    "group": "Creative & service",
-   "n": 1226
+   "n": 1304
   },
   {
    "key": "photographer",
    "label": "Photographer & filmmaker",
    "group": "Creative & service",
-   "n": 3229
+   "n": 3361
   },
   {
    "key": "fashion-designer",
    "label": "Fashion & textile designer",
    "group": "Creative & service",
-   "n": 853
+   "n": 889
   },
   {
    "key": "cosmetologist",
    "label": "Cosmetologist & barber",
    "group": "Creative & service",
-   "n": 602
+   "n": 645
   },
   {
    "key": "logistics",
    "label": "Warehouse & logistics worker",
    "group": "Creative & service",
-   "n": 4558
+   "n": 4793
   }
  ],
  "famous": [
@@ -467,7 +467,7 @@
   "university": [
    {
     "name": "The Regents of the University of California",
-    "n": 114,
+    "n": 124,
     "field": "drugs"
    },
    {
@@ -477,13 +477,18 @@
    },
    {
     "name": "The Board of Trustees of the Leland Stanford Junior University",
-    "n": 58,
+    "n": 62,
     "field": "drugs"
    },
    {
     "name": "Massachusetts Institute of Technology",
-    "n": 55,
+    "n": 59,
     "field": "devices"
+   },
+   {
+    "name": "Northwestern University",
+    "n": 42,
+    "field": "drugs"
    },
    {
     "name": "ZHEJIANG UNIVERSITY",
@@ -491,24 +496,24 @@
     "field": "computing"
    },
    {
-    "name": "Northwestern University",
-    "n": 37,
-    "field": "drugs"
-   },
-   {
     "name": "IUCF-HYU (INDUSTRY-UNIVERSITY COOPERATION FOUNDATION HANYANG UNIVERSITY)",
-    "n": 36,
+    "n": 39,
     "field": "chips"
    },
    {
     "name": "SEOUL NATIONAL UNIVERSITY R&DB FOUNDATION",
-    "n": 33,
+    "n": 35,
     "field": "computing"
    },
    {
     "name": "City University of Hong Kong",
-    "n": 31,
-    "field": "materials"
+    "n": 32,
+    "field": "chips"
+   },
+   {
+    "name": "PRINCE MOHAMMAD BIN FAHD UNIVERSITY",
+    "n": 32,
+    "field": "computing"
    },
    {
     "name": "KOREA UNIVERSITY RESEARCH AND BUSINESS FOUNDATION",
@@ -516,29 +521,24 @@
     "field": "computing"
    },
    {
-    "name": "PRINCE MOHAMMAD BIN FAHD UNIVERSITY",
+    "name": "Imam Abdulrahman Bin Faisal University",
     "n": 31,
-    "field": "computing"
-   },
-   {
-    "name": "The Johns Hopkins University",
-    "n": 29,
     "field": "drugs"
    },
    {
-    "name": "Imam Abdulrahman Bin Faisal University",
-    "n": 29,
+    "name": "The Johns Hopkins University",
+    "n": 30,
+    "field": "drugs"
+   },
+   {
+    "name": "The Regents of the University of Michigan",
+    "n": 28,
     "field": "drugs"
    },
    {
     "name": "The Hong Kong University of Science and Technology",
-    "n": 27,
+    "n": 28,
     "field": "computing"
-   },
-   {
-    "name": "The Regents of the University of Michigan",
-    "n": 26,
-    "field": "drugs"
    },
    {
     "name": "Arizona Board of Regents on Behalf of Arizona State University",
@@ -552,28 +552,38 @@
    },
    {
     "name": "The Trustees of the University of Pennsylvania",
-    "n": 23,
-    "field": "drugs"
-   },
-   {
-    "name": "Board of Regents, The University of Texas System",
-    "n": 21,
+    "n": 24,
     "field": "drugs"
    },
    {
     "name": "Washington University",
-    "n": 21,
+    "n": 23,
     "field": "devices"
    },
    {
+    "name": "Board of Regents, The University of Texas System",
+    "n": 22,
+    "field": "drugs"
+   },
+   {
     "name": "Northeastern University",
-    "n": 20,
+    "n": 21,
     "field": "computing"
    },
    {
     "name": "Korea University Research and Business Foundation",
-    "n": 19,
+    "n": 20,
     "field": "drugs"
+   },
+   {
+    "name": "Arizona Board of Regents on Behalf of the University of Arizona",
+    "n": 19,
+    "field": "measurement"
+   },
+   {
+    "name": "California Institute of Technology",
+    "n": 19,
+    "field": "materials"
    },
    {
     "name": "Regents of the University of Minnesota",
@@ -581,14 +591,14 @@
     "field": "devices"
    },
    {
-    "name": "Arizona Board of Regents on Behalf of the University of Arizona",
-    "n": 18,
-    "field": "measurement"
+    "name": "The Trustees of Columbia University in the City of New York",
+    "n": 19,
+    "field": "drugs"
    },
    {
-    "name": "California Institute of Technology",
+    "name": "NATIONAL TSING HUA UNIVERSITY",
     "n": 18,
-    "field": "materials"
+    "field": "devices"
    },
    {
     "name": "RESEARCH & BUSINESS FOUNDATION SUNGKYUNKWAN UNIVERSITY",
@@ -596,7 +606,7 @@
     "field": "chips"
    },
    {
-    "name": "The Trustees of Columbia University in the City of New York",
+    "name": "University of Pittsburgh—Of the Commonwealth System of Higher Education",
     "n": 18,
     "field": "drugs"
    },
@@ -606,14 +616,19 @@
     "field": "materials"
    },
    {
+    "name": "University of Washington",
+    "n": 17,
+    "field": "materials"
+   },
+   {
     "name": "TSINGHUA UNIVERSITY",
     "n": 17,
     "field": "ai"
    },
    {
-    "name": "NATIONAL TSING HUA UNIVERSITY",
+    "name": "Yale University",
     "n": 17,
-    "field": "devices"
+    "field": "drugs"
    },
    {
     "name": "University of Virginia Patent Foundation",
@@ -626,55 +641,40 @@
     "field": "devices"
    },
    {
+    "name": "The Texas A&M University System",
+    "n": 17,
+    "field": "devices"
+   },
+   {
     "name": "University of Central Florida Research Foundation, Inc.",
     "n": 17,
     "field": "computing"
    },
    {
-    "name": "University of Washington",
-    "n": 16,
-    "field": "materials"
-   },
-   {
-    "name": "Yale University",
-    "n": 16,
-    "field": "drugs"
-   },
-   {
-    "name": "University of Pittsburgh—Of the Commonwealth System of Higher Education",
-    "n": 16,
-    "field": "drugs"
-   },
-   {
-    "name": "OSAKA UNIVERSITY",
-    "n": 16,
-    "field": "drugs"
-   },
-   {
-    "name": "TOHOKU UNIVERSITY",
-    "n": 15,
+    "name": "KING SAUD UNIVERSITY",
+    "n": 17,
     "field": "devices"
    },
    {
     "name": "CALIFORNIA INSTITUTE OF TECHNOLOGY",
-    "n": 15,
+    "n": 16,
     "field": "measurement"
    },
    {
     "name": "The Hong Kong Polytechnic University",
-    "n": 15,
+    "n": 16,
     "field": "devices"
    }
   ],
   "institute": [
    {
     "name": "Electronics and Telecommunications Research Institute",
-    "n": 115,
+    "n": 118,
     "field": "telecom"
    },
    {
     "name": "ELECTRONICS AND TELECOMMUNICATIONS RESEARCH INSTITUTE",
-    "n": 104,
+    "n": 108,
     "field": "telecom"
    },
    {
@@ -684,8 +684,13 @@
    },
    {
     "name": "Wisconsin Alumni Research Foundation",
-    "n": 48,
+    "n": 52,
     "field": "drugs"
+   },
+   {
+    "name": "Fraunhofer-Gesellschaft zur Foerderung der angewandten Forschung e.V.",
+    "n": 42,
+    "field": "telecom"
    },
    {
     "name": "INDUSTRIAL TECHNOLOGY RESEARCH INSTITUTE",
@@ -693,19 +698,19 @@
     "field": "chips"
    },
    {
-    "name": "Fraunhofer-Gesellschaft zur Foerderung der angewandten Forschung e.V.",
-    "n": 41,
-    "field": "telecom"
-   },
-   {
     "name": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
-    "n": 40,
+    "n": 41,
     "field": "telecom"
    },
    {
     "name": "POSTECH RESEARCH AND BUSINESS DEVELOPMENT FOUNDATION",
     "n": 29,
     "field": "computing"
+   },
+   {
+    "name": "Mayo Foundation for Medical Education and Research",
+    "n": 28,
+    "field": "devices"
    },
    {
     "name": "B1 INSTITUTE OF IMAGE TECHNOLOGY, INC.",
@@ -723,13 +728,8 @@
     "field": "computing"
    },
    {
-    "name": "Mayo Foundation for Medical Education and Research",
-    "n": 26,
-    "field": "devices"
-   },
-   {
     "name": "Ohio State Innovation Foundation",
-    "n": 24,
+    "n": 25,
     "field": "drugs"
    },
    {
@@ -744,17 +744,22 @@
    },
    {
     "name": "Korea Electronics Technology Institute",
-    "n": 20,
+    "n": 21,
     "field": "computing"
    },
    {
     "name": "The Broad Institute, Inc.",
-    "n": 20,
+    "n": 21,
     "field": "drugs"
    },
    {
+    "name": "FRAUNHOFER-GESELLSCHAFT ZUR FÖRDERUNG DER ANGEWANDTEN FORSCHUNG E.V.",
+    "n": 20,
+    "field": "telecom"
+   },
+   {
     "name": "The General Hospital Corporation",
-    "n": 19,
+    "n": 20,
     "field": "drugs"
    },
    {
@@ -763,24 +768,34 @@
     "field": "computing"
    },
    {
-    "name": "FRAUNHOFER-GESELLSCHAFT ZUR FÖRDERUNG DER ANGEWANDTEN FORSCHUNG E.V.",
-    "n": 18,
-    "field": "telecom"
-   },
-   {
     "name": "NATIONAL INSTITUTE OF ADVANCED INDUSTRIAL SCIENCE AND TECHNOLOGY",
-    "n": 17,
+    "n": 18,
     "field": "materials"
    },
    {
     "name": "Toyota Research Institute, Inc.",
-    "n": 14,
-    "field": "computing"
+    "n": 15,
+    "field": "vehicles"
    },
    {
     "name": "Korea Institute of Science and Technology",
-    "n": 14,
+    "n": 15,
     "field": "materials"
+   },
+   {
+    "name": "Tianma Advanced Display Technology Institute (Xiamen) Co., Ltd.",
+    "n": 14,
+    "field": "control"
+   },
+   {
+    "name": "WILUS INSTITUTE OF STANDARDS AND TECHNOLOGY INC.",
+    "n": 14,
+    "field": "telecom"
+   },
+   {
+    "name": "The Penn State Research Foundation",
+    "n": 12,
+    "field": "chips"
    },
    {
     "name": "KOREA INSTITUTE OF SCIENCE AND TECHNOLOGY",
@@ -788,22 +803,7 @@
     "field": "materials"
    },
    {
-    "name": "Tianma Advanced Display Technology Institute (Xiamen) Co., Ltd.",
-    "n": 12,
-    "field": "control"
-   },
-   {
     "name": "ELECTRONICS and TELECOMMUNICATIONS RESEARCH INSTITUTE",
-    "n": 11,
-    "field": "telecom"
-   },
-   {
-    "name": "The Penn State Research Foundation",
-    "n": 11,
-    "field": "chips"
-   },
-   {
-    "name": "WILUS INSTITUTE OF STANDARDS AND TECHNOLOGY INC.",
     "n": 11,
     "field": "telecom"
    },
@@ -811,6 +811,11 @@
     "name": "PURDUE RESEARCH FOUNDATION",
     "n": 10,
     "field": "materials"
+   },
+   {
+    "name": "The Brigham and Women's Hospital, Inc.",
+    "n": 10,
+    "field": "drugs"
    },
    {
     "name": "Hong Kong Applied Science and Technology Research Institute Company Limited",
@@ -833,11 +838,6 @@
     "field": "computing"
    },
    {
-    "name": "The Brigham and Women's Hospital, Inc.",
-    "n": 9,
-    "field": "drugs"
-   },
-   {
     "name": "DANA-FARBER CANCER INSTITUTE, INC.",
     "n": 9,
     "field": "drugs"
@@ -846,6 +846,11 @@
     "name": "China Mobile Communication Co., Ltd Research Institute",
     "n": 9,
     "field": "telecom"
+   },
+   {
+    "name": "KOREA AEROSPACE RESEARCH INSTITUTE",
+    "n": 8,
+    "field": "measurement"
    },
    {
     "name": "DAEGU GYEONGBUK INSTITUTE OF SCIENCE AND TECHNOLOGY",
@@ -861,33 +866,28 @@
     "name": "SAMSUNG LIFE PUBLIC WELFARE FOUNDATION",
     "n": 8,
     "field": "devices"
-   },
-   {
-    "name": "KOREA AEROSPACE RESEARCH INSTITUTE",
-    "n": 7,
-    "field": "measurement"
    }
   ],
   "government": [
    {
     "name": "GlobalFoundries U.S. Inc.",
-    "n": 42,
+    "n": 43,
     "field": "chips"
    },
    {
     "name": "United States of America as represented by the Secretary of the Air Force",
-    "n": 38,
+    "n": 40,
     "field": "aerospace"
    },
    {
-    "name": "The Government of the United States of America, as represented by the Secretary of the Navy",
-    "n": 30,
-    "field": "measurement"
+    "name": "U.S. Bank National Association",
+    "n": 32,
+    "field": "computing"
    },
    {
-    "name": "U.S. Bank National Association",
-    "n": 29,
-    "field": "computing"
+    "name": "The Government of the United States of America, as represented by the Secretary of the Navy",
+    "n": 31,
+    "field": "measurement"
    },
    {
     "name": "The United States of America, as represented by the Secretary, Department of Health and Human Services",
@@ -895,23 +895,23 @@
     "field": "drugs"
    },
    {
-    "name": "United States of America as represented by the Administrator of NASA",
-    "n": 13,
+    "name": "The United States of America, as represented by the Secretary of the Navy",
+    "n": 15,
     "field": "measurement"
    },
    {
     "name": "Lenovo (United States) Inc.",
-    "n": 13,
-    "field": "computing"
+    "n": 15,
+    "field": "telecom"
    },
    {
-    "name": "The United States of America, as represented by the Secretary of the Navy",
-    "n": 12,
+    "name": "United States of America as represented by the Administrator of NASA",
+    "n": 14,
     "field": "measurement"
    },
    {
     "name": "United States of America as represented by the Secretary of the Navy",
-    "n": 11,
+    "n": 12,
     "field": "telecom"
    },
    {
@@ -921,18 +921,23 @@
    },
    {
     "name": "United States Government as represented by the Department of Veterans Affairs",
-    "n": 8,
+    "n": 9,
     "field": "devices"
    },
    {
     "name": "The United States of America as represented by the Secretary of the Army",
-    "n": 7,
+    "n": 8,
     "field": "aerospace"
    },
    {
     "name": "GLOBALFOUNDRIES U.S. Inc.",
-    "n": 7,
+    "n": 8,
     "field": "chips"
+   },
+   {
+    "name": "GOVERNMENT OF THE UNITED STATES OF AMERICA, AS REPRESENTED BY THE SECRETARY OF COMMERCE",
+    "n": 7,
+    "field": "measurement"
    },
    {
     "name": "UNITED STATES OF AMERICA AS REPRESENTED BY THE SECRETARY OF THE ARMY",
@@ -945,9 +950,9 @@
     "field": "vehicles"
    },
    {
-    "name": "GOVERNMENT OF THE UNITED STATES OF AMERICA, AS REPRESENTED BY THE SECRETARY OF COMMERCE",
-    "n": 6,
-    "field": "measurement"
+    "name": "The United States of America, as represented by the Secretary of Agriculture",
+    "n": 7,
+    "field": "drugs"
    },
    {
     "name": "The United States of America as represented by the Secretary of the Navy",
@@ -960,22 +965,17 @@
     "field": "computing"
    },
    {
+    "name": "Lenovo Global Technology (United States) Inc.",
+    "n": 5,
+    "field": "computing"
+   },
+   {
     "name": "GLOBALFOUNDRIES U.S. INC.",
     "n": 5,
     "field": "chips"
    },
    {
-    "name": "The United States of America, as represented by the Secretary of Agriculture",
-    "n": 5,
-    "field": "drugs"
-   },
-   {
     "name": "U.S. Bancorp, National Association",
-    "n": 4,
-    "field": "computing"
-   },
-   {
-    "name": "Lenovo Global Technology (United States) Inc.",
     "n": 4,
     "field": "computing"
    },
@@ -988,6 +988,11 @@
     "name": "The United States of America as Represented by the Secretary of the Army",
     "n": 4,
     "field": "engines"
+   },
+   {
+    "name": "The Government of the United States as represented by the Director, National Security Agency",
+    "n": 3,
+    "field": "telecom"
    },
    {
     "name": "United States Performance Center, LLC",
@@ -1010,14 +1015,14 @@
     "field": "measurement"
    },
    {
-    "name": "The Government of the United States as represented by the Director, National Security Agency",
+    "name": "GLOBALFOUNDRIES U.S. Inc",
     "n": 2,
     "field": "chips"
    },
    {
-    "name": "GLOBALFOUNDRIES U.S. Inc",
+    "name": "LENOVO (UNITED STATES) INC.",
     "n": 2,
-    "field": "chips"
+    "field": "computing"
    },
    {
     "name": "United States Automobile Association (USAA)",
@@ -1033,6 +1038,11 @@
     "name": "U.S. WELL SERVICES, LLC",
     "n": 2,
     "field": "construction"
+   },
+   {
+    "name": "U.S. Department of Energy",
+    "n": 2,
+    "field": "drugs"
    },
    {
     "name": "SANOFI-AVENTIS U.S. LLC",
@@ -1058,228 +1068,553 @@
     "name": "United States Pipe and Foundry Company, LLC",
     "n": 2,
     "field": "engines"
-   },
-   {
-    "name": "The Government of the United States of America, as represented by the Secretary of Homeland Security",
-    "n": 2,
-    "field": "materials"
-   },
-   {
-    "name": "THE SECRETARY, MINISTRY OF ELECTRONICS AND INFORMATION TECHNOLOGY, GOVT. OF INDIA",
-    "n": 2,
-    "field": "materials"
    }
   ],
   "company": [
    {
     "name": "SAMSUNG ELECTRONICS CO., LTD.",
-    "n": 1417,
+    "n": 1524,
     "field": "chips"
    },
    {
     "name": "Samsung Electronics Co., Ltd.",
-    "n": 1373,
+    "n": 1439,
     "field": "chips"
    },
    {
     "name": "QUALCOMM Incorporated",
-    "n": 1170,
+    "n": 1227,
     "field": "telecom"
    },
    {
     "name": "CANON KABUSHIKI KAISHA",
-    "n": 754,
+    "n": 780,
     "field": "measurement"
    },
    {
     "name": "Dell Products L.P.",
-    "n": 699,
-    "field": "computing"
-   },
-   {
-    "name": "TOYOTA JIDOSHA KABUSHIKI KAISHA",
-    "n": 677,
-    "field": "vehicles"
-   },
-   {
-    "name": "International Business Machines Corporation",
-    "n": 660,
+    "n": 723,
     "field": "computing"
    },
    {
     "name": "Samsung Display Co., Ltd.",
-    "n": 660,
+    "n": 696,
     "field": "chips"
    },
    {
+    "name": "TOYOTA JIDOSHA KABUSHIKI KAISHA",
+    "n": 693,
+    "field": "vehicles"
+   },
+   {
+    "name": "International Business Machines Corporation",
+    "n": 685,
+    "field": "computing"
+   },
+   {
     "name": "Apple Inc.",
-    "n": 636,
+    "n": 671,
     "field": "telecom"
    },
    {
     "name": "HUAWEI TECHNOLOGIES CO., LTD.",
-    "n": 579,
+    "n": 617,
     "field": "telecom"
    },
    {
     "name": "Micron Technology, Inc.",
-    "n": 530,
+    "n": 567,
     "field": "computing"
    },
    {
     "name": "LG ELECTRONICS INC.",
-    "n": 507,
+    "n": 548,
     "field": "telecom"
    },
    {
     "name": "SAMSUNG DISPLAY CO., LTD.",
-    "n": 500,
+    "n": 532,
     "field": "chips"
    },
    {
     "name": "Canon Kabushiki Kaisha",
-    "n": 487,
+    "n": 503,
     "field": "measurement"
    },
    {
-    "name": "Intel Corporation",
-    "n": 452,
-    "field": "chips"
-   },
-   {
     "name": "Microsoft Technology Licensing, LLC",
-    "n": 434,
+    "n": 465,
     "field": "computing"
    },
    {
+    "name": "Intel Corporation",
+    "n": 459,
+    "field": "chips"
+   },
+   {
     "name": "Hyundai Motor Company",
-    "n": 412,
+    "n": 429,
     "field": "vehicles"
    },
    {
     "name": "TAIWAN SEMICONDUCTOR MANUFACTURING COMPANY, LTD.",
-    "n": 389,
+    "n": 420,
     "field": "chips"
    },
    {
     "name": "Amazon Technologies, Inc.",
-    "n": 366,
-    "field": "computing"
-   },
-   {
-    "name": "NEC CORPORATION",
-    "n": 360,
+    "n": 399,
     "field": "computing"
    },
    {
     "name": "LG Display Co., Ltd.",
-    "n": 360,
+    "n": 371,
     "field": "chips"
    },
    {
+    "name": "NEC CORPORATION",
+    "n": 370,
+    "field": "computing"
+   },
+   {
     "name": "Taiwan Semiconductor Manufacturing Company, Ltd.",
-    "n": 343,
+    "n": 366,
     "field": "chips"
    },
    {
     "name": "Huawei Technologies Co., Ltd.",
-    "n": 337,
+    "n": 354,
     "field": "telecom"
    },
    {
     "name": "HYUNDAI MOTOR COMPANY",
-    "n": 322,
+    "n": 337,
     "field": "vehicles"
    },
    {
     "name": "Robert Bosch GmbH",
-    "n": 301,
+    "n": 325,
     "field": "vehicles"
    },
    {
     "name": "Applied Materials, Inc.",
-    "n": 296,
+    "n": 312,
     "field": "chips"
    },
    {
-    "name": "NVIDIA Corporation",
-    "n": 296,
-    "field": "computing"
-   },
-   {
-    "name": "Telefonaktiebolaget LM Ericsson (publ)",
-    "n": 292,
+    "name": "Cisco Technology, Inc.",
+    "n": 309,
     "field": "telecom"
    },
    {
     "name": "Google LLC",
-    "n": 291,
+    "n": 307,
     "field": "computing"
    },
    {
-    "name": "Cisco Technology, Inc.",
-    "n": 289,
+    "name": "NVIDIA Corporation",
+    "n": 306,
+    "field": "computing"
+   },
+   {
+    "name": "Telefonaktiebolaget LM Ericsson (publ)",
+    "n": 306,
+    "field": "telecom"
+   },
+   {
+    "name": "Nokia Technologies Oy",
+    "n": 297,
     "field": "telecom"
    },
    {
     "name": "GUANGDONG OPPO MOBILE TELECOMMUNICATIONS CORP., LTD.",
-    "n": 286,
+    "n": 294,
     "field": "telecom"
    },
    {
     "name": "SK hynix Inc.",
-    "n": 276,
+    "n": 289,
     "field": "computing"
    },
    {
-    "name": "FUJIFILM Corporation",
-    "n": 272,
-    "field": "devices"
-   },
-   {
-    "name": "Nokia Technologies Oy",
-    "n": 271,
-    "field": "telecom"
-   },
-   {
     "name": "GM GLOBAL TECHNOLOGY OPERATIONS LLC",
-    "n": 270,
+    "n": 287,
     "field": "vehicles"
    },
    {
     "name": "TEXAS INSTRUMENTS INCORPORATED",
-    "n": 267,
+    "n": 287,
     "field": "chips"
+   },
+   {
+    "name": "FUJIFILM Corporation",
+    "n": 281,
+    "field": "devices"
    },
    {
     "name": "DENSO CORPORATION",
-    "n": 265,
+    "n": 279,
     "field": "vehicles"
    },
    {
-    "name": "SEIKO EPSON CORPORATION",
-    "n": 265,
-    "field": "measurement"
-   },
-   {
     "name": "Hewlett Packard Enterprise Development LP",
-    "n": 258,
+    "n": 270,
     "field": "telecom"
    },
    {
-    "name": "MURATA MANUFACTURING CO., LTD.",
-    "n": 251,
-    "field": "chips"
+    "name": "SEIKO EPSON CORPORATION",
+    "n": 266,
+    "field": "measurement"
+   },
+   {
+    "name": "GOOGLE LLC",
+    "n": 256,
+    "field": "computing"
    }
   ]
  },
  "owner_counts": {
-  "company": 25457,
-  "university": 1237,
-  "government": 95,
-  "institute": 613
+  "company": 26366,
+  "university": 1256,
+  "government": 99,
+  "institute": 638
  },
  "stories": [
+  {
+   "patent": "2524035",
+   "field": "famous",
+   "headline": "Three-electrode transistor made from semiconductive materials",
+   "summary": "This patent describes a circuit element with three electrodes that uses semiconductive materials, and its title calls it the transistor. No abstract was supplied, so how it works is not described here.",
+   "why": "The practical problem the device addresses is not stated in the material provided, which gives only a title. Any claim about its purpose or performance would need the full patent text.",
+   "points": [
+    "The patent covers a circuit element with three electrodes, which are the contact points where current enters or leaves, built from semiconductive materials (materials that conduct electricity only partly).",
+    "The title identifies the device as the transistor.",
+    "The title is the only description supplied, so the record says nothing about how the three electrodes are arranged.",
+    "No abstract was supplied, so the record does not explain how the device works or how its approach differs from earlier parts.",
+    "The record names no owner, and it gives no test results, performance numbers, intended users or target problem."
+   ],
+   "score": 10,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12742157",
+   "field": "drugs",
+   "headline": "Method grows beating heart organoids from pluripotent stem cells",
+   "summary": "This patent describes a method for growing a heart organoid from pluripotent stem cells. Cells are clumped together, Wnt signaling is turned on to create cardiac mesoderm, and then Wnt signaling is blocked so the tissue forms a beating organoid with muscle, chamber-lining and outer-layer tissue.",
+   "why": "The abstract does not name a specific problem or application. It describes a way to produce a lab-made heart structure with several tissue layers and a chamber that beats, which could serve as a model of heart tissue.",
+   "points": [
+    "The invention is a method for making a heart organoid, a small lab-grown cluster of cells that mimics parts of a heart, starting from pluripotent stem cells (cells that can become many tissue types).",
+    "The process begins by gathering the stem cells into a three-dimensional clump called a cellular aggregate.",
+    "Next, Wnt signaling (a cell communication pathway that guides development) is switched on, which pushes the clump to become cardiac mesoderm, an early heart-forming tissue.",
+    "Wnt signaling is then inhibited in that tissue, which leads it to form the heart organoid.",
+    "The resulting organoid contains myocardial tissue (heart muscle), endocardial tissue forming at least one chamber, and epicardial tissue covering at least part of the outer surface of the muscle.",
+    "The abstract states that the organoid beats, and it also covers organoids made by this method.",
+    "The abstract gives no test results, no timelines, and no stated uses, so how closely the organoid matches a real heart and who would use it are not described."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12782338",
+   "field": "measurement",
+   "headline": "Method picks personalized cancer vaccine targets using transposable elements",
+   "summary": "This is a method for finding cancer vaccine targets by looking for proteins that are far more active in tumor tissue than in healthy tissue, using transposable elements as the source of candidate antigens. Vaccines are made for the selected proteins and matched to a patient using that patient's own tissue measurements, which can be taken with a microarray.",
+   "why": "Tumors differ from patient to patient, so a vaccine target that suits one person may not suit another. This approach aims to choose vaccines from each patient's own healthy and tumor measurements, though the abstract does not show whether it works.",
+   "points": [
+    "The patent describes a system and method for finding cancer antigens (molecules a vaccine can train the immune system to target) by using transposable elements, which are DNA segments that can move around the genome.",
+    "It compares protein levels in healthy tissue with levels in tumor tissue and selects proteins whose difference is greater than a set threshold.",
+    "Cancer vaccines are then generated for the selected antigens.",
+    "For an individual patient, the method uses that patient's own healthy-tissue and tumor-tissue measurements to choose which vaccine to use.",
+    "Patient measurements can be taken with a microarray (a chip of probes that stick to matching RNA), with separate probe sets for transposable element RNA, for MHC haplotypes (immune-system gene variants) and for APOBEC genotypes (variants of the APOBEC gene family).",
+    "The abstract gives no test results, no threshold value, no cancer types and no evidence that the resulting vaccines work in patients."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12718078",
+   "field": "ai",
+   "headline": "Beam lattice material learns new behaviors by tuning its own stiffness",
+   "summary": "This patent describes a beam for use in a lattice that forms a mechanical neural network, a metamaterial (an engineered material whose behavior comes from its structure). The lattice learns by tuning the stiffness of its beams in response to continuous external loads, with layers of nodes arranged like the neurons in an artificial neural network.",
+   "why": "The abstract does not state a specific problem or application. In general terms, it describes a material whose mechanical behavior can be adjusted through exposure to loads, instead of being fixed in advance, and the lattice can be built in two or three dimensions and in arbitrary shapes.",
+   "points": [
+    "The invention is a beam designed for a lattice that forms a mechanical neural network (MNN), a material meant to learn a set of properties.",
+    "Each beam changes its stiffness in response to external load, meaning the forces applied to it.",
+    "The lattice learns by tuning the stiffness of its individual beams, with learning driven by exposure to continuous external loads.",
+    "The design borrows from artificial neural networks: the MNN has multiple layers of nodes, and each node is analogous to a neuron.",
+    "Unlike a conventional fixed material, the structure's properties are adjusted through the stiffness of its parts rather than set once at manufacture.",
+    "The lattice can be two or three dimensional and can fill volumes of arbitrary shape.",
+    "The abstract gives no test results, no description of how stiffness is physically changed, and no named applications or users."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12722785",
+   "field": "aerospace",
+   "headline": "Aircraft system ejects passenger seat pallets on parachutes",
+   "summary": "This is an aircraft safety system with swing-up doors, tracks and seat pallets that hold the passenger seats. When an activation control is actuated, the doors open, the pallets are forced out along the tracks, and a parachute on each pallet deploys for descent.",
+   "why": "It targets the situation where an aircraft has been determined to be unsafe to land, offering a way to get passengers off the aircraft. The abstract offers no test data, so how well it works is not stated.",
+   "points": [
+    "The invention is a passenger evacuation system built into an aircraft, made up of swing-up doors, seat pallets, tracks and an activation control.",
+    "When the activation control is actuated, the swing-up doors open and the seat pallets, which carry the passenger seats, are forced out of the aircraft along the tracks.",
+    "A parachute attached to each seat pallet deploys so the pallets can descend to the ground.",
+    "It addresses the case where an aircraft has been determined to be unsafe to land.",
+    "The abstract describes it as a safety feature meant to evacuate passengers from the aircraft. It names no users or buyers.",
+    "The abstract gives no test results, descent speeds, pallet sizes, altitude limits or details of who decides the aircraft is unsafe to land."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12804331",
+   "field": "telecom",
+   "headline": "Device reads auditory brain signals and turns them into audio",
+   "summary": "This is a processing device interfaced with the auditory region of a person's brain. It converts incoming nerve-impulse signals into an audio signal representing what the person heard, and in some embodiments converts audio into nerve impulses delivered to that region so the person perceives the sound.",
+   "why": "The abstract does not state a specific problem. The two-way conversion between sound and auditory nerve signals suggests a way to capture what a person perceives and to deliver sound directly to the brain's hearing region, but no results are given to show how well it works.",
+   "points": [
+    "The invention is a processing device that connects to the part of the brain responsible for hearing.",
+    "It receives signals tied to the nerve impulses (electrical messages) that travel to that brain region after the ear picks up a sound.",
+    "It processes those signals and produces an audio signal representing what the person actually perceived of the sound.",
+    "In some embodiments it works in reverse: it takes an audio signal, converts it into a sequence of nerve impulses, and delivers those impulses to the auditory region so the person perceives the sound.",
+    "The approach connects to the brain's auditory region itself, rather than only to the ear.",
+    "The abstract does not name the intended users or a specific medical condition, so who would use it is not stated.",
+    "The abstract gives no test results, performance figures, or description of the hardware used to connect to the brain."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12731388",
+   "field": "computing",
+   "headline": "Software reads retinal photos to predict Alzheimer's disease automatically",
+   "summary": "This patent describes a machine learning system that takes retinal fundus images (photos of the back of the eye), classifies the retinal features in them, and predicts whether they indicate the presence or onset of Alzheimer's disease. It runs on a processor with memory, using models trained to do both steps without manual labeling.",
+   "why": "Reading retinal images for signs of Alzheimer's has relied on people labeling features by hand, and this system aims to automate that step. The abstract claims better prediction accuracy but gives no data to show it.",
+   "points": [
+    "The invention is a machine learning system and method that predicts the presence or onset of Alzheimer's disease from retinal fundus images, which are photos of the back of the eye.",
+    "It has a processor running one or more machine learning models, plus a memory device connected to that processor.",
+    "The models are trained to process images from an image acquisition system, classify the retinal features in them, and then judge whether the images point to Alzheimer's disease.",
+    "Its different approach is full automation: the abstract says it removes the need for people to label retinal features by hand.",
+    "The abstract also says the automated approach improves prediction accuracy, though it does not say compared with what.",
+    "The problem addressed is that analyzing retinal images for Alzheimer's signs has depended on manual labeling of features.",
+    "The abstract gives no test results, accuracy figures, training data details or clinical validation, and it does not say who would operate the system."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12727777",
+   "field": "devices",
+   "headline": "Millimeter-wave radar method estimates ECG without skin contact",
+   "summary": "This is a method that uses millimeter-wave radar to detect the heart's physical motion from a distance and extract it from the returning echo. A trained deep learning network then converts that motion data into an ECG reading for the current moment.",
+   "why": "Standard ECG measurement relies on sensors attached to the skin, and this method aims to get an ECG reading without them. The abstract does not report how accurate the output is, so its practical value is not yet shown.",
+   "points": [
+    "The invention is a method for monitoring a person's electrocardiogram (ECG, the heart's electrical signal) without any contact with the body.",
+    "A millimeter-wave radar sends a signal toward the person and records the echo that bounces back.",
+    "Signal processing pulls out cardiac mechanical activity data, meaning the heart's physical movement, which is hidden in that echo.",
+    "A deep learning network (a trained, layered software model) learns to map that mechanical movement to the heart's electrical activity, in what the patent calls a cross-domain mapping.",
+    "The network is built end to end, so it goes straight from the extracted movement data to an ECG output without hand-built steps in between.",
+    "Once trained, the method takes movement data from the current moment and outputs an ECG measurement for that moment.",
+    "The abstract gives no accuracy figures, test results, training data details or intended settings, so how well it works is not stated."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12755738",
+   "field": "control",
+   "headline": "Method decodes speech and context from brain signals",
+   "summary": "This patent describes a method for decoding speech and its context from a person's brain. It records neural or optical signals from the cortex, extracts context-related and speech-related features, and decodes them.",
+   "why": "The abstract does not name a specific problem. Methods like this are generally aimed at reading speech information directly from the brain, but the abstract does not say who would use it or how well it works.",
+   "points": [
+    "The invention is a method for decoding speech, and the context around it, from a person's brain activity.",
+    "It reads neural signals (electrical activity from brain cells) or optical signals (light-based measurements) from the cortical region, the brain's outer layer.",
+    "The method extracts two kinds of features from those signals: context-related features and speech-related features.",
+    "Those extracted features are then decoded, which means translated into information about the speech or its context.",
+    "What sets the approach apart, going by the abstract, is that it decodes context as well as speech, rather than speech alone.",
+    "The abstract also covers decoding systems and devices for carrying out the methods.",
+    "The abstract gives no test results, accuracy figures, target patient group, or details of the hardware or algorithms, so performance and intended users are not stated."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12773115",
+   "field": "devices",
+   "headline": "Wearable infant sensor estimates oxygen levels to warn of collapse",
+   "summary": "This is a wearable device for newborns and infants that uses a skin-contact light sensor and a motion and/or pressure sensor to collect data over set time periods. It estimates heart rate, heart rate variability and instantaneous blood oxygen from that data, then labels the result healthy, watch or dangerous and alerts on the last two.",
+   "why": "Sudden unexpected postnatal collapse can lead to sudden unexpected infant death, and this device aims to flag falling oxygen levels so that it can be caught early. The abstract does not report whether it works in practice.",
+   "points": [
+    "The invention is a wearable device for a newborn or infant that tracks an estimated, moment-to-moment blood oxygen level (SpO2) to help prevent sudden unexpected postnatal collapse (SUPC).",
+    "It uses a photoplethysmography sensor, a light-based sensor pressed against the skin that picks up blood-flow changes, plus a motion sensor (an inertial measurement unit) and/or a pressure sensor.",
+    "The device samples these signals over a time period, then estimates average heart rate and heart rate variability features, which describe how the timing between beats changes.",
+    "Its approach estimates oxygen for each time period by combining the blood-flow signal, the motion data and the heart rate variability features.",
+    "Each estimate is classed as healthy, watch or dangerous, and the device issues an alert when the class is watch or dangerous.",
+    "The title ties the work to sudden unexpected infant death caused by SUPC, which is the problem the device is meant to help predict and prevent.",
+    "The abstract gives no test results, accuracy figures, cutoffs for the three categories, or details on who receives the alert or where the device would be used."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12802225",
+   "field": "computing",
+   "headline": "Wearable headset uses AI to screen eyes for tumors at home",
+   "summary": "RetinAI is a wearable headset with aligned sensors and two lighting modes that captures images of the outside and inside of the eye. Software running on the device analyzes the images with deep learning to flag signs of eye tumors and retinal disease in real time.",
+   "why": "Eye tumors and retinal diseases are best caught early, but screening often requires specialist visits and pupil-dilating drops. A portable, dilation-free home device could widen access to screening, especially where eye care is scarce.",
+   "points": [
+    "RetinAI is a wearable headset paired with an imaging system, meant for home-based early screening for eye tumors and retinal diseases.",
+    "The headset carries precisely aligned imaging sensors and two types of illumination (dual-mode) to take two kinds of pictures.",
+    "One set of images is taken of the outside of the eye to spot leukocoria (a white glow in the pupil), and another is taken inside the eye to view tumors directly.",
+    "Unlike many eye exams, it does not need drops to widen the pupil (pharmacological dilation).",
+    "Deep learning models, including object detectors and convolutional neural networks (image-recognition software), run on the device and give diagnostic results in real time.",
+    "The abstract says it is aimed at underserved and resource-limited settings, and describes the system as low-cost, portable and easy to use.",
+    "The abstract says clinical validations showed detection of leukocoria as small as 1 mm across and a broad range of retinal diseases, but gives no study size, accuracy figures or named diseases, and no owner is listed."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12776300",
+   "field": "control",
+   "headline": "Voice grafting turns a patient's articulation into natural-sounding speech",
+   "summary": "Voice grafting is a process that combines a patient's own articulation with a voice source based on the speech of healthy speakers. The result is synthesized, natural-sounding speech produced in real time.",
+   "why": "Some patients lose the ability to produce voice but can still shape words with their mouths. This approach aims to let them speak through a natural-sounding voice using the articulation they have left.",
+   "points": [
+    "The invention is a process called voice grafting, which synthesizes speech for patients who have partly or completely lost the ability to phonate (produce voice sound).",
+    "It rests on the source-filter model of speech, which treats speech as a sound source (phonation) shaped by a changing filter (articulation by the mouth, tongue and lips).",
+    "The patient's own articulation, the time-varying filter, is computationally grafted onto a source signal taken from the speech of one or more healthy speakers.",
+    "The aim is natural-sounding speech produced in real time, rather than a flat, obviously synthetic voice.",
+    "It addresses patients who can still articulate at least partly but can no longer phonate.",
+    "The title says machine learning is used, but the abstract does not say where or how.",
+    "The abstract gives no test results, no hardware description, no account of how articulation is captured, and no number of healthy speakers needed."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12753392",
+   "field": "drugs",
+   "headline": "Neo-Islets: Clusters of Islet and Stem Cells to Treat Diabetes",
+   "summary": "Neo-Islets are clusters of islet cells and mesenchymal or adipose stem cells, grown together on a surface that promotes clumping. The clusters are given to a patient, with the abstract describing injection into the abdominal cavity, to treat diabetes.",
+   "why": "People with insulin-dependent diabetes or impaired glucose tolerance struggle to keep blood sugar in range, and low blood sugar is a risk of treatment. The abstract claims this approach controls glucose without causing hypoglycemia, but it offers no results to back that up.",
+   "points": [
+    "Neo-Islets are lab-made cell clusters that combine insulin-related islet cells (the pancreas cells involved in blood sugar control) with mesenchymal or adipose stem cells, which are adult stem cells from tissues such as bone marrow or fat.",
+    "The islet cells are either dedifferentiated (reverted to a less specialized state) or redifferentiated (treated to return to a specialized state), and they are grown together with the stem cells.",
+    "They are made by culturing the cell mixture on a surface that encourages the cells to form clusters.",
+    "The abstract describes islet-sized clusters with a high share of mesenchymal stem cells, given by intraperitoneal injection (into the abdominal cavity).",
+    "The target conditions are Type 1 diabetes, Type 2 diabetes, other insulin-dependent diabetes and impaired glucose tolerance.",
+    "The abstract states the treatment works durably and reversibly without causing low blood sugar, in both chemically induced and spontaneous Type 1 diabetes.",
+    "The abstract gives no data, numbers, study sizes, duration of effect or safety findings, and it does not say whether any human has been treated."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12816636",
+   "field": "heating",
+   "headline": "Lunar water extractor heats moon soil with focused sunlight",
+   "summary": "This is a water extraction system for lunar regolith. A reflector concentrates sunlight to heat a two-part chamber, an auger carries soil through the outer ring and recycles hot soil to the core, and the released water vapor is collected.",
+   "why": "The abstract describes a way to pull water out of Moon soil using concentrated sunlight as the heat source. It does not say how well it works or how it would be used in practice.",
+   "points": [
+    "The invention is a water extraction system with a base, a heated chamber, a solar reflector, an auger (a screw-shaped conveyor), and a water vapor collection system.",
+    "Regolith, the loose soil on the Moon's surface, is fed from an input bin into an inlet of the heated chamber.",
+    "The auger, housed in the chamber's outer ring, moves the regolith up to the top of the chamber and recycles heated regolith into the inner core.",
+    "The solar reflector heats the chamber with concentrated sunlight, which drives water vapor out of the regolith so the collection system can capture it.",
+    "Its distinguishing approach is a chamber split into an outer annulus (ring) and an inner core, with heated regolith sent back to the core, and sunlight rather than another stated power source as the heat.",
+    "The abstract addresses getting water out of lunar soil, which suggests use in lunar operations, though it does not name specific users or missions.",
+    "The abstract gives no test results, performance figures, water yields, temperatures, or details of how the vapor is collected or stored."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12738275",
+   "field": "control",
+   "headline": "Method decodes speech and context from brain signals",
+   "summary": "This is a method for decoding speech and its context from a person's brain signals. It takes neural or optical signals from the cortical region, extracts context-related and speech-related features, and decodes them.",
+   "why": "The abstract does not state a specific problem the method is meant to solve. It also does not say who the method is meant for or how well it performs.",
+   "points": [
+    "The invention is a method for decoding speech, and the context around it, from a person's brain activity.",
+    "It works on neural signals (electrical activity of nerve cells) or optical signals (light-based measurements) taken from the cortical region, the brain's outer layer.",
+    "The method extracts context-related features and speech-related features from those signals, then decodes them.",
+    "Its approach covers context as well as speech, rather than speech features alone.",
+    "The abstract says systems and devices for carrying out the methods are also provided.",
+    "The abstract gives no test results, accuracy figures, target patient groups, or details of the hardware or algorithms used."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12780606",
+   "field": "packaging",
+   "headline": "Elevator climbs building walls using wheels and suction fans",
+   "summary": "This is an elevator system with a load compartment and a carriage that grips a building wall with friction wheels. Fans in suction chambers lower the air pressure against the wall, holding the carriage and compartment in place.",
+   "why": "The abstract does not name a specific problem, but the design points to moving a compartment along a building's wall surface without relying on the usual elevator arrangement. Without test data, it is unclear how well the suction hold works in practice.",
+   "points": [
+    "The invention is an elevator system made of a load compartment and a carriage assembly that moves along the outside wall of a building.",
+    "The carriage has wheels that grip the wall surface through friction.",
+    "One or more suction systems hold the carriage and load compartment against the wall by aerodynamic adhesion, meaning air pressure pushes them to the surface.",
+    "Each suction system has a skirt that forms a suction chamber between the carriage and the wall, plus a fan that lowers the air pressure inside that chamber.",
+    "The approach differs from a conventional elevator because the abstract describes no mention of a shaft or hoisting ropes; it relies on wheel friction and fan-generated suction against the wall.",
+    "The abstract does not state who would use it, what problem it targets, or how the wheels are driven.",
+    "The abstract gives no test results, performance figures, or safety details."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12788281",
+   "field": "devices",
+   "headline": "Microneedle patch changes color to show glucose levels",
+   "summary": "This is a microneedle patch with a resin or polymer core and a shell of glucose-responsive colloidal crystal material. The shell changes color according to glucose concentration, and the change can be seen by eye within about 5 minutes and is reversible.",
+   "why": "Glucose monitoring usually relies on devices and readouts, and this patch aims to extract fluid, sense glucose and show the result as a color in one minimally invasive step. The abstract reports a demonstration only in a type 1 diabetic mouse model, so how well it works in people is not stated.",
+   "points": [
+    "The invention is a skin patch of tiny needles, called microneedles, that is meant to monitor glucose with the naked eye.",
+    "Each needle has a resin or polymer core that gives mechanical support, covered by a shell of glucose-responsive colloidal crystal material (tiny particles arranged in an ordered pattern).",
+    "The shell turns glucose concentrations, or changes in them, into color changes that the eye can tell apart, so no electronic reader is described.",
+    "The abstract says the color change appears within about 5 minutes and that the response is reversible, so the patch can follow levels going up and down.",
+    "In a mouse model of type 1 diabetes, one patch drew interstitial fluid (the fluid between cells), sensed glucose and displayed the color result, all at the same time.",
+    "The abstract is aimed at people who monitor glucose, such as those with diabetes, and describes the approach as minimally invasive.",
+    "The abstract gives no accuracy figures, no color-to-glucose calibration, no human testing and no information on how long the patch lasts."
+   ],
+   "score": 8,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
   {
    "patent": "12810071",
    "field": "computing",
@@ -1301,19 +1636,18 @@
    "notes": null
   },
   {
-   "patent": "12805830",
+   "patent": "12806420",
    "field": "devices",
-   "headline": "Eyelid patch uses ultrasound to monitor pressure inside the skull",
-   "summary": "This is a flexible, wearable patch with tiny ultrasound transducer arrays (components that send and receive sound waves to form images). It sticks to a closed eyelid with adhesive and images the optic nerve behind the eyeball to measure the optic nerve sheath diameter, the width of the sleeve around that nerve.",
-   "why": "That diameter gives an indication of intracranial pressure (pressure inside the skull) in real time, without surgery. The patch is designed for use on both conscious and unconscious patients, offering a non-invasive way to track pressure.",
+   "headline": "Closed-loop brain stimulator steers memory signals to a target level",
+   "summary": "The system uses electrodes placed in the hippocampus (a brain region involved in memory) to record electrical signals that carry markers of memory encoding. A controller, working with a NARXNN plant model (a neural network that predicts how the system responds), adjusts how a neurostimulator drives the posterior cingulate cortex (another brain region) based on those recordings.",
+   "why": "Stimulation that follows a fixed setting cannot react to what the brain is doing. This design measures memory-related signals and adjusts stimulation to reach a desired level of them. The abstract does not report test results or name a specific condition.",
    "points": [
-    "The invention is a flexible, wearable patch that monitors intracranial pressure (the pressure inside the skull) without being implanted.",
-    "Micro ultrasonic transducer arrays, which are tiny parts that send and receive sound waves to form images, are fixed onto the patch.",
-    "The patch is attached with adhesive to a closed eyelid, and the arrays image the optic nerve behind the eyeball using ultrasound.",
-    "From those images the device measures the optic nerve sheath diameter, the width of the sleeve around the nerve, which indicates intracranial pressure in real time.",
-    "The approach is non-invasive and can be used on conscious or unconscious patients, with the abstract describing both intermittent and continuous monitoring in the title.",
-    "The abstract names no test results, accuracy figures, or comparisons with existing pressure monitoring methods, so how well it works is not stated.",
-    "The abstract does not say who the intended users or care settings are."
+    "The invention is a closed-loop deep brain stimulation system, meaning it measures the brain's activity and uses those readings to decide how much stimulation to give.",
+    "Electrodes placed inside the skull, in the hippocampus (a brain region involved in memory), record electrical signals that carry biomarkers, or measurable signs, of memory encoding.",
+    "A controller takes in those recordings and directs a neurostimulator to stimulate a different region, the posterior cingulate cortex (PCC).",
+    "The controller adjusts the input/output relationship, which is how strongly the stimulation changes the biomarkers, and uses a NARXNN plant model (a neural network that predicts how the system responds) to do so.",
+    "The stated goal is to bring the memory-related biomarkers to a desired level, instead of applying a fixed stimulation setting.",
+    "The abstract gives no test results, no target biomarker level, no named medical condition and no intended users. It also calls the device a \"cystoscopy system,\" a term for a bladder exam, without explanation."
    ],
    "score": 6,
    "status": "draft",
@@ -1321,19 +1655,18 @@
    "notes": null
   },
   {
-   "patent": "12805783",
+   "patent": "12806074",
    "field": "devices",
-   "headline": "Thin film shrinks by over half when wet, to fit electronics to curved surfaces",
-   "summary": "The film combines crystalline domains made from ring-shaped α-cyclodextrin molecules threaded onto polyethylene glycol chains with stretched polyethylene oxide domains that are physically linked to them. When wet with water, the film contracts by more than 50% of its original length. The patent also covers electrodes and electronic devices built on the film, plus methods of making them.",
-   "why": "Bioelectronics (electronic devices that interface with living tissue) often need to conform to irregular, curved surfaces. A film that shrinks on contact with water could let electrodes and devices adapt their shape to fit. The abstract does not report performance data for specific applications.",
+   "headline": "Eye device splits fluid with electricity to ease glaucoma pressure",
+   "summary": "The device uses a small tube inserted into the eye to draw aqueous humor (the eye's internal fluid) into a chamber holding a pair of electrodes. A controller reads a pressure sensor in the chamber and adjusts power to the electrodes, using electrolysis (splitting a liquid with electric current) to reduce the fluid.",
+   "why": "Glaucoma is linked to raised pressure inside the eye, called intraocular pressure. This design aims to regulate that pressure through monitored, sensor-guided removal of fluid, though the abstract reports no test results.",
    "points": [
-    "The invention is a thin film that contracts by more than 50% of its original length when it gets wet with water.",
-    "The film has two parts: crystalline domains built from α-cyclodextrin (a ring-shaped sugar molecule) threaded onto polyethylene glycol chains, and stretched, aligned polyethylene oxide domains.",
-    "The polyethylene oxide domains are physically crosslinked, meaning held together by non-chemical links, to the crystalline domains.",
-    "The polyethylene glycol chains weigh 500 to 10,000 Daltons on average, while the polyethylene oxide is much heavier, at 200,000 to 10,000,000 Daltons.",
-    "The goal is to let bioelectronics, which are electronic devices that interface with living tissue, adapt their shape to fit curved or irregular surfaces.",
-    "The patent also covers shape-adaptive electrodes and electronic devices built on the film, along with methods of making the film, a freestanding film and an electrode composite material.",
-    "The abstract gives no test results for specific applications, such as performance on real tissue or how fast the film shrinks."
+    "The invention is an ocular electrolysis device, meant to treat glaucoma by helping control pressure inside the eye.",
+    "A diverting tube is inserted into the eye and carries aqueous humor (the eye's internal fluid) into an electrolysis chamber attached to the tube.",
+    "Inside the chamber, a pair of electrodes uses electrolysis, which means splitting a liquid with electric current, to reduce the amount of fluid.",
+    "A pressure sensor in the chamber feeds readings to a controller, which adjusts the power level at the electrodes to regulate how much electrolysis occurs.",
+    "The problem addressed is raised intraocular pressure (pressure inside the eye), which is linked to glaucoma; the abstract says the monitored reduction of fluid regulates this pressure.",
+    "The abstract reports no test results, patient data, or details of how the device is powered or placed in the eye, so how well it works is not stated."
    ],
    "score": 6,
    "status": "draft",
@@ -1341,18 +1674,19 @@
    "notes": null
   },
   {
-   "patent": "12808864",
-   "field": "measurement",
-   "headline": "Point-of-care microfluidic device preps blood samples to detect sepsis bacteria",
-   "summary": "This patent covers digital microfluidics devices, which move tiny liquid droplets around a chip to process fluids. The devices remove white blood cells from a blood sample and prepare any bacterial DNA in it so the bacteria can be detected or identified.",
-   "why": "Sepsis, a dangerous bloodstream response to infection, needs fast identification of the bacteria involved. The abstract describes point-of-care devices, meaning ones used near the patient, that handle the sample preparation step. It does not report performance results or say how fast the process is.",
+   "patent": "12806376",
+   "field": "devices",
+   "headline": "Balloon catheter with fortified fluid uses light pulses to induce fractures at a vessel treatment site",
+   "summary": "This catheter carries a balloon filled with a fluid that has carbon or iron added to a base fluid. A light guide inside the balloon sends in sub-millisecond pulses of light, which form plasma (a hot, ionized gas) and rapidly growing bubbles in the fluid, creating pressure waves that strike the treatment site.",
+   "why": "The added carbon or iron lowers the threshold at which the fluid forms plasma, so the light pulses can trigger it more readily than they would in the base fluid alone. The pressure waves are meant to induce fractures at a site in or next to a blood vessel wall, while the inflated balloon holds the catheter in position.",
    "points": [
-    "The patent covers digital microfluidics devices, which move tiny liquid droplets around a chip to process fluids.",
-    "The devices remove white blood cells from a blood sample, which clears them from the sample before testing.",
-    "They also prepare any bacterial DNA in the sample so the bacteria can be detected or identified.",
-    "The approach is built for point-of-care use, meaning near the patient rather than in a central lab, and it focuses on the sample preparation step.",
-    "The target is sepsis, a dangerous bloodstream response to infection, where the bacteria involved need to be identified quickly.",
-    "The abstract gives no test results, speed, accuracy or detection method, so how well the devices work is not stated."
+    "The invention is a catheter system that uses pressure waves to induce fractures at a treatment site within or next to a blood vessel wall.",
+    "A balloon on the catheter shaft is inflated with a fortified fluid, which is a base inflation fluid plus an added component that can include carbon or iron.",
+    "A light guide runs along the shaft into the balloon and carries sub-millisecond pulses of light from a light source into the fluid.",
+    "Each pulse forms plasma (a hot, ionized gas) and a rapidly growing bubble in the fluid, which sends pressure waves out to the treatment site.",
+    "What sets the approach apart is the additive: it lowers the threshold for forming plasma compared with the base fluid alone, so the fluid itself is tuned to respond to the light.",
+    "The same inflated balloon anchors the catheter in position, so it holds the device in place and also serves as the chamber where the pressure waves are generated.",
+    "The abstract names no specific disease, patient group or user, and it gives no test results, fluid amounts or measured effects."
    ],
    "score": 6,
    "status": "draft",
@@ -1360,59 +1694,19 @@
    "notes": null
   },
   {
-   "patent": "12805906",
-   "field": "devices",
-   "headline": "Spring-driven bone needle device drills into marrow at steady torque",
-   "summary": "This is an intraosseous access device, a tool that places a needle into the marrow cavity inside a bone. A constant-torque spring, a coiled ribbon that unwinds from one spool onto another, turns the needle through a drive shaft, and pressing the needle against bone starts that winding and the drilling rotation.",
-   "why": "The abstract does not state a specific problem, but intraosseous devices give access to a patient's marrow cavity through bone. Using a spring that supplies steady rotational force, started by contact with the bone, is the approach this design takes to the drilling step.",
+   "patent": "12813165",
+   "field": "chips",
+   "headline": "Ordered niobium-zirconium alloy superconducts at up to 16.5 kelvin",
+   "summary": "This is an alloy of niobium and zirconium (up to 50 atomic percent zirconium) in which the atoms sit in an ordered body-centered cubic crystal pattern, called the β phase. The patent says it can be made under ambient conditions and describes using it for the inner surface of superconducting radio-frequency cavities, for tunnel junctions, and for quantum computing resonators.",
+   "why": "Superconductors carry current with almost no loss, but only below a critical temperature (the temperature at which resistance vanishes). The abstract reports critical temperatures up to 16.5 K for this alloy and names particle accelerators, tunnel junctions and quantum computing devices as uses. The abstract does not give performance data for those devices, so how well it works in them is not stated.",
    "points": [
-    "The invention is an intraosseous access device, a tool that places a needle through bone into the marrow cavity (the medullary cavity) of a patient.",
-    "The device has a housing that holds a constant-torque spring assembly, a drive shaft extending from the housing, and an intraosseous needle attached to that shaft.",
-    "The spring assembly uses a ribbon that winds from an output spool onto a storage spool, and this winding turns the needle for drilling.",
-    "Pressing the needle tip against bone beneath the insertion site starts the ribbon winding, which in turn starts the drilling rotation.",
-    "In the described method, the user inserts the needle tip through the skin, presses it against the bone, and drills until the needle enters the medullary cavity.",
-    "What sets the approach apart is the use of a spring that supplies steady rotational force, triggered by contact with bone, to drive the drilling step.",
-    "The abstract does not name a specific problem, intended users or settings, and gives no test results, torque values or performance comparisons."
-   ],
-   "score": 6,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12805759",
-   "field": "devices",
-   "headline": "Wearable device tests hearing by recording the body's response to sound",
-   "summary": "The device is a wearable member with a built-in stimulator and a sensor made of several electrodes (small contacts that pick up electrical signals). A controller sends a stimulation signal to the wearer's ear and records the electrophysiological response, meaning the body's electrical reaction, through the sensor.",
-   "why": "The abstract describes the device as portable and aimed at monitoring hearing sensitivity, which suggests hearing could be checked outside a clinic setting. It does not report test results or say how accurate the measurements are.",
-   "points": [
-    "The invention is a portable, wearable device for monitoring hearing sensitivity.",
-    "A stimulator and a sensor are built into a wearable member, and the sensor uses several electrodes, which are small contacts that pick up electrical signals.",
-    "A controller sends a stimulation signal to the wearer's ear through the stimulator.",
-    "The sensor then records the wearer's electrophysiological response, meaning the body's electrical reaction to that signal.",
-    "The approach measures the body's own response rather than relying on the wearer to report what they hear, though the abstract does not say this directly.",
-    "The controller can optionally be built into the wearable member, so the whole device could be self-contained.",
-    "The abstract gives no test results, accuracy figures or details of who would use the device, and it does not say where it would be used."
-   ],
-   "score": 6,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806427",
-   "field": "devices",
-   "headline": "Leadless pacemaker reaches the heart's wiring through the septum",
-   "summary": "This is a pacemaker with no wires running to the heart: a small implantable housing holds the electronics and power source, and an electrode system attaches to it through a mounting interface. The electrodes are made to push into the septum (the wall between the heart's chambers) and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
-   "why": "The abstract does not state the problem it targets, but it describes a pacemaker that needs no leads (the wires of a conventional pacemaker) and places its electrodes at the heart's own conduction pathways. The abstract also mentions a delivery system and implant methods, though it gives no detail on them, and it reports no test results.",
-   "points": [
-    "This is a leadless pacemaker, meaning one with no wires (leads) running from the device to the heart, designed to pace the heart's conduction system.",
-    "A small implantable housing holds the electronic circuitry and the power source.",
-    "An electrode system connects to the circuitry through a mounting interface on the housing.",
-    "The electrodes are made to be inserted into the septum, the wall between the heart's chambers, and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
-    "The approach places electrodes at the heart's own conduction pathways without using leads.",
-    "The abstract does not state which problem the device targets or which patients or clinicians would use it.",
-    "The abstract mentions methods of implanting the device and a delivery system but gives no detail on either, and it reports no test results."
+    "The invention is an alloy of niobium and zirconium (Nb-Zr) containing no more than 50 atomic percent zirconium.",
+    "Its atoms sit in an ordered body-centered cubic crystal pattern (a cube with an atom at each corner and one in the center), known as the β phase.",
+    "The abstract says the alloy can be produced under ambient conditions, and it also covers methods for making it.",
+    "The abstract reports critical temperatures up to 16.5 K, meaning the alloy can carry current with almost no loss when cooled below that temperature.",
+    "The patent describes uses in superconducting radio-frequency (SRF) cavity surfaces, the metal chambers that boost particle energy in accelerators, and in superconductor-insulator-superconductor tunnel junctions.",
+    "It also describes use in quantum computers or quantum computing devices, on SRF cavities or resonators (circuits that store oscillating energy).",
+    "The abstract gives no performance data for any of these devices, and it does not say how the alloy compares with existing superconductors."
    ],
    "score": 6,
    "status": "draft",
@@ -1734,18 +2028,19 @@
    "notes": null
   },
   {
-   "patent": "12809186",
-   "field": "measurement",
-   "headline": "Image sensor uses a lens array to steer colors to matching pixels",
-   "summary": "This image sensor pairs a color separating lens array with pixels that each sense a different wavelength, or color, of light. The array concentrates each wavelength on its matching pixel. The abstract also states that the phase difference (a shift in the timing of the light wave) between the centers of the first and second pixel-corresponding areas is different for each wavelength.",
-   "why": "The abstract does not state a specific problem or any measured results. In this design, the lens array concentrates each wavelength on the pixel meant to sense it.",
+   "patent": "12806427",
+   "field": "devices",
+   "headline": "Leadless pacemaker reaches the heart's wiring through the septum",
+   "summary": "This is a pacemaker with no wires running to the heart: a small implantable housing holds the electronics and power source, and an electrode system attaches to it through a mounting interface. The electrodes are made to push into the septum (the wall between the heart's chambers) and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
+   "why": "The abstract does not state the problem it targets, but it describes a pacemaker that needs no leads (the wires of a conventional pacemaker) and places its electrodes at the heart's own conduction pathways. The abstract also mentions a delivery system and implant methods, though it gives no detail on them, and it reports no test results.",
    "points": [
-    "The invention is an image sensor with a sensor substrate holding at least two kinds of pixels, one sensing light of a first wavelength and the other light of a second wavelength.",
-    "A color separating lens array concentrates each wavelength of light onto the pixel meant to sense it.",
-    "The lens array is divided into areas that each correspond to one pixel, such as a first pixel-corresponding area and a second pixel-corresponding area.",
-    "The abstract describes a phase difference, a shift in the timing of the light wave: the shift between the centers of the first and second pixel-corresponding areas is different for the first wavelength than for the second.",
-    "The abstract also covers an electronic device that includes the image sensor, but it does not name a specific device or user.",
-    "The abstract gives no test results, measurements, materials, dimensions or stated problem, so performance claims cannot be drawn from it."
+    "This is a leadless pacemaker, meaning one with no wires (leads) running from the device to the heart, designed to pace the heart's conduction system.",
+    "A small implantable housing holds the electronic circuitry and the power source.",
+    "An electrode system connects to the circuitry through a mounting interface on the housing.",
+    "The electrodes are made to be inserted into the septum, the wall between the heart's chambers, and are long enough to reach the pathways of the cardiac conduction system, the heart's natural electrical wiring.",
+    "The approach places electrodes at the heart's own conduction pathways without using leads.",
+    "The abstract does not state which problem the device targets or which patients or clinicians would use it.",
+    "The abstract mentions methods of implanting the device and a delivery system but gives no detail on either, and it reports no test results."
    ],
    "score": 6,
    "status": "draft",
@@ -1753,19 +2048,19 @@
    "notes": null
   },
   {
-   "patent": "12811313",
-   "field": "chips",
-   "headline": "Coupled oscillator array uses p-i-n diodes to radiate terahertz waves",
-   "summary": "The invention is an array of radiating elements, each with an oscillator core (a circuit that generates a steady signal) at a base frequency. Neighboring oscillators are locked together through a coupling network of transmission lines (T-lines, which are signal-carrying conductors), and a p-i-n diode on each element produces harmonics, which are multiples of the base frequency, from the oscillator's signal.",
-   "why": "The title describes the array as highly power efficient, but the abstract gives no figures or test results to measure that claim. The design appears aimed at generating terahertz-range signals by deriving them as harmonics of a lower oscillator frequency.",
+   "patent": "12805830",
+   "field": "devices",
+   "headline": "Eyelid patch uses ultrasound to monitor pressure inside the skull",
+   "summary": "This is a flexible, wearable patch with tiny ultrasound transducer arrays (components that send and receive sound waves to form images). It sticks to a closed eyelid with adhesive and images the optic nerve behind the eyeball to measure the optic nerve sheath diameter, the width of the sleeve around that nerve.",
+   "why": "That diameter gives an indication of intracranial pressure (pressure inside the skull) in real time, without surgery. The patch is designed for use on both conscious and unconscious patients, offering a non-invasive way to track pressure.",
    "points": [
-    "The invention is an array of radiating elements that emit terahertz (THz) waves, built around p-i-n diodes (semiconductor devices with an undoped layer between two doped layers).",
-    "Each element has an oscillator core, a circuit that generates a steady signal at a base, or fundamental, frequency.",
-    "The oscillator cores of neighboring elements are locked together through a coupling network made of T-lines, which are signal-carrying conductors.",
-    "A p-i-n diode on each element takes the oscillator's signal and produces harmonics, which are multiples of the base frequency.",
-    "The approach appears aimed at producing terahertz-range signals by deriving them from a lower oscillator frequency.",
-    "The title calls the array highly power efficient, but the abstract gives no figures or test results to back that up.",
-    "The abstract does not name specific users or applications, so who would use the array is not stated."
+    "The invention is a flexible, wearable patch that monitors intracranial pressure (the pressure inside the skull) without being implanted.",
+    "Micro ultrasonic transducer arrays, which are tiny parts that send and receive sound waves to form images, are fixed onto the patch.",
+    "The patch is attached with adhesive to a closed eyelid, and the arrays image the optic nerve behind the eyeball using ultrasound.",
+    "From those images the device measures the optic nerve sheath diameter, the width of the sleeve around the nerve, which indicates intracranial pressure in real time.",
+    "The approach is non-invasive and can be used on conscious or unconscious patients, with the abstract describing both intermittent and continuous monitoring in the title.",
+    "The abstract names no test results, accuracy figures, or comparisons with existing pressure monitoring methods, so how well it works is not stated.",
+    "The abstract does not say who the intended users or care settings are."
    ],
    "score": 6,
    "status": "draft",
@@ -1773,18 +2068,78 @@
    "notes": null
   },
   {
-   "patent": "12809264",
-   "field": "measurement",
-   "headline": "Projector-based photolithography prints circuits onto curved surfaces",
-   "summary": "The method sends an image of a circuit pattern, split into slices, to a light projector aimed at a light-sensitive coating on a curved object. The projector shows one slice per frame in a timed sequence, and either the projector or the object moves between frames so each slice lands as a contour line at a different spot, building up the full pattern. The patterned coating is then used to pattern a conductive material on the object.",
-   "why": "Photolithography (using light to define fine patterns in a coating) is used here to form circuits that conform to a curved object's shape. The abstract gives no performance figures or example applications, and it does not explain why this slice-by-slice approach suits curved surfaces or compare it with other exposure methods.",
+   "patent": "12805783",
+   "field": "devices",
+   "headline": "Thin film shrinks by over half when wet, to fit electronics to curved surfaces",
+   "summary": "The film combines crystalline domains made from ring-shaped α-cyclodextrin molecules threaded onto polyethylene glycol chains with stretched polyethylene oxide domains that are physically linked to them. When wet with water, the film contracts by more than 50% of its original length. The patent also covers electrodes and electronic devices built on the film, plus methods of making them.",
+   "why": "Bioelectronics (electronic devices that interface with living tissue) often need to conform to irregular, curved surfaces. A film that shrinks on contact with water could let electrodes and devices adapt their shape to fit. The abstract does not report performance data for specific applications.",
    "points": [
-    "The invention is a photolithography method (using light to define a pattern in a coating) for forming circuits that conform to the curved surface of an object.",
-    "A circuit pattern image is divided into slices, and the data is sent to a light projector aimed at a light-sensitive material coated over the object's substrate (the base layer).",
-    "The projector shows a timed sequence of frames, each holding a different slice, and each slice forms a contour line on the light-sensitive coating.",
-    "Between frames, the projector, the object, or both are moved, so each slice lands at a different spot and the slices together build up the full pattern.",
-    "The patterned coating is then used to pattern a conductive material on the substrate, which forms the circuit.",
-    "The abstract gives no test results, performance figures, resolution limits or example applications, and it does not say what kinds of objects or materials are used."
+    "The invention is a thin film that contracts by more than 50% of its original length when it gets wet with water.",
+    "The film has two parts: crystalline domains built from α-cyclodextrin (a ring-shaped sugar molecule) threaded onto polyethylene glycol chains, and stretched, aligned polyethylene oxide domains.",
+    "The polyethylene oxide domains are physically crosslinked, meaning held together by non-chemical links, to the crystalline domains.",
+    "The polyethylene glycol chains weigh 500 to 10,000 Daltons on average, while the polyethylene oxide is much heavier, at 200,000 to 10,000,000 Daltons.",
+    "The goal is to let bioelectronics, which are electronic devices that interface with living tissue, adapt their shape to fit curved or irregular surfaces.",
+    "The patent also covers shape-adaptive electrodes and electronic devices built on the film, along with methods of making the film, a freestanding film and an electrode composite material.",
+    "The abstract gives no test results for specific applications, such as performance on real tissue or how fast the film shrinks."
+   ],
+   "score": 6,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12808864",
+   "field": "measurement",
+   "headline": "Point-of-care microfluidic device preps blood samples to detect sepsis bacteria",
+   "summary": "This patent covers digital microfluidics devices, which move tiny liquid droplets around a chip to process fluids. The devices remove white blood cells from a blood sample and prepare any bacterial DNA in it so the bacteria can be detected or identified.",
+   "why": "Sepsis, a dangerous bloodstream response to infection, needs fast identification of the bacteria involved. The abstract describes point-of-care devices, meaning ones used near the patient, that handle the sample preparation step. It does not report performance results or say how fast the process is.",
+   "points": [
+    "The patent covers digital microfluidics devices, which move tiny liquid droplets around a chip to process fluids.",
+    "The devices remove white blood cells from a blood sample, which clears them from the sample before testing.",
+    "They also prepare any bacterial DNA in the sample so the bacteria can be detected or identified.",
+    "The approach is built for point-of-care use, meaning near the patient rather than in a central lab, and it focuses on the sample preparation step.",
+    "The target is sepsis, a dangerous bloodstream response to infection, where the bacteria involved need to be identified quickly.",
+    "The abstract gives no test results, speed, accuracy or detection method, so how well the devices work is not stated."
+   ],
+   "score": 6,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12805906",
+   "field": "devices",
+   "headline": "Spring-driven bone needle device drills into marrow at steady torque",
+   "summary": "This is an intraosseous access device, a tool that places a needle into the marrow cavity inside a bone. A constant-torque spring, a coiled ribbon that unwinds from one spool onto another, turns the needle through a drive shaft, and pressing the needle against bone starts that winding and the drilling rotation.",
+   "why": "The abstract does not state a specific problem, but intraosseous devices give access to a patient's marrow cavity through bone. Using a spring that supplies steady rotational force, started by contact with the bone, is the approach this design takes to the drilling step.",
+   "points": [
+    "The invention is an intraosseous access device, a tool that places a needle through bone into the marrow cavity (the medullary cavity) of a patient.",
+    "The device has a housing that holds a constant-torque spring assembly, a drive shaft extending from the housing, and an intraosseous needle attached to that shaft.",
+    "The spring assembly uses a ribbon that winds from an output spool onto a storage spool, and this winding turns the needle for drilling.",
+    "Pressing the needle tip against bone beneath the insertion site starts the ribbon winding, which in turn starts the drilling rotation.",
+    "In the described method, the user inserts the needle tip through the skin, presses it against the bone, and drills until the needle enters the medullary cavity.",
+    "What sets the approach apart is the use of a spring that supplies steady rotational force, triggered by contact with bone, to drive the drilling step.",
+    "The abstract does not name a specific problem, intended users or settings, and gives no test results, torque values or performance comparisons."
+   ],
+   "score": 6,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12805759",
+   "field": "devices",
+   "headline": "Wearable device tests hearing by recording the body's response to sound",
+   "summary": "The device is a wearable member with a built-in stimulator and a sensor made of several electrodes (small contacts that pick up electrical signals). A controller sends a stimulation signal to the wearer's ear and records the electrophysiological response, meaning the body's electrical reaction, through the sensor.",
+   "why": "The abstract describes the device as portable and aimed at monitoring hearing sensitivity, which suggests hearing could be checked outside a clinic setting. It does not report test results or say how accurate the measurements are.",
+   "points": [
+    "The invention is a portable, wearable device for monitoring hearing sensitivity.",
+    "A stimulator and a sensor are built into a wearable member, and the sensor uses several electrodes, which are small contacts that pick up electrical signals.",
+    "A controller sends a stimulation signal to the wearer's ear through the stimulator.",
+    "The sensor then records the wearer's electrophysiological response, meaning the body's electrical reaction to that signal.",
+    "The approach measures the body's own response rather than relying on the wearer to report what they hear, though the abstract does not say this directly.",
+    "The controller can optionally be built into the wearable member, so the whole device could be self-contained.",
+    "The abstract gives no test results, accuracy figures or details of who would use the device, and it does not say where it would be used."
    ],
    "score": 6,
    "status": "draft",
@@ -2029,18 +2384,18 @@
    "notes": null
   },
   {
-   "patent": "12806420",
-   "field": "devices",
-   "headline": "Closed-loop brain stimulator steers memory signals to a target level",
-   "summary": "The system uses electrodes placed in the hippocampus (a brain region involved in memory) to record electrical signals that carry markers of memory encoding. A controller, working with a NARXNN plant model (a neural network that predicts how the system responds), adjusts how a neurostimulator drives the posterior cingulate cortex (another brain region) based on those recordings.",
-   "why": "Stimulation that follows a fixed setting cannot react to what the brain is doing. This design measures memory-related signals and adjusts stimulation to reach a desired level of them. The abstract does not report test results or name a specific condition.",
+   "patent": "12809186",
+   "field": "measurement",
+   "headline": "Image sensor uses a lens array to steer colors to matching pixels",
+   "summary": "This image sensor pairs a color separating lens array with pixels that each sense a different wavelength, or color, of light. The array concentrates each wavelength on its matching pixel. The abstract also states that the phase difference (a shift in the timing of the light wave) between the centers of the first and second pixel-corresponding areas is different for each wavelength.",
+   "why": "The abstract does not state a specific problem or any measured results. In this design, the lens array concentrates each wavelength on the pixel meant to sense it.",
    "points": [
-    "The invention is a closed-loop deep brain stimulation system, meaning it measures the brain's activity and uses those readings to decide how much stimulation to give.",
-    "Electrodes placed inside the skull, in the hippocampus (a brain region involved in memory), record electrical signals that carry biomarkers, or measurable signs, of memory encoding.",
-    "A controller takes in those recordings and directs a neurostimulator to stimulate a different region, the posterior cingulate cortex (PCC).",
-    "The controller adjusts the input/output relationship, which is how strongly the stimulation changes the biomarkers, and uses a NARXNN plant model (a neural network that predicts how the system responds) to do so.",
-    "The stated goal is to bring the memory-related biomarkers to a desired level, instead of applying a fixed stimulation setting.",
-    "The abstract gives no test results, no target biomarker level, no named medical condition and no intended users. It also calls the device a \"cystoscopy system,\" a term for a bladder exam, without explanation."
+    "The invention is an image sensor with a sensor substrate holding at least two kinds of pixels, one sensing light of a first wavelength and the other light of a second wavelength.",
+    "A color separating lens array concentrates each wavelength of light onto the pixel meant to sense it.",
+    "The lens array is divided into areas that each correspond to one pixel, such as a first pixel-corresponding area and a second pixel-corresponding area.",
+    "The abstract describes a phase difference, a shift in the timing of the light wave: the shift between the centers of the first and second pixel-corresponding areas is different for the first wavelength than for the second.",
+    "The abstract also covers an electronic device that includes the image sensor, but it does not name a specific device or user.",
+    "The abstract gives no test results, measurements, materials, dimensions or stated problem, so performance claims cannot be drawn from it."
    ],
    "score": 6,
    "status": "draft",
@@ -2048,58 +2403,19 @@
    "notes": null
   },
   {
-   "patent": "12806074",
-   "field": "devices",
-   "headline": "Eye device splits fluid with electricity to ease glaucoma pressure",
-   "summary": "The device uses a small tube inserted into the eye to draw aqueous humor (the eye's internal fluid) into a chamber holding a pair of electrodes. A controller reads a pressure sensor in the chamber and adjusts power to the electrodes, using electrolysis (splitting a liquid with electric current) to reduce the fluid.",
-   "why": "Glaucoma is linked to raised pressure inside the eye, called intraocular pressure. This design aims to regulate that pressure through monitored, sensor-guided removal of fluid, though the abstract reports no test results.",
-   "points": [
-    "The invention is an ocular electrolysis device, meant to treat glaucoma by helping control pressure inside the eye.",
-    "A diverting tube is inserted into the eye and carries aqueous humor (the eye's internal fluid) into an electrolysis chamber attached to the tube.",
-    "Inside the chamber, a pair of electrodes uses electrolysis, which means splitting a liquid with electric current, to reduce the amount of fluid.",
-    "A pressure sensor in the chamber feeds readings to a controller, which adjusts the power level at the electrodes to regulate how much electrolysis occurs.",
-    "The problem addressed is raised intraocular pressure (pressure inside the eye), which is linked to glaucoma; the abstract says the monitored reduction of fluid regulates this pressure.",
-    "The abstract reports no test results, patient data, or details of how the device is powered or placed in the eye, so how well it works is not stated."
-   ],
-   "score": 6,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806376",
-   "field": "devices",
-   "headline": "Balloon catheter with fortified fluid uses light pulses to induce fractures at a vessel treatment site",
-   "summary": "This catheter carries a balloon filled with a fluid that has carbon or iron added to a base fluid. A light guide inside the balloon sends in sub-millisecond pulses of light, which form plasma (a hot, ionized gas) and rapidly growing bubbles in the fluid, creating pressure waves that strike the treatment site.",
-   "why": "The added carbon or iron lowers the threshold at which the fluid forms plasma, so the light pulses can trigger it more readily than they would in the base fluid alone. The pressure waves are meant to induce fractures at a site in or next to a blood vessel wall, while the inflated balloon holds the catheter in position.",
-   "points": [
-    "The invention is a catheter system that uses pressure waves to induce fractures at a treatment site within or next to a blood vessel wall.",
-    "A balloon on the catheter shaft is inflated with a fortified fluid, which is a base inflation fluid plus an added component that can include carbon or iron.",
-    "A light guide runs along the shaft into the balloon and carries sub-millisecond pulses of light from a light source into the fluid.",
-    "Each pulse forms plasma (a hot, ionized gas) and a rapidly growing bubble in the fluid, which sends pressure waves out to the treatment site.",
-    "What sets the approach apart is the additive: it lowers the threshold for forming plasma compared with the base fluid alone, so the fluid itself is tuned to respond to the light.",
-    "The same inflated balloon anchors the catheter in position, so it holds the device in place and also serves as the chamber where the pressure waves are generated.",
-    "The abstract names no specific disease, patient group or user, and it gives no test results, fluid amounts or measured effects."
-   ],
-   "score": 6,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12813165",
+   "patent": "12811313",
    "field": "chips",
-   "headline": "Ordered niobium-zirconium alloy superconducts at up to 16.5 kelvin",
-   "summary": "This is an alloy of niobium and zirconium (up to 50 atomic percent zirconium) in which the atoms sit in an ordered body-centered cubic crystal pattern, called the β phase. The patent says it can be made under ambient conditions and describes using it for the inner surface of superconducting radio-frequency cavities, for tunnel junctions, and for quantum computing resonators.",
-   "why": "Superconductors carry current with almost no loss, but only below a critical temperature (the temperature at which resistance vanishes). The abstract reports critical temperatures up to 16.5 K for this alloy and names particle accelerators, tunnel junctions and quantum computing devices as uses. The abstract does not give performance data for those devices, so how well it works in them is not stated.",
+   "headline": "Coupled oscillator array uses p-i-n diodes to radiate terahertz waves",
+   "summary": "The invention is an array of radiating elements, each with an oscillator core (a circuit that generates a steady signal) at a base frequency. Neighboring oscillators are locked together through a coupling network of transmission lines (T-lines, which are signal-carrying conductors), and a p-i-n diode on each element produces harmonics, which are multiples of the base frequency, from the oscillator's signal.",
+   "why": "The title describes the array as highly power efficient, but the abstract gives no figures or test results to measure that claim. The design appears aimed at generating terahertz-range signals by deriving them as harmonics of a lower oscillator frequency.",
    "points": [
-    "The invention is an alloy of niobium and zirconium (Nb-Zr) containing no more than 50 atomic percent zirconium.",
-    "Its atoms sit in an ordered body-centered cubic crystal pattern (a cube with an atom at each corner and one in the center), known as the β phase.",
-    "The abstract says the alloy can be produced under ambient conditions, and it also covers methods for making it.",
-    "The abstract reports critical temperatures up to 16.5 K, meaning the alloy can carry current with almost no loss when cooled below that temperature.",
-    "The patent describes uses in superconducting radio-frequency (SRF) cavity surfaces, the metal chambers that boost particle energy in accelerators, and in superconductor-insulator-superconductor tunnel junctions.",
-    "It also describes use in quantum computers or quantum computing devices, on SRF cavities or resonators (circuits that store oscillating energy).",
-    "The abstract gives no performance data for any of these devices, and it does not say how the alloy compares with existing superconductors."
+    "The invention is an array of radiating elements that emit terahertz (THz) waves, built around p-i-n diodes (semiconductor devices with an undoped layer between two doped layers).",
+    "Each element has an oscillator core, a circuit that generates a steady signal at a base, or fundamental, frequency.",
+    "The oscillator cores of neighboring elements are locked together through a coupling network made of T-lines, which are signal-carrying conductors.",
+    "A p-i-n diode on each element takes the oscillator's signal and produces harmonics, which are multiples of the base frequency.",
+    "The approach appears aimed at producing terahertz-range signals by deriving them from a lower oscillator frequency.",
+    "The title calls the array highly power efficient, but the abstract gives no figures or test results to back that up.",
+    "The abstract does not name specific users or applications, so who would use the array is not stated."
    ],
    "score": 6,
    "status": "draft",
@@ -2107,38 +2423,38 @@
    "notes": null
   },
   {
-   "patent": "12805978",
-   "field": "dental",
-   "headline": "Tooth aligner pairs a shell with a gap and an elastic member to move teeth",
-   "summary": "This is an orthodontic appliance built from a single unitary polymeric shell with cavities that fit over the teeth. The shell has a discontinuity (a break or gap in its structure) that deforms when worn, and an elastic member attached at two points on the shell interacts with that deformed section. The abstract says this interaction can move one or more of the patient's teeth.",
-   "why": "The abstract does not state a specific problem. It describes a way to produce tooth movement using the interaction between a deforming shell feature and an elastic member. It makes no comparison with other aligners.",
+   "patent": "12809264",
+   "field": "measurement",
+   "headline": "Projector-based photolithography prints circuits onto curved surfaces",
+   "summary": "The method sends an image of a circuit pattern, split into slices, to a light projector aimed at a light-sensitive coating on a curved object. The projector shows one slice per frame in a timed sequence, and either the projector or the object moves between frames so each slice lands as a contour line at a different spot, building up the full pattern. The patterned coating is then used to pattern a conductive material on the object.",
+   "why": "Photolithography (using light to define fine patterns in a coating) is used here to form circuits that conform to a curved object's shape. The abstract gives no performance figures or example applications, and it does not explain why this slice-by-slice approach suits curved surfaces or compare it with other exposure methods.",
    "points": [
-    "The invention is an orthodontic appliance (a device that moves teeth) built around a single unitary polymeric shell, meaning one plastic piece with cavities that fit over the teeth.",
-    "The shell includes a discontinuity, a break or gap in its structure, that is designed to deform when the appliance is worn.",
-    "An elastic member is attached directly to the shell at two separate locations, one portion at each spot.",
-    "When worn, the elastic member interacts with the deformed discontinuity, and that interaction can move one or more of the patient's teeth.",
-    "The abstract names no specific clinical problem, so the problem it addresses is not stated.",
-    "The abstract gives no test results, materials, dimensions or treatment outcomes, so how well it works is not shown."
+    "The invention is a photolithography method (using light to define a pattern in a coating) for forming circuits that conform to the curved surface of an object.",
+    "A circuit pattern image is divided into slices, and the data is sent to a light projector aimed at a light-sensitive material coated over the object's substrate (the base layer).",
+    "The projector shows a timed sequence of frames, each holding a different slice, and each slice forms a contour line on the light-sensitive coating.",
+    "Between frames, the projector, the object, or both are moved, so each slice lands at a different spot and the slices together build up the full pattern.",
+    "The patterned coating is then used to pattern a conductive material on the substrate, which forms the circuit.",
+    "The abstract gives no test results, performance figures, resolution limits or example applications, and it does not say what kinds of objects or materials are used."
    ],
-   "score": 5,
+   "score": 6,
    "status": "draft",
    "check": "pass",
    "notes": null
   },
   {
-   "patent": "12810187",
-   "field": "ai",
-   "headline": "Entangled photon source for satellite links avoids multiplexing loss",
-   "summary": "This is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks. It confirms each pair was made with a heralding signal, then shifts the photons' color to match quantum memories (devices that store quantum states). Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel.",
-   "why": "Sharing entanglement over long distances through satellites and ground-based memories is hard because so much light is lost along the way. The design has the ground stations receive photons rather than send them, which uses the more efficient satellite-to-ground downlink and improves how the entanglement rate scales. Numerical analyses suggest rates above 10 entangled pairs per second with spin-spin fidelity above 99%, though these are simulation results, not measurements.",
+   "patent": "12806798",
+   "field": "robotics",
+   "headline": "Sensor-covered robotic hand lets a person direct a robot toward hazardous compounds",
+   "summary": "An electronic skin (a thin, flexible layer of sensors) is applied to a robotic hand and arm, with tactile, pressure, temperature and chemical sensors. A second e-skin on a human operator picks up the electrical signals from muscle contractions in the hand and arm, and machine learning decodes them to control the robot.",
+   "why": "Unknown compounds can be hazardous. The system lets a person control a robot to approach them, with sensors aimed at detecting explosives, organophosphates (a class of toxic chemicals including nerve agents and some pesticides), pathogenic proteins and other hazards. The abstract does not claim any safety benefit or say the robot handles the compounds. It also describes stimulation electrodes on the human's e-skin, but does not say how they are used.",
    "points": [
-    "The invention is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks, called a zero-added-loss multiplexing (ZALM) Bell pair source.",
-    "It first generates photon pairs with a heralding signal, which confirms that a pair was made. It then shifts the photons' color, a step called spectral mode conversion, so they match quantum memories (devices that store quantum states).",
-    "Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel, which is what \"zero added loss\" refers to.",
-    "It targets the heavy light loss in sharing entanglement over long distances through satellites and ground-based memories.",
-    "In this design the ground stations receive photons instead of sending them, so the link uses the more efficient satellite-to-ground downlink (with adaptive optics, which correct for atmospheric distortion). The abstract says this improves how the entanglement rate scales with channel efficiency, by a factor of the square root of η.",
-    "The intended users are people building long-distance quantum networks, especially satellite-linked ones with ground memories.",
-    "The performance figures come from numerical analyses: more than 10 entangled bits per second with spin-spin fidelity above 99%. The abstract reports no built hardware or experimental measurements."
+    "The invention is a robotic hand and arm covered in an electronic skin, or e-skin, a thin, flexible layer of sensors.",
+    "The robot's e-skin carries tactile (touch), pressure, temperature and chemical sensors, plus other useful sensors the abstract does not list.",
+    "A second e-skin is applied to a human operator, with electrodes that pick up the electrical signals from muscle contractions in the hand and arm.",
+    "Machine learning, where software learns patterns from data, decodes those muscle signals to control the robotic hand and arm.",
+    "The goal is to let a person direct the robot to approach unknown compounds that may be hazardous.",
+    "The sensors are meant to detect explosives, organophosphates (toxic chemicals that include nerve agents and some pesticides), pathogenic proteins and other hazardous compounds.",
+    "The abstract reports no test results, accuracy figures or field trials, and it does not say how the stimulation electrodes on the human's e-skin are used."
    ],
    "score": 5,
    "status": "draft",
@@ -2166,19 +2482,275 @@
    "notes": null
   },
   {
-   "patent": "12805988",
+   "patent": "12805978",
    "field": "dental",
-   "headline": "Graded glass-ceramic dental block is milled into tooth-like prostheses",
-   "summary": "This is a glass-ceramic block, a glass holding tiny crystals, that a milling machine cuts into artificial teeth. The crystals are mainly lithium disilicate, with lithium phosphate and cristobalite or tridymite also present. The crystal size changes gradually with depth through the block, with no visible boundary between zones, so it is a functionally graded material (one whose properties vary smoothly from one side to the other).",
-   "why": "Artificial teeth should resemble natural ones, and making them can take many steps. The abstract says this block reduces the time and number of steps needed to make a prosthesis. It also says that grading the physical properties spreads force more evenly, which improves structural stability.",
+   "headline": "Tooth aligner pairs a shell with a gap and an elastic member to move teeth",
+   "summary": "This is an orthodontic appliance built from a single unitary polymeric shell with cavities that fit over the teeth. The shell has a discontinuity (a break or gap in its structure) that deforms when worn, and an elastic member attached at two points on the shell interacts with that deformed section. The abstract says this interaction can move one or more of the patient's teeth.",
+   "why": "The abstract does not state a specific problem. It describes a way to produce tooth movement using the interaction between a deforming shell feature and an elastic member. It makes no comparison with other aligners.",
    "points": [
-    "The invention is a glass-ceramic block (glass containing tiny crystals) made for cutting machining, meaning a milling machine carves it into dental prostheses.",
-    "The main crystal in the block is lithium disilicate, with lithium phosphate and at least one of cristobalite or tridymite as additional crystals, all within an amorphous (non-crystalline) glass matrix.",
-    "The size of the main crystals changes in steps or gradations along the depth of the block.",
-    "Unlike a stack of bonded layers, the block has no interface (visible boundary) where the crystal size changes, so it counts as a functionally graded material.",
-    "The abstract says this design suits artificial teeth that resemble natural teeth, and that it cuts the time and number of process steps needed to make them.",
-    "The abstract also says that grading the physical properties spreads force more evenly, which improves structural stability.",
-    "The abstract gives no test data, crystal sizes, strength figures or details of the manufacturing method, so the claimed benefits are stated without supporting results."
+    "The invention is an orthodontic appliance (a device that moves teeth) built around a single unitary polymeric shell, meaning one plastic piece with cavities that fit over the teeth.",
+    "The shell includes a discontinuity, a break or gap in its structure, that is designed to deform when the appliance is worn.",
+    "An elastic member is attached directly to the shell at two separate locations, one portion at each spot.",
+    "When worn, the elastic member interacts with the deformed discontinuity, and that interaction can move one or more of the patient's teeth.",
+    "The abstract names no specific clinical problem, so the problem it addresses is not stated.",
+    "The abstract gives no test results, materials, dimensions or treatment outcomes, so how well it works is not shown."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12808186",
+   "field": "construction",
+   "headline": "Viscous damping wall pairs a steel plate and fluid-filled box with a self-centering device",
+   "summary": "The wall has a steel plate with openings, split into tall vertical bands, fixed at its upper end to the upper fixed end and sitting inside an open-topped outer box that holds thick viscous fluid. The plate's side faces are shear faces, and the box has matching inner shear faces that are curved in sections: flat and straight in the middle, with ends that gradually narrow. A self-centering device is also included. The abstract does not describe how the wall operates in use.",
+   "why": "This design combines a fluid-filled box and a steel plate with a self-centering device, and it gives the box's inner shear face a specific multi-section curved shape. The abstract does not name a specific application, describe the effect of the shaped surface, or give performance figures.",
+   "points": [
+    "The invention is a self-adaptive viscous damping wall, a wall unit built around a thick fluid and a steel plate.",
+    "Its main parts are upper and lower fixed ends, an outer box, an inner steel plate with openings, a viscous (thick, syrup-like) fluid, and a self-centering device.",
+    "The steel plate is divided into tall vertical bands, and the two side faces of each band act as shear faces, meaning surfaces that slide past the fluid-filled surroundings.",
+    "The plate's upper end is fixed to the upper fixed end, and the plate sits in an open-topped outer box that also holds the viscous fluid.",
+    "What sets it apart is the box's inner shear face, shaped as a multi-section curve: flat and straight in the middle, with ends that gradually narrow where the plate's shear face moves sideways.",
+    "The abstract does not say how the self-centering device is built, what the wall is installed in, or how it operates in service.",
+    "The abstract gives no test results, performance figures or comparisons with other damping walls."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12808086",
+   "field": "other",
+   "headline": "Method builds cyclic peptide libraries containing cyclic β-, γ-, or δ-amino acids",
+   "summary": "This is a way to make a large collection (a library) of ring-shaped peptides. At least one peptide in the library is 4 to 30 amino acids long and contains a cyclic β-, γ-, or δ-amino acid, a non-standard type with its own ring structure. Researchers first prepare a library of mRNA (the genetic instructions) encoding the peptides, then use a cell-free translation system, which makes proteins from mRNA without living cells, to produce the peptides.",
+   "why": "The title points to binders for FXIIa and IFNGR1, though the abstract gives no results for those binders and does not describe how the libraries would be used. What the abstract does establish is a method for producing peptide libraries that include cyclic β-, γ-, or δ-amino acids using a cell-free translation system.",
+   "points": [
+    "The invention is a method for making a library, meaning a large collection, of two or more cyclic (ring-shaped) peptides.",
+    "At least one peptide in the library is built from 4 to 30 amino acids or their derivatives and contains a cyclic β-, γ-, or δ-amino acid, a non-standard building block with its own ring structure.",
+    "The method has two steps: first prepare an mRNA library (genetic instructions) encoding peptides that contain at least one such cyclic amino acid, then use those mRNAs to make the peptides in a cell-free translation system.",
+    "A cell-free translation system makes proteins and peptides from mRNA without living cells.",
+    "The title suggests the libraries are connected to binders for targets called FXIIa and IFNGR1, but the abstract does not say how the libraries would be used.",
+    "The abstract reports no test results, binding data or performance figures, and it does not describe how the peptides are screened or closed into rings."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12806393",
+   "field": "devices",
+   "headline": "Salt-assisted molding makes polymer microneedles with hollow, porous tips",
+   "summary": "The patent describes a mixture of a soluble polymer and a second, much more soluble molecule (more than 50 times more soluble than the polymer) dissolved in the same solvent. The polymer can be cross-linked, meaning its chains are chemically joined so it no longer dissolves, during fabrication. According to the title, the mixture is used in micromolding, where material is cast in a mold, to make microneedles. The patent also covers silk protein nanostructure arrays, though the abstract does not say how those arrays are made.",
+   "why": "According to the title, the approach is a simple way to make microneedles (tiny needles that pierce the skin's surface) with hollow and porous tips. The abstract gives no test results or performance figures, so how well the needles work is not yet shown.",
+   "points": [
+    "The invention is a composition: a soluble polymer and a second molecule dissolved together in the same solvent.",
+    "The second molecule is more than 50 times more soluble in that solvent than the polymer, and it stands in for inorganic ions (charged mineral particles such as salts).",
+    "The polymer can be cross-linked, meaning its chains are chemically joined, so it becomes insoluble during fabrication.",
+    "The title says the mixture is cast in a mold (micromolding) to make microneedles, which are tiny needles that pierce the skin's surface, with hollow and porous tips.",
+    "The title describes the process as simple and assisted by ionic salts.",
+    "The patent also covers a method of making the composition, a microneedle made from it, and methods and products for silk protein nanostructure arrays.",
+    "The abstract gives no test results, performance figures or named medical uses, so how well the needles work is not shown."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12806391",
+   "field": "devices",
+   "headline": "Microprotrusion array uses electricity to deliver vaccines through the skin",
+   "summary": "The system is an electrically conductive array of tiny projections (microprotrusions) that carry the vaccine or other molecules to be delivered. It uses electricity-driven micro-electroporation, meaning an electric field that helps get substances into cells, to deliver them through the skin without any assistive mechanical or actuation device.",
+   "why": "The abstract says the system is meant to lower safety risks, improve immunization efficiency, and induce an immune response more effectively at a relatively lower vaccine dose, all without an assistive mechanical or actuation device. The abstract gives no test results.",
+   "points": [
+    "The invention is a drug delivery system built around an electrically conductive array of microprotrusions, which are tiny projections that hold the substances or molecules to be delivered.",
+    "It works through micro-electroporation, meaning an electric field that helps move substances into cells, and the electricity drives the delivery.",
+    "Delivery goes through the skin (transcutaneously), and the abstract says no assistive mechanical or actuation device is needed.",
+    "The abstract presents this as a difference from conventional injection methods.",
+    "The stated aims are to lower safety risks and to improve immunization efficiency.",
+    "The patent says the approach aims to induce an immune response more effectively at a relatively lower vaccine dose.",
+    "The intended users are recipients of vaccines, though the abstract names no specific diseases, settings or users beyond that. It gives no test results, so the claimed benefits are unproven here, and it does not describe the materials, voltages or fabrication details."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12808584",
+   "field": "heating",
+   "headline": "Solar-heated cooling system makes its own water refrigerant from air",
+   "summary": "The system pulls moisture out of ambient air, then heats the dried air using a solar receiver tube, concentrated sunlight and mechanical compression. That hot, dry air regenerates a bed of adsorbent (a material that holds vapor on its surface) during one phase, while the harvested water is evaporated into vapor that the bed takes up during the next phase. In some versions two beds swap roles, and air leaving the bed being regenerated is recirculated to have its moisture removed again.",
+   "why": "This design gets its refrigerant by collecting water from the air and uses solar heating to regenerate the adsorbent bed. The abstract does not say where it would be used, and it does not report cooling performance or efficiency figures.",
+   "points": [
+    "The invention is an adsorption refrigeration system, a cooling device that uses a solid material to hold vapor, combined with a unit that collects water from the air and a solar heater.",
+    "Ambient air first goes through an atmospheric moisture harvester, which splits it into dried air and liquid water.",
+    "The dried air is heated by a solar air-heating unit that uses a solar receiver tube, concentrated sunlight and mechanical compression, and the hot air regenerates the adsorbent bed (dries it out so it can be used again).",
+    "The harvested liquid water goes to an evaporator, where it becomes the refrigerant vapor that the adsorbent bed takes up during the adsorption phase.",
+    "In some versions two adsorbent beds alternate between adsorbing and regenerating, and air leaving the regenerating bed is recirculated so its moisture can be removed again.",
+    "The abstract gives no test results, cooling output, efficiency figures or named target users, so how well it works is not stated."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12810187",
+   "field": "ai",
+   "headline": "Entangled photon source for satellite links avoids multiplexing loss",
+   "summary": "This is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks. It confirms each pair was made with a heralding signal, then shifts the photons' color to match quantum memories (devices that store quantum states). Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel.",
+   "why": "Sharing entanglement over long distances through satellites and ground-based memories is hard because so much light is lost along the way. The design has the ground stations receive photons rather than send them, which uses the more efficient satellite-to-ground downlink and improves how the entanglement rate scales. Numerical analyses suggest rates above 10 entangled pairs per second with spin-spin fidelity above 99%, though these are simulation results, not measurements.",
+   "points": [
+    "The invention is a source of entangled photon pairs (light particles with linked quantum states) for quantum networks, called a zero-added-loss multiplexing (ZALM) Bell pair source.",
+    "It first generates photon pairs with a heralding signal, which confirms that a pair was made. It then shifts the photons' color, a step called spectral mode conversion, so they match quantum memories (devices that store quantum states).",
+    "Combining these steps removes the switching losses that normally come from running many pair-generation attempts in parallel, which is what \"zero added loss\" refers to.",
+    "It targets the heavy light loss in sharing entanglement over long distances through satellites and ground-based memories.",
+    "In this design the ground stations receive photons instead of sending them, so the link uses the more efficient satellite-to-ground downlink (with adaptive optics, which correct for atmospheric distortion). The abstract says this improves how the entanglement rate scales with channel efficiency, by a factor of the square root of η.",
+    "The intended users are people building long-distance quantum networks, especially satellite-linked ones with ground memories.",
+    "The performance figures come from numerical analyses: more than 10 entangled bits per second with spin-spin fidelity above 99%. The abstract reports no built hardware or experimental measurements."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12807972",
+   "field": "drugs",
+   "headline": "Gene-editing mix uses staple DNA to increase template-guided repair",
+   "summary": "This patent describes mixtures that combine a gene-editing protein, a single-stranded donor DNA (the template for the desired change), and short DNA pieces called staple oligonucleotides. It also covers mixtures of a gene-editing protein with a DNA nanostructure (a built DNA shape), plus editing methods, ways to make modified cells, and kits. The abstract does not explain how the staples or nanostructure work.",
+   "why": "Homology-directed repair is the process by which a cell copies a supplied DNA template into a cut gene, which is how precise edits are made. The patent aims to increase how often this happens, but the abstract gives no results or figures.",
+   "points": [
+    "The patent describes gene-editing compositions that pair a gene-editing protein with a single-stranded donor DNA, which is the template for the desired change, and with short DNA pieces called staple oligonucleotides.",
+    "A second type of composition combines a gene-editing protein with a DNA nanostructure, which is a DNA shape built on purpose.",
+    "The abstract does not explain how the staple oligonucleotides or the nanostructure work, so the mechanism is not described here.",
+    "The title says the aim is to increase homology-directed repair, the process by which a cell copies a supplied DNA template into a cut gene to make a precise edit.",
+    "The patent also covers gene-editing methods that use these compositions, methods of producing genetically modified cells, and kits for carrying out gene editing.",
+    "Researchers and others who edit cells would be the likely users, though the abstract does not name specific applications or cell types.",
+    "The abstract reports no test results, repair rates or comparisons with existing methods, so any improvement remains unquantified."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12806857",
+   "field": "tools",
+   "headline": "Rotating 3D printer extruder holds multiple bent nozzles",
+   "summary": "This extruder (the print head that pushes out material) has a housing with a base, several holes, and holders for multiple nozzles. A rotator turns the housing during printing, and one or more of the nozzles seated in the holders are bent or curved.",
+   "why": "The patent title frames this as a way to get more precision from 3D printing using bent needles. The abstract does not describe the specific problem it solves or give any performance figures, so its practical benefit is not yet shown.",
+   "points": [
+    "The invention is an extruder, the print head in a 3D printer that pushes out material, built around a housing with a base.",
+    "The base has several holes and a set of nozzle holders, and the nozzles sit in those holders.",
+    "A rotator attached to the housing turns it during the 3D printing process.",
+    "One or more of the nozzles are bent or curved, and the title calls them needles; this is the feature that sets the design apart.",
+    "The title says the aim is precision 3D printing, but the abstract does not name the specific problem the design solves.",
+    "The abstract does not say who would use it, what materials it prints, or what the holes in the base are for.",
+    "The abstract gives no test results, measurements or performance comparisons, so any gain in precision is not shown."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12807946",
+   "field": "drugs",
+   "headline": "RNA silencer targets gene copies carrying a single-letter mutation",
+   "summary": "This is a short RNA molecule for RNA interference, a process where a small RNA switches off a matching gene, aimed at a mutant gene copy that differs by one point mutation (a single changed letter). The strand matches the mutant's coding sequence but is deliberately mismatched at position 5 or 6, carries the point-mutation base at position 10 or 11, and has a chemical tweak to the sugar at position 8 (OCH3, halogen or LNA) while position 7 is left unmodified.",
+   "why": "A mutant gene and its healthy twin can differ by just one letter, which makes it hard to silence one without the other. This design sets out specific mismatch and chemical-modification positions to target the mutant copy, though the abstract reports no test results.",
+   "points": [
+    "The invention is a short RNA molecule designed for RNA interference, a process in which a small RNA switches off a gene with a matching sequence.",
+    "It targets a mutant copy of a gene that differs from the normal copy by a single point mutation, meaning one changed letter in the genetic code.",
+    "The RNA strand is complementary to the coding region of the mutant gene, but it is deliberately mismatched with the mutant at position 5 or 6, counted from the 5′ end.",
+    "The base at position 10 or 11 sits opposite the point mutation and is identical to the mutant's base at that spot.",
+    "The sugar at position 8 carries a chemical modification (OCH3, halogen or LNA, a locked sugar form), while the sugar at position 7 must stay unmodified.",
+    "The problem it addresses is that a mutant gene and its healthy twin can differ by one letter, which makes silencing only the mutant hard.",
+    "The abstract reports no test results, so it does not show how well the design silences the mutant or spares the normal gene, and it names no specific gene or disease."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12806409",
+   "field": "devices",
+   "headline": "Implantable mesh with sensing thread monitors the bladder from outside",
+   "summary": "This is an implantable device made of an electronic web, a mesh that is fitted to cover the outer surface of the bladder. An electronic thread is inserted into the web and measures the state of the bladder. The patent also covers methods for manufacturing the web and the thread.",
+   "why": "The abstract does not state which bladder conditions the device targets or what it measures, so its clinical use is not specified. It does describe a way to keep a sensor in place on the bladder wall, which could allow the organ's condition to be tracked from within the body.",
+   "points": [
+    "The invention is a bio-implantable bladder treatment device, meaning a device placed inside the body, built from an electronic web and an electronic thread.",
+    "The electronic web is a mesh that can be installed so it covers the outer circumference of the bladder.",
+    "The electronic thread is inserted into the web and coupled to it, and its job is to measure the state of the bladder.",
+    "The patent also covers methods for manufacturing the electronic web and the electronic thread.",
+    "The abstract does not say which bladder conditions the device targets, what the thread measures, or how any treatment is delivered, so its clinical use is unspecified.",
+    "The abstract reports no test results, and it does not describe who would use the device or how it is implanted."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12806103",
+   "field": "devices",
+   "headline": "Housing placed over a patient's upper body is designed to contain infectious disease spread",
+   "summary": "The device is a housing that sits over a patient's head, neck and/or torso, with an open bottom and a side opening sized to fit over the body. An airflow opening lets air and other fluid be drawn out of the enclosed space, and a drape attached to the housing across the side opening lies over the patient's torso, abdomen, waist and/or legs.",
+   "why": "Diseases that spread through breathing, droplets, or contact can put healthcare workers, bystanders and other patients at risk. This unit is meant to contain the area around one patient suspected of or diagnosed with such a disease, reducing that spread.",
+   "points": [
+    "The invention is a biocontainment assembly, meaning a device that keeps infectious material contained, for one patient suspected of or diagnosed with a transmissible disease.",
+    "A housing sits over the patient's head, neck and/or torso. It has an at least partially open bottom, and a side opening sized to fit over part of the body.",
+    "An airflow opening lets air and other fluid be drawn out of the space inside the housing.",
+    "A drape attached to the housing runs across the side opening. One edge is removably connected to the housing, and the other edge lies over the patient's torso, abdomen, waist and/or legs.",
+    "The unit is built around a single patient and encloses the head, neck and/or torso area.",
+    "It addresses the risk that diseases spread by breathing, droplets, contact or airborne particles can reach healthcare workers, bystanders and other patients.",
+    "The abstract gives no test results, airflow rates, materials or details on how the evacuated air is handled, so how well it contains disease is not stated."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12809840",
+   "field": "computing",
+   "headline": "Vector database chip puts distance-calculating circuits inside 3-D stacked storage",
+   "summary": "This patent describes a vector database (a store of numeric descriptions of items, searched by similarity) that builds its distance-calculating circuits into the lowest level of the storage itself, right at the storage arrays. The circuits and the storage arrays are stacked together using 3-D integration, which allows many small calculations to run in parallel.",
+   "why": "Searching large, high-dimensional vector collections by brute force (comparing a query against every stored vector) is accurate but normally slow. By doing the comparisons at fine granularity and in massive parallel, this design aims to make that exhaustive search fast. The abstract gives no performance figures, so the actual speedup is not stated.",
+   "points": [
+    "The patent describes a vector database, which is a store of numeric descriptions of items that is searched by similarity, built so that processing and storage are fused together.",
+    "It places vector-distance calculating circuits (VDCCs), the circuits that measure how far apart two vectors are, at the lowest level of the storage, right at the storage arrays.",
+    "The VDCCs and the storage arrays are combined using 3-D integration, meaning the circuits and the storage are stacked together.",
+    "Unlike designs that keep processing separate from storage, this one moves the processing down to the storage arrays and sharply reduces the granularity, or size, of each unit of computation.",
+    "The problem it targets is brute-force search, which compares a query against every stored vector, on large collections of high-dimensional vectors, where the method is accurate but normally slow.",
+    "The abstract says massive parallelism lets the design run this exhaustive search accurately and quickly, which would suit people who manage large vector collections.",
+    "The abstract gives no test results, speed figures or manufacturing details, so the actual speedup and the practical cost of the design are not stated."
+   ],
+   "score": 5,
+   "status": "draft",
+   "check": "pass",
+   "notes": null
+  },
+  {
+   "patent": "12805598",
+   "field": "apparel",
+   "headline": "Shoe outsole switches between slick and grippy depending on foot load",
+   "summary": "This is a shoe with a midsole and an outsole that has both high-friction (grippy) and low-friction (slippery) surfaces. The low-friction surface stays prominent when vertical ground reaction forces (the push from the ground against the foot) are low, and the high-friction surface becomes prominent as those forces increase. The abstract does not explain what \"prominent\" means in physical terms.",
+   "why": "The abstract does not state a specific use, so the following is an inference: a shoe whose grip changes with how hard the foot presses down could let designers balance sliding and gripping in one outsole. The abstract gives no test results or performance figures.",
+   "points": [
+    "The invention is a shoe with two main layers: a midsole (the cushioning layer) and an outsole (the layer that touches the ground).",
+    "The outsole combines at least one high-friction (grippy) surface with at least one low-friction (slippery) surface.",
+    "When the vertical ground reaction force, meaning the push from the ground against the foot, is low, the low-friction surface stays prominent. The abstract does not define what \"prominent\" means.",
+    "As that force increases, the high-friction surface becomes prominent, so the shoe grips more when the foot presses down harder.",
+    "The abstract does not say how this approach compares with other shoes or earlier designs.",
+    "The abstract does not name a problem, a target user or a use, so any suggestion that designers could balance sliding and gripping is an inference.",
+    "The abstract gives no test results, performance figures, materials or description of how the surfaces shift between prominent and not prominent."
    ],
    "score": 5,
    "status": "draft",
@@ -2226,256 +2798,19 @@
    "notes": null
   },
   {
-   "patent": "12805598",
-   "field": "apparel",
-   "headline": "Shoe outsole switches between slick and grippy depending on foot load",
-   "summary": "This is a shoe with a midsole and an outsole that has both high-friction (grippy) and low-friction (slippery) surfaces. The low-friction surface stays prominent when vertical ground reaction forces (the push from the ground against the foot) are low, and the high-friction surface becomes prominent as those forces increase. The abstract does not explain what \"prominent\" means in physical terms.",
-   "why": "The abstract does not state a specific use, so the following is an inference: a shoe whose grip changes with how hard the foot presses down could let designers balance sliding and gripping in one outsole. The abstract gives no test results or performance figures.",
+   "patent": "12805988",
+   "field": "dental",
+   "headline": "Graded glass-ceramic dental block is milled into tooth-like prostheses",
+   "summary": "This is a glass-ceramic block, a glass holding tiny crystals, that a milling machine cuts into artificial teeth. The crystals are mainly lithium disilicate, with lithium phosphate and cristobalite or tridymite also present. The crystal size changes gradually with depth through the block, with no visible boundary between zones, so it is a functionally graded material (one whose properties vary smoothly from one side to the other).",
+   "why": "Artificial teeth should resemble natural ones, and making them can take many steps. The abstract says this block reduces the time and number of steps needed to make a prosthesis. It also says that grading the physical properties spreads force more evenly, which improves structural stability.",
    "points": [
-    "The invention is a shoe with two main layers: a midsole (the cushioning layer) and an outsole (the layer that touches the ground).",
-    "The outsole combines at least one high-friction (grippy) surface with at least one low-friction (slippery) surface.",
-    "When the vertical ground reaction force, meaning the push from the ground against the foot, is low, the low-friction surface stays prominent. The abstract does not define what \"prominent\" means.",
-    "As that force increases, the high-friction surface becomes prominent, so the shoe grips more when the foot presses down harder.",
-    "The abstract does not say how this approach compares with other shoes or earlier designs.",
-    "The abstract does not name a problem, a target user or a use, so any suggestion that designers could balance sliding and gripping is an inference.",
-    "The abstract gives no test results, performance figures, materials or description of how the surfaces shift between prominent and not prominent."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12809840",
-   "field": "computing",
-   "headline": "Vector database chip puts distance-calculating circuits inside 3-D stacked storage",
-   "summary": "This patent describes a vector database (a store of numeric descriptions of items, searched by similarity) that builds its distance-calculating circuits into the lowest level of the storage itself, right at the storage arrays. The circuits and the storage arrays are stacked together using 3-D integration, which allows many small calculations to run in parallel.",
-   "why": "Searching large, high-dimensional vector collections by brute force (comparing a query against every stored vector) is accurate but normally slow. By doing the comparisons at fine granularity and in massive parallel, this design aims to make that exhaustive search fast. The abstract gives no performance figures, so the actual speedup is not stated.",
-   "points": [
-    "The patent describes a vector database, which is a store of numeric descriptions of items that is searched by similarity, built so that processing and storage are fused together.",
-    "It places vector-distance calculating circuits (VDCCs), the circuits that measure how far apart two vectors are, at the lowest level of the storage, right at the storage arrays.",
-    "The VDCCs and the storage arrays are combined using 3-D integration, meaning the circuits and the storage are stacked together.",
-    "Unlike designs that keep processing separate from storage, this one moves the processing down to the storage arrays and sharply reduces the granularity, or size, of each unit of computation.",
-    "The problem it targets is brute-force search, which compares a query against every stored vector, on large collections of high-dimensional vectors, where the method is accurate but normally slow.",
-    "The abstract says massive parallelism lets the design run this exhaustive search accurately and quickly, which would suit people who manage large vector collections.",
-    "The abstract gives no test results, speed figures or manufacturing details, so the actual speedup and the practical cost of the design are not stated."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806393",
-   "field": "devices",
-   "headline": "Salt-assisted molding makes polymer microneedles with hollow, porous tips",
-   "summary": "The patent describes a mixture of a soluble polymer and a second, much more soluble molecule (more than 50 times more soluble than the polymer) dissolved in the same solvent. The polymer can be cross-linked, meaning its chains are chemically joined so it no longer dissolves, during fabrication. According to the title, the mixture is used in micromolding, where material is cast in a mold, to make microneedles. The patent also covers silk protein nanostructure arrays, though the abstract does not say how those arrays are made.",
-   "why": "According to the title, the approach is a simple way to make microneedles (tiny needles that pierce the skin's surface) with hollow and porous tips. The abstract gives no test results or performance figures, so how well the needles work is not yet shown.",
-   "points": [
-    "The invention is a composition: a soluble polymer and a second molecule dissolved together in the same solvent.",
-    "The second molecule is more than 50 times more soluble in that solvent than the polymer, and it stands in for inorganic ions (charged mineral particles such as salts).",
-    "The polymer can be cross-linked, meaning its chains are chemically joined, so it becomes insoluble during fabrication.",
-    "The title says the mixture is cast in a mold (micromolding) to make microneedles, which are tiny needles that pierce the skin's surface, with hollow and porous tips.",
-    "The title describes the process as simple and assisted by ionic salts.",
-    "The patent also covers a method of making the composition, a microneedle made from it, and methods and products for silk protein nanostructure arrays.",
-    "The abstract gives no test results, performance figures or named medical uses, so how well the needles work is not shown."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12808584",
-   "field": "heating",
-   "headline": "Solar-heated cooling system makes its own water refrigerant from air",
-   "summary": "The system pulls moisture out of ambient air, then heats the dried air using a solar receiver tube, concentrated sunlight and mechanical compression. That hot, dry air regenerates a bed of adsorbent (a material that holds vapor on its surface) during one phase, while the harvested water is evaporated into vapor that the bed takes up during the next phase. In some versions two beds swap roles, and air leaving the bed being regenerated is recirculated to have its moisture removed again.",
-   "why": "This design gets its refrigerant by collecting water from the air and uses solar heating to regenerate the adsorbent bed. The abstract does not say where it would be used, and it does not report cooling performance or efficiency figures.",
-   "points": [
-    "The invention is an adsorption refrigeration system, a cooling device that uses a solid material to hold vapor, combined with a unit that collects water from the air and a solar heater.",
-    "Ambient air first goes through an atmospheric moisture harvester, which splits it into dried air and liquid water.",
-    "The dried air is heated by a solar air-heating unit that uses a solar receiver tube, concentrated sunlight and mechanical compression, and the hot air regenerates the adsorbent bed (dries it out so it can be used again).",
-    "The harvested liquid water goes to an evaporator, where it becomes the refrigerant vapor that the adsorbent bed takes up during the adsorption phase.",
-    "In some versions two adsorbent beds alternate between adsorbing and regenerating, and air leaving the regenerating bed is recirculated so its moisture can be removed again.",
-    "The abstract gives no test results, cooling output, efficiency figures or named target users, so how well it works is not stated."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806103",
-   "field": "devices",
-   "headline": "Housing placed over a patient's upper body is designed to contain infectious disease spread",
-   "summary": "The device is a housing that sits over a patient's head, neck and/or torso, with an open bottom and a side opening sized to fit over the body. An airflow opening lets air and other fluid be drawn out of the enclosed space, and a drape attached to the housing across the side opening lies over the patient's torso, abdomen, waist and/or legs.",
-   "why": "Diseases that spread through breathing, droplets, or contact can put healthcare workers, bystanders and other patients at risk. This unit is meant to contain the area around one patient suspected of or diagnosed with such a disease, reducing that spread.",
-   "points": [
-    "The invention is a biocontainment assembly, meaning a device that keeps infectious material contained, for one patient suspected of or diagnosed with a transmissible disease.",
-    "A housing sits over the patient's head, neck and/or torso. It has an at least partially open bottom, and a side opening sized to fit over part of the body.",
-    "An airflow opening lets air and other fluid be drawn out of the space inside the housing.",
-    "A drape attached to the housing runs across the side opening. One edge is removably connected to the housing, and the other edge lies over the patient's torso, abdomen, waist and/or legs.",
-    "The unit is built around a single patient and encloses the head, neck and/or torso area.",
-    "It addresses the risk that diseases spread by breathing, droplets, contact or airborne particles can reach healthcare workers, bystanders and other patients.",
-    "The abstract gives no test results, airflow rates, materials or details on how the evacuated air is handled, so how well it contains disease is not stated."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12808186",
-   "field": "construction",
-   "headline": "Viscous damping wall pairs a steel plate and fluid-filled box with a self-centering device",
-   "summary": "The wall has a steel plate with openings, split into tall vertical bands, fixed at its upper end to the upper fixed end and sitting inside an open-topped outer box that holds thick viscous fluid. The plate's side faces are shear faces, and the box has matching inner shear faces that are curved in sections: flat and straight in the middle, with ends that gradually narrow. A self-centering device is also included. The abstract does not describe how the wall operates in use.",
-   "why": "This design combines a fluid-filled box and a steel plate with a self-centering device, and it gives the box's inner shear face a specific multi-section curved shape. The abstract does not name a specific application, describe the effect of the shaped surface, or give performance figures.",
-   "points": [
-    "The invention is a self-adaptive viscous damping wall, a wall unit built around a thick fluid and a steel plate.",
-    "Its main parts are upper and lower fixed ends, an outer box, an inner steel plate with openings, a viscous (thick, syrup-like) fluid, and a self-centering device.",
-    "The steel plate is divided into tall vertical bands, and the two side faces of each band act as shear faces, meaning surfaces that slide past the fluid-filled surroundings.",
-    "The plate's upper end is fixed to the upper fixed end, and the plate sits in an open-topped outer box that also holds the viscous fluid.",
-    "What sets it apart is the box's inner shear face, shaped as a multi-section curve: flat and straight in the middle, with ends that gradually narrow where the plate's shear face moves sideways.",
-    "The abstract does not say how the self-centering device is built, what the wall is installed in, or how it operates in service.",
-    "The abstract gives no test results, performance figures or comparisons with other damping walls."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806409",
-   "field": "devices",
-   "headline": "Implantable mesh with sensing thread monitors the bladder from outside",
-   "summary": "This is an implantable device made of an electronic web, a mesh that is fitted to cover the outer surface of the bladder. An electronic thread is inserted into the web and measures the state of the bladder. The patent also covers methods for manufacturing the web and the thread.",
-   "why": "The abstract does not state which bladder conditions the device targets or what it measures, so its clinical use is not specified. It does describe a way to keep a sensor in place on the bladder wall, which could allow the organ's condition to be tracked from within the body.",
-   "points": [
-    "The invention is a bio-implantable bladder treatment device, meaning a device placed inside the body, built from an electronic web and an electronic thread.",
-    "The electronic web is a mesh that can be installed so it covers the outer circumference of the bladder.",
-    "The electronic thread is inserted into the web and coupled to it, and its job is to measure the state of the bladder.",
-    "The patent also covers methods for manufacturing the electronic web and the electronic thread.",
-    "The abstract does not say which bladder conditions the device targets, what the thread measures, or how any treatment is delivered, so its clinical use is unspecified.",
-    "The abstract reports no test results, and it does not describe who would use the device or how it is implanted."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12807946",
-   "field": "drugs",
-   "headline": "RNA silencer targets gene copies carrying a single-letter mutation",
-   "summary": "This is a short RNA molecule for RNA interference, a process where a small RNA switches off a matching gene, aimed at a mutant gene copy that differs by one point mutation (a single changed letter). The strand matches the mutant's coding sequence but is deliberately mismatched at position 5 or 6, carries the point-mutation base at position 10 or 11, and has a chemical tweak to the sugar at position 8 (OCH3, halogen or LNA) while position 7 is left unmodified.",
-   "why": "A mutant gene and its healthy twin can differ by just one letter, which makes it hard to silence one without the other. This design sets out specific mismatch and chemical-modification positions to target the mutant copy, though the abstract reports no test results.",
-   "points": [
-    "The invention is a short RNA molecule designed for RNA interference, a process in which a small RNA switches off a gene with a matching sequence.",
-    "It targets a mutant copy of a gene that differs from the normal copy by a single point mutation, meaning one changed letter in the genetic code.",
-    "The RNA strand is complementary to the coding region of the mutant gene, but it is deliberately mismatched with the mutant at position 5 or 6, counted from the 5′ end.",
-    "The base at position 10 or 11 sits opposite the point mutation and is identical to the mutant's base at that spot.",
-    "The sugar at position 8 carries a chemical modification (OCH3, halogen or LNA, a locked sugar form), while the sugar at position 7 must stay unmodified.",
-    "The problem it addresses is that a mutant gene and its healthy twin can differ by one letter, which makes silencing only the mutant hard.",
-    "The abstract reports no test results, so it does not show how well the design silences the mutant or spares the normal gene, and it names no specific gene or disease."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806857",
-   "field": "tools",
-   "headline": "Rotating 3D printer extruder holds multiple bent nozzles",
-   "summary": "This extruder (the print head that pushes out material) has a housing with a base, several holes, and holders for multiple nozzles. A rotator turns the housing during printing, and one or more of the nozzles seated in the holders are bent or curved.",
-   "why": "The patent title frames this as a way to get more precision from 3D printing using bent needles. The abstract does not describe the specific problem it solves or give any performance figures, so its practical benefit is not yet shown.",
-   "points": [
-    "The invention is an extruder, the print head in a 3D printer that pushes out material, built around a housing with a base.",
-    "The base has several holes and a set of nozzle holders, and the nozzles sit in those holders.",
-    "A rotator attached to the housing turns it during the 3D printing process.",
-    "One or more of the nozzles are bent or curved, and the title calls them needles; this is the feature that sets the design apart.",
-    "The title says the aim is precision 3D printing, but the abstract does not name the specific problem the design solves.",
-    "The abstract does not say who would use it, what materials it prints, or what the holes in the base are for.",
-    "The abstract gives no test results, measurements or performance comparisons, so any gain in precision is not shown."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806391",
-   "field": "devices",
-   "headline": "Microprotrusion array uses electricity to deliver vaccines through the skin",
-   "summary": "The system is an electrically conductive array of tiny projections (microprotrusions) that carry the vaccine or other molecules to be delivered. It uses electricity-driven micro-electroporation, meaning an electric field that helps get substances into cells, to deliver them through the skin without any assistive mechanical or actuation device.",
-   "why": "The abstract says the system is meant to lower safety risks, improve immunization efficiency, and induce an immune response more effectively at a relatively lower vaccine dose, all without an assistive mechanical or actuation device. The abstract gives no test results.",
-   "points": [
-    "The invention is a drug delivery system built around an electrically conductive array of microprotrusions, which are tiny projections that hold the substances or molecules to be delivered.",
-    "It works through micro-electroporation, meaning an electric field that helps move substances into cells, and the electricity drives the delivery.",
-    "Delivery goes through the skin (transcutaneously), and the abstract says no assistive mechanical or actuation device is needed.",
-    "The abstract presents this as a difference from conventional injection methods.",
-    "The stated aims are to lower safety risks and to improve immunization efficiency.",
-    "The patent says the approach aims to induce an immune response more effectively at a relatively lower vaccine dose.",
-    "The intended users are recipients of vaccines, though the abstract names no specific diseases, settings or users beyond that. It gives no test results, so the claimed benefits are unproven here, and it does not describe the materials, voltages or fabrication details."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12808086",
-   "field": "other",
-   "headline": "Method builds cyclic peptide libraries containing cyclic β-, γ-, or δ-amino acids",
-   "summary": "This is a way to make a large collection (a library) of ring-shaped peptides. At least one peptide in the library is 4 to 30 amino acids long and contains a cyclic β-, γ-, or δ-amino acid, a non-standard type with its own ring structure. Researchers first prepare a library of mRNA (the genetic instructions) encoding the peptides, then use a cell-free translation system, which makes proteins from mRNA without living cells, to produce the peptides.",
-   "why": "The title points to binders for FXIIa and IFNGR1, though the abstract gives no results for those binders and does not describe how the libraries would be used. What the abstract does establish is a method for producing peptide libraries that include cyclic β-, γ-, or δ-amino acids using a cell-free translation system.",
-   "points": [
-    "The invention is a method for making a library, meaning a large collection, of two or more cyclic (ring-shaped) peptides.",
-    "At least one peptide in the library is built from 4 to 30 amino acids or their derivatives and contains a cyclic β-, γ-, or δ-amino acid, a non-standard building block with its own ring structure.",
-    "The method has two steps: first prepare an mRNA library (genetic instructions) encoding peptides that contain at least one such cyclic amino acid, then use those mRNAs to make the peptides in a cell-free translation system.",
-    "A cell-free translation system makes proteins and peptides from mRNA without living cells.",
-    "The title suggests the libraries are connected to binders for targets called FXIIa and IFNGR1, but the abstract does not say how the libraries would be used.",
-    "The abstract reports no test results, binding data or performance figures, and it does not describe how the peptides are screened or closed into rings."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12806798",
-   "field": "robotics",
-   "headline": "Sensor-covered robotic hand lets a person direct a robot toward hazardous compounds",
-   "summary": "An electronic skin (a thin, flexible layer of sensors) is applied to a robotic hand and arm, with tactile, pressure, temperature and chemical sensors. A second e-skin on a human operator picks up the electrical signals from muscle contractions in the hand and arm, and machine learning decodes them to control the robot.",
-   "why": "Unknown compounds can be hazardous. The system lets a person control a robot to approach them, with sensors aimed at detecting explosives, organophosphates (a class of toxic chemicals including nerve agents and some pesticides), pathogenic proteins and other hazards. The abstract does not claim any safety benefit or say the robot handles the compounds. It also describes stimulation electrodes on the human's e-skin, but does not say how they are used.",
-   "points": [
-    "The invention is a robotic hand and arm covered in an electronic skin, or e-skin, a thin, flexible layer of sensors.",
-    "The robot's e-skin carries tactile (touch), pressure, temperature and chemical sensors, plus other useful sensors the abstract does not list.",
-    "A second e-skin is applied to a human operator, with electrodes that pick up the electrical signals from muscle contractions in the hand and arm.",
-    "Machine learning, where software learns patterns from data, decodes those muscle signals to control the robotic hand and arm.",
-    "The goal is to let a person direct the robot to approach unknown compounds that may be hazardous.",
-    "The sensors are meant to detect explosives, organophosphates (toxic chemicals that include nerve agents and some pesticides), pathogenic proteins and other hazardous compounds.",
-    "The abstract reports no test results, accuracy figures or field trials, and it does not say how the stimulation electrodes on the human's e-skin are used."
-   ],
-   "score": 5,
-   "status": "draft",
-   "check": "pass",
-   "notes": null
-  },
-  {
-   "patent": "12807972",
-   "field": "drugs",
-   "headline": "Gene-editing mix uses staple DNA to increase template-guided repair",
-   "summary": "This patent describes mixtures that combine a gene-editing protein, a single-stranded donor DNA (the template for the desired change), and short DNA pieces called staple oligonucleotides. It also covers mixtures of a gene-editing protein with a DNA nanostructure (a built DNA shape), plus editing methods, ways to make modified cells, and kits. The abstract does not explain how the staples or nanostructure work.",
-   "why": "Homology-directed repair is the process by which a cell copies a supplied DNA template into a cut gene, which is how precise edits are made. The patent aims to increase how often this happens, but the abstract gives no results or figures.",
-   "points": [
-    "The patent describes gene-editing compositions that pair a gene-editing protein with a single-stranded donor DNA, which is the template for the desired change, and with short DNA pieces called staple oligonucleotides.",
-    "A second type of composition combines a gene-editing protein with a DNA nanostructure, which is a DNA shape built on purpose.",
-    "The abstract does not explain how the staple oligonucleotides or the nanostructure work, so the mechanism is not described here.",
-    "The title says the aim is to increase homology-directed repair, the process by which a cell copies a supplied DNA template into a cut gene to make a precise edit.",
-    "The patent also covers gene-editing methods that use these compositions, methods of producing genetically modified cells, and kits for carrying out gene editing.",
-    "Researchers and others who edit cells would be the likely users, though the abstract does not name specific applications or cell types.",
-    "The abstract reports no test results, repair rates or comparisons with existing methods, so any improvement remains unquantified."
+    "The invention is a glass-ceramic block (glass containing tiny crystals) made for cutting machining, meaning a milling machine carves it into dental prostheses.",
+    "The main crystal in the block is lithium disilicate, with lithium phosphate and at least one of cristobalite or tridymite as additional crystals, all within an amorphous (non-crystalline) glass matrix.",
+    "The size of the main crystals changes in steps or gradations along the depth of the block.",
+    "Unlike a stack of bonded layers, the block has no interface (visible boundary) where the crystal size changes, so it counts as a functionally graded material.",
+    "The abstract says this design suits artificial teeth that resemble natural teeth, and that it cuts the time and number of process steps needed to make them.",
+    "The abstract also says that grading the physical properties spreads force more evenly, which improves structural stability.",
+    "The abstract gives no test data, crystal sizes, strength figures or details of the manufacturing method, so the claimed benefits are stated without supporting results."
    ],
    "score": 5,
    "status": "draft",
@@ -2807,6 +3142,20 @@
    "12815352",
    "12815357",
    "12815326"
+  ],
+  "12-08": [
+   "12822750",
+   "12822744",
+   "12822751",
+   "12822753",
+   "12822715",
+   "12822719",
+   "12822722",
+   "12822724",
+   "12822727",
+   "12822754",
+   "12822757",
+   "12822711"
   ],
   "09-08": [
    "12728991",
