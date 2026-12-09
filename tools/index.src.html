@@ -728,6 +728,8 @@ body.bp{background-color:hsl(var(--bph,210) 55% 8%)}
 .bp-scroll:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .bp-scroll .ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);font-size:18px}
 .bp-scroll b{display:block;font-family:var(--display);font-size:18px}.bp-scroll small{display:block;font-size:12.5px;line-height:1.35;opacity:.88;margin-top:2px}
+.week-scroll-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13.5px;color:#fff;background:linear-gradient(135deg,#2f7fd6,#5b4bd6);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.week-scroll-head a{text-decoration:none}
 .week-scroll-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .bp-pick{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px}
 .bp-pick .tile{width:84px;flex:none;aspect-ratio:1;border-radius:6px}
@@ -2197,7 +2199,7 @@ function render() {
   if (S.route.name !== 'patent' && S.route.name !== 'random') S.surprise = false;
   if (S.route.name !== 'patent') { const x = Streak.takePending(); if (x) setTimeout(() => showStreak(x.n, x), 250); }
   if (S.route.name !== 'patent') { const r = S.route; S.lastList = r.name === 'home' ? 'Browse' : r.name === 'career' ? (((S.careers.get(r.key) || {}).label || 'the career').split(' & ')[0]) : r.name === 'foryou' ? 'For you' : r.name === 'hottest' ? 'Most popular' : r.name === 'newest' ? 'New' : r.name === 'famous' ? 'Famous' : r.name === 'saved' ? 'Saved' : r.name === 'wide' ? 'Wide' : r.name === 'reels' ? 'The Scroll' : r.name === 'org' ? 'the owner' : null; }
-  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); document.body.classList.add('shop'); SideNav.on = false; SavePick.hide();
+  document.body.classList.toggle('full', ['wide', 'reels'].includes(S.route.name)); document.body.classList.remove('lensy', 'navside'); Outside.ids = new Map(); document.body.classList.add('shop'); SideNav.on = false; SavePick.hide();
   if (S.showBench) { S.showBench = false; Bench.show(); }
   Track.pageEnd(); if (S.route.name === 'patent') Track.pageStart(S.route.id);
   document.body.classList.toggle('lit', ['games', 'game', 'magazine'].includes(S.route.name)); document.body.classList.toggle('wsmode', S.route.name === 'game'); document.body.classList.toggle('pegs', S.route.name === 'games'); measureBar(); { const wp = $('#wsPop'); if (wp) wp.remove(); }
@@ -2763,7 +2765,7 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
   const q = $('#q').value.trim();
   if (!q) { const seen = new Set(); rows = rows.filter(p => { const k = nameOf(p).trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
-  const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${rows.length.toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
+  const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${(rows.length - rows.filter(p => Outside.ids.has(p.id)).length).toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}${Outside.ids.size ? ` + ${Outside.ids.size} from nearby` : ''}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
   const heading = title ? `<div class="head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${right}</div>`
     : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? '' : lensTip()}</div>${right}</div>`;
   main.innerHTML = (showRail ? rail(career) + personaStrip() : '') + heading + pre +
@@ -2847,7 +2849,9 @@ function renderReels(date) {
   main.innerHTML = `<div class="reel-personas">${personaStrip() || '<div class="personas"><span class="note">Lenses appear here once the feed has learned your taste. A lens is a saved way of seeing the feed.</span></div>'}</div><div class="reels" id="reels" tabindex="0" aria-label="The Scroll: one invention per screen"></div><div class="reels-hint" id="hint">Swipe or press ↓ for the next one</div><button class="shuffle float" id="shuffle" title="Start a fresh feed">⟳ Shuffle</button><button class="shuffle float scroll-reset" id="scrollReset" title="Forget what The Scroll learned and start over">↺ Reset</button>`;
   $('#shuffle').onclick = reshuffle;
   { const strip = main.querySelector('.reel-personas .personas'); if (strip) strip.insertAdjacentHTML('afterbegin', '<button class="persona-fresh scroll-reset-chip" data-scroll-reset="1">↺ Reset</button>'); }
-  if (date) main.querySelector('.reel-personas').insertAdjacentHTML('afterbegin', `<div class="week-scroll-head"><a class="persona-fresh" href="#bp-${date}">← Week of ${esc(bpDay(date))}</a><span class="note">This week's Scroll · ${pool.filter(p => p.sprite).length.toLocaleString()} new patents, the ones most likely to interest you first</span></div>`);
+  if (!date) { const latest = S.rows.reduce((m, p) => p.date > m ? p.date : m, '');
+    if (latest) main.querySelector('.reel-personas').insertAdjacentHTML('afterbegin', `<div class="week-scroll-head"><a class="week-scroll-btn" href="#reels-${latest}">▶ Scroll the newest blueprints</a><span class="note">The Weekly Scroll: only the patents granted ${esc(bpDay(latest))}</span></div>`); }
+  if (date) main.querySelector('.reel-personas').insertAdjacentHTML('afterbegin', `<div class="week-scroll-head"><a class="persona-fresh" href="#bp-${date}">← Week of ${esc(bpDay(date))}</a><a class="persona-fresh" href="#reels">The Scroll: everything</a><span class="note">The Weekly Scroll · ${pool.filter(p => p.sprite).length.toLocaleString()} new patents, the ones most likely to interest you first</span></div>`);
   main.querySelectorAll('[data-scroll-reset]').forEach(b => b.onclick = () => $('#scrollReset').click());
   $('#scrollReset').onclick = () => { if (!Taste.active() && !Personas.list.length) { reshuffle(); toast('Nothing learned yet to reset, so here is a fresh mix'); return; }
     if (confirm('Reset The Scroll? It forgets what it has learned about you and starts a brand-new mix. Saved lenses, saves and your streak are kept.')) freshStart(); };
