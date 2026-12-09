@@ -1,5 +1,6 @@
 <title>Workbench Ideas: inventions sorted by the work you do</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a drafting-table catalog with three ways in. Browse = masonry wall. Wide = a sideways-scrolling
@@ -28,6 +29,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-w
 .acct.on{border-color:var(--accent);color:var(--accent)}
 #modal{position:fixed;inset:0;z-index:70;background:rgba(6,9,14,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
 #modal[hidden]{display:none}
+/* private-for-now lock screen (Gate) */
+#gate{position:fixed;inset:0;z-index:90;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(circle,rgba(0,0,0,.34) 1.9px,transparent 2.5px) 0 0/30px 30px,linear-gradient(180deg,#1c2129,#171b21)}
+#gate[hidden]{display:none}
+#gate .modal-card{width:min(94vw,420px);border:10px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+#gate .g-logo{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;margin-bottom:6px}
+#gate .g-lock{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+#gate .si-tabs{display:flex;gap:6px;margin:8px 0 2px}#gate .si-tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+#gate .si-tabs button[aria-selected="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+#gate .g-link{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+#gate .g-msg{min-height:1.2em;color:var(--warm)}#gate .g-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#gate .g-who{padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin:10px 0}
 .modal-card{width:min(96vw,440px);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
 .modal-card h2{margin:0 0 6px;font-size:20px}
 .modal-card form{display:flex;flex-direction:column;gap:10px;margin:12px 0}
@@ -3547,7 +3559,7 @@ const Social = {
   init() {
     window.Social = this;                      // reachable from the console and tests
     if (!window.supabase) return;
-    this.sb = window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    this.sb = Gate.sb || window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     // Supabase holds a lock while it calls this listener: do the database work on the next tick or page load deadlocks.
     this.sb.auth.onAuthStateChange((_e, session) => { const u = session ? session.user : null; if (u && this.user && u.id === this.user.id && this.profile) return;
       this.user = u; this.stateReady = false; setTimeout(async () => { await this.loadProfile(); this.paint(); Bench.refresh(); LB.flush(); if (['friends', 'chats', 'chat', 'user', 'join'].includes(S.route.name)) render();
@@ -4019,7 +4031,115 @@ const Social = {
   },
 };
 
-load().catch(e => { main.innerHTML = `<p class="empty">Couldn't open the library (${esc(e.message)}). Reload to try again.</p>`; });
+// ---------------------------------------------------------------------------
+// Private for now: nobody sees the library until the owner approves their account.
+// New people pick a password and ask for access; the owner gets an email with an
+// Approve / Deny link (#approve-<token>, handled here without signing in); approved
+// people sign in with email + password. Edge function "access" sends the emails.
+// ---------------------------------------------------------------------------
+const Gate = {
+  sb: null, passed: false,
+  FN: 'https://evugdkbncakmgxcssptv.supabase.co/functions/v1/access',
+  el() { let g = $('#gate'); if (!g) { g = document.createElement('div'); g.id = 'gate'; document.body.appendChild(g); } g.hidden = false; return g; },
+  card(html) { this.el().innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-label="Workbench is private"><div class="g-logo">${ICON.bench || ''} Workbench</div><div class="g-lock">🔒 Private for now · invited people only</div>${html}<p class="note g-msg" id="gMsg"></p></div>`; },
+  msg(t) { const m = $('#gMsg'); if (m) m.textContent = t || ''; },
+  async call(body, jwt) { const r = await fetch(this.FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: Votes.KEY, Authorization: `Bearer ${jwt || Votes.KEY}` }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || `Error ${r.status}`); return d; },
+  async status() { const { data, error } = await this.sb.rpc('my_access'); return error ? 'none' : data; },
+  // Resolves once the visitor is signed in and approved.
+  start() { return new Promise(async (ok, no) => {
+    this.done = () => { this.passed = true; const g = $('#gate'); if (g) { g.hidden = true; g.innerHTML = ''; } ok(); };
+    if (!window.supabase) return no(new Error('the sign-in service did not load'));
+    this.sb = window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    this.sb.auth.onAuthStateChange(e => { if (e === 'SIGNED_OUT' && this.passed) setTimeout(() => location.reload(), 0); });
+    const m = location.hash.match(/^#approve-([0-9a-f-]{36})$/i);
+    if (m) return this.approvePage(m[1]);
+    const { data } = await this.sb.auth.getSession();
+    if (data.session) return this.after(data.session.user);
+    this.signInForm();
+  }); },
+  async after(user) {
+    const st = await this.status();
+    if (st === 'approved') return this.done();
+    if (st === 'denied') { this.card(`<h2>Not approved</h2><p class="note">Sorry, your request to use Workbench was not approved.</p><div class="g-row"><button class="btn" id="gOut">Sign out</button></div>`); $('#gOut').onclick = () => this.out(); return; }
+    this.pending(user);
+  },
+  async pending(user) {
+    const name = (user.user_metadata || {}).name;
+    this.card(`<h2>Waiting for approval</h2><p class="note">Thanks${name ? ', ' + esc(name) : ''}. Your request to use Workbench has been sent. You'll get an email at <b>${esc(user.email || '')}</b> as soon as you're approved.</p>
+      <div class="g-row"><button class="btn primary" id="gAgain">Check again</button><button class="btn" id="gOut">Sign out</button></div>`);
+    $('#gOut').onclick = () => this.out();
+    $('#gAgain').onclick = async () => { this.msg('Checking…'); if (await this.status() === 'approved') return this.done(); this.msg('Not approved yet. Try again later.'); };
+    try { const { data } = await this.sb.auth.getSession(); if (data.session) await this.call({ action: 'notify' }, data.session.access_token); } catch (e) { this.msg(e.message); }
+  },
+  async out() { await this.sb.auth.signOut(); this.signInForm(); },
+  async bot() { try { const b = await Social.tsMount($('#gBot')); return b; } catch (e) { this.msg(e.message); return null; } },
+  async token(b) { if (!b) { this.msg('The robot check did not load. Reload the page and try again.'); return ''; } this.msg('Checking you are not a robot…');
+    const t = await Promise.race([b.get(), new Promise(r => setTimeout(() => r(''), 30000))]); if (!t) this.msg('The robot check did not finish. Tick the box if it shows one, then try again.'); return t; },
+  signInForm(tab = 'in') {
+    this.card(`<div class="si-tabs" role="tablist"><button type="button" role="tab" data-g="in" aria-selected="${tab === 'in'}">Sign in</button><button type="button" role="tab" data-g="ask" aria-selected="${tab === 'ask'}">Request access</button></div>
+      <form id="gIn" ${tab === 'in' ? '' : 'hidden'}><input id="gEmail" type="email" required placeholder="Email" autocomplete="email"><input id="gPw" type="password" required placeholder="Password" autocomplete="current-password"><div id="gBot"></div><button class="btn primary" type="submit">Sign in</button>
+        <button type="button" class="g-link" id="gCode">Forgot your password, or never set one? Email me a code</button></form>
+      <form id="gAsk" ${tab === 'ask' ? '' : 'hidden'}><p class="note">Workbench is invite-only for now. Ask for access: once it's approved you'll get an email, then sign in with this email and password.</p>
+        <input id="gName" required maxlength="60" placeholder="Your name" autocomplete="name"><input id="gEmail2" type="email" required placeholder="Email" autocomplete="email"><input id="gPw2" type="password" required minlength="8" placeholder="Choose a password (8+ characters)" autocomplete="new-password"><div id="gBot2"></div><button class="btn primary" type="submit">Request access</button></form>`);
+    document.querySelectorAll('#gate [data-g]').forEach(b => b.onclick = () => this.signInForm(b.dataset.g));
+    if (tab === 'in') {
+      const ready = this.bot();
+      $('#gCode').onclick = () => this.codeForm($('#gEmail').value.trim());
+      $('#gIn').onsubmit = async e => { e.preventDefault(); const b = await ready, captchaToken = await this.token(b); if (!captchaToken) return; this.msg('Signing in…');
+        const { data, error } = await this.sb.auth.signInWithPassword({ email: $('#gEmail').value.trim(), password: $('#gPw').value, options: { captchaToken } }); b.reset();
+        if (error) return this.msg(/invalid/i.test(error.message) ? 'Wrong email or password. If you never set a password, use the email code link below.' : /confirm/i.test(error.message) ? 'Confirm your email first: use the email code link below.' : error.message);
+        this.msg(''); this.after(data.user); };
+    } else {
+      $('#gBot').id = ''; $('#gBot2').id = 'gBot'; const ready = this.bot();
+      $('#gAsk').onsubmit = async e => { e.preventDefault(); const b = await ready, captchaToken = await this.token(b); if (!captchaToken) return; this.msg('Sending…');
+        const email = $('#gEmail2').value.trim(), name = $('#gName').value.trim();
+        const { data, error } = await this.sb.auth.signUp({ email, password: $('#gPw2').value, options: { data: { name }, captchaToken, emailRedirectTo: SITE_URL } }); b.reset();
+        if (error) return this.msg(error.message);
+        if (data.session) return this.after(data.user);
+        this.verify(email, 'Check your email for a 6-digit code to confirm it is really you (look in spam the first time). If you already have an account, use Sign in instead.'); };
+    }
+  },
+  codeForm(email) {
+    this.card(`<h2>Email me a code</h2><p class="note">For people who forgot their password or signed up with a code. You can set a password next.</p><form id="gC"><input id="gEmail" type="email" required placeholder="Email" autocomplete="email" value="${esc(email || '')}"><div id="gBot"></div><button class="btn primary" type="submit">Send code</button></form><button class="g-link" id="gBack">Back to sign in</button>`);
+    $('#gBack').onclick = () => this.signInForm(); const ready = this.bot();
+    $('#gC').onsubmit = async e => { e.preventDefault(); const b = await ready, captchaToken = await this.token(b); if (!captchaToken) return; this.msg('Sending…');
+      const em = $('#gEmail').value.trim(); const { error } = await this.sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false, captchaToken, emailRedirectTo: SITE_URL } }); b.reset();
+      if (error) return this.msg(/not found|signups not allowed/i.test(error.message) ? 'No account uses that email. Use Request access instead.' : error.message);
+      this.verify(em, 'Check your email for the 6-digit code (and the spam folder the first time).', true); };
+  },
+  verify(email, note, setPw) {
+    this.card(`<h2>Enter your code</h2><p class="note">${esc(note)}</p><form id="gV"><input id="gCodeIn" inputmode="numeric" pattern="[0-9]*" maxlength="8" required placeholder="6-digit code" autocomplete="one-time-code"><button class="btn primary" type="submit">Continue</button></form><button class="g-link" id="gBack">Start over</button>`);
+    $('#gBack').onclick = () => this.signInForm(); $('#gCodeIn').focus();
+    $('#gV').onsubmit = async e => { e.preventDefault(); this.msg('Checking…'); const token = $('#gCodeIn').value.trim();
+      let { data, error } = await this.sb.auth.verifyOtp({ email, token, type: 'email' });
+      if (error && !setPw) ({ data, error } = await this.sb.auth.verifyOtp({ email, token, type: 'signup' }));
+      if (error) return this.msg(error.message);
+      if (setPw && await this.status() === 'approved') return this.setPassword(data.user);
+      this.after(data.user); };
+  },
+  setPassword(user) {
+    this.card(`<h2>Set a password</h2><p class="note">Next time, sign in with <b>${esc(user.email || '')}</b> and this password.</p><form id="gP"><input id="gPwN" type="password" required minlength="8" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="btn primary" type="submit">Save password</button></form><button class="g-link" id="gSkip">Skip for now</button>`);
+    $('#gSkip').onclick = () => this.done();
+    $('#gP').onsubmit = async e => { e.preventDefault(); this.msg('Saving…'); const { error } = await this.sb.auth.updateUser({ password: $('#gPwN').value }); if (error) return this.msg(error.message); this.done(); setTimeout(() => toast('Password saved'), 400); };
+  },
+  // The owner's approve / deny page, opened from the request email. The link's token is the permission.
+  async approvePage(token) {
+    this.card(`<h2>Access request</h2><p class="note">Loading…</p>`);
+    let d; try { d = await this.call({ action: 'peek', token }); } catch (e) { this.card(`<h2>Access request</h2><p class="note">${esc(e.message)}</p>`); return; }
+    const when = d.requested_at ? new Date(d.requested_at).toLocaleString() : '';
+    const show = () => { this.card(`<h2>Access request</h2><div class="g-who"><b>${esc(d.name || '(no name given)')}</b><br>${esc(d.email)}<br><span class="note">Asked ${esc(when)}</span></div>
+      <p class="note">Status: <b>${esc(d.status)}</b>${d.status === 'approved' ? ' · they have been emailed' : ''}</p>
+      <div class="g-row"><button class="btn primary" id="gYes">${d.status === 'approved' ? 'Approved ✓' : 'Approve'}</button><button class="btn" id="gNo">${d.status === 'denied' ? 'Denied' : 'Deny'}</button><a class="btn" href="${SITE_URL}" id="gHome">Open Workbench</a></div>`);
+      $('#gYes').disabled = d.status === 'approved'; $('#gNo').disabled = d.status === 'denied';
+      const decide = async action => { this.msg('Saving…'); try { d = { ...d, ...(await this.call({ action, token })) }; show(); this.msg(action === 'approve' ? 'Approved. They have been emailed.' : 'Denied.'); } catch (e) { this.msg(e.message); } };
+      $('#gYes').onclick = () => decide('approve'); $('#gNo').onclick = () => decide('deny');
+      $('#gHome').onclick = e => { e.preventDefault(); location.replace(SITE_URL); }; };
+    show();
+  },
+};
+
+Gate.start().then(load).catch(e => { main.innerHTML = `<p class="empty">Couldn't open the library (${esc(e.message)}). Reload to try again.</p>`; });
 })();
 
 </script>
