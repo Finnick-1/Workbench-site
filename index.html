@@ -191,7 +191,7 @@ h2{font-size:22px;font-weight:700}
 .note button{color:var(--accent);font-weight:500}
 
 /* masonry wall */
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(220px,calc((100% - 56px) / 5)),1fr));column-gap:14px;align-items:start;padding-bottom:40px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(170px,calc((100% - 70px) / 6)),1fr));column-gap:14px;align-items:start;padding-bottom:40px}
 .card{break-inside:avoid;display:block;margin:0 0 14px;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;position:relative;text-decoration:none;transition:transform .15s ease}
 @media (hover:hover){.card:hover{transform:translateY(-2px)}}
 .tile{display:block;width:100%;aspect-ratio:4/5;max-width:100%;background:var(--tile-bg);position:relative;overflow:hidden}
@@ -286,7 +286,7 @@ h2{font-size:22px;font-weight:700}
 .owner-tabs{display:flex;gap:6px;flex-wrap:wrap;padding-block:10px}
 .owner-tabs button{padding:5px 12px;border-radius:999px;background:var(--chip);font-size:13px}
 .owner-tabs button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
-.site-foot{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:76ch;line-height:1.55}
+.site-foot{margin:40px auto 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:76ch;line-height:1.55}
 .site-foot p{margin:0 0 8px}
 @media (min-width:761px){.reel .txt{overflow:hidden}.reel .txt>*{flex:none}.reel .txt .sum{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:6px}}
 .hbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
@@ -354,6 +354,11 @@ body[data-tab="reels"] #acctBtn,body[data-tab="reels"] #barMail,body[data-tab="r
   body .reel .txt .sum{display:block;-webkit-line-clamp:unset;flex:1 1 auto;min-height:3em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent)}
   body .reel .side{margin-top:0}
 }
+.mine{position:absolute;z-index:3;left:8px;top:8px;display:flex;gap:3px;pointer-events:none}.mine:empty{display:none}
+.mine i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(15,20,30,.78);box-shadow:0 2px 6px rgba(0,0,0,.35)}.mine i svg{width:13px;height:13px}
+.mine .lk{color:#ff5a7a}.mine .lk svg{fill:currentColor}.mine .sv{color:#ffd34d}.mine .sv svg{fill:currentColor}
+.card.is-disc .mine{top:32px}.figure{position:relative}.figure .mine{left:12px;top:12px;z-index:6}.figure .mine i{width:30px;height:30px}.figure .mine i svg{width:17px;height:17px}
+@media (max-width:760px){.mine{left:5px;top:5px;gap:2px}.mine i{width:18px;height:18px}.mine i svg{width:11px;height:11px}.card.is-disc .mine{top:24px}}
 .card .disc{position:absolute;z-index:3;left:8px;top:8px;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#7c5cff,#2fb8ff);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
 .card .bestv{position:absolute;z-index:3;right:8px;top:8px;display:inline-flex;align-items:center;gap:3px;min-width:30px;height:28px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,20,30,.72);color:#ffd34d;font:inherit;font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
 .card .bestv span{font-size:11px;color:#fff}.card .bestv span:empty{display:none}
@@ -431,7 +436,7 @@ body.full .reels{height:calc(100dvh - var(--barh) - 48px - env(safe-area-inset-t
 .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding-block:20px 10px}
 @media (max-width:820px){.detail{grid-template-columns:1fr}}
 .figure{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
-@media (max-width:820px){.figure{position:static}}
+@media (max-width:820px){.figure{position:relative;top:auto}}
 .figure .cap{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);flex-wrap:wrap}
 .figure .cap a{color:var(--accent);text-decoration:none;font-weight:500}
 .info{min-width:0}
@@ -894,6 +899,7 @@ body.shop #main{padding-top:14px}
 .sidenav{display:none}
 @media (min-width:1200px){
   body.shop:not(.full):not(.wsmode) #main{padding-left:max(16px,calc(208px - (100vw - 1480px) / 2))}
+  body.shop:not(.full):not(.wsmode):not(.lensy) #main{padding-right:max(16px,calc(208px - (100vw - 1480px) / 2))}
   .sidenav{display:flex;flex-direction:column;gap:5px;position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:calc(var(--barh,64px) + 22px);z-index:8;width:178px;max-height:calc(100vh - var(--barh,64px) - 40px);overflow-y:auto;scrollbar-width:none;padding:12px 10px;border:8px solid transparent;border-radius:12px;
     background:radial-gradient(circle,rgba(0,0,0,.55) 2px,transparent 2.6px) 11px 11px/22px 22px padding-box,linear-gradient(180deg,#1b2430,#141b24) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;
     box-shadow:-10px 14px 30px rgba(0,0,0,.5);transform:translateX(calc(-100% - 30px));opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s}
@@ -1523,7 +1529,7 @@ const ICON = {
 // ---------- data ----------
 const S = { meta: null, rows: [], byId: new Map(), careers: new Map(), details: new Map(), route: {name:'home'},
             liked: new Set(), saved: new Set(), likeCounts: new Map(), db: null, uid: null, page: 0, feed: [], wideRows: 2 };
-const PAGE = 60;
+const PAGE = 120;
 const USPTO = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${id}`;
 const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^(D?)0+/, '$1')}`;
 const USPTO_PDF = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${encodeURIComponent(id)}`;
@@ -1789,8 +1795,11 @@ function refreshButtons() {
     b.setAttribute('aria-pressed', on); b.innerHTML = (on ? ICON.heartOn : ICON.heart) + (b.classList.contains('btn') ? `<span>${on ? 'Liked' : 'Like'}${countTxt(id)}</span>` : ''); });
   document.querySelectorAll('[data-save]').forEach(b => { const id = b.dataset.save, on = S.saved.has(id);
     b.setAttribute('aria-pressed', on); b.innerHTML = (on ? ICON.saveOn : ICON.save) + (b.classList.contains('btn') ? `<span>${on ? 'Saved' : 'Save'}</span>` : ''); });
+  document.querySelectorAll('[data-mine]').forEach(el => { const h = mineHtml(el.dataset.mine); if (el.innerHTML !== h) el.innerHTML = h; });
   document.querySelectorAll('[data-likecount]').forEach(el => { const n = S.likeCounts.get(el.dataset.likecount) || 0; el.textContent = n ? `${n} ♥` : ''; });
 }
+// The little heart / bookmark in the top-left corner of anything you have liked or saved.
+function mineHtml(id) { return (S.liked.has(id) ? `<i class="lk" title="You liked this">${ICON.heartOn}</i>` : '') + (S.saved.has(id) ? `<i class="sv" title="You saved this">${ICON.saveOn}</i>` : ''); }
 const countTxt = id => { const n = S.likeCounts.get(id) || 0; return n ? ` · ${n}` : ''; };
 let toastT; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1600); }
 
@@ -2659,7 +2668,7 @@ function card(p) {
   const tilt = ((hash(p.id) * 7 | 0) % 7 - 3) * 0.55;
   const disc = Discover.ids.has(p.id) ? '<span class="disc" title="Something new: outside what you usually look at">✦ New for you</span>' : '';
   const star = S.route.name === 'bp' ? `<button class="bestv" data-best="${p.id}" aria-pressed="${Votes.has(p.id, 'best')}" aria-label="Vote best of the week" title="Best of the week">★<span>${Votes.best.get(p.id) || ''}</span></button>` : '';
-  return `<a class="card${disc ? ' is-disc' : ''}" href="#p-${p.id}" data-open="${p.id}" style="--r:${tilt.toFixed(2)}deg">${disc}${star}${tile(p)}
+  return `<a class="card${disc ? ' is-disc' : ''}" href="#p-${p.id}" data-open="${p.id}" style="--r:${tilt.toFixed(2)}deg">${disc}${star}<span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}
     <div class="acts"><button class="ib" data-like="${p.id}" aria-label="Like"></button><button class="ib save" data-save="${p.id}" aria-label="Save"></button><button class="ib" data-share="${p.id}" aria-label="Share">${ICON.share}</button></div>
     <div class="body"><p class="t">${esc(nameOf(p))}</p>
     <div class="m"><span class="y">${year}${p.id.startsWith('D') ? ' · design' : ''}</span><span data-likecount="${p.id}"></span></div>
@@ -2706,6 +2715,7 @@ function lensSaveDialog() {
 function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyMsg, tasteNote, shuffle, pre = '' }) {
   const lensy = !!showRail || ['famous', 'newest', 'org', 'today'].includes(S.route.name); document.body.classList.toggle('lensy', lensy);
   const q = $('#q').value.trim();
+  if (!q) { const seen = new Set(); rows = rows.filter(p => { const k = nameOf(p).trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
   const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${rows.length.toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
   const heading = title ? `<div class="head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${right}</div>`
@@ -2957,7 +2967,7 @@ async function renderPatent(id) {
   main.innerHTML = `<a class="back" href="javascript:history.back()" id="back">${ICON.back} Back</a>
   <a class="back-fab" href="javascript:history.back()" id="backFab" title="${esc(fromLabel)} (Esc)" aria-label="${esc(fromLabel)}">${ICON.back}<span>${esc(fromLabel)}</span></a>
   <section class="detail">
-    <div class="figure">${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
+    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
     <div class="info">
       <div class="num"><span>${kind} ${num}</span>${date ? `<span>Granted ${esc(date)}</span>` : ''}</div>
       <h1>${esc(nameOf(p))}</h1>
@@ -3085,7 +3095,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-08T23:02:09Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-08T23:02:09Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-09T18:47:58Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-09T18:47:58Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
