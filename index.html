@@ -743,6 +743,11 @@ body.bp{background-color:hsl(var(--bph,210) 55% 8%)}
 :root[data-theme="light"] body.bp{background-color:hsl(var(--bph,210) 45% 94%);background-image:linear-gradient(hsla(var(--bph,210),60%,40%,.08) 1px,transparent 1px),linear-gradient(90deg,hsla(var(--bph,210),60%,40%,.08) 1px,transparent 1px);background-size:24px 24px}
 .bp-front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px;margin:6px 0 24px}
 .bp-picks{display:flex;flex-direction:column;gap:12px}
+.bp-scroll{display:flex;gap:12px;align-items:center;margin-top:auto;padding:14px 16px;border-radius:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,hsl(var(--bph,210) 70% 42%),hsl(calc(var(--bph,210) + 40) 70% 34%));box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.bp-scroll:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.bp-scroll .ico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);font-size:18px}
+.bp-scroll b{display:block;font-family:var(--display);font-size:18px}.bp-scroll small{display:block;font-size:12.5px;line-height:1.35;opacity:.88;margin-top:2px}
+.week-scroll-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .bp-pick{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px}
 .bp-pick .tile{width:84px;flex:none;aspect-ratio:1;border-radius:6px}
 .bp-pick span{font-family:var(--display);font-weight:700;font-size:15px;line-height:1.25}
@@ -1946,9 +1951,10 @@ function renderBlueprint(date, field, sub) {
   const readers = `<div class="bp-best"><div class="eyebrow">★ Readers’ best of the week</div>${voted.length
       ? `<ol>${voted.map(p => `<li><a href="#p-${p.id}">${esc(nameOf(p))}</a><span class="n">★ ${Votes.best.get(p.id)}</span></li>`).join('')}</ol>`
       : '<p class="note">No votes yet this week.</p>'}<p class="note">Tap ★ on any patent below to vote it the best of the week. Votes lift it in everyone’s feed.</p></div>`;
-  const pre = readers + `<div class="bp-front"><div class="bp-picks"><div class="eyebrow">On the cover</div>${picks.map(p => `<a class="bp-pick${p.sprite ? '' : ' plain'}" href="#p-${p.id}">${p.sprite ? tile(p) : ''}<span>${esc(nameOf(p))}</span></a>`).join('')}</div>
+  const pre = readers + `<div class="bp-front"><div class="bp-picks"><div class="eyebrow">On the cover</div>${picks.map(p => `<a class="bp-pick${p.sprite ? '' : ' plain'}" href="#p-${p.id}">${p.sprite ? tile(p) : ''}<span>${esc(nameOf(p))}</span></a>`).join('')}
+      <a class="bp-scroll" href="#reels-${date}"><span class="ico">▶</span><span><b>Scroll this week</b><small>${all.filter(p => p.sprite).length.toLocaleString()} new patents, one at a time. The ones most likely to interest you come first, and it learns as you go.</small></span></a></div>
     <div class="bp-toc"><div class="eyebrow">Contents · ${toc.length} sections</div><ol>${toc.map(([k, n], i) => `<li><a href="#bp-${date}-${k}" class="${k === field ? 'on' : ''}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${esc(fieldLabel(k))}</span><span class="dots"></span><span class="ct">${n.toLocaleString()}</span></a></li>`).join('')}</ol></div></div>
-    <h2 class="bp-browse" id="bpBrowse">${field ? esc(fieldLabel(field)) + (sub ? ' · ' + esc(Topics.name(sub === 'other' ? '' : sub) || 'Everything else') : '') : 'The whole week'} <span class="note">${rows.length.toLocaleString()} patents</span>${field ? ` <a class="linkish" href="#bp-${date}">Show the whole week</a>` : ''}</h2>
+    <h2 class="bp-browse" id="bpBrowse">${field ? esc(fieldLabel(field)) + (sub ? ' · ' + esc(Topics.name(sub === 'other' ? '' : sub) || 'Everything else') : '') : 'The whole week'} <span class="note">${rows.length.toLocaleString()} patents</span>${field ? ` <a class="linkish" href="#bp-${date}">Show the whole week</a>` : ''} <a class="linkish" href="#reels-${date}">▶ Scroll this week</a></h2>
     ${field ? Topics.chips(inField, `bp-${date}-${field}`, sub, `Topics in ${fieldLabel(field)}`) : ''}`;
   renderWall({ eyebrow: `Weekly Blueprint · ${bpDay(date)}`, title: `Week of ${bpDay(date)}`, lede: `${all.length.toLocaleString()} patents granted that Tuesday. Pick a section from the contents, or scroll past it to browse them all.`, rows, pre, shuffle: true });
   if (field) setTimeout(() => { const h = $('#bpBrowse'); if (h) h.scrollIntoView({ block: 'start' }); }, 60);
@@ -2156,7 +2162,7 @@ function authRedirect(raw) {
 function parseRoute() {
   const raw = location.hash.slice(1);
   if (AUTH_HASH.test(raw)) return authRedirect(raw);
-  if (raw === 'bench' || (!S.booted && !/^(p|u|join|forum|game|bp|hottest)-/.test(raw))) {   // every fresh load or refresh starts at the bench; shared patent links open directly
+  if (raw === 'bench' || (!S.booted && !/^(p|u|join|forum|game|bp|hottest|reels)-/.test(raw))) {   // every fresh load or refresh starts at the bench; shared patent links open directly
     S.booted = true; S.page = 0; S.route = { name:'home' }; S.showBench = true; return; }
   S.booted = true;
   const h = decodeURIComponent(raw) || 'home';
@@ -2172,6 +2178,7 @@ function parseRoute() {
   else if ((m = h.match(/^leaderboard(?:-(today|week|all))?$/))) S.route = { name:'leaderboard', tab:m[1] || 'today' };
   else if ((m = h.match(/^saved-(.+)$/))) S.route = { name:'saved', folder:m[1] };
   else if ((m = h.match(/^forum-(.+)$/))) S.route = { name:'forum', id:m[1] };
+  else if ((m = h.match(/^reels-(\d{4}-\d{2}-\d{2})$/))) S.route = { name:'reels', date:m[1] };
   else if ((m = h.match(/^bp-(\d{4}-\d{2}-\d{2})(?:-([^~]+))?(?:~(.+))?$/))) S.route = { name:'bp', date:m[1], field:m[2] || null, sub:m[3] || null };
   else if ((m = h.match(/^join-([a-z0-9]{6,20})$/))) S.route = { name:'join', code:m[1] };
   else if (h === 'wide') S.route = { name:'home' };
@@ -2222,7 +2229,7 @@ function render() {
   setNav(r.name === 'patent' ? '' : (r.name === 'career' || r.name === 'foryou') ? 'home' : r.name);
   if (r.name === 'patent') return renderPatent(r.id);
   if (r.name === 'wide') return renderWide();
-  if (r.name === 'reels') return renderReels();
+  if (r.name === 'reels') return renderReels(r.date);
   if (r.name === 'magazine') return renderBlueprints();
   if (r.name === 'bp') return renderBlueprint(r.date, r.field, r.sub);
   if (r.name === 'join') return Social.renderJoin(r.code);
@@ -2851,12 +2858,17 @@ const rvBtn = (p, [k, icon, label], side) => { const n = Votes.count(p.id, k);
 const rvSide = p => { const K = RV_KINDS(), half = Math.ceil(K.length / 2); return `<div class="rv-side l">${K.slice(0, half).map(k => rvBtn(p, k, true)).join('')}</div><div class="rv-side r">${K.slice(half).map(k => rvBtn(p, k, true)).join('')}</div>`; };
 function rvPaint(root, id) { (root || document).querySelectorAll(`[data-rvid="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', Votes.has(id, b.dataset.rv)); const n = Votes.count(id, b.dataset.rv); b.querySelector('.rv-n').textContent = n || ''; }); }
 // Reels: one invention per screen. Swipe or arrow down for the next. Time spent on each one is a signal.
-function renderReels() {
-  const exclude = new Set();
-  S.feed = forYou(12, exclude); S.feed.forEach(p => exclude.add(p.id));
+// The Scroll. With a date it scrolls only that week's new patents (from the Weekly Blueprint's
+// "Scroll this week" button), ranked by the same taste algorithm, which keeps learning as you go.
+function renderReels(date) {
+  const exclude = new Set(), pool = date ? S.rows.filter(p => p.date === date) : null;
+  if (date && !pool.length) return go('magazine');
+  if (date) { setNav('magazine'); document.body.style.setProperty('--bph', bpHue(date).toFixed(0)); }
+  S.feed = forYou(12, exclude, pool); S.feed.forEach(p => exclude.add(p.id));
   main.innerHTML = `<div class="reel-personas">${personaStrip() || '<div class="personas"><span class="note">Lenses appear here once the feed has learned your taste. A lens is a saved way of seeing the feed.</span></div>'}</div><div class="reels" id="reels" tabindex="0" aria-label="The Scroll: one invention per screen"></div><div class="reels-hint" id="hint">Swipe or press ↓ for the next one</div><button class="shuffle float" id="shuffle" title="Start a fresh feed">⟳ Shuffle</button><button class="shuffle float scroll-reset" id="scrollReset" title="Forget what The Scroll learned and start over">↺ Reset</button>`;
   $('#shuffle').onclick = reshuffle;
   { const strip = main.querySelector('.reel-personas .personas'); if (strip) strip.insertAdjacentHTML('afterbegin', '<button class="persona-fresh scroll-reset-chip" data-scroll-reset="1">↺ Reset</button>'); }
+  if (date) main.querySelector('.reel-personas').insertAdjacentHTML('afterbegin', `<div class="week-scroll-head"><a class="persona-fresh" href="#bp-${date}">← Week of ${esc(bpDay(date))}</a><span class="note">This week's Scroll · ${pool.filter(p => p.sprite).length.toLocaleString()} new patents, the ones most likely to interest you first</span></div>`);
   main.querySelectorAll('[data-scroll-reset]').forEach(b => b.onclick = () => $('#scrollReset').click());
   $('#scrollReset').onclick = () => { if (!Taste.active() && !Personas.list.length) { reshuffle(); toast('Nothing learned yet to reset, so here is a fresh mix'); return; }
     if (confirm('Reset The Scroll? It forgets what it has learned about you and starts a brand-new mix. Saved lenses, saves and your streak are kept.')) freshStart(); };
@@ -2908,7 +2920,7 @@ function renderReels() {
         const pts = (st && st.points && st.points.length) ? st.points : d.points;
         const off = en.target.querySelector('[data-official]'); if (off && d.title && d.title !== p.name) off.textContent = d.title;
         if (text) sumEl.innerHTML = `<p>${esc(text)}</p>${pointsHtml(pts)}` + (pts && pts.length ? '' : sumEl.innerHTML); }
-      if (+en.target.dataset.i >= S.feed.length - 4) { const more = forYou(10, exclude); more.forEach(x => exclude.add(x.id)); S.feed.push(...more); append(); }
+      if (+en.target.dataset.i >= S.feed.length - 4) { const more = forYou(10, exclude, pool); more.forEach(x => exclude.add(x.id)); S.feed.push(...more); if (more.length) append(); }
     });
   }, { root: reels, threshold: 0.6 });
   append();
@@ -3155,7 +3167,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-09T23:31:22Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-09T23:31:22Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-09T23:45:41Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-09T23:45:41Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
