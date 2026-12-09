@@ -371,6 +371,7 @@ body[data-tab="reels"] #acctBtn,body[data-tab="reels"] #barMail,body[data-tab="r
 .mine .lk{color:#ff5a7a}.mine .lk svg{fill:currentColor}.mine .sv{color:#ffd34d}.mine .sv svg{fill:currentColor}
 .card.is-disc .mine{top:32px}.figure{position:relative}.figure .mine{left:12px;top:12px;z-index:6}.figure .mine i{width:30px;height:30px}.figure .mine i svg{width:17px;height:17px}
 @media (max-width:760px){.mine{left:5px;top:5px;gap:2px}.mine i{width:18px;height:18px}.mine i svg{width:11px;height:11px}.card.is-disc .mine{top:24px}}
+.card .disc.out{background:linear-gradient(90deg,#e0761d,#e8b02f);max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .disc{position:absolute;z-index:3;left:8px;top:8px;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#7c5cff,#2fb8ff);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
 .card .bestv{position:absolute;z-index:3;right:8px;top:8px;display:inline-flex;align-items:center;gap:3px;min-width:30px;height:28px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,20,30,.72);color:#ffd34d;font:inherit;font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
 .card .bestv span{font-size:11px;color:#fff}.card .bestv span:empty{display:none}
@@ -1849,6 +1850,26 @@ const Track = {
 function bestOf(p) { const n = Votes.best.get(p.id); return n ? Math.min(1.6, Math.log2(1 + n) * 0.6) : 0; }
 // Fresh finds: good patents (grade 5+) from corners of the archive the reader's taste has not reached yet.
 // About 1 in 5 places once a taste exists, so favourites still lead but new ideas keep turning up.
+// From the 3rd Shuffle in a row, a career page mixes in a growing share of neighbours from outside it
+// (1 in 6, then 1 in 4, then 1 in 3), each marked "↗ <where it is from>". Inside a topic: first the career's
+// other topics, then the same topic in other careers, then the career's whole group.
+const Outside = {
+  ids: new Map(),
+  mix(rows, key, sub) {
+    this.ids = new Map(); const L = mixLevel(); if (L < 3 || rows.length < 12) return rows;
+    const c = S.careers.get(key) || {}, every = L >= 5 ? 3 : L === 4 ? 4 : 6, want = Math.floor(Math.min(240, rows.length) / every);
+    const inside = new Set(rows.map(p => p.id)), group = new Set(S.meta.careers.filter(x => x.group === c.group && x.key !== key).map(x => x.key));
+    const near = sub ? p => p.careers.includes(key) ? 1 : p.topic === sub && L >= 4 ? 2 : L >= 5 && p.careers.some(k => group.has(k)) ? 3 : 0
+                     : p => p.careers.some(k => group.has(k)) ? 1 : L >= 5 ? 2 : 0;
+    const pool = S.rows.filter(p => !inside.has(p.id) && p.sprite && (p.score || 0) >= 4 && near(p));
+    const keep = Discover.ids, picks = personalize(pool).filter(p => !Discover.ids.has(p.id)).slice(0, want); Discover.ids = keep; if (!picks.length) return rows;
+    const lab = p => p.careers.includes(key) ? (sub ? Topics.name(p.topic) || 'another topic' : c.label) : ((S.careers.get(p.careers.find(k => group.has(k)) || p.careers.find(k => k !== key)) || {}).label || 'another field').split(' & ')[0];
+    picks.forEach(p => this.ids.set(p.id, lab(p)));
+    const out = [], rest = rows.slice(); let i = 0;
+    while (picks.length && rest.length) { out.push((++i % every === 0) ? picks.shift() : rest.shift()); }
+    return out.concat(picks, rest);
+  },
+};
 const Discover = {
   ids: new Set(),
   pool(rows, avoid) { return rows.filter(p => p.sprite && ((p.score || 0) >= 5 || p.famous) && !avoid.has(p.id) && !recent.has(p.id) && !Taste.seen[p.id] && Taste.nudge(p) <= 0.3)
@@ -2232,7 +2253,7 @@ function render() {
   if (r.name === 'foryou') return renderWall({ title:'For you', lede: tasteLede(), rows:forYou(240), rail:true, career:'__you', tasteNote:true, shuffle:true });
   if (r.name === 'career') { const c = S.careers.get(r.key); if (!c) return go('careers'); if (!Topics.names) { Topics.load().then(() => { if (S.route.name === 'career') render(); }); }
     const cf = Folders.list.find(f => f.kind === 'career' && f.key === r.key), sub = r.sub ? decodeURIComponent(r.sub) : null, inCareer = filtered(S.rows.filter(p => p.careers.includes(r.key)));
-    return renderWall({ title: c.label + (sub ? ' · ' + (sub === 'other' ? 'Everything else' : Topics.name(sub)) : ''), eyebrow:`Inventions for · ${c.group}`, rows:personalize(Topics.filter(inCareer, sub)), rail:true, career:r.key, shuffle:true,
+    return renderWall({ title: c.label + (sub ? ' · ' + (sub === 'other' ? 'Everything else' : Topics.name(sub)) : ''), eyebrow:`Inventions for · ${c.group}`, rows:Outside.mix(personalize(Topics.filter(inCareer, sub)), r.key, sub), rail:true, career:r.key, shuffle:true,
     pre: Topics.chips(inCareer, `career-${r.key}`, sub, 'Topics') + `<div class="folder-tools">${cf ? `<button class="btn" data-go="saved-${cf.id}">✓ Career folder in Saved</button>` : `<button class="btn" data-fact="mk:career:${esc(r.key)}">＋ Add a Saved folder for this career</button>`}</div>` }); }
   return renderWall({ title:null, rows:personalize(filtered(S.rows)), rail:true, tasteNote:Taste.active(), shuffle:true });
 }
@@ -2569,6 +2590,12 @@ function filtered(rows) {
   const words = q.split(/\s+/);
   return rows.filter(p => { const t = (p.name + ' ' + (p.title || '') + ' ' + (p.owner || '') + ' ' + p.id).toLowerCase(); return words.every(w => t.includes(w)); });
 }
+// boost: Shuffle / Reset presses in a row (1-5). Each press widens the mix more: more luck, less pull from
+// your taste, more fresh finds from outside it, and the first screens spread over more fields and more topics
+// within each field. Opening a patent, or 3 minutes without a press, calms it back down.
+let boost = 0, boostAt = 0; const BOOST_MAX = 5;
+function mixLevel() { if (boost && Date.now() - boostAt > 180000) boost = 0; return boost ? Math.min(boost, BOOST_MAX) : (shuffles ? 1 : 0); }
+function bump() { boost = (Date.now() - boostAt > 180000 ? 0 : boost) + 1; boostAt = Date.now(); return Math.min(boost, BOOST_MAX); }
 let shuffles = 0; const recent = new Set(); let mixRecent = []; const mixHist = [];   // mixHist: earlier mixes, so Back can undo a Shuffle or Reset   // what the first screens showed lately: Shuffle pushes it down
 function personalize(rows) {
   // Every visit gets a different mix (salt changes per load and on Shuffle): drawings and
@@ -2578,35 +2605,55 @@ function personalize(rows) {
   mixRecent = [...recent];
   // Quality first: each point of the enjoyment grade (1-10) is worth 0.9, so a 8 sits about 5 points above a 2.
   // Taste adds up to about 3, a little luck keeps every visit different, and pages you already opened sink.
-  const t = Taste.active(), rnd = shuffles ? 4 : (t ? 1.6 : 2.2);
-  const ranked = rows.map(p => [p, (t ? Taste.nudge(p) : 0) + (p.sprite ? 1 : -2) + (p.famous ? 0.8 : 0) + (p.hasSummary ? 0.3 : 0) + (p.score || 0) * 0.9 + heatOf(p) + bestOf(p) + hash(p.id + salt) * rnd - (recent.has(p.id) ? 5 : 0) - (Taste.seen[p.id] ? 1.5 : 0)])
+  const t = Taste.active(), L = mixLevel(), up = Math.max(0, L - 1);
+  const rnd = L ? 4 + 3 * up : (t ? 1.6 : 2.2), tw = Math.max(0.1, 1 - 0.22 * up), sink = 5 + 2 * up;   // level 5: luck x4, taste x0.1
+  const ranked = rows.map(p => [p, (t ? Taste.nudge(p) * tw : 0) + (p.sprite ? 1 : -2) + (p.famous ? 0.8 : 0) + (p.hasSummary ? 0.3 : 0) + (p.score || 0) * 0.9 + heatOf(p) + bestOf(p) + hash(p.id + salt) * rnd - (recent.has(p.id) ? sink : 0) - (Taste.seen[p.id] ? 1.5 : 0)])
              .sort((a, b) => b[1] - a[1]).map(x => x[0]);
   if ($('#q').value.trim()) { Discover.ids = new Set(); return spread(ranked); }   // searches stay plain
-  return Discover.weave(spread(ranked));
+  return Discover.weave(spread(ranked, 240, L), L >= 3 ? 3 : L === 2 ? 4 : 5);
 }
 // No field hogs the first screens: keep the ranked order, but once a field has filled its share of the
 // first n places (1 in 8), its next patents wait until after them. Quality order is kept within that rule.
-function spread(list, n = 240) {
-  const cap = Math.ceil(n / 8), per = new Map(), out = [], later = [];
-  for (const p of list) {
-    if (out.length >= n) { later.push(p); continue; }
-    const k = p.field || '?', c = per.get(k) || 0;
-    if (c >= cap) later.push(p); else { per.set(k, c + 1); out.push(p); }
+// Stronger shuffles go further: every screenful of 60 is spread on its own, and each press lowers how many
+// cards one field (8 -> 3 per 60) and one topic inside a field (no limit -> 3 -> 2 -> 1 per 60) may take,
+// so a strong shuffle shows many fields and many different topics within each one.
+function spread(list, n = 240, level = 1) {
+  if (level <= 1) {
+    const cap = Math.ceil(n / 8), per = new Map(), out = [], later = [];
+    for (const p of list) {
+      if (out.length >= n) { later.push(p); continue; }
+      const k = p.field || '?', c = per.get(k) || 0;
+      if (c >= cap) later.push(p); else { per.set(k, c + 1); out.push(p); }
+    }
+    return out.concat(later);
   }
-  return out.concat(later);
+  const W = 60, cap = [0, 8, 5, 4, 3, 3][Math.min(level, 5)], tcap = [0, 99, 3, 2, 1, 1][Math.min(level, 5)];
+  let pending = list; const out = [];
+  while (out.length < n && pending.length) {
+    const per = new Map(), perT = new Map(), win = [], rest = [];
+    for (const p of pending) {
+      if (win.length >= W) { rest.push(p); continue; }
+      const k = p.field || '?', c = per.get(k) || 0, tk = k + '/' + (p.topic || p.id), tc = perT.get(tk) || 0;
+      if (c >= cap || tc >= tcap) rest.push(p); else { per.set(k, c + 1); perT.set(tk, tc + 1); win.push(p); }
+    }
+    if (!win.length) { out.push(...rest.splice(0, W)); pending = rest; continue; }
+    out.push(...win); pending = rest;
+  }
+  return out.concat(pending);
 }
 function remember(rows) { rows.forEach(p => recent.add(p.id)); if (recent.size > 900) { const drop = [...recent].slice(0, recent.size - 900); drop.forEach(id => recent.delete(id)); } }
 // Back: return to the mix that was showing before the last Shuffle or Reset (up to 20 steps).
-function snapMix(reset) { mixHist.push({ salt, shuffles, recent: mixRecent, page: S.page, y: window.scrollY, taste: reset ? JSON.stringify({ w: Taste.w, seen: Taste.seen, n: Taste.n, persona: Taste.persona }) : null }); if (mixHist.length > 20) mixHist.shift(); }
+function snapMix(reset) { mixHist.push({ salt, shuffles, boost, recent: mixRecent, page: S.page, y: window.scrollY, taste: reset ? JSON.stringify({ w: Taste.w, seen: Taste.seen, n: Taste.n, persona: Taste.persona }) : null }); if (mixHist.length > 20) mixHist.shift(); }
 function backMix() {
   const m = mixHist.pop(); if (!m) return;
-  salt = m.salt; shuffles = m.shuffles; recent.clear(); m.recent.forEach(id => recent.add(id));
+  salt = m.salt; shuffles = m.shuffles; boost = m.boost || 0; boostAt = Date.now(); recent.clear(); m.recent.forEach(id => recent.add(id));
   if (m.taste) { const t = JSON.parse(m.taste); Taste.w = t.w; Taste.seen = t.seen; Taste.n = t.n; Taste.persona = t.persona; Taste.save(); }
   S.page = m.page; toast('Back to the mix you had before'); render(); requestAnimationFrame(() => window.scrollTo({ top: m.y }));
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-mixback]')) { e.preventDefault(); backMix(); } });
-function reshuffle() { snapMix(); salt = Math.random().toString(36).slice(2); shuffles++; S.page = 0; toast('Shuffled: a new mix from different fields'); render(); }
-function freshStart() { snapMix(true); Taste.reset(); recent.clear(); shuffles = 0; S.page = 0; toast('Fresh start: the feed forgot what it learned'); render(); window.scrollTo({ top: 0 }); }
+const MIX_SAY = ['', 'a new mix from different fields', 'a wider mix: more topics in each field', 'even wider: more finds from outside your usual picks', 'wider still: all over the catalog', 'widest mix: anything goes'];
+function reshuffle() { snapMix(); const L = bump(); salt = Math.random().toString(36).slice(2); shuffles++; S.page = 0; toast(`Shuffled${L > 1 ? ' ×' + L : ''}: ${MIX_SAY[L]}`); render(); }
+function freshStart() { snapMix(true); const L = bump(); Taste.reset(); recent.clear(); shuffles = 0; S.page = 0; salt = Math.random().toString(36).slice(2); toast(L > 1 ? `Fresh start ×${L}: ${MIX_SAY[L]}` : 'Fresh start: the feed forgot what it learned'); render(); window.scrollTo({ top: 0 }); }
 const backBtn = () => mixHist.length ? '<button class="shuffle back" data-mixback title="Go back to the mix you had before the last Shuffle or Reset">↶ Back</button>' : '';
 const shuffleBtn = () => backBtn() + '<button class="shuffle" id="shuffle" title="Show a different mix from different fields">⟳ Shuffle</button>';
 function rail(active) {
@@ -2678,7 +2725,8 @@ function card(p) {
   const year = whenLabel(p);
   const tags = p.careers.slice(0, 2).map(k => { const c = S.careers.get(k) || {}; return `<span class="tag gtag g-${GROUP_KEY[c.group] || 'tech'}">${esc(c.label || k)}</span>`; }).join('') + (p.famous ? '<span class="tag star">Famous</span>' : '') + (p.kind === 'd' ? '<span class="tag">Design</span>' : '');
   const tilt = ((hash(p.id) * 7 | 0) % 7 - 3) * 0.55;
-  const disc = Discover.ids.has(p.id) ? '<span class="disc" title="Something new: outside what you usually look at">✦ New for you</span>' : '';
+  const disc = Outside.ids.has(p.id) ? `<span class="disc out" title="From outside this page: a stronger shuffle mixes in neighbours">↗ ${esc(Outside.ids.get(p.id))}</span>`
+             : Discover.ids.has(p.id) ? '<span class="disc" title="Something new: outside what you usually look at">✦ New for you</span>' : '';
   const star = S.route.name === 'bp' ? `<button class="bestv" data-best="${p.id}" aria-pressed="${Votes.has(p.id, 'best')}" aria-label="Vote best of the week" title="Best of the week">★<span>${Votes.best.get(p.id) || ''}</span></button>` : '';
   return `<a class="card${disc ? ' is-disc' : ''}" href="#p-${p.id}" data-open="${p.id}" style="--r:${tilt.toFixed(2)}deg">${disc}${star}<span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}
     <div class="acts"><button class="ib" data-like="${p.id}" aria-label="Like"></button><button class="ib save" data-save="${p.id}" aria-label="Save"></button><button class="ib" data-share="${p.id}" aria-label="Share">${ICON.share}</button></div>
@@ -2753,7 +2801,7 @@ function wireCards(els) {   // buttons on cards added after the first render
     c.querySelectorAll('[data-like]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); toggle('like', b.dataset.like); });
     c.querySelectorAll('[data-save]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); toggle('save', b.dataset.save); });
     c.querySelectorAll('[data-share]').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); const p = S.byId.get(b.dataset.share); if (p) sharePatent(p, b); });
-    if (c.dataset.open) c.addEventListener('click', () => { const p = S.byId.get(c.dataset.open); if (p) Taste.signal(p, 'open'); });
+    if (c.dataset.open) c.addEventListener('click', () => { const p = S.byId.get(c.dataset.open); boost = 0; if (p) Taste.signal(p, 'open'); });
   });
 }
 function wire() {
@@ -3107,7 +3155,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-09T19:01:50Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-09T19:01:50Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-09T23:31:22Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-09T23:31:22Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
