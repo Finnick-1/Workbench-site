@@ -1,5 +1,6 @@
 <title>Workbench Ideas: inventions sorted by the work you do</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a drafting-table catalog with three ways in. Browse = masonry wall. Wide = a sideways-scrolling
@@ -28,6 +29,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);-w
 .acct.on{border-color:var(--accent);color:var(--accent)}
 #modal{position:fixed;inset:0;z-index:70;background:rgba(6,9,14,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
 #modal[hidden]{display:none}
+/* private-for-now lock screen (Gate) */
+#gate{position:fixed;inset:0;z-index:90;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(circle,rgba(0,0,0,.34) 1.9px,transparent 2.5px) 0 0/30px 30px,linear-gradient(180deg,#1c2129,#171b21)}
+#gate[hidden]{display:none}
+#gate .modal-card{width:min(94vw,420px);border:10px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+#gate .g-logo{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;margin-bottom:6px}
+#gate .g-lock{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+#gate .si-tabs{display:flex;gap:6px;margin:8px 0 2px}#gate .si-tabs button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+#gate .si-tabs button[aria-selected="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
+#gate .g-link{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+#gate .g-msg{min-height:1.2em;color:var(--warm)}#gate .g-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#gate .g-who{padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin:10px 0}
 .modal-card{width:min(96vw,440px);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
 .modal-card h2{margin:0 0 6px;font-size:20px}
 .modal-card form{display:flex;flex-direction:column;gap:10px;margin:12px 0}
@@ -172,7 +184,7 @@ h2{font-size:22px;font-weight:700}
 .note button{color:var(--accent);font-weight:500}
 
 /* masonry wall */
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(220px,calc((100% - 56px) / 5)),1fr));column-gap:14px;align-items:start;padding-bottom:40px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(170px,calc((100% - 70px) / 6)),1fr));column-gap:14px;align-items:start;padding-bottom:40px}
 .card{break-inside:avoid;display:block;margin:0 0 14px;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;position:relative;text-decoration:none;transition:transform .15s ease}
 @media (hover:hover){.card:hover{transform:translateY(-2px)}}
 .tile{display:block;width:100%;aspect-ratio:4/5;max-width:100%;background:var(--tile-bg);position:relative;overflow:hidden}
@@ -267,7 +279,7 @@ h2{font-size:22px;font-weight:700}
 .owner-tabs{display:flex;gap:6px;flex-wrap:wrap;padding-block:10px}
 .owner-tabs button{padding:5px 12px;border-radius:999px;background:var(--chip);font-size:13px}
 .owner-tabs button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
-.site-foot{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:76ch;line-height:1.55}
+.site-foot{margin:40px auto 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:76ch;line-height:1.55}
 .site-foot p{margin:0 0 8px}
 @media (min-width:761px){.reel .txt{overflow:hidden}.reel .txt>*{flex:none}.reel .txt .sum{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:6px}}
 .hbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
@@ -335,6 +347,11 @@ body[data-tab="reels"] #acctBtn,body[data-tab="reels"] #barMail,body[data-tab="r
   body .reel .txt .sum{display:block;-webkit-line-clamp:unset;flex:1 1 auto;min-height:3em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent)}
   body .reel .side{margin-top:0}
 }
+.mine{position:absolute;z-index:3;left:8px;top:8px;display:flex;gap:3px;pointer-events:none}.mine:empty{display:none}
+.mine i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(15,20,30,.78);box-shadow:0 2px 6px rgba(0,0,0,.35)}.mine i svg{width:13px;height:13px}
+.mine .lk{color:#ff5a7a}.mine .lk svg{fill:currentColor}.mine .sv{color:#ffd34d}.mine .sv svg{fill:currentColor}
+.card.is-disc .mine{top:32px}.figure{position:relative}.figure .mine{left:12px;top:12px;z-index:6}.figure .mine i{width:30px;height:30px}.figure .mine i svg{width:17px;height:17px}
+@media (max-width:760px){.mine{left:5px;top:5px;gap:2px}.mine i{width:18px;height:18px}.mine i svg{width:11px;height:11px}.card.is-disc .mine{top:24px}}
 .card .disc{position:absolute;z-index:3;left:8px;top:8px;padding:2px 7px;border-radius:999px;background:linear-gradient(90deg,#7c5cff,#2fb8ff);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.01em;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}
 .card .bestv{position:absolute;z-index:3;right:8px;top:8px;display:inline-flex;align-items:center;gap:3px;min-width:30px;height:28px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,20,30,.72);color:#ffd34d;font:inherit;font-size:15px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px)}
 .card .bestv span{font-size:11px;color:#fff}.card .bestv span:empty{display:none}
@@ -412,7 +429,7 @@ body.full .reels{height:calc(100dvh - var(--barh) - 48px - env(safe-area-inset-t
 .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding-block:20px 10px}
 @media (max-width:820px){.detail{grid-template-columns:1fr}}
 .figure{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
-@media (max-width:820px){.figure{position:static}}
+@media (max-width:820px){.figure{position:relative;top:auto}}
 .figure .cap{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);flex-wrap:wrap}
 .figure .cap a{color:var(--accent);text-decoration:none;font-weight:500}
 .info{min-width:0}
@@ -875,6 +892,7 @@ body.shop #main{padding-top:14px}
 .sidenav{display:none}
 @media (min-width:1200px){
   body.shop:not(.full):not(.wsmode) #main{padding-left:max(16px,calc(208px - (100vw - 1480px) / 2))}
+  body.shop:not(.full):not(.wsmode):not(.lensy) #main{padding-right:max(16px,calc(208px - (100vw - 1480px) / 2))}
   .sidenav{display:flex;flex-direction:column;gap:5px;position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:calc(var(--barh,64px) + 22px);z-index:8;width:178px;max-height:calc(100vh - var(--barh,64px) - 40px);overflow-y:auto;scrollbar-width:none;padding:12px 10px;border:8px solid transparent;border-radius:12px;
     background:radial-gradient(circle,rgba(0,0,0,.55) 2px,transparent 2.6px) 11px 11px/22px 22px padding-box,linear-gradient(180deg,#1b2430,#141b24) padding-box,linear-gradient(160deg,#9a7752,#5a412b) border-box;
     box-shadow:-10px 14px 30px rgba(0,0,0,.5);transform:translateX(calc(-100% - 30px));opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s}
@@ -1502,7 +1520,7 @@ const ICON = {
 // ---------- data ----------
 const S = { meta: null, rows: [], byId: new Map(), careers: new Map(), details: new Map(), route: {name:'home'},
             liked: new Set(), saved: new Set(), likeCounts: new Map(), db: null, uid: null, page: 0, feed: [], wideRows: 2 };
-const PAGE = 60;
+const PAGE = 120;
 const USPTO = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${id}`;
 const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^(D?)0+/, '$1')}`;
 const USPTO_PDF = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${encodeURIComponent(id)}`;
@@ -1768,8 +1786,11 @@ function refreshButtons() {
     b.setAttribute('aria-pressed', on); b.innerHTML = (on ? ICON.heartOn : ICON.heart) + (b.classList.contains('btn') ? `<span>${on ? 'Liked' : 'Like'}${countTxt(id)}</span>` : ''); });
   document.querySelectorAll('[data-save]').forEach(b => { const id = b.dataset.save, on = S.saved.has(id);
     b.setAttribute('aria-pressed', on); b.innerHTML = (on ? ICON.saveOn : ICON.save) + (b.classList.contains('btn') ? `<span>${on ? 'Saved' : 'Save'}</span>` : ''); });
+  document.querySelectorAll('[data-mine]').forEach(el => { const h = mineHtml(el.dataset.mine); if (el.innerHTML !== h) el.innerHTML = h; });
   document.querySelectorAll('[data-likecount]').forEach(el => { const n = S.likeCounts.get(el.dataset.likecount) || 0; el.textContent = n ? `${n} ♥` : ''; });
 }
+// The little heart / bookmark in the top-left corner of anything you have liked or saved.
+function mineHtml(id) { return (S.liked.has(id) ? `<i class="lk" title="You liked this">${ICON.heartOn}</i>` : '') + (S.saved.has(id) ? `<i class="sv" title="You saved this">${ICON.saveOn}</i>` : ''); }
 const countTxt = id => { const n = S.likeCounts.get(id) || 0; return n ? ` · ${n}` : ''; };
 let toastT; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1600); }
 
@@ -2638,7 +2659,7 @@ function card(p) {
   const tilt = ((hash(p.id) * 7 | 0) % 7 - 3) * 0.55;
   const disc = Discover.ids.has(p.id) ? '<span class="disc" title="Something new: outside what you usually look at">✦ New for you</span>' : '';
   const star = S.route.name === 'bp' ? `<button class="bestv" data-best="${p.id}" aria-pressed="${Votes.has(p.id, 'best')}" aria-label="Vote best of the week" title="Best of the week">★<span>${Votes.best.get(p.id) || ''}</span></button>` : '';
-  return `<a class="card${disc ? ' is-disc' : ''}" href="#p-${p.id}" data-open="${p.id}" style="--r:${tilt.toFixed(2)}deg">${disc}${star}${tile(p)}
+  return `<a class="card${disc ? ' is-disc' : ''}" href="#p-${p.id}" data-open="${p.id}" style="--r:${tilt.toFixed(2)}deg">${disc}${star}<span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}
     <div class="acts"><button class="ib" data-like="${p.id}" aria-label="Like"></button><button class="ib save" data-save="${p.id}" aria-label="Save"></button><button class="ib" data-share="${p.id}" aria-label="Share">${ICON.share}</button></div>
     <div class="body"><p class="t">${esc(nameOf(p))}</p>
     <div class="m"><span class="y">${year}${p.id.startsWith('D') ? ' · design' : ''}</span><span data-likecount="${p.id}"></span></div>
@@ -2685,6 +2706,7 @@ function lensSaveDialog() {
 function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyMsg, tasteNote, shuffle, pre = '' }) {
   const lensy = !!showRail || ['famous', 'newest', 'org', 'today'].includes(S.route.name); document.body.classList.toggle('lensy', lensy);
   const q = $('#q').value.trim();
+  if (!q) { const seen = new Set(); rows = rows.filter(p => { const k = nameOf(p).trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
   const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${rows.length.toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
   const heading = title ? `<div class="head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${right}</div>`
@@ -2936,7 +2958,7 @@ async function renderPatent(id) {
   main.innerHTML = `<a class="back" href="javascript:history.back()" id="back">${ICON.back} Back</a>
   <a class="back-fab" href="javascript:history.back()" id="backFab" title="${esc(fromLabel)} (Esc)" aria-label="${esc(fromLabel)}">${ICON.back}<span>${esc(fromLabel)}</span></a>
   <section class="detail">
-    <div class="figure">${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
+    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
     <div class="info">
       <div class="num"><span>${kind} ${num}</span>${date ? `<span>Granted ${esc(date)}</span>` : ''}</div>
       <h1>${esc(nameOf(p))}</h1>
@@ -3537,7 +3559,7 @@ const Social = {
   init() {
     window.Social = this;                      // reachable from the console and tests
     if (!window.supabase) return;
-    this.sb = window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    this.sb = Gate.sb || window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     // Supabase holds a lock while it calls this listener: do the database work on the next tick or page load deadlocks.
     this.sb.auth.onAuthStateChange((_e, session) => { const u = session ? session.user : null; if (u && this.user && u.id === this.user.id && this.profile) return;
       this.user = u; this.stateReady = false; setTimeout(async () => { await this.loadProfile(); this.paint(); Bench.refresh(); LB.flush(); if (['friends', 'chats', 'chat', 'user', 'join'].includes(S.route.name)) render();
@@ -4009,7 +4031,115 @@ const Social = {
   },
 };
 
-load().catch(e => { main.innerHTML = `<p class="empty">Couldn't open the library (${esc(e.message)}). Reload to try again.</p>`; });
+// ---------------------------------------------------------------------------
+// Private for now: nobody sees the library until the owner approves their account.
+// New people pick a password and ask for access; the owner gets an email with an
+// Approve / Deny link (#approve-<token>, handled here without signing in); approved
+// people sign in with email + password. Edge function "access" sends the emails.
+// ---------------------------------------------------------------------------
+const Gate = {
+  sb: null, passed: false,
+  FN: 'https://evugdkbncakmgxcssptv.supabase.co/functions/v1/access',
+  el() { let g = $('#gate'); if (!g) { g = document.createElement('div'); g.id = 'gate'; document.body.appendChild(g); } g.hidden = false; return g; },
+  card(html) { this.el().innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" aria-label="Workbench is private"><div class="g-logo">${ICON.bench || ''} Workbench</div><div class="g-lock">🔒 Private for now · invited people only</div>${html}<p class="note g-msg" id="gMsg"></p></div>`; },
+  msg(t) { const m = $('#gMsg'); if (m) m.textContent = t || ''; },
+  async call(body, jwt) { const r = await fetch(this.FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: Votes.KEY, Authorization: `Bearer ${jwt || Votes.KEY}` }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || `Error ${r.status}`); return d; },
+  async status() { const { data, error } = await this.sb.rpc('my_access'); return error ? 'none' : data; },
+  // Resolves once the visitor is signed in and approved.
+  start() { return new Promise(async (ok, no) => {
+    this.done = () => { this.passed = true; const g = $('#gate'); if (g) { g.hidden = true; g.innerHTML = ''; } ok(); };
+    if (!window.supabase) return no(new Error('the sign-in service did not load'));
+    this.sb = window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    this.sb.auth.onAuthStateChange(e => { if (e === 'SIGNED_OUT' && this.passed) setTimeout(() => location.reload(), 0); });
+    const m = location.hash.match(/^#approve-([0-9a-f-]{36})$/i);
+    if (m) return this.approvePage(m[1]);
+    const { data } = await this.sb.auth.getSession();
+    if (data.session) return this.after(data.session.user);
+    this.signInForm();
+  }); },
+  async after(user) {
+    const st = await this.status();
+    if (st === 'approved') return this.done();
+    if (st === 'denied') { this.card(`<h2>Not approved</h2><p class="note">Sorry, your request to use Workbench was not approved.</p><div class="g-row"><button class="btn" id="gOut">Sign out</button></div>`); $('#gOut').onclick = () => this.out(); return; }
+    this.pending(user);
+  },
+  async pending(user) {
+    const name = (user.user_metadata || {}).name;
+    this.card(`<h2>Waiting for approval</h2><p class="note">Thanks${name ? ', ' + esc(name) : ''}. Your request to use Workbench has been sent. You'll get an email at <b>${esc(user.email || '')}</b> as soon as you're approved.</p>
+      <div class="g-row"><button class="btn primary" id="gAgain">Check again</button><button class="btn" id="gOut">Sign out</button></div>`);
+    $('#gOut').onclick = () => this.out();
+    $('#gAgain').onclick = async () => { this.msg('Checking…'); if (await this.status() === 'approved') return this.done(); this.msg('Not approved yet. Try again later.'); };
+    try { const { data } = await this.sb.auth.getSession(); if (data.session) await this.call({ action: 'notify' }, data.session.access_token); } catch (e) { this.msg(e.message); }
+  },
+  async out() { await this.sb.auth.signOut(); this.signInForm(); },
+  async bot() { try { const b = await Social.tsMount($('#gBot')); return b; } catch (e) { this.msg(e.message); return null; } },
+  async token(b) { if (!b) { this.msg('The robot check did not load. Reload the page and try again.'); return ''; } this.msg('Checking you are not a robot…');
+    const t = await Promise.race([b.get(), new Promise(r => setTimeout(() => r(''), 30000))]); if (!t) this.msg('The robot check did not finish. Tick the box if it shows one, then try again.'); return t; },
+  signInForm(tab = 'in') {
+    this.card(`<div class="si-tabs" role="tablist"><button type="button" role="tab" data-g="in" aria-selected="${tab === 'in'}">Sign in</button><button type="button" role="tab" data-g="ask" aria-selected="${tab === 'ask'}">Request access</button></div>
+      <form id="gIn" ${tab === 'in' ? '' : 'hidden'}><input id="gEmail" type="email" required placeholder="Email" autocomplete="email"><input id="gPw" type="password" required placeholder="Password" autocomplete="current-password"><div id="gBot"></div><button class="btn primary" type="submit">Sign in</button>
+        <button type="button" class="g-link" id="gCode">Forgot your password, or never set one? Email me a code</button></form>
+      <form id="gAsk" ${tab === 'ask' ? '' : 'hidden'}><p class="note">Workbench is invite-only for now. Ask for access: once it's approved you'll get an email, then sign in with this email and password.</p>
+        <input id="gName" required maxlength="60" placeholder="Your name" autocomplete="name"><input id="gEmail2" type="email" required placeholder="Email" autocomplete="email"><input id="gPw2" type="password" required minlength="8" placeholder="Choose a password (8+ characters)" autocomplete="new-password"><div id="gBot2"></div><button class="btn primary" type="submit">Request access</button></form>`);
+    document.querySelectorAll('#gate [data-g]').forEach(b => b.onclick = () => this.signInForm(b.dataset.g));
+    if (tab === 'in') {
+      const ready = this.bot();
+      $('#gCode').onclick = () => this.codeForm($('#gEmail').value.trim());
+      $('#gIn').onsubmit = async e => { e.preventDefault(); const b = await ready, captchaToken = await this.token(b); if (!captchaToken) return; this.msg('Signing in…');
+        const { data, error } = await this.sb.auth.signInWithPassword({ email: $('#gEmail').value.trim(), password: $('#gPw').value, options: { captchaToken } }); b.reset();
+        if (error) return this.msg(/invalid/i.test(error.message) ? 'Wrong email or password. If you never set a password, use the email code link below.' : /confirm/i.test(error.message) ? 'Confirm your email first: use the email code link below.' : error.message);
+        this.msg(''); this.after(data.user); };
+    } else {
+      $('#gBot').id = ''; $('#gBot2').id = 'gBot'; const ready = this.bot();
+      $('#gAsk').onsubmit = async e => { e.preventDefault(); const b = await ready, captchaToken = await this.token(b); if (!captchaToken) return; this.msg('Sending…');
+        const email = $('#gEmail2').value.trim(), name = $('#gName').value.trim();
+        const { data, error } = await this.sb.auth.signUp({ email, password: $('#gPw2').value, options: { data: { name }, captchaToken, emailRedirectTo: SITE_URL } }); b.reset();
+        if (error) return this.msg(error.message);
+        if (data.session) return this.after(data.user);
+        this.verify(email, 'Check your email for a 6-digit code to confirm it is really you (look in spam the first time). If you already have an account, use Sign in instead.'); };
+    }
+  },
+  codeForm(email) {
+    this.card(`<h2>Email me a code</h2><p class="note">For people who forgot their password or signed up with a code. You can set a password next.</p><form id="gC"><input id="gEmail" type="email" required placeholder="Email" autocomplete="email" value="${esc(email || '')}"><div id="gBot"></div><button class="btn primary" type="submit">Send code</button></form><button class="g-link" id="gBack">Back to sign in</button>`);
+    $('#gBack').onclick = () => this.signInForm(); const ready = this.bot();
+    $('#gC').onsubmit = async e => { e.preventDefault(); const b = await ready, captchaToken = await this.token(b); if (!captchaToken) return; this.msg('Sending…');
+      const em = $('#gEmail').value.trim(); const { error } = await this.sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false, captchaToken, emailRedirectTo: SITE_URL } }); b.reset();
+      if (error) return this.msg(/not found|signups not allowed/i.test(error.message) ? 'No account uses that email. Use Request access instead.' : error.message);
+      this.verify(em, 'Check your email for the 6-digit code (and the spam folder the first time).', true); };
+  },
+  verify(email, note, setPw) {
+    this.card(`<h2>Enter your code</h2><p class="note">${esc(note)}</p><form id="gV"><input id="gCodeIn" inputmode="numeric" pattern="[0-9]*" maxlength="8" required placeholder="6-digit code" autocomplete="one-time-code"><button class="btn primary" type="submit">Continue</button></form><button class="g-link" id="gBack">Start over</button>`);
+    $('#gBack').onclick = () => this.signInForm(); $('#gCodeIn').focus();
+    $('#gV').onsubmit = async e => { e.preventDefault(); this.msg('Checking…'); const token = $('#gCodeIn').value.trim();
+      let { data, error } = await this.sb.auth.verifyOtp({ email, token, type: 'email' });
+      if (error && !setPw) ({ data, error } = await this.sb.auth.verifyOtp({ email, token, type: 'signup' }));
+      if (error) return this.msg(error.message);
+      if (setPw && await this.status() === 'approved') return this.setPassword(data.user);
+      this.after(data.user); };
+  },
+  setPassword(user) {
+    this.card(`<h2>Set a password</h2><p class="note">Next time, sign in with <b>${esc(user.email || '')}</b> and this password.</p><form id="gP"><input id="gPwN" type="password" required minlength="8" placeholder="New password (8+ characters)" autocomplete="new-password"><button class="btn primary" type="submit">Save password</button></form><button class="g-link" id="gSkip">Skip for now</button>`);
+    $('#gSkip').onclick = () => this.done();
+    $('#gP').onsubmit = async e => { e.preventDefault(); this.msg('Saving…'); const { error } = await this.sb.auth.updateUser({ password: $('#gPwN').value }); if (error) return this.msg(error.message); this.done(); setTimeout(() => toast('Password saved'), 400); };
+  },
+  // The owner's approve / deny page, opened from the request email. The link's token is the permission.
+  async approvePage(token) {
+    this.card(`<h2>Access request</h2><p class="note">Loading…</p>`);
+    let d; try { d = await this.call({ action: 'peek', token }); } catch (e) { this.card(`<h2>Access request</h2><p class="note">${esc(e.message)}</p>`); return; }
+    const when = d.requested_at ? new Date(d.requested_at).toLocaleString() : '';
+    const show = () => { this.card(`<h2>Access request</h2><div class="g-who"><b>${esc(d.name || '(no name given)')}</b><br>${esc(d.email)}<br><span class="note">Asked ${esc(when)}</span></div>
+      <p class="note">Status: <b>${esc(d.status)}</b>${d.status === 'approved' ? ' · they have been emailed' : ''}</p>
+      <div class="g-row"><button class="btn primary" id="gYes">${d.status === 'approved' ? 'Approved ✓' : 'Approve'}</button><button class="btn" id="gNo">${d.status === 'denied' ? 'Denied' : 'Deny'}</button><a class="btn" href="${SITE_URL}" id="gHome">Open Workbench</a></div>`);
+      $('#gYes').disabled = d.status === 'approved'; $('#gNo').disabled = d.status === 'denied';
+      const decide = async action => { this.msg('Saving…'); try { d = { ...d, ...(await this.call({ action, token })) }; show(); this.msg(action === 'approve' ? 'Approved. They have been emailed.' : 'Denied.'); } catch (e) { this.msg(e.message); } };
+      $('#gYes').onclick = () => decide('approve'); $('#gNo').onclick = () => decide('deny');
+      $('#gHome').onclick = e => { e.preventDefault(); location.replace(SITE_URL); }; };
+    show();
+  },
+};
+
+Gate.start().then(load).catch(e => { main.innerHTML = `<p class="empty">Couldn't open the library (${esc(e.message)}). Reload to try again.</p>`; });
 })();
 
 </script>
