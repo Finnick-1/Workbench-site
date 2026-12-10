@@ -80,6 +80,19 @@ GENERIC = {
     "cohort studies", "surveys and questionnaires", "risk factors", "treatment outcome", "follow-up studies", "case-control studies",
     "prognosis", "time factors", "incidence", "prevalence", "disease models, animal", "mice, inbred c57bl", "cell line, tumor", "review",
     "meta-analysis", "systematic review", "qualitative research", "randomized controlled trial", "case report", "case reports"}
+# places and study methods say where or how, not what the paper is about
+GENERIC |= {x.lower() for x in """United States|China|Japan|India|Brazil|Germany|France|Italy|Spain|Canada|Australia|United Kingdom|England
+|Europe|Africa|Asia|Korea|Republic of Korea|South Korea|Iran|Turkey|Ethiopia|Nigeria|Saudi Arabia|Taiwan|Netherlands|Sweden|Denmark|Norway
+|Finland|Poland|Switzerland|Mexico|Egypt|Pakistan|Bangladesh|Indonesia|Thailand|Vietnam|South Africa|Kenya|Uganda|Ghana|Tanzania|Israel
+|Africa South of the Sahara|Developing Countries|Longitudinal Studies|Interviews as Topic|Risk Assessment|Reproducibility of Results
+|Pilot Projects|Feasibility Studies|Focus Groups|Double-Blind Method|Single-Blind Method|Sensitivity and Specificity|Predictive Value of Tests
+|Research Design|Algorithms|Models, Biological|Models, Theoretical|Computer Simulation|Signal Transduction|Cell Line|Cells, Cultured
+|Biomarkers|Mutation|Phenotype|Genotype|Severity of Illness Index|Logistic Models|Proportional Hazards Models|Odds Ratio|ROC Curve
+|Registries|Databases, Factual|Electronic Health Records|Surveys|Questionnaires|Mendelian Randomization Analysis|Nutrition Surveys
+|Cross-Sectional Study|Cohort Study|Systematic Reviews as Topic|Randomized Controlled Trials as Topic|Clinical Trials as Topic
+|Kaplan-Meier Estimate|Multivariate Analysis|Regression Analysis|Case-Control Study|Retrospective Study|Prospective Study|Mice, Knockout
+|Rats, Sprague-Dawley|Mice, Inbred BALB C|Disease Progression|Recurrence|Pregnancy|Disease Models|Comorbidity|Risk|Survival Analysis
+|Survival Rate|Machine learning|Deep learning|Artificial intelligence|Epidemiology|Mortality|Prediction""".replace("\n", "").split("|")}
 
 
 def assign_topics(papers):

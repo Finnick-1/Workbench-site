@@ -2024,7 +2024,7 @@ const Topics = {
   name(k) { return (this.names && this.names[k]) || k; },
   // Big topics get their own chip; small ones are pooled by their wider class; the rest is "Everything else".
   group(rows) {
-    const t = Math.max(3, Math.ceil(rows.length * 0.012)), by = new Map(), of = new Map();
+    const t = LIB ? Math.max(4, Math.ceil(rows.length * 0.004)) : Math.max(3, Math.ceil(rows.length * 0.012)), by = new Map(), of = new Map();
     rows.forEach(p => { const k = p.topic || '?'; by.set(k, (by.get(k) || 0) + 1); });
     const keep = new Set([...by].filter(([k, n]) => k !== '?' && n >= t).map(([k]) => k));
     const pool = new Map(); rows.forEach(p => { if (!keep.has(p.topic) && p.topic) { const c = p.topic.slice(0, 4); pool.set(c, (pool.get(c) || 0) + 1); } });

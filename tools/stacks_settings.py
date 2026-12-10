@@ -42,6 +42,19 @@ FIELDS = {
     "systems":      "Health systems & policy",
     "veterinary":   "Animal health",
     "environment":  "Environment & health",
+    # Beyond medicine: the open-access sources also carry other sciences, each with its own shelf.
+    "chemistry":    "Chemistry",
+    "materials":    "Materials & nanotechnology",
+    "energy":       "Energy & batteries",
+    "physics":      "Physics & engineering",
+    "math":         "Mathematics & statistics",
+    "computing":    "Computer science & AI",
+    "plants":       "Plants, farming & food science",
+    "ecology":      "Ecology, wildlife & evolution",
+    "earth":        "Earth, climate & space",
+    "microbes":     "Microbiology & biotechnology",
+    "society":      "Society, education & behavior",
+    "science":      "How science is done",
     "other":        "Other",
 }
 
@@ -78,6 +91,15 @@ CAREERS = {
     "coach":              ("Coach & athletic trainer", "Everyday"),
     "teacher":            ("Teacher & school staff", "Everyday"),
     "patient":            ("Patient & family", "Everyday"),
+    "chemist":            ("Chemist", "Beyond medicine"),
+    "materials-engineer": ("Materials & energy engineer", "Beyond medicine"),
+    "physicist":          ("Physicist & engineer", "Beyond medicine"),
+    "mathematician":      ("Mathematician & statistician", "Beyond medicine"),
+    "computer-scientist": ("Computer scientist & programmer", "Beyond medicine"),
+    "farmer":             ("Farmer & food scientist", "Beyond medicine"),
+    "ecologist":          ("Ecologist & conservationist", "Beyond medicine"),
+    "earth-scientist":    ("Earth & climate scientist", "Beyond medicine"),
+    "social-scientist":   ("Social scientist & policy maker", "Beyond medicine"),
 }
 
 SUMMARY_MODEL = "claude-haiku-5-5"

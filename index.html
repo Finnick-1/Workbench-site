@@ -2045,7 +2045,7 @@ const Topics = {
   name(k) { return (this.names && this.names[k]) || k; },
   // Big topics get their own chip; small ones are pooled by their wider class; the rest is "Everything else".
   group(rows) {
-    const t = Math.max(3, Math.ceil(rows.length * 0.012)), by = new Map(), of = new Map();
+    const t = LIB ? Math.max(4, Math.ceil(rows.length * 0.004)) : Math.max(3, Math.ceil(rows.length * 0.012)), by = new Map(), of = new Map();
     rows.forEach(p => { const k = p.topic || '?'; by.set(k, (by.get(k) || 0) + 1); });
     const keep = new Set([...by].filter(([k, n]) => k !== '?' && n >= t).map(([k]) => k));
     const pool = new Map(); rows.forEach(p => { if (!keep.has(p.topic) && p.topic) { const c = p.topic.slice(0, 4); pool.set(c, (pool.get(c) || 0) + 1); } });
@@ -3312,7 +3312,7 @@ function renderCareers() {
 function footer() {
   if (LIB) return `<div class="site-foot"><p><strong>How Stacks is made.</strong> Stacks holds open-access medical research papers listed in Europe PMC and PubMed, from journals that let anyone read and reuse them. The plain-English names, summaries, bullet points and study-type notes are written by AI from each paper's title and abstract, and can contain mistakes: always open the paper itself before relying on a result. Specialties and readers are chosen by AI from a fixed list.</p><p><strong>Not medical advice.</strong> Stacks reports what studies found. It does not tell you what to do about your health; talk to a doctor or other qualified professional for that.</p></div>`;
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-10T03:51:40Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-10T03:51:40Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-10T05:58:32Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-10T05:58:32Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
