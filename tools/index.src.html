@@ -2259,7 +2259,7 @@ function authRedirect(raw) {
 function parseRoute() {
   const raw = location.hash.slice(1);
   if (AUTH_HASH.test(raw)) return authRedirect(raw);
-  if (raw === 'bench' || (!S.booted && !/^(p|u|join|forum|game|bp|hottest|reels)-/.test(raw))) {   // every fresh load or refresh starts at the bench; shared patent links open directly
+  if (raw === 'bench' || (!S.booted && !/^(p|u|join|forum|game|bp|hottest|reels|means)-|^alerts$/.test(raw))) {   // every fresh load or refresh starts at the bench; shared patent links open directly
     S.booted = true; S.page = 0; S.route = { name:'home' }; S.showBench = true; return; }
   S.booted = true;
   const h = decodeURIComponent(raw) || 'home';
@@ -2278,8 +2278,9 @@ function parseRoute() {
   else if ((m = h.match(/^reels-(\d{4}-\d{2}-\d{2})$/))) S.route = { name:'reels', date:m[1] };
   else if ((m = h.match(/^bp-(\d{4}-\d{2}-\d{2})(?:-([^~]+))?(?:~(.+))?$/))) S.route = { name:'bp', date:m[1], field:m[2] || null, sub:m[3] || null };
   else if ((m = h.match(/^join-([a-z0-9]{6,20})$/))) S.route = { name:'join', code:m[1] };
+  else if ((m = h.match(/^means-(.+)$/))) S.route = { name:'means', q:m[1] };
   else if (h === 'wide') S.route = { name:'home' };
-  else if (['home','newest','reels','stray','magazine','foryou','careers','az','famous','hottest','today','saved','random','friends','chats','games','history','forums','word','odd','liked'].includes(h)) S.route = { name:h };
+  else if (['home','newest','reels','stray','magazine','foryou','careers','az','famous','hottest','today','saved','random','friends','chats','games','history','forums','word','odd','liked','alerts'].includes(h)) S.route = { name:h };
   else S.route = { name:'home' };
   S.page = 0;
 }
@@ -2325,6 +2326,8 @@ function render() {
   if (r.name === 'random') { const pool = S.rows.filter(p => p.sprite); const p = pool[Math.floor(Math.random() * pool.length)]; history.replaceState(null, '', '#p-' + p.id); S.route = { name:'patent', id:p.id }; S.surprise = true; return render(); }
   setNav(r.name === 'patent' ? '' : (r.name === 'career' || r.name === 'foryou') ? 'home' : r.name);
   if (r.name === 'patent') return renderPatent(r.id);
+  if (r.name === 'means') return Meaning.render(r.q);
+  if (r.name === 'alerts') return Alerts.render();
   if (r.name === 'wide') return renderWide();
   if (r.name === 'reels') return renderReels(r.date);
   if (r.name === 'stray') return renderReels(null, true);
@@ -2688,6 +2691,47 @@ function tasteLede() {
   const top = Taste.top(3).map(([k]) => (S.careers.get(k) || {}).label || k);
   return Taste.active() ? `Picked from what you've lingered on, liked and saved. Right now that leans ${top.join(', ').toLowerCase()}.` : 'A fresh start: a new random mix every visit, until you browse, like and save a few things and this page learns what you enjoy.';
 }
+// Search by meaning: the `search` edge function turns the description into a vector and returns the closest patents
+// (table patent_vecs). Signed-in readers only. Results keep the server's order, closest first.
+const Meaning = { q: null, ids: null, err: '',
+  async fetch(q) {
+    this.q = q; this.ids = null; this.err = '';
+    try {
+      const { data } = await Social.sb.auth.getSession(); if (!data.session) throw new Error('Sign in to search by meaning.');
+      const r = await fetch(Gate.FN.replace(/access$/, 'search'), { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: Votes.KEY, Authorization: `Bearer ${data.session.access_token}` }, body: JSON.stringify({ action: 'query', q }) });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Search by meaning is not available right now.');
+      if (this.q === q) this.ids = (j.results || []).map(x => x[0]);
+    } catch (e) { if (this.q === q) { this.err = e.message; this.ids = []; } }
+    if (this.q === q && S.route.name === 'means') render();
+  },
+  render(q) {
+    const base = { title: `Closest in meaning to “${q}”`, eyebrow: 'Search by meaning', lede: 'Ranked by how close each patent’s plain-English summary is to what you described, not by matching words. Describe what the thing does for the best results.' };
+    if (!window.Social || !Social.sb || !Social.user) return renderWall({ ...base, rows: [], emptyMsg: 'Sign in to search by meaning.' });
+    if (this.q !== q) { this.fetch(q); }
+    if (!this.ids) return renderWall({ ...base, rows: [], emptyMsg: 'Searching…' });
+    return renderWall({ ...base, rows: this.ids.map(id => S.byId.get(id)).filter(Boolean), emptyMsg: this.err || 'Nothing close enough. Try describing it another way.' });
+  } };
+// Patent alerts: a reader saves company names or keywords (table alerts); the weekly job emails new matches (edge function `alerts`).
+const Alerts = { list: null, msg: '',
+  async load() { const { data, error } = await Social.sb.from('alerts').select('id,kind,term').order('created_at'); this.list = error ? [] : data; if (error) this.msg = 'Could not load your alerts. Try again in a minute.'; },
+  render() {
+    const head = `<div class="head"><div><div class="eyebrow">Email alerts</div><h1>Patent alerts</h1><p class="lede">Get one email a week when a company you follow is granted a patent, or when a new patent mentions a topic you care about. Up to 20 alerts.</p></div></div>`;
+    if (!window.Social || !Social.sb || !Social.user) { main.innerHTML = head + `<p class="empty">Sign in to set up alerts.</p>` + footer(); return; }
+    if (!this.list) { main.innerHTML = head + `<p class="empty">Loading…</p>`; this.load().then(() => { if (S.route.name === 'alerts') render(); }); return; }
+    main.innerHTML = head + `<form id="alForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px">
+        <select id="alKind" class="btn" aria-label="Alert type"><option value="company">Company</option><option value="keyword">Keyword</option></select>
+        <input id="alTerm" class="btn" style="flex:1;min-width:200px;text-align:left;cursor:text" minlength="3" maxlength="60" required placeholder="e.g. Align Technology" aria-label="Company name or keyword">
+        <button class="btn primary" type="submit">Add alert</button></form>
+      <p class="note" id="alMsg">${esc(this.msg || 'Company matches the patent owner’s name. Keyword matches words in the title and plain-English summary.')}</p>` +
+      (this.list.length ? `<ul style="list-style:none;padding:0;margin:14px 0;max-width:640px">${this.list.map(a => `<li style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(128,128,128,.25)"><span><span class="note">${a.kind === 'company' ? 'Company' : 'Keyword'}</span> &nbsp;<b>${esc(a.term)}</b></span><button class="btn" data-aldel="${a.id}">Remove</button></li>`).join('')}</ul>` : `<p class="empty">No alerts yet. Add your first one above.</p>`) + footer();
+    this.msg = '';
+    $('#alKind').onchange = () => { $('#alTerm').placeholder = $('#alKind').value === 'company' ? 'e.g. Align Technology' : 'e.g. clear aligner'; };
+    $('#alForm').onsubmit = async e => { e.preventDefault(); const term = $('#alTerm').value.trim(); if (term.length < 3) return;
+      const { error } = await Social.sb.from('alerts').insert({ kind: $('#alKind').value, term });
+      if (error) this.msg = error.code === '23505' ? 'You already have that alert.' : /20 alerts/i.test(error.message) ? 'You have 20 alerts, which is the limit. Remove one first.' : 'Could not add that alert. Try again in a minute.'; else toast('Alert added');
+      this.list = null; const m = this.msg; await this.load(); this.msg = this.msg || m; if (S.route.name === 'alerts') render(); };
+    main.querySelectorAll('[data-aldel]').forEach(b => b.onclick = async () => { const { error } = await Social.sb.from('alerts').delete().eq('id', b.dataset.aldel); if (error) this.msg = 'Could not remove that alert.'; else toast('Alert removed'); this.list = null; if (S.route.name === 'alerts') render(); });
+  } };
 function filtered(rows) {
   const q = $('#q').value.trim().toLowerCase();
   if (!q) return rows;
@@ -2889,7 +2933,7 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
   const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${(rows.length - rows.filter(p => Outside.ids.has(p.id)).length).toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}${Outside.ids.size ? ` + ${Outside.ids.size} from nearby` : ''}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
   const heading = title ? `<div class="head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${right}</div>`
-    : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? '' : lensTip()}</div>${right}</div>`;
+    : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? (LIB ? '' : `<button class="btn" data-go="means-${esc(encodeURIComponent(q))}" title="Finds patents that are about the same thing, even when they use different words">Search by meaning instead</button>`) : lensTip()}</div>${right}</div>`;
   main.innerHTML = (showRail ? rail(career) + personaStrip() : '') + heading + pre +
     (rows.length ? `<div class="wall">${shown.map(card).join('')}</div>${shown.length < rows.length ? `<button class="more" id="more">Show more (${(rows.length - shown.length).toLocaleString()} left)</button>` : ''}`
                  : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml() + (lensy ? lensDockHtml() : '');
@@ -3754,7 +3798,7 @@ const Social = {
     this.sb = Gate.sb || window.supabase.createClient(Votes.URL.replace('/rest/v1', ''), Votes.KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     // Supabase holds a lock while it calls this listener: do the database work on the next tick or page load deadlocks.
     this.sb.auth.onAuthStateChange((_e, session) => { const u = session ? session.user : null; if (u && this.user && u.id === this.user.id && this.profile) return;
-      this.user = u; this.stateReady = false; setTimeout(async () => { await this.loadProfile(); this.paint(); Bench.refresh(); LB.flush(); if (['friends', 'chats', 'chat', 'user', 'join'].includes(S.route.name)) render();
+      this.user = u; this.stateReady = false; setTimeout(async () => { await this.loadProfile(); this.paint(); Bench.refresh(); LB.flush(); if (['friends', 'chats', 'chat', 'user', 'join', 'means', 'alerts'].includes(S.route.name)) { Alerts.list = null; render(); }
         if (S.authRedirect && u) { S.authRedirect = false; if (AUTH_HASH.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); toast('Signed in'); } }, 0); });
     $('#acctBtn').onclick = () => this.user ? this.accountMenu() : this.signIn();
   },
@@ -3868,11 +3912,13 @@ const Social = {
       <div class="modal-actions">
         <button class="btn" id="stOut">Sign out on this device</button>
         <button class="btn" id="stOutAll">Sign out everywhere</button>
+        <button class="btn" id="stAlerts">Patent alerts</button>
         <button class="btn danger" id="stDelete">Delete my account</button>
         <button class="btn" data-close>Close</button></div>
       <p class="note" style="margin-top:10px">Deleting removes your profile, friends, chats and synced shelf. Saves kept in this browser stay on this device.</p>`);
     $('#stOut').onclick = async () => { await this.sb.auth.signOut(); close(); toast('Signed out'); go('home'); };
     $('#stOutAll').onclick = async () => { await this.sb.auth.signOut({ scope: 'global' }); close(); toast('Signed out on every device'); go('home'); };
+    $('#stAlerts').onclick = () => { close(); go('alerts'); };
     $('#stDelete').onclick = async () => { if (!confirm('Delete your Workbench account? This cannot be undone.')) return; const { error } = await this.sb.rpc('delete_me'); if (error) { toast(error.message); return; } await this.sb.auth.signOut(); close(); toast('Account deleted'); go('home'); };
   },
   paint() {
