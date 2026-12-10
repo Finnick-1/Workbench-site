@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://evugdkbncakmgxcssptv.supabase.co wss://evugdkbncakmgxcssptv.supabase.co https://finnick-1.github.io; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://img.workbenchideas.com https://evugdkbncakmgxcssptv.supabase.co wss://evugdkbncakmgxcssptv.supabase.co https://finnick-1.github.io; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Explore 111,000+ US patents with their original drawings, sorted by the jobs that use them.">
@@ -2707,13 +2707,15 @@ const blob=await cv.convertToBlob({type:'image/webp',quality:.86});self.postMess
   paint(el, url) { el.style.backgroundImage = `url('${url}')`; el.style.backgroundSize = '100% 100%'; el.style.backgroundPosition = '0 0'; el.classList.add('on'); },
   fallback(el) { const N = +el.dataset.n, step = 100 / (N - 1); el.style.backgroundImage = `url('${el.dataset.u}')`; el.style.backgroundSize = `${N * 100}% ${N * 100}%`; el.style.backgroundPosition = `${(+el.dataset.c * step).toFixed(3)}% ${(+el.dataset.r * step).toFixed(3)}%`; el.classList.add('on'); },
 };
+// Drawing sheets live on Cloudflare R2 (bucket workbench-drawings), not in the site repo: GitHub Pages caps a site at 1 GB.
+const IMG_BASE = 'https://img.workbenchideas.com/';
 function tile(p, cls = '') {
   if (!p.sprite) return `<div class="tile none ${cls}" aria-hidden="true"><span>${esc(nameOf(p)[0] || '?')}</span></div>`;
   const N = S.meta.per_row || 5, [sheet, i] = p.sprite, col = i % N, row = Math.floor(i / N), step = 100 / (N - 1);
-  if (Cells.ok) { const u = `img/${typeof sheet === 'number' ? 's' + sheet : sheet}.webp`, got = Cells.urls.get(u + '#' + col + ',' + row);
+  if (Cells.ok) { const u = `${IMG_BASE}${typeof sheet === 'number' ? 's' + sheet : sheet}.webp`, got = Cells.urls.get(u + '#' + col + ',' + row);
     return got ? `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img on" style="background-image:url('${got}');background-size:100% 100%"></div></div>`
                : `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img lazy" data-u="${u}" data-c="${col}" data-r="${row}" data-n="${N}"></div></div>`; }
-  return `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img" style="background-image:url('img/${typeof sheet === 'number' ? 's' + sheet : sheet}.webp');background-size:${N * 100}% ${N * 100}%;background-position:${(col * step).toFixed(3)}% ${(row * step).toFixed(3)}%"></div></div>`;
+  return `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img" style="background-image:url('${IMG_BASE}${typeof sheet === 'number' ? 's' + sheet : sheet}.webp');background-size:${N * 100}% ${N * 100}%;background-position:${(col * step).toFixed(3)}% ${(row * step).toFixed(3)}%"></div></div>`;
 }
 // When it was granted: "New this week" for the latest weekly file, "Last week" for the one before,
 // the full date for anything else this year, the year alone for older ones.
@@ -3171,7 +3173,7 @@ function renderCareers() {
 }
 function footer() {
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-09T23:52:50Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-09T23:52:50Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-10T00:00:27Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-10T00:00:27Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {

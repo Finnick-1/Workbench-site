@@ -1,0 +1,2 @@
+# drawing sheets live on Cloudflare R2 (tools/upload_r2.sh)
+img/*.webp
