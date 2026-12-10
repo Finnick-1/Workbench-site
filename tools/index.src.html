@@ -2686,13 +2686,15 @@ const blob=await cv.convertToBlob({type:'image/webp',quality:.86});self.postMess
   paint(el, url) { el.style.backgroundImage = `url('${url}')`; el.style.backgroundSize = '100% 100%'; el.style.backgroundPosition = '0 0'; el.classList.add('on'); },
   fallback(el) { const N = +el.dataset.n, step = 100 / (N - 1); el.style.backgroundImage = `url('${el.dataset.u}')`; el.style.backgroundSize = `${N * 100}% ${N * 100}%`; el.style.backgroundPosition = `${(+el.dataset.c * step).toFixed(3)}% ${(+el.dataset.r * step).toFixed(3)}%`; el.classList.add('on'); },
 };
+// Drawing sheets live on Cloudflare R2 (bucket workbench-drawings), not in the site repo: GitHub Pages caps a site at 1 GB.
+const IMG_BASE = 'https://img.workbenchideas.com/';
 function tile(p, cls = '') {
   if (!p.sprite) return `<div class="tile none ${cls}" aria-hidden="true"><span>${esc(nameOf(p)[0] || '?')}</span></div>`;
   const N = S.meta.per_row || 5, [sheet, i] = p.sprite, col = i % N, row = Math.floor(i / N), step = 100 / (N - 1);
-  if (Cells.ok) { const u = `img/${typeof sheet === 'number' ? 's' + sheet : sheet}.webp`, got = Cells.urls.get(u + '#' + col + ',' + row);
+  if (Cells.ok) { const u = `${IMG_BASE}${typeof sheet === 'number' ? 's' + sheet : sheet}.webp`, got = Cells.urls.get(u + '#' + col + ',' + row);
     return got ? `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img on" style="background-image:url('${got}');background-size:100% 100%"></div></div>`
                : `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img lazy" data-u="${u}" data-c="${col}" data-r="${row}" data-n="${N}"></div></div>`; }
-  return `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img" style="background-image:url('img/${typeof sheet === 'number' ? 's' + sheet : sheet}.webp');background-size:${N * 100}% ${N * 100}%;background-position:${(col * step).toFixed(3)}% ${(row * step).toFixed(3)}%"></div></div>`;
+  return `<div class="tile ${cls}" role="img" aria-label="Patent drawing"><div class="img" style="background-image:url('${IMG_BASE}${typeof sheet === 'number' ? 's' + sheet : sheet}.webp');background-size:${N * 100}% ${N * 100}%;background-position:${(col * step).toFixed(3)}% ${(row * step).toFixed(3)}%"></div></div>`;
 }
 // When it was granted: "New this week" for the latest weekly file, "Last week" for the one before,
 // the full date for anything else this year, the year alone for older ones.
