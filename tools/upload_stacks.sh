@@ -12,5 +12,8 @@ put() { local f=$1 n c; n=$(basename "$f")
   done; echo "FAIL $n ($c)"; return 1; }
 export -f put; export U
 # data files first (the page asks for them with ?v=<build>, so they can be cached for a long time), meta.json last
+# figure sheets (f<n>.webp): slots never move, but the last sheet grows, so a one-day cache
+if ls "$DIR"/f*.webp >/dev/null 2>&1; then ls "$DIR"/f*.webp | xargs -P 8 -I{} bash -c 'put "{}" "public, max-age=86400"' || exit 1; fi
+if ! ls "$DIR"/*.gz >/dev/null 2>&1; then echo "figure sheets uploaded"; exit 0; fi
 ls "$DIR"/*.gz | xargs -P 8 -I{} bash -c 'put "{}" "public, max-age=604800"' || exit 1
 put "$DIR/meta.json" "public, max-age=60" && echo "stacks data uploaded"

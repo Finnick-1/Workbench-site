@@ -1478,6 +1478,12 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
 .libsw button{font:inherit;font-size:12.5px;font-weight:650;padding:5px 11px;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer}
 .libsw button[aria-pressed="true"]{background:var(--accent,#d9561a);color:#fff;opacity:1}
 @media (max-width:760px){.libsw button{padding:4px 8px;font-size:11.5px}}
+html[data-lib=stacks] .tile .img{filter:none}
+html[data-lib=stacks] .tile:not(.cover):not(.none){background:#fff}
+html[data-lib=stacks] #nav [data-route=games],html[data-lib=stacks] #nav [data-route=famous]{display:none}
+.study-bar{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}
+.study-bar button{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.35));background:transparent;color:inherit;cursor:pointer;opacity:.8}
+.study-bar button[aria-pressed="true"]{background:var(--accent,#d9561a);border-color:transparent;color:#fff;opacity:1}
 .tile.cover{background:linear-gradient(160deg,hsl(var(--ch) 46% 30%),hsl(calc(var(--ch) + 40) 50% 16%));color:#fff;container-type:inline-size;overflow:hidden}
 .tile.cover .cv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9% 8%;text-align:left}
 .tile.cover small{font-size:clamp(8px,6.2cqw,15px);letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:700}
@@ -1572,7 +1578,9 @@ const onGoogle = p => !p.date || (Date.now() - new Date(p.date + 'T00:00:00Z').g
 // Community reactions: shared by everyone through the public database. One vote per reaction per browser.
 const Votes = {
   URL: 'https://evugdkbncakmgxcssptv.supabase.co/rest/v1', KEY: 'sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3',
-  KINDS: [['hot', '🔥', 'Popular', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'], ['thoughtful', '💭', 'Thoughtful', 'Most thoughtful'],
+  KINDS: LIB ? [['hot', '🔥', 'Popular', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Game changer', 'Game changers'], ['clever', '🧠', 'Clever design', 'Cleverest study designs'], ['thoughtful', '💭', 'Thoughtful', 'Most thoughtful'],
+          ['obvious', '🤦', 'Common sense', 'Common sense, confirmed'], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['funny', '😂', 'Funny', 'Funniest'], ['crazy', '🤯', 'Surprising', 'Most surprising'], ['genius', '🎓', 'Genius', 'Genius'], ['green', '🌱', 'Good news', 'Good news'], ['mad', '🧪', 'Wild study', 'Wildest studies'], ['useless', '🧐', 'Needs more proof', 'Needs more proof'], ['like', '♥', 'Liked', 'Most liked']]
+       : [['hot', '🔥', 'Popular', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'], ['thoughtful', '💭', 'Thoughtful', 'Most thoughtful'],
           ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['funny', '😂', 'Funny', 'Funniest'], ['crazy', '🤯', 'Crazy', 'Crazy'], ['genius', '🎓', 'Genius', 'Genius'], ['green', '🌱', 'Green', 'Green inventions'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
   mine: {}, counts: new Map(), voter: null,
   load() {
@@ -1615,7 +1623,11 @@ const Votes = {
   },
 };
 const P = r => ({ id:r[0], name:r[1], field:r[2], careers:r[3], score:r[4], sprite:r[5], date:r[6], kind:r[7], famous:r[8]===1, chunk:r[9], hasSummary:r[10]===1, hasStory:r[11]===1, ownerType:r[12] || null, topic:r[13] || null, owner:null, title:null });
-if (LIB) { const P0 = P; var PP = r => { const p = P0(r); p.sprite = p.sprite || 'cover'; return p; }; }
+if (LIB) { const P0 = P; var PP = r => { const p = P0(r); p.sprite = p.sprite || 'cover'; p.study = r[14] || null; return p; }; }
+// Stacks: filter every list by the kind of study (set by tools/build_stacks.py from each paper's study-type note)
+const STUDY = [['', 'All studies'], ['trial', 'Trials'], ['review', 'Reviews'], ['people', 'Studies of people'], ['lab', 'Lab & animal'], ['case', 'Case reports'], ['survey', 'Surveys & interviews'], ['model', 'Data & AI models']];
+const studyBar = () => LIB ? `<div class="study-bar" role="group" aria-label="Kind of study">${STUDY.map(([k, l]) => `<button data-study="${k}" aria-pressed="${(S.study || '') === k}">${l}</button>`).join('')}</div>` : '';
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-study]'); if (!b) return; S.study = b.dataset.study || null; try { sessionStorage.setItem('st-study', S.study || ''); } catch (x) {} render(); });
 const OWNER_TYPE = { u:'University', i:'Research institute', g:'Government', c:'Company' };
 // Official titles and owners are big; they load only when someone searches or opens an owner page.
 let searchIndex = null;
@@ -1642,7 +1654,9 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; const b = $
 // The Patents | Stacks switch, and in Stacks the wording: the page was written about patents, so its words are
 // swapped as they are shown ("inventions" -> "papers"). People's own text (chats, forums, inputs) is left alone.
 const Lib = {
-  WORDS: [[/\bpatent drawings?\b/gi, 'paper'], [/\binventions\b/g, 'papers'], [/\bInventions\b/g, 'Papers'], [/\binvention\b/g, 'paper'], [/\bInvention\b/g, 'Paper'],
+  WORDS: [[/Every invention, sorted by the work you do\./g, 'Medical research, sorted by who it matters to.'], [/Every invention, sorted/g, 'Medical research, sorted'], [/by the work you do\./g, 'by who it matters to.'],
+          [/Today.s coolest picks from the archive/g, 'Today’s most interesting papers'], [/Leading “a”, “the” and “improvement in” are ignored\./g, 'Leading “a” and “the” are ignored.'],
+          [/Vote on this invention/g, 'Vote on this paper'], [/\bpatent drawings?\b/gi, 'paper'], [/\binventions\b/g, 'papers'], [/\bInventions\b/g, 'Papers'], [/\binvention\b/g, 'paper'], [/\bInvention\b/g, 'Paper'],
           [/\bpatents\b/g, 'papers'], [/\bPatents\b/g, 'Papers'], [/\bpatent\b/g, 'paper'], [/\bPatent\b/g, 'Paper'], [/\binventors\b/g, 'authors'], [/\bInventors\b/g, 'Authors'],
           [/\bgranted\b/g, 'published'], [/\bGranted\b/g, 'Published'], [/\bWeekly Blueprints?\b/g, 'Weekly Journal'], [/\bblueprints\b/g, 'papers'], [/\bBlueprints\b/g, 'Papers']],
   fix(t) { for (const [a, b] of this.WORDS) t = t.replace(a, b); return t; },
@@ -1664,7 +1678,7 @@ async function load() {
   const meta = await fetch(DATA + 'meta.json' + (LIB ? '?t=' + Math.floor(Date.now() / 60000) : '')).then(r => r.json()); if (LIB) DATA_V = '?v=' + (meta.v || '');
   const rows = await loadJSON(DATA + 'patents.json');
   Lib.paint();
-  S.meta = meta; S.rows = rows.map(LIB ? PP : P); Cells.start();
+  S.meta = meta; S.rows = rows.map(LIB ? PP : P); if (LIB) { try { S.study = sessionStorage.getItem('st-study') || null; } catch (e) {} } Cells.start();
   S.rows.forEach(p => S.byId.set(p.id, p));
   meta.careers.forEach(c => S.careers.set(c.key, c));
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
@@ -1870,11 +1884,10 @@ const Track = {
   add(p, k, ms) { if (!p || !k) return; if (['skip', 'glance', 'dwell', 'linger'].includes(k) && !this.seenIds.has(p)) { this.seenIds.add(p); this.q.push({ p, k: 'seen' }); }   // reels count as seen too
     this.q.push(ms != null ? { p, k, ms: Math.round(ms) } : { p, k }); if (this.q.length >= 50) this.flush(); },
   flush(leaving) {
-    if (LIB) { this.q.length = 0; return; }
     if (!this.q.length || !Votes.voter) return; const events = this.q.splice(0, 60);
     try { fetch(`${Votes.URL}/rpc/track`, { method: 'POST', keepalive: !!leaving, headers: { apikey: Votes.KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_voter: Votes.voter, p_events: events }) }).catch(() => {}); } catch (e) {}
   },
-  pageStart(id) { if (LIB) return; this.page = { id, t: Date.now() }; },
+  pageStart(id) { this.page = { id, t: Date.now() }; },
   pageEnd() { if (this.page) { const ms = Date.now() - this.page.t; if (ms > 800) this.add(this.page.id, 'page', ms); this.page = null; } },
   watch(root) {   // a card counts as "seen" once most of it has been on screen for a moment
     if (!('IntersectionObserver' in window)) return;
@@ -1933,7 +1946,6 @@ const Views = {
   cur: null, last: null,
   visit(route) { if (this.cur === route) return; this.cur = route; this.log(route.id); },   // once per arrival, not per repaint
   async log(id) {
-    if (LIB) return;   // view counts are tied to the patents table
     let res = null;
     try {
       const sb = (window.Social && Social.sb) || Gate.sb;
@@ -2184,7 +2196,7 @@ const Bench = {
     return out;
   },
   el() { return $('#bench'); },
-  num(id) { return /^\d+$/.test(id) ? 'US ' + Number(id).toLocaleString('en-US') : 'US ' + id; },
+  num(id) { if (LIB) return 'Paper'; return /^\d+$/.test(id) ? 'US ' + Number(id).toLocaleString('en-US') : 'US ' + id; },
   sheet(p, i) { const r = ((i * 37) % 7 - 3) * 1.1;
     return `<a class="bn-sheet" href="#p-${p.id}" data-bn="p-${p.id}" style="--r:${r.toFixed(1)}deg;--d:${(0.08 * i).toFixed(2)}s">${tile(p)}<span class="bn-tag">${this.num(p.id)}<span class="yr"> · ${esc((p.date || '').slice(0, 4))}</span></span><span class="bn-name">${esc(nameOf(p))}</span></a>`; },
   html() {
@@ -2199,7 +2211,7 @@ const Bench = {
     const pr = (me && Social.profile) || {}, who = String(pr.username || pr.display_name || '').trim();
     const title = who ? `${esc(who)}’s workbench` : 'Your workbench';
     const right = me ? `<p><b>${S.saved.size ? `${S.saved.size.toLocaleString()} hung on your board` : 'Your board is empty for now'}</b>${recent.length ? ` and ${recent.length} on the bench from lately.` : '.'} Save any patent and it hangs up there.</p>`
-      : `<p>${S.meta.total.toLocaleString()} US patents with their original drawings. Free to browse.</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
+      : `<p>${LIB ? S.meta.total.toLocaleString() + ' medical papers in plain English. Free to browse.' : S.meta.total.toLocaleString() + ' US patents with their original drawings. Free to browse.'}</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
     return `<div class="bn-light"></div>
       <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><span class="libsw bn-lib" role="group" aria-label="Choose a library"><button data-lib="" aria-pressed="${!LIB}">Patents</button><button data-lib="stacks" aria-pressed="${!!LIB}">Stacks</button></span><h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
       <div class="bn-mtop"><h2>Every invention, sorted by the work you do.</h2>${right}</div>
@@ -2689,6 +2701,7 @@ function tasteLede() {
   return Taste.active() ? `Picked from what you've lingered on, liked and saved. Right now that leans ${top.join(', ').toLowerCase()}.` : 'A fresh start: a new random mix every visit, until you browse, like and save a few things and this page learns what you enjoy.';
 }
 function filtered(rows) {
+  if (LIB && S.study) rows = rows.filter(p => p.study === S.study);
   const q = $('#q').value.trim().toLowerCase();
   if (!q) return rows;
   if (!searchIndex) loadSearch().then(() => { if ($('#q').value.trim()) render(); });   // first search: fetch the index, then re-run
@@ -2889,7 +2902,7 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
   const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${(rows.length - rows.filter(p => Outside.ids.has(p.id)).length).toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}${Outside.ids.size ? ` + ${Outside.ids.size} from nearby` : ''}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
   const heading = title ? `<div class="head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${right}</div>`
-    : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? '' : lensTip()}</div>${right}</div>`;
+    : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : LIB ? `${S.meta.total.toLocaleString()} open-access medical papers, each explained in plain English and sorted by who it matters to. Pick a reader under All careers, or just wander.` : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? '' : lensTip()}</div>${right}</div>${studyBar()}`;
   main.innerHTML = (showRail ? rail(career) + personaStrip() : '') + heading + pre +
     (rows.length ? `<div class="wall">${shown.map(card).join('')}</div>${shown.length < rows.length ? `<button class="more" id="more">Show more (${(rows.length - shown.length).toLocaleString()} left)</button>` : ''}`
                  : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml() + (lensy ? lensDockHtml() : '');
@@ -3148,7 +3161,7 @@ async function renderPatent(id) {
   <a class="back-fab" href="javascript:history.back()" id="backFab" title="${esc(fromLabel)} (Esc)" aria-label="${esc(fromLabel)}">${ICON.back}<span>${esc(fromLabel)}</span></a>
   <div class="pat-lenses">${personaStrip() || '<div class="personas"><span class="note">Lenses</span><span class="note">Like and save a few inventions and a lens starts to form. You can save it here.</span></div>'}</div>
   <section class="detail">
-    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${LIB ? 'Summary written by AI from the abstract. Not medical advice.' : p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${LIB || WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
+    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${LIB ? (p.sprite !== 'cover' ? 'First figure from the paper, shown under its open licence. ' : '') + 'Summary written by AI from the abstract. Not medical advice.' : p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${LIB || WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
     <div class="info">
       <div class="num"><span>${kind} ${num}</span>${date ? `<span>${LIB ? 'Week of' : 'Granted'} ${esc(date)}</span>` : ''}<span class="view-stat" id="viewStat" title="Every opening of this page is counted, repeat visits included" hidden></span></div>
       <h1>${esc(nameOf(p))}</h1>
@@ -3261,18 +3274,18 @@ async function renderHottest(kind) {
 function renderCareers() {
   const groups = new Map();
   S.meta.careers.forEach(c => { if (!groups.has(c.group)) groups.set(c.group, []); groups.get(c.group).push(c); });
-  const kinds = [['university', 'Universities'], ['institute', 'Research institutes'], ['government', 'Government'], ['company', 'Companies']];
-  main.innerHTML = `<div class="head"><div><h1>Browse by career</h1><p class="lede">Every patent is sorted by the people who would actually use it. Pick your trade.</p></div></div>
+  const kinds = LIB ? [['company', 'Journals']] : [['university', 'Universities'], ['institute', 'Research institutes'], ['government', 'Government'], ['company', 'Companies']];
+  main.innerHTML = `<div class="head"><div><h1>Browse by career</h1><p class="lede">${LIB ? 'Every paper is sorted by the people it matters to. Pick who you are, or who you care for.' : 'Every patent is sorted by the people who would actually use it. Pick your trade.'}</p></div></div>
   <div class="groups">${[...groups].map(([g, cs]) => `<div class="group"><h3>${esc(g)}</h3>${cs.map(c => `<button data-career="${c.key}"><span>${esc(c.label)}</span><span class="n">${c.n.toLocaleString()}</span></button>`).join('')}</div>`).join('')}</div>
-  <div class="head"><div><h1>Who invents</h1><p class="lede">The universities, labs, agencies and companies with the most patents in the library.</p></div></div>
-  <div class="owner-tabs" id="otabs">${kinds.map(([k, l]) => `<button data-kind="${k}" aria-pressed="${k === 'university'}">${l} <span class="n" style="font-family:var(--mono);font-size:11px;opacity:.7">${(S.meta.owner_counts || {})[k] || 0}</span></button>`).join('')}</div>
+  <div class="head"><div><h1>${LIB ? 'Where it is published' : 'Who invents'}</h1><p class="lede">${LIB ? 'The journals with the most papers in the library.' : 'The universities, labs, agencies and companies with the most patents in the library.'}</p></div></div>
+  <div class="owner-tabs" id="otabs">${kinds.map(([k, l]) => `<button data-kind="${k}" aria-pressed="${k === kinds[0][0]}">${l} <span class="n" style="font-family:var(--mono);font-size:11px;opacity:.7">${(S.meta.owner_counts || {})[k] || 0}</span></button>`).join('')}</div>
   <div class="groups" id="owners"></div>${footer()}`;
   const show = kind => { main.querySelectorAll('#otabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
     const list = (S.meta.owners || {})[kind] || [];
     $('#owners').innerHTML = list.length ? `<div class="group">${list.map(o => `<button data-org="${esc(o.name)}"><span>${esc(o.name)}</span><span class="n">${o.n} · ${esc((S.meta.fields.find(f => f.key === o.field) || {}).label || '')}</span></button>`).join('')}</div>` : '<p class="empty">None in this data.</p>';
     main.querySelectorAll('[data-org]').forEach(b => b.onclick = () => go('org-' + encodeURIComponent(b.dataset.org))); };
   main.querySelectorAll('#otabs button').forEach(b => b.onclick = () => show(b.dataset.kind));
-  show('university');
+  show(kinds[0][0]);
   wire();
 }
 function footer() {
