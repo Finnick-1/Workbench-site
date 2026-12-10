@@ -1467,6 +1467,15 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
 .clue-now small{color:var(--ink-3)}
 @media (max-width:860px){.game{grid-template-columns:minmax(0,1fr)}.game .side{position:static;min-width:0}.clues ol{max-height:none}}
 
+.libsw{display:inline-flex;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:999px;overflow:hidden;flex:none;margin-left:6px}
+.libsw button{font:inherit;font-size:12.5px;font-weight:650;padding:5px 11px;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer}
+.libsw button[aria-pressed="true"]{background:var(--accent,#d9561a);color:#fff;opacity:1}
+@media (max-width:760px){.libsw button{padding:4px 8px;font-size:11.5px}}
+.tile.cover{background:linear-gradient(160deg,hsl(var(--ch) 46% 30%),hsl(calc(var(--ch) + 40) 50% 16%));color:#fff;container-type:inline-size;overflow:hidden}
+.tile.cover .cv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9% 8%;text-align:left}
+.tile.cover small{font-size:clamp(8px,6.2cqw,15px);letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:700}
+.tile.cover b{font-size:clamp(11px,9.5cqw,30px);line-height:1.16;font-weight:700;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.tile.cover i{font-style:normal;font-size:clamp(7px,5cqw,13px);opacity:.6;letter-spacing:.12em;text-transform:uppercase}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
@@ -1475,6 +1484,7 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
   <a class="brand" href="#bench" aria-label="Your workbench">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>
     Workbench</a>
+  <div class="libsw" id="libSw" role="group" aria-label="Choose a library"><button data-lib="">Patents</button><button data-lib="stacks">Stacks</button></div>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search inventions" autocomplete="off" aria-label="Search inventions"></label>
     <button class="acct" id="acctBtn" title="Your account">Sign in</button>
@@ -1510,6 +1520,18 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
 
 <script>
 (() => {
+// ---------- two libraries in one site: Patents (the default) and Stacks (medical papers) ----------
+// Stacks reuses every tab, the design and the algorithm; only the data files and a few labels differ.
+// The choice lives in localStorage 'wb-lib'; switching reloads the page. In Stacks every other 'wb-' key is
+// stored as 'st-' so likes, saves, taste and history stay separate from the patent library.
+const isPaperId = id => /^(PMC|M)\d/.test(id || '');
+const LIB = (() => { let lib = ''; try { lib = localStorage.getItem('wb-lib') === 'stacks' ? 'stacks' : '';
+  const m = location.hash.match(/^#p-([^?&]+)/), want = m ? (isPaperId(decodeURIComponent(m[1])) ? 'stacks' : '') : null;   // a shared link opens in its own library
+  if (want !== null && want !== lib) { lib = want; localStorage.setItem('wb-lib', lib); } } catch (e) {} return lib; })();
+if (LIB) { try { const keep = k => typeof k !== 'string' || !k.startsWith('wb-') || k === 'wb-lib' || k === 'wb-theme' || k === 'wb-voter' ? k : 'st-' + k.slice(3);
+  for (const fn of ['getItem', 'setItem', 'removeItem']) { const o = Storage.prototype[fn]; Storage.prototype[fn] = function (k, ...a) { return o.call(this, this === localStorage ? keep(k) : k, ...a); }; } } catch (e) {}
+  document.documentElement.dataset.lib = 'stacks'; }
+function setLib(lib) { try { localStorage.setItem('wb-lib', lib); } catch (e) {} location.hash = '#home'; location.reload(); }
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON = {
@@ -1585,19 +1607,20 @@ const Votes = {
   },
 };
 const P = r => ({ id:r[0], name:r[1], field:r[2], careers:r[3], score:r[4], sprite:r[5], date:r[6], kind:r[7], famous:r[8]===1, chunk:r[9], hasSummary:r[10]===1, hasStory:r[11]===1, ownerType:r[12] || null, topic:r[13] || null, owner:null, title:null });
+if (LIB) { const P0 = P; var PP = r => { const p = P0(r); p.sprite = p.sprite || 'cover'; return p; }; }
 const OWNER_TYPE = { u:'University', i:'Research institute', g:'Government', c:'Company' };
 // Official titles and owners are big; they load only when someone searches or opens an owner page.
 let searchIndex = null;
 function loadSearch() {
   if (searchIndex) return searchIndex;
-  searchIndex = loadJSON('data/search.json').then(rows => { rows.forEach(([id, title, owner]) => { const p = S.byId.get(id); if (p) { p.title = title; p.owner = owner; } }); return true; });
+  searchIndex = loadJSON(DATA + 'search.json').then(rows => { rows.forEach(([id, title, owner]) => { const p = S.byId.get(id); if (p) { p.title = title; p.owner = owner; } }); return true; });
   return searchIndex;
 }
 const pointsHtml = (pts, cls = 'pts') => pts && pts.length ? `<ul class="${cls}">${pts.map(t => { const m = String(t).match(/^([^:]{2,40}):\s*(.+)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(t)}</li>`; }).join('')}</ul>` : '';
 const nameOf = p => p.name;
 // Data files are stored gzip-compressed (.json.gz) to keep the site small; older copies may be plain.
 async function loadJSON(path) {
-  let r = await fetch(path + '.gz');
+  let r = await fetch(path + '.gz' + (path.startsWith(IMG_BASE) ? DATA_V : ''));
   if (!r.ok) r = await fetch(path);
   const buf = await r.arrayBuffer(), b = new Uint8Array(buf, 0, 2);
   if (b[0] === 0x1f && b[1] === 0x8b && typeof DecompressionStream === 'function')
@@ -1608,10 +1631,32 @@ async function loadJSON(path) {
 // Theme: dark by default (the Workbench look); the moon/sun button switches and the choice is remembered.
 function applyTheme(t) { document.documentElement.dataset.theme = t; const b = $('#themeBtn'); if (b) b.textContent = t === 'light' ? '☾' : '☀'; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'light' ? '#eef0f3' : '#0a0e13'; }
 (function initTheme() { let t = 'dark'; try { t = localStorage.getItem('wb-theme') || 'dark'; } catch (e) {} applyTheme(t); })();
+// The Patents | Stacks switch, and in Stacks the wording: the page was written about patents, so its words are
+// swapped as they are shown ("inventions" -> "papers"). People's own text (chats, forums, inputs) is left alone.
+const Lib = {
+  WORDS: [[/\bpatent drawings?\b/gi, 'paper'], [/\binventions\b/g, 'papers'], [/\bInventions\b/g, 'Papers'], [/\binvention\b/g, 'paper'], [/\bInvention\b/g, 'Paper'],
+          [/\bpatents\b/g, 'papers'], [/\bPatents\b/g, 'Papers'], [/\bpatent\b/g, 'paper'], [/\bPatent\b/g, 'Paper'], [/\binventors\b/g, 'authors'], [/\bInventors\b/g, 'Authors'],
+          [/\bgranted\b/g, 'published'], [/\bGranted\b/g, 'Published'], [/\bWeekly Blueprints?\b/g, 'Weekly Journal'], [/\bblueprints\b/g, 'papers'], [/\bBlueprints\b/g, 'Papers']],
+  fix(t) { for (const [a, b] of this.WORDS) t = t.replace(a, b); return t; },
+  walk(root) { if (!root || (root.closest && root.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, input, script, style, [contenteditable]'))) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const todo = [];
+    while ((n = w.nextNode())) { const el = n.parentElement; if (el && el.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .cv b, .card b, .bn-title, [contenteditable]')) continue; const t = this.fix(n.nodeValue); if (t !== n.nodeValue) todo.push([n, t]); }
+    todo.forEach(([n, t]) => { n.nodeValue = t; });
+    if (root.querySelectorAll) root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => { for (const a of ['placeholder', 'title', 'aria-label']) { const v = el.getAttribute(a); if (v) { const t = this.fix(v); if (t !== v) el.setAttribute(a, t); } } }); },
+  paint() {
+    document.querySelectorAll('#libSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lib === LIB)));
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.libsw button'); if (b && b.dataset.lib !== LIB) setLib(b.dataset.lib); });
+    if (!LIB) return;
+    document.title = 'Stacks: medical research in plain English';
+    this.walk(document.body);
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) this.walk(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .bn-title')) { const t = this.fix(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } } }).observe(document.body, { childList: true, subtree: true });
+  } };
 async function load() {
   const tb = $('#themeBtn'); if (tb) tb.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('wb-theme', t); } catch (e) {} applyTheme(t); };
-  const [meta, rows] = await Promise.all([fetch('data/meta.json').then(r => r.json()), loadJSON('data/patents.json')]);
-  S.meta = meta; S.rows = rows.map(P); Cells.start();
+  const meta = await fetch(DATA + 'meta.json' + (LIB ? '?t=' + Math.floor(Date.now() / 60000) : '')).then(r => r.json()); if (LIB) DATA_V = '?v=' + (meta.v || '');
+  const rows = await loadJSON(DATA + 'patents.json');
+  Lib.paint();
+  S.meta = meta; S.rows = rows.map(LIB ? PP : P); Cells.start();
   S.rows.forEach(p => S.byId.set(p.id, p));
   meta.careers.forEach(c => S.careers.set(c.key, c));
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
@@ -1637,7 +1682,7 @@ const Frame = { raf: 0, last: '',
   kick() { if (!this.raf) this.raf = requestAnimationFrame(() => this.set()); },
   watch() { if ('ResizeObserver' in window) new ResizeObserver(() => this.kick()).observe($('#main')); window.addEventListener('resize', () => this.kick()); this.kick(); } };
 async function detail(p) {
-  if (!S.details.has(p.chunk)) S.details.set(p.chunk, loadJSON(`data/detail-${p.chunk}.json`));
+  if (!S.details.has(p.chunk)) S.details.set(p.chunk, loadJSON(`${DATA}detail-${p.chunk}.json`));
   return (await S.details.get(p.chunk))[p.id] || {};
 }
 
@@ -1817,10 +1862,11 @@ const Track = {
   add(p, k, ms) { if (!p || !k) return; if (['skip', 'glance', 'dwell', 'linger'].includes(k) && !this.seenIds.has(p)) { this.seenIds.add(p); this.q.push({ p, k: 'seen' }); }   // reels count as seen too
     this.q.push(ms != null ? { p, k, ms: Math.round(ms) } : { p, k }); if (this.q.length >= 50) this.flush(); },
   flush(leaving) {
+    if (LIB) { this.q.length = 0; return; }
     if (!this.q.length || !Votes.voter) return; const events = this.q.splice(0, 60);
     try { fetch(`${Votes.URL}/rpc/track`, { method: 'POST', keepalive: !!leaving, headers: { apikey: Votes.KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_voter: Votes.voter, p_events: events }) }).catch(() => {}); } catch (e) {}
   },
-  pageStart(id) { this.page = { id, t: Date.now() }; },
+  pageStart(id) { if (LIB) return; this.page = { id, t: Date.now() }; },
   pageEnd() { if (this.page) { const ms = Date.now() - this.page.t; if (ms > 800) this.add(this.page.id, 'page', ms); this.page = null; } },
   watch(root) {   // a card counts as "seen" once most of it has been on screen for a moment
     if (!('IntersectionObserver' in window)) return;
@@ -1888,12 +1934,12 @@ function renderBlueprints() {
   const scroll = (w, i) => { const top = bpTop(w.date, 1)[0]; const cats = new Set(S.rows.filter(p => p.date === w.date).map(p => p.field)).size;
     return `<a class="bp-scroll" href="#bp-${w.date}" style="--h:${bpHue(w.date).toFixed(0)};--d:${(i * 0.15).toFixed(2)}s"><span class="rod"></span><span class="sheet">${top && top.sprite ? tile(top) : `<span class="sk-big" aria-hidden="true">${bpDay(w.date).split(',')[0].replace(/^(\w{3})\w*/, '$1')}</span>`}<span class="sk-k">${i === 0 ? 'This week' : 'Last week'}</span><span class="sk-t">Weekly Blueprint</span><b>${bpDay(w.date)}</b><span class="sk-n">${w.n.toLocaleString()} patents · ${cats} categories</span></span><span class="rod"></span></a>`; };
   main.innerHTML = `<section class="bp-desk"><div class="bp-board">${weeks.map(scroll).join('')}</div><div class="bn-wood"></div>
-    <div class="bp-copy"><h1>Weekly Blueprints</h1><p>Every Tuesday the US Patent Office grants thousands of new patents. Each week is rolled into one blueprint scroll: open it for the table of contents, then browse the whole week.</p></div></section>` + footer();
+    <div class="bp-copy"><h1>Weekly Blueprints</h1><p>${LIB ? 'Thousands of open-access medical papers come out every week. Each week is rolled into one scroll: open it for the table of contents, then browse the whole week.' : 'Every Tuesday the US Patent Office grants thousands of new patents. Each week is rolled into one blueprint scroll: open it for the table of contents, then browse the whole week.'}</p></div></section>` + footer();
 }
 // ---------- subcategories: split a big category into topics by each patent's main classification code ----------
 const Topics = {
   names: null, loading: null,
-  load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON('data/subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
+  load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON(DATA + 'subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
   name(k) { return (this.names && this.names[k]) || k; },
   // Big topics get their own chip; small ones are pooled by their wider class; the rest is "Everything else".
   group(rows) {
@@ -2063,6 +2109,7 @@ const Bench = {
   loan() {
     const pick = (ids, n, seed) => ids.map(id => S.byId.get(id)).filter(p => p && p.sprite).map(p => [hash(p.id + seed), p]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
     const seed = 'bench' + Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+    if (LIB) return S.rows.filter(p => (p.score || 0) >= 8).map(p => [hash(p.id + seed), p]).sort((a, b) => a[0] - b[0]).slice(0, 12).map(x => x[1]);   // Stacks: twelve of the best-graded papers, fresh each day
     const famous = pick(this.FAMOUS, 4, seed), wow = pick(this.WOW, 8, seed), out = [];
     while (famous.length || wow.length) { [wow, famous, wow].forEach(a => { if (a.length) out.push(a.shift()); }); }
     return out;
@@ -2085,7 +2132,7 @@ const Bench = {
     const right = me ? `<p><b>${S.saved.size ? `${S.saved.size.toLocaleString()} hung on your board` : 'Your board is empty for now'}</b>${recent.length ? ` and ${recent.length} on the bench from lately.` : '.'} Save any patent and it hangs up there.</p>`
       : `<p>${S.meta.total.toLocaleString()} US patents with their original drawings. Free to browse.</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
     return `<div class="bn-light"></div>
-      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
+      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><span class="libsw bn-lib" role="group" aria-label="Choose a library"><button data-lib="" aria-pressed="${!LIB}">Patents</button><button data-lib="stacks" aria-pressed="${!!LIB}">Stacks</button></span><h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
       <div class="bn-mtop"><h2>Every invention, sorted by the work you do.</h2>${right}</div>
       <div class="bn-wall"><div class="bn-peg">${tabs}<p class="bn-label">${label}<span class="bn-swipe">scroll ↓</span></p><div class="bn-hang">${hung.map((p, i) => this.sheet(p, i)).join('')}</div></div></div>
       <div class="bn-bench"><div class="bn-desk">${desk}</div><div class="bn-slab"></div><div class="bn-legs"><span></span><span></span></div></div>
@@ -2688,7 +2735,10 @@ const blob=await cv.convertToBlob({type:'image/webp',quality:.86});self.postMess
 };
 // Drawing sheets live on Cloudflare R2 (bucket workbench-drawings), not in the site repo: GitHub Pages caps a site at 1 GB.
 const IMG_BASE = 'https://img.workbenchideas.com/';
+const DATA = LIB ? IMG_BASE + 'stacks/' : 'data/'; let DATA_V = '';   // Stacks data lives on R2; ?v=<build> keeps browsers on the current files
 function tile(p, cls = '') {
+  if (p.sprite === 'cover') { const f = (S.meta.fields.find(x => x.key === p.field) || {}).label || 'Research'; let h = 0; for (const ch of (p.field || 'x')) h = (h * 31 + ch.charCodeAt(0)) % 360;
+    return `<div class="tile cover ${cls}" style="--ch:${h}" role="img" aria-label="${esc(f)} paper"><div class="cv"><small>${esc(f)}</small><b>${esc(nameOf(p))}</b><i>Stacks</i></div></div>`; }
   if (!p.sprite) return `<div class="tile none ${cls}" aria-hidden="true"><span>${esc(nameOf(p)[0] || '?')}</span></div>`;
   const N = S.meta.per_row || 5, [sheet, i] = p.sprite, col = i % N, row = Math.floor(i / N), step = 100 / (N - 1);
   if (Cells.ok) { const u = `${IMG_BASE}${typeof sheet === 'number' ? 's' + sheet : sheet}.webp`, got = Cells.urls.get(u + '#' + col + ',' + row);
@@ -2861,11 +2911,11 @@ function renderReels(date) {
   const reelHtml = (p, i) => `<article class="reel" data-id="${p.id}" data-i="${i}">
     <div class="fig">${rvSide(p)}${tile(p)}</div>
     <div class="txt">
-      <div class="counter">${p.id.startsWith('D') ? 'Design patent' : 'Patent'} ${esc(p.id.replace(/^0+/, ''))}${p.date ? ' · ' + p.date.slice(0, 4) : ''}${p.famous ? ' · <span style="color:var(--warm)">Famous</span>' : ''}</div>
+      <div class="counter">${LIB ? 'Research paper' : (p.id.startsWith('D') ? 'Design patent' : 'Patent') + ' ' + esc(p.id.replace(/^0+/, ''))}${p.date ? ' · ' + p.date.slice(0, 4) : ''}${p.famous ? ' · <span style="color:var(--warm)">Famous</span>' : ''}</div>
       <h2>${esc(nameOf(p))}</h2>
       <div class="official" data-official="${p.id}"></div>
       <div class="sum" data-sum="${p.id}"></div>
-      <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>View the full patent</b><small>Drawings, plain-English story and the official record</small></span><span class="rc-go">→</span></a>
+      <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>${LIB ? 'Read the full summary' : 'View the full patent'}</b><small>${LIB ? 'Key points, study type and a link to the paper' : 'Drawings, plain-English story and the official record'}</small></span><span class="rc-go">→</span></a>
       <div class="side"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" data-send="${p.id}">${ICON.send} Send</button><button class="btn" data-share="${p.id}">${ICON.share} Share</button></div>
       <div class="rv-grid" aria-label="Vote on this invention">${RV_KINDS().map(k => rvBtn(p, k, false)).join('')}</div>
     </div></article>`;
@@ -3017,20 +3067,20 @@ function examHtml(x) {
 async function renderPatent(id) {
   const p = S.byId.get(id);
   if (!p) { main.innerHTML = `<p class="empty">That patent isn't in the library yet. <a href="#home">Back to browsing</a></p>`; return; }
-  const kind = p.id.startsWith('D') ? 'Design patent' : p.id.startsWith('RE') ? 'Reissued patent' : 'US patent';
-  const num = p.id.replace(/^0+/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const kind = LIB ? 'Research paper' : p.id.startsWith('D') ? 'Design patent' : p.id.startsWith('RE') ? 'Reissued patent' : 'US patent';
+  const num = LIB ? '' : p.id.replace(/^0+/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const date = p.date ? new Date(p.date + 'T00:00:00').toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' }) : '';
   const fromLabel = S.lastList ? `Back to ${S.lastList}` : 'Back to browsing';
   main.innerHTML = `<a class="back" href="javascript:history.back()" id="back">${ICON.back} Back</a>
   <a class="back-fab" href="javascript:history.back()" id="backFab" title="${esc(fromLabel)} (Esc)" aria-label="${esc(fromLabel)}">${ICON.back}<span>${esc(fromLabel)}</span></a>
   <section class="detail">
-    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
+    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${LIB ? 'Summary written by AI from the abstract. Not medical advice.' : p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${LIB || WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
     <div class="info">
-      <div class="num"><span>${kind} ${num}</span>${date ? `<span>Granted ${esc(date)}</span>` : ''}</div>
+      <div class="num"><span>${kind} ${num}</span>${date ? `<span>${LIB ? 'Week of' : 'Granted'} ${esc(date)}</span>` : ''}</div>
       <h1>${esc(nameOf(p))}</h1>
       <p class="official-title" id="officialTitle" hidden></p>
       <div class="tags">${p.careers.map(k => `<a class="tag" href="#career-${k}">${esc((S.careers.get(k) || {}).label || k)}</a>`).join(' ')} ${p.famous ? '<span class="tag star">Famous</span>' : ''}</div>
-      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" id="sendBtn">${ICON.send} Send</button><button class="btn" id="shareBtn">${ICON.share} Share</button>${WITHDRAWN.has(p.id) ? '' : `${NOPDF.has(p.id) ? (onGoogle(p) ? '' : `<a class="btn" href="${PPUBS}" target="_blank" rel="noopener">${ICON.ext} Search the USPTO</a>`) : `<a class="btn" href="${USPTO_PDF(p.id)}" target="_blank" rel="noopener">${ICON.ext} Original patent (PDF)</a>`}${onGoogle(p) ? `<a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a>` : ''}`}</div>
+      <div class="acts2"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" id="sendBtn">${ICON.send} Send</button><button class="btn" id="shareBtn">${ICON.share} Share</button>${LIB ? '<span id="paperLinks"></span>' : WITHDRAWN.has(p.id) ? '' : `${NOPDF.has(p.id) ? (onGoogle(p) ? '' : `<a class="btn" href="${PPUBS}" target="_blank" rel="noopener">${ICON.ext} Search the USPTO</a>`) : `<a class="btn" href="${USPTO_PDF(p.id)}" target="_blank" rel="noopener">${ICON.ext} Original patent (PDF)</a>`}${onGoogle(p) ? `<a class="btn" href="${GOOGLE(p.id)}" target="_blank" rel="noopener">${ICON.ext} Google Patents</a>` : ''}`}</div>
       ${NOPDF.has(p.id) && !WITHDRAWN.has(p.id) ? `<p class="note withdrawn">This patent is too long for the Patent Office to turn into a PDF. ${onGoogle(p) ? 'Read it on Google Patents above.' : `Use Search the USPTO and type ${esc(p.id.replace(/^0+/, ''))} to read it; Google Patents usually adds it about 10 weeks after it was granted.`}</p>` : ''}
       ${WITHDRAWN.has(p.id) ? '<p class="note withdrawn">⚠ The US Patent Office withdrew this patent after granting it, so there is no official copy to open. Withdrawn patents are not in force.</p>' : ''}
       <div class="share-menu" id="shareMenu" hidden></div>
@@ -3059,8 +3109,9 @@ async function renderPatent(id) {
   if (d.title && d.title !== p.name) { const ot = $('#officialTitle'); ot.textContent = 'Official title: ' + d.title; ot.hidden = false; }
   p.owner = d.owner || p.owner; p.title = d.title || p.title;
   const inventors = (d.inventors || []).join(', ');
+  if (LIB) { const pl = $('#paperLinks'); if (pl) pl.innerHTML = (d.link ? `<a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">${ICON.ext} Read the paper</a>` : '') + (d.pmc && d.pmc !== d.link ? `<a class="btn" href="${esc(d.pmc)}" target="_blank" rel="noopener">${ICON.ext} Free full text (PMC)</a>` : ''); }
   const ownerCell = p.owner ? `<a href="#org-${encodeURIComponent(p.owner)}" style="color:var(--accent);text-decoration:none">${esc(p.owner)}</a>${p.ownerType && p.ownerType !== 'c' ? ` <span class="pill">${OWNER_TYPE[p.ownerType]}</span>` : ''}` : null;
-  const facts = [['Inventor' + ((d.inventors || []).length > 1 ? 's' : ''), esc(inventors)], ['Owner', ownerCell], ['Field', p.field && p.field !== 'famous' ? esc((S.meta.fields.find(f => f.key === p.field) || {}).label || '') : null]]
+  const facts = [[LIB ? 'Authors' : 'Inventor' + ((d.inventors || []).length > 1 ? 's' : ''), esc(inventors)], [LIB ? 'Journal' : 'Owner', ownerCell], ...(LIB ? [['Published', d.published ? esc(new Date(d.published + 'T00:00:00').toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' })) : null], ['Study type', d.evidence ? esc(d.evidence) : null], ['Licence', d.license ? esc(d.license.toUpperCase()) + ' (open access)' : null]] : []), ['Field', p.field && p.field !== 'famous' ? esc((S.meta.fields.find(f => f.key === p.field) || {}).label || '') : null]]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const st = S.stories.get(p.id);
   const summary = d.summary ? `<div class="summary"><p>${esc(d.summary)}</p></div>` : '';
@@ -3089,7 +3140,7 @@ async function renderPatent(id) {
       ${builtOnHtml(dp.builds_on)}
       ${sec('hist', '★', "Why it's famous", dp.history ? `<p>${esc(dp.history)}</p>` : '')}
       ${examHtml(dp.examination)}</div>` : '';
-  const abstractBlock = d.abstract ? (d.summary || st ? `<details><summary>Read the official abstract</summary><p class="abstract">${esc(d.abstract)}</p></details>` : `<div class="eyebrow">What the patent says</div><p class="abstract">${esc(d.abstract)}</p>`) : (summary ? '' : '<p class="note">No abstract on file for this patent.</p>');
+  const abstractBlock = d.abstract ? (d.summary || st ? `<details><summary>${LIB ? 'Read the original abstract' : 'Read the official abstract'}</summary><p class="abstract">${esc(d.abstract)}</p></details>` : `<div class="eyebrow">${LIB ? 'The original abstract' : 'What the patent says'}</div><p class="abstract">${esc(d.abstract)}</p>`) : (summary ? '' : '<p class="note">No abstract on file for this patent.</p>');
   $('#deeper').innerHTML = deeper;
   main.querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); const t = $('#' + a.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if (dp) loadTour(p, dp);
@@ -3151,6 +3202,7 @@ function renderCareers() {
   wire();
 }
 function footer() {
+  if (LIB) return `<div class="site-foot"><p><strong>How Stacks is made.</strong> Stacks holds open-access medical research papers listed in Europe PMC and PubMed, from journals that let anyone read and reuse them. The plain-English names, summaries, bullet points and study-type notes are written by AI from each paper's title and abstract, and can contain mistakes: always open the paper itself before relying on a result. Specialties and readers are chosen by AI from a fixed list.</p><p><strong>Not medical advice.</strong> Stacks reports what studies found. It does not tell you what to do about your health; talk to a doctor or other qualified professional for that.</p></div>`;
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
   <p class="note">Site build ${(() => { try { return new Date('BUILD_ISO').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return 'BUILD_ISO'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
@@ -3643,7 +3695,8 @@ const Social = {
   },
   // --- account state: saves, likes, lenses, streak, reads follow the person across devices ---
   async loadState() {
-    const { data } = await this.sb.from('user_state').select('*').eq('user_id', this.user.id).maybeSingle();
+    let { data } = await this.sb.from('user_state').select('*').eq('user_id', this.user.id).maybeSingle();
+    if (LIB) data = data && data.stacks;
     if (data) {
       (data.saved || []).forEach(id => S.saved.add(id)); (data.liked || []).forEach(id => S.liked.add(id));
       if (Array.isArray(data.folders)) Folders.merge(data.folders);
@@ -3663,7 +3716,7 @@ const Social = {
     if (!this.user || !this.stateReady) return;
     clearTimeout(this._st); this._st = setTimeout(async () => {
       const row = { user_id: this.user.id, saved: [...S.saved], liked: [...S.liked], folders: Folders.list, taste: { w: Taste.w, seen: Taste.seen, n: Taste.n }, personas: Personas.list, streak: { count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started }, read_count: Reads.n, history: Seen.rows().slice(-2000), mail: Mail.synced(), updated_at: new Date().toISOString() };
-      const { error } = await this.sb.from('user_state').upsert(row); if (error) console.warn('sync', error.message);
+      const { error } = await this.sb.from('user_state').upsert(LIB ? { user_id: row.user_id, stacks: row } : row); if (error) console.warn('sync', error.message);
     }, 1500);
   },
   // --- profile page -----------------------------------------------------------
