@@ -1485,10 +1485,16 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
 .clue-now small{color:var(--ink-3)}
 @media (max-width:860px){.game{grid-template-columns:minmax(0,1fr)}.game .side{position:static;min-width:0}.clues ol{max-height:none}}
 
-.libsw{display:inline-flex;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:999px;overflow:hidden;flex:none;margin-left:6px}
-.libsw button{font:inherit;font-size:12.5px;font-weight:650;padding:5px 11px;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer}
-.libsw button[aria-pressed="true"]{background:var(--accent,#d9561a);color:#fff;opacity:1}
-@media (max-width:760px){.libsw button{padding:4px 7px;font-size:11px}}
+.libmenu{position:relative;flex:none;margin-left:6px;display:inline-block}
+.libmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:5px 11px;border-radius:999px;background:var(--accent,#d9561a);color:#fff;white-space:nowrap;user-select:none}
+.libmenu summary::-webkit-details-marker{display:none}
+.libmenu summary::after{content:'';width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.libmenu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.libmenu .libsw{position:absolute;top:calc(100% + 6px);left:0;z-index:95;display:flex;flex-direction:column;min-width:210px;padding:6px;border-radius:12px;background:var(--paper,#1c2129);border:1px solid var(--line,rgba(127,127,127,.35));box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.libmenu .libsw button{font:inherit;font-size:13.5px;font-weight:600;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink,inherit);cursor:pointer;white-space:nowrap}
+.libmenu .libsw button:hover{background:var(--chip,rgba(127,127,127,.15))}
+.libmenu .libsw button[aria-pressed="true"]{background:var(--accent,#d9561a);color:#fff}
+@media (max-width:760px){.libmenu summary{padding:4px 9px;font-size:11.5px;max-width:38vw;overflow:hidden}.libmenu .libsw-now{overflow:hidden;text-overflow:ellipsis}}
 [data-lib="intel"] a[href="#magazine"],[data-lib="intel"] [data-route="magazine"],[data-lib="intel"] [data-route="famous"]{display:none!important}
 .tile.cover{background:linear-gradient(160deg,hsl(var(--ch) 46% 30%),hsl(calc(var(--ch) + 40) 50% 16%));color:#fff;container-type:inline-size;overflow:hidden}
 .tile.cover .cv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9% 8%;text-align:left}
@@ -1503,7 +1509,7 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
   <a class="brand" href="#bench" aria-label="Your workbench">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>
     Workbench</a>
-  <div class="libsw" id="libSw" role="group" aria-label="Choose a library"><button data-lib="">Patents</button><button data-lib="stacks">Medical Journals</button><button data-lib="intel">Intel</button></div>
+  <span id="libSw"></span>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search inventions" autocomplete="off" aria-label="Search inventions"></label>
     <button class="acct" id="acctBtn" title="Your account">Sign in</button>
@@ -1553,15 +1559,29 @@ const W_PAPER = [[/\bpatent drawings?\b/gi, 'paper'], [/\binventions\b/g, 'paper
 const W_DOC = [[/\bpatent drawings?\b/gi, 'document'], [/\binventions\b/g, 'documents'], [/\bInventions\b/g, 'Documents'], [/\binvention\b/g, 'document'], [/\bInvention\b/g, 'Document'],
           [/\bpatents\b/g, 'documents'], [/\bPatents\b/g, 'Documents'], [/\bpatent\b/g, 'document'], [/\bPatent\b/g, 'Document'], [/\binventors\b/g, 'sources'], [/\bInventors\b/g, 'Sources'],
           [/\bgranted\b/g, 'dated'], [/\bGranted\b/g, 'Dated'], [/\bAll careers\b/g, 'All document types'], [/\bcareers\b/g, 'document types'], [/\bCareers\b/g, 'Document types'], [/\bcareer\b/g, 'document type'], [/\bCareer\b/g, 'Document type']];
+const W_SUBJ = W_PAPER.concat([[/\bAll careers\b/g, 'All topics'], [/\bcareers\b/g, 'topics'], [/\bCareers\b/g, 'Topics'], [/\bcareer\b/g, 'topic'], [/\bCareer\b/g, 'Topic']]);
+// A subject journal library: the newest open-access articles in one subject, original titles and abstracts, no AI (tools/build_journals.py).
+const subjLib = (label, pre, key, idp, what) => ({ label, pre, dir: key + '/', isId: id => id.startsWith(idp) && /^W[A-Z]\d+$/.test(id), words: W_SUBJ, noun: 'paper', kind: 'Research paper',
+  title: `${label}: new open-access research`, dateWord: 'Week of', tag: `New research in ${what}.`, count: `new open-access papers in ${what}`,
+  lede: `new open-access papers in ${what}, sorted by subject. Pick a topic under All topics, or just wander.`,
+  weekly: 'New open-access papers come out every day. Each week is rolled into one scroll: open it for the table of contents, then browse the whole week.',
+  cta: ['Read the abstract', 'The original abstract, the journal and a link to the paper'], cap: 'Title and abstract are the originals from the journal. Not written by AI.',
+  links: ['Read the paper', 'Second copy'], facts: ['Authors', 'Journal', 'Published', 'Study type', 'Licence'], abs: ['Read the original abstract', 'The original abstract'],
+  foot: `<p><strong>How ${label} is made.</strong> ${label} lists recent open-access journal articles in ${what}, found through the OpenAlex index of scholarly papers. Titles and abstracts are shown exactly as the journals published them; nothing here is written, summarized or graded by AI. Shelves and topics are OpenAlex's own subject labels, and the order is not a quality ranking. Open the paper itself before relying on a result.</p>` });
 const LIBS = {
   '': { label: 'Patents' },
   stacks: { label: 'Medical Journals', pre: 'st-', dir: 'stacks/', isId: id => /^(PMC|M)\d/.test(id), words: W_PAPER, noun: 'paper', kind: 'Research paper',
     title: 'Medical Journals: medical research in plain English', dateWord: 'Week of',
     tag: 'Medical research, in plain English.', count: 'open-access medical papers',
+    lede: 'open-access medical papers in plain English, sorted by who would use them. Pick a career under All careers, or just wander.',
     weekly: 'Thousands of open-access medical papers come out every week. Each week is rolled into one scroll: open it for the table of contents, then browse the whole week.',
     cta: ['Read the full summary', 'Key points, study type and a link to the paper'], cap: 'Summary written by AI from the abstract. Not medical advice.',
     links: ['Read the paper', 'Free full text (PMC)'], facts: ['Authors', 'Journal', 'Published', 'Study type', 'Licence'], abs: ['Read the original abstract', 'The original abstract'],
     foot: `<p><strong>How Medical Journals is made.</strong> Medical Journals holds open-access medical research papers listed in Europe PMC and PubMed, from journals that let anyone read and reuse them. The plain-English names, summaries, bullet points and study-type notes are written by AI from each paper's title and abstract, and can contain mistakes: always open the paper itself before relying on a result. Specialties and readers are chosen by AI from a fixed list.</p><p><strong>Not medical advice.</strong> Medical Journals reports what studies found. It does not tell you what to do about your health; talk to a doctor or other qualified professional for that.</p>` },
+  space: subjLib('Space & Physics', 'sp-', 'space', 'WS', 'physics and astronomy'),
+  computing: subjLib('AI & Computing', 'ai-', 'computing', 'WC', 'computer science and AI'),
+  engineering: subjLib('Engineering & Materials', 'en-', 'engineering', 'WE', 'engineering and materials science'),
+  nature: subjLib('Nature & Environment', 'na-', 'nature', 'WN', 'the environment, earth science, farming and living things'),
   intel: { label: 'Intel', pre: 'in-', dir: 'intel/', isId: id => /^Z[0-9a-f]{11}$/.test(id), words: W_DOC, noun: 'document', kind: 'Declassified record',
     title: 'Intel: declassified US intelligence records', dateWord: 'Dated', weekly: '',
     tag: 'Declassified records, sorted onto shelves.', count: 'declassified US intelligence records',
@@ -1577,6 +1597,8 @@ const LIB = (() => { let lib = ''; try { lib = localStorage.getItem('wb-lib') ||
   if (want !== null && want !== lib) { lib = want; localStorage.setItem('wb-lib', lib); } } catch (e) {} return lib; })();
 const LX = LIBS[LIB];
 const libButtons = () => Object.keys(LIBS).map(k => `<button data-lib="${k}" aria-pressed="${k === LIB}">${LIBS[k].label}</button>`).join('');
+// With this many libraries the switch is a small menu: the button names the open library, the list picks another.
+const libMenu = cls => `<details class="libmenu ${cls || ''}"><summary aria-label="Choose a library"><span class="libsw-now">${LX.label}</span></summary><span class="libsw" role="group" aria-label="Libraries">${libButtons()}</span></details>`;
 if (LIB) { try { const keep = k => typeof k !== 'string' || !k.startsWith('wb-') || k === 'wb-lib' || k === 'wb-theme' || k === 'wb-voter' ? k : LX.pre + k.slice(3);
   for (const fn of ['getItem', 'setItem', 'removeItem']) { const o = Storage.prototype[fn]; Storage.prototype[fn] = function (k, ...a) { return o.call(this, this === localStorage ? keep(k) : k, ...a); }; } } catch (e) {}
   document.documentElement.dataset.lib = LIB; }
@@ -1685,18 +1707,19 @@ function applyTheme(t) { document.documentElement.dataset.theme = t; const b = $
 const Lib = {
   WORDS: LX.words || [],
   fix(t) { for (const [a, b] of this.WORDS) t = t.replace(a, b); return t; },
-  walk(root) { if (!root || (root.closest && root.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, input, script, style, [contenteditable]'))) return;
+  walk(root) { if (!root || (root.closest && root.closest('.libsw, .libmenu, .msgs, .msg, .chat, .forum, textarea, input, script, style, [contenteditable]'))) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const todo = [];
-    while ((n = w.nextNode())) { const el = n.parentElement; if (el && el.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .cv b, .card b, .bn-title, [contenteditable]')) continue; const t = this.fix(n.nodeValue); if (t !== n.nodeValue) todo.push([n, t]); }
+    while ((n = w.nextNode())) { const el = n.parentElement; if (el && el.closest('.libsw, .libmenu, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .cv b, .card b, .bn-title, [contenteditable]')) continue; const t = this.fix(n.nodeValue); if (t !== n.nodeValue) todo.push([n, t]); }
     todo.forEach(([n, t]) => { n.nodeValue = t; });
     if (root.querySelectorAll) root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => { for (const a of ['placeholder', 'title', 'aria-label']) { const v = el.getAttribute(a); if (v) { const t = this.fix(v); if (t !== v) el.setAttribute(a, t); } } }); },
   paint() {
-    document.querySelectorAll('#libSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lib === LIB)));
-    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.libsw button'); if (b && b.dataset.lib !== LIB) setLib(b.dataset.lib); });
+    const sw = document.getElementById('libSw'); if (sw) sw.innerHTML = libMenu();
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.libsw button'); if (b && b.dataset.lib !== LIB) return setLib(b.dataset.lib);
+      if (!(e.target.closest && e.target.closest('.libmenu'))) document.querySelectorAll('.libmenu[open]').forEach(d => d.removeAttribute('open')); });
     if (!LIB) return;
     document.title = LX.title;
     this.walk(document.body);
-    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) this.walk(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .bn-title')) { const t = this.fix(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } } }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) this.walk(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest('.libsw, .libmenu, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .bn-title')) { const t = this.fix(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } } }).observe(document.body, { childList: true, subtree: true });
   } };
 async function load() {
   const tb = $('#themeBtn'); if (tb) tb.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('wb-theme', t); } catch (e) {} applyTheme(t); };
@@ -2242,7 +2265,7 @@ const Bench = {
     const right = me ? `<p><b>${S.saved.size ? `${S.saved.size.toLocaleString()} hung on your board` : 'Your board is empty for now'}</b>${recent.length ? ` and ${recent.length} on the bench from lately.` : '.'} Save any patent and it hangs up there.</p>`
       : `<p>${S.meta.total.toLocaleString()} ${LIB && LX.count ? LX.count : 'US patents with their original drawings'}. Free to browse.</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
     return `<div class="bn-light"></div>
-      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><span class="libsw bn-lib" role="group" aria-label="Choose a library">${libButtons()}</span><h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
+      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span>${libMenu('bn-lib')}<h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
       <div class="bn-mtop"><h2>${LIB && LX.tag ? LX.tag : 'Every invention, sorted by the work you do.'}</h2>${right}</div>
       <div class="bn-wall"><div class="bn-peg">${tabs}<p class="bn-label">${label}<span class="bn-swipe">scroll ↓</span></p><div class="bn-hang">${hung.map((p, i) => this.sheet(p, i)).join('')}</div></div></div>
       <div class="bn-bench"><div class="bn-desk">${desk}</div><div class="bn-slab"></div><div class="bn-legs"><span></span><span></span></div></div>
