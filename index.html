@@ -1594,6 +1594,9 @@ const W_REPORT = W_DOC.map(([a, b]) => [a, b.replace('document', 'report').repla
 const W_TRIAL = [[/\bpatent drawings?\b/gi, 'study'], [/\binventions\b/g, 'studies'], [/\bInventions\b/g, 'Studies'], [/\binvention\b/g, 'study'], [/\bInvention\b/g, 'Study'],
           [/\bpatents\b/g, 'studies'], [/\bPatents\b/g, 'Studies'], [/\bpatent\b/g, 'study'], [/\bPatent\b/g, 'Study'], [/\binventors\b/g, 'researchers'], [/\bInventors\b/g, 'Researchers'],
           [/\bgranted\b/g, 'started'], [/\bGranted\b/g, 'Started'], [/\bAll careers\b/g, 'All study kinds'], [/\bcareers\b/g, 'study kinds'], [/\bCareers\b/g, 'Study kinds'], [/\bcareer\b/g, 'study kind'], [/\bCareer\b/g, 'Study kind']];
+const W_DEVICE = [[/\bpatent drawings?\b/gi, 'record'], [/\binventions\b/g, 'devices'], [/\bInventions\b/g, 'Devices'], [/\binvention\b/g, 'device'], [/\bInvention\b/g, 'Device'],
+          [/\bpatents\b/g, 'records'], [/\bPatents\b/g, 'Records'], [/\bpatent\b/g, 'record'], [/\bPatent\b/g, 'Record'], [/\binventors\b/g, 'makers'], [/\bInventors\b/g, 'Makers'],
+          [/\bgranted\b/g, 'decided'], [/\bGranted\b/g, 'Decided'], [/\bAll careers\b/g, 'All record kinds'], [/\bcareers\b/g, 'record kinds'], [/\bCareers\b/g, 'Record kinds'], [/\bcareer\b/g, 'record kind'], [/\bCareer\b/g, 'Record kind']];
 const LIBS = {
   '': { label: 'Patents' },
   stacks: { label: 'Medical Journals', pre: 'st-', dir: 'stacks/', isId: id => /^(PMC|M)\d/.test(id), words: W_PAPER, noun: 'paper', kind: 'Research paper',
@@ -1615,6 +1618,13 @@ const LIBS = {
     cta: ['Open the study', 'Who can take part, where it runs and a link to the official record'], cap: 'Facts entered by the study sponsor on ClinicalTrials.gov. Not medical advice.',
     links: ['See it on ClinicalTrials.gov', 'Second copy'], facts: ['Researchers', 'Sponsor', 'Started', 'Status and stage', 'Licence'], abs: ["Read the sponsor's summary", "The sponsor's summary"],
     foot: `<p><strong>How Clinical Trials is made.</strong> This library lists studies registered on ClinicalTrials.gov, a database run by the US National Library of Medicine: studies recruiting now, studies opening soon, and studies finished since 2022 that have posted results. Every line shown is a field the study's sponsor entered; nothing is written or summarized by AI, and no contact details are copied here. The list is refreshed from time to time, so a study's status may have changed: check the official record.</p><p><strong>Not medical advice.</strong> A study being listed does not mean it has been reviewed or endorsed by the US government or by Workbench, or that its treatment is safe or works. Talk with your doctor before joining any study. Workbench is not connected to ClinicalTrials.gov.</p>` },
+  fda: { label: 'FDA Devices', pre: 'fd-', dir: 'fda/', isId: id => /^FD[KPR][A-Z0-9]{3,12}$/.test(id), words: W_DEVICE, noun: 'record', kind: 'FDA device record',
+    title: 'FDA Devices: medical devices cleared, approved and recalled', dateWord: 'Decided', weekly: '', plain: true,
+    tag: 'Medical devices the FDA has cleared, approved or recalled.', count: 'FDA medical device clearances, approvals and recalls',
+    lede: 'medical device records from the US Food and Drug Administration: devices cleared since 2005, every original approval, and recalls since 2013. Sorted by part of medicine. Pick a record kind under All record kinds, or just wander.',
+    cta: ['Open the record', 'What the device is, what the FDA decided and a link to the official record'], cap: 'Facts from the FDA device databases. Not medical advice.',
+    links: ['See it on FDA.gov', 'Second copy'], facts: ['Makers', 'Company', 'Date', 'FDA record', 'Licence'], abs: ['Read the FDA record text', 'From the FDA record'],
+    foot: `<p><strong>How FDA Devices is made.</strong> This library is built from the open data files of the US Food and Drug Administration: devices cleared through the 510(k) route since 2005, every original premarket approval, and device recalls posted since 2013 plus any recall still open. Every line shown comes from the FDA's own records; nothing is written or summarized by AI. The files are copied from time to time, so a recall shown as open may since have closed: check the official record.</p><p><strong>Not medical advice.</strong> A clearance or approval is the FDA's decision about a device, not a recommendation from Workbench, and a recall does not always mean a device must stop being used. If you use a device listed here, ask your doctor or the maker before changing anything. Workbench is not connected to the FDA.</p>` },
   nasa: { label: 'NASA', pre: 'ns-', dir: 'nasa/', isId: id => /^NA\d{8,}$/.test(id), words: W_REPORT, noun: 'report', kind: 'NASA technical report',
     title: 'NASA: a century of technical reports', dateWord: 'Dated', weekly: '', plain: true,
     tag: 'A century of NASA reports, sorted onto shelves.', count: 'public NASA and NACA technical reports',
@@ -2111,7 +2121,7 @@ function renderBlueprints() {
 }
 // ---------- subcategories: split a big category into topics by each patent's main classification code ----------
 // Record libraries (Intel, NASA) keep only the reactions that make sense for a document; 'Green' or 'Useless' are about inventions.
-if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => (LIB === 'trials' ? ['hot', 'clever', 'thoughtful', 'innovative', 'like'] : ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like']).includes(k[0]));
+if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => (LIB === 'trials' || LIB === 'fda' ? ['hot', 'clever', 'thoughtful', 'innovative', 'like'] : ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like']).includes(k[0]));
 const Topics = {
   names: null, loading: null,
   load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON(DATA + 'subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
@@ -3429,7 +3439,7 @@ function renderCareers() {
 function footer() {
   if (LIB) return `<div class="site-foot">${LX.foot}</div>`;
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T02:33:50Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T02:33:50Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T02:48:04Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T02:48:04Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
