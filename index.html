@@ -1603,6 +1603,7 @@ const W_LAB = W_REPORT.map(([a, b]) => [a, b.replace('report types', 'labs').rep
 const W_GRANT = [[/\bpatent drawings?\b/gi, 'grant'], [/\binventions\b/g, 'grants'], [/\bInventions\b/g, 'Grants'], [/\binvention\b/g, 'grant'], [/\bInvention\b/g, 'Grant'],
           [/\bpatents\b/g, 'grants'], [/\bPatents\b/g, 'Grants'], [/\bpatent\b/g, 'grant'], [/\bPatent\b/g, 'Grant'], [/\binventors\b/g, 'researchers'], [/\bInventors\b/g, 'Researchers'],
           [/\bgranted\b/g, 'awarded'], [/\bGranted\b/g, 'Awarded'], [/\bAll careers\b/g, 'All grant kinds'], [/\bcareers\b/g, 'grant kinds'], [/\bCareers\b/g, 'Grant kinds'], [/\bcareer\b/g, 'grant kind'], [/\bCareer\b/g, 'Grant kind']];
+const W_BUSH = W_PAPER.concat([[/\bAll careers\b/g, 'All uses'], [/\bcareers\b/g, 'uses'], [/\bCareers\b/g, 'Uses'], [/\bcareer\b/g, 'use'], [/\bCareer\b/g, 'Use']]);
 const LIBS = {
   '': { label: 'Patents', blurb: 'Inventions with their original drawings' },
   stacks: { label: 'Medical Journals', blurb: "Medical research in plain English", pre: 'st-', dir: 'stacks/', isId: id => /^(PMC|M)\d/.test(id), words: W_PAPER, noun: 'paper', kind: 'Research paper',
@@ -1617,6 +1618,11 @@ const LIBS = {
   computing: subjLib('Computing', 'ai-', 'computing', 'WC', 'AI and computer science', "New papers on AI and computers"),
   engineering: subjLib('Engineering', 'en-', 'engineering', 'WE', 'engineering and materials', "New papers on engineering and materials"),
   nature: subjLib('Nature', 'na-', 'nature', 'WN', 'nature, farming and the environment', "New papers on nature and the environment"),
+  bush: { ...subjLib('Bush Medicine', 'bm-', 'bush', 'WB', 'bush medicine', 'Research on traditional plant remedies'), words: W_BUSH, plain: true, weekly: '', dateWord: 'Published',
+    tag: 'What research says about traditional plant remedies.', count: 'research papers on bush medicine and traditional plant remedies',
+    lede: 'research papers on bush medicine and traditional plant remedies around the world: which plants healers use, what for, and what lab tests found. Browse by region or by what a remedy is used for.',
+    cta: ['Read the abstract', 'The original abstract, the journal and a link to the paper'], cap: 'Title and abstract are the originals from the journal. Not written by AI. Not medical advice.',
+    foot: `<p><strong>How Bush Medicine is made.</strong> This library lists open-access research papers about bush medicine and other traditional plant medicine: surveys of the plants that healers and families use, and laboratory and clinical tests of those plants. Papers are found through the OpenAlex index of scholarly papers. Titles and abstracts are shown exactly as the journals published them; nothing here is written, summarized or graded by AI. Regions and uses are matched from words in each paper, so some papers sit on the wrong shelf. More-cited papers are listed first.</p><p><strong>Not medical advice.</strong> A plant being studied, or used traditionally, does not mean it is safe or that it works. Some traditional remedies are poisonous or interfere with prescribed medicine. Talk with a doctor before trying any remedy. The knowledge described in these papers belongs to the communities who hold it.</p>` },
   trials: { label: 'Clinical Trials', blurb: "Medical studies in people", pre: 'ct-', dir: 'trials/', isId: id => /^NCT\d{8}$/.test(id), words: W_TRIAL, noun: 'study', kind: 'Clinical study',
     title: "Clinical Trials · Workbench", dateWord: 'Started', weekly: '', plain: true,
     tag: "Find medical studies by condition.", count: "medical studies in people",
@@ -2141,7 +2147,7 @@ function renderBlueprints() {
 }
 // ---------- subcategories: split a big category into topics by each patent's main classification code ----------
 // Record libraries (Intel, NASA) keep only the reactions that make sense for a document; 'Green' or 'Useless' are about inventions.
-if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => (LIB === 'trials' || LIB === 'fda' || LIB === 'grants' ? ['hot', 'clever', 'thoughtful', 'innovative', 'like'] : ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like']).includes(k[0]));
+if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => (LIB === 'trials' || LIB === 'fda' || LIB === 'grants' || LIB === 'bush' ? ['hot', 'clever', 'thoughtful', 'innovative', 'like'] : ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like']).includes(k[0]));
 const Topics = {
   names: null, loading: null,
   load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON(DATA + 'subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
@@ -3459,7 +3465,7 @@ function renderCareers() {
 function footer() {
   if (LIB) return `<div class="site-foot">${LX.foot}</div>`;
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T04:11:44Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T04:11:44Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T18:42:17Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T18:42:17Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
