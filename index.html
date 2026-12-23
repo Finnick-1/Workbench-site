@@ -1504,10 +1504,20 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
 .clue-now small{color:var(--ink-3)}
 @media (max-width:860px){.game{grid-template-columns:minmax(0,1fr)}.game .side{position:static;min-width:0}.clues ol{max-height:none}}
 
-.libsw{display:inline-flex;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:999px;overflow:hidden;flex:none;margin-left:6px}
-.libsw button{font:inherit;font-size:12.5px;font-weight:650;padding:5px 11px;border:0;background:transparent;color:inherit;opacity:.7;cursor:pointer}
-.libsw button[aria-pressed="true"]{background:var(--accent,#d9561a);color:#fff;opacity:1}
-@media (max-width:760px){.libsw button{padding:4px 8px;font-size:11.5px}}
+.libmenu{position:relative;flex:none;margin-left:6px;display:inline-block}
+.libmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:5px 11px;border-radius:999px;background:var(--accent,#d9561a);color:#fff;white-space:nowrap;user-select:none}
+.libmenu summary::-webkit-details-marker{display:none}
+.libmenu summary::after{content:'';width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.libmenu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.libmenu .libsw{position:absolute;top:calc(100% + 6px);left:0;z-index:95;display:flex;flex-direction:column;min-width:250px;padding:6px;border-radius:12px;background:var(--paper,#1c2129);border:1px solid var(--line,rgba(127,127,127,.35));box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.libmenu .libsw button{font:inherit;font-size:13.5px;font-weight:600;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink,inherit);cursor:pointer;white-space:nowrap}
+.libmenu .libsw button b{display:block;font-weight:650}.libmenu .libsw button small{display:block;font-size:11.5px;font-weight:450;opacity:.72;margin-top:1px}.libmenu .libsw{max-height:calc(100vh - 80px);overflow-y:auto}.libmenu .libsw button{padding:6px 10px}
+@media (max-width:760px){.libmenu .libsw{position:fixed;top:58px;left:10px;right:10px;min-width:0}.libmenu .libsw button{white-space:normal}}
+.libmenu .libsw button:hover{background:var(--chip,rgba(127,127,127,.15))}
+.libmenu .libsw button[aria-pressed="true"]{background:var(--accent,#d9561a);color:#fff}
+@media (max-width:760px){.libmenu summary{padding:4px 9px;font-size:11.5px;max-width:38vw;overflow:hidden}.libmenu .libsw-now{overflow:hidden;text-overflow:ellipsis}}
+[data-lib] .detail h1{font-size:clamp(21px,2.3vw,31px);line-height:1.18}
+[data-plain] a[href="#magazine"],[data-plain] [data-route="magazine"],[data-nofamous] [data-route="famous"]{display:none!important}
 html[data-lib=stacks] .tile .img{filter:none}
 html[data-lib=stacks] .tile:not(.cover):not(.none){background:#fff}
 html[data-lib=stacks] #nav [data-route=games],html[data-lib=stacks] #nav [data-route=famous]{display:none}
@@ -1529,7 +1539,7 @@ html[data-lib=stacks] #nav [data-route=games],html[data-lib=stacks] #nav [data-r
   <a class="brand" href="#bench" aria-label="Your workbench">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>
     Workbench</a>
-  <div class="libsw" id="libSw" role="group" aria-label="Choose a library"><button data-lib="">Patents</button><button data-lib="stacks">Stacks</button></div>
+  <span id="libSw"></span>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search inventions" autocomplete="off" aria-label="Search inventions"></label>
     <button class="acct" id="acctBtn" title="Your account">Sign in</button>
@@ -1566,17 +1576,118 @@ html[data-lib=stacks] #nav [data-route=games],html[data-lib=stacks] #nav [data-r
 
 <script>
 (() => {
-// ---------- two libraries in one site: Patents (the default) and Stacks (medical papers) ----------
-// Stacks reuses every tab, the design and the algorithm; only the data files and a few labels differ.
-// The choice lives in localStorage 'wb-lib'; switching reloads the page. In Stacks every other 'wb-' key is
-// stored as 'st-' so likes, saves, taste and history stay separate from the patent library.
-const isPaperId = id => /^(PMC|M)\d/.test(id || '');
-const LIB = (() => { let lib = ''; try { lib = localStorage.getItem('wb-lib') === 'stacks' ? 'stacks' : '';
-  const m = location.hash.match(/^#p-([^?&]+)/), want = m ? (isPaperId(decodeURIComponent(m[1])) ? 'stacks' : '') : null;   // a shared link opens in its own library
+// ---------- several libraries in one site: Patents (the default), Medical Journals and Intel ----------
+// Every library reuses every tab, the design and the algorithm; only the data files and a few labels differ.
+// The choice lives in localStorage 'wb-lib'; switching reloads the page. Outside Patents every other 'wb-' key is
+// stored under the library's own prefix so likes, saves, taste and history stay separate from the patent library.
+// To add a library: one entry here (key, label, storage prefix, data folder on R2, how its ids look, its wording)
+// and a folder of data files in the same shape as data/ (see tools/build_stacks.py and tools/build_intel.py).
+// The Medical Journals library keeps its first internal name, 'stacks', in keys, folders and the database.
+const W_PAPER = [[/\bpatent drawings?\b/gi, 'paper'], [/\binventions\b/g, 'papers'], [/\bInventions\b/g, 'Papers'], [/\binvention\b/g, 'paper'], [/\bInvention\b/g, 'Paper'],
+          [/\bpatents\b/g, 'papers'], [/\bPatents\b/g, 'Papers'], [/\bpatent\b/g, 'paper'], [/\bPatent\b/g, 'Paper'], [/\binventors\b/g, 'authors'], [/\bInventors\b/g, 'Authors'],
+          [/\bgranted\b/g, 'published'], [/\bGranted\b/g, 'Published'], [/\bWeekly Blueprints?\b/g, 'Weekly Journal'], [/\bblueprints\b/g, 'papers'], [/\bBlueprints\b/g, 'Papers']];
+const W_STACKS = [[/Every invention, sorted by the work you do\./g, 'Medical research, sorted by who it matters to.'], [/Every invention, sorted/g, 'Medical research, sorted'], [/by the work you do\./g, 'by who it matters to.'],
+          [/Today.s coolest picks from the archive/g, 'Today’s most interesting papers'], [/Leading “a”, “the” and “improvement in” are ignored\./g, 'Leading “a” and “the” are ignored.'],
+          [/Vote on this invention/g, 'Vote on this paper']].concat(W_PAPER);
+const W_DOC = [[/\bpatent drawings?\b/gi, 'document'], [/\binventions\b/g, 'documents'], [/\bInventions\b/g, 'Documents'], [/\binvention\b/g, 'document'], [/\bInvention\b/g, 'Document'],
+          [/\bpatents\b/g, 'documents'], [/\bPatents\b/g, 'Documents'], [/\bpatent\b/g, 'document'], [/\bPatent\b/g, 'Document'], [/\binventors\b/g, 'sources'], [/\bInventors\b/g, 'Sources'],
+          [/\bgranted\b/g, 'dated'], [/\bGranted\b/g, 'Dated'], [/\bAll careers\b/g, 'All document types'], [/\bcareers\b/g, 'document types'], [/\bCareers\b/g, 'Document types'], [/\bcareer\b/g, 'document type'], [/\bCareer\b/g, 'Document type']];
+const W_SUBJ = W_PAPER.concat([[/\bAll careers\b/g, 'All topics'], [/\bcareers\b/g, 'topics'], [/\bCareers\b/g, 'Topics'], [/\bcareer\b/g, 'topic'], [/\bCareer\b/g, 'Topic']]);
+// A subject journal library: the newest open-access articles in one subject, original titles and abstracts, no AI (tools/build_journals.py).
+const subjLib = (label, pre, key, idp, what, blurb) => ({ label, pre, dir: key + '/', isId: id => id.startsWith(idp) && /^W[A-Z]\d+$/.test(id), words: W_SUBJ, noun: 'paper', kind: 'Research paper',
+  title: `${label} · Workbench`, dateWord: 'Week of', tag: `The newest research in ${what}.`, count: `new research papers in ${what}`, blurb,
+  lede: `new research papers in ${what}, all free to read. Browse by subject, or just wander.`,
+  weekly: 'New open-access papers come out every day. Each week is rolled into one scroll: open it for the table of contents, then browse the whole week.',
+  cta: ['Read the abstract', 'The original abstract, the journal and a link to the paper'], cap: 'Title and abstract are the originals from the journal. Not written by AI.',
+  links: ['Read the paper', 'Second copy'], facts: ['Authors', 'Journal', 'Published', 'Study type', 'Licence'], abs: ['Read the original abstract', 'The original abstract'],
+  foot: `<p><strong>How ${label} is made.</strong> ${label} lists recent open-access journal articles in ${what}, found through the OpenAlex index of scholarly papers. Titles and abstracts are shown exactly as the journals published them; nothing here is written, summarized or graded by AI. Shelves and topics are OpenAlex's own subject labels, and the order is not a quality ranking. Open the paper itself before relying on a result.</p>` });
+const W_REPORT = W_DOC.map(([a, b]) => [a, b.replace('document', 'report').replace('Document', 'Report').replace('sources', 'authors').replace('Sources', 'Authors').replace('report types', 'report types')]);
+const W_TRIAL = [[/\bpatent drawings?\b/gi, 'study'], [/\binventions\b/g, 'studies'], [/\bInventions\b/g, 'Studies'], [/\binvention\b/g, 'study'], [/\bInvention\b/g, 'Study'],
+          [/\bpatents\b/g, 'studies'], [/\bPatents\b/g, 'Studies'], [/\bpatent\b/g, 'study'], [/\bPatent\b/g, 'Study'], [/\binventors\b/g, 'researchers'], [/\bInventors\b/g, 'Researchers'],
+          [/\bgranted\b/g, 'started'], [/\bGranted\b/g, 'Started'], [/\bAll careers\b/g, 'All study kinds'], [/\bcareers\b/g, 'study kinds'], [/\bCareers\b/g, 'Study kinds'], [/\bcareer\b/g, 'study kind'], [/\bCareer\b/g, 'Study kind']];
+const W_DEVICE = [[/\bpatent drawings?\b/gi, 'record'], [/\binventions\b/g, 'devices'], [/\bInventions\b/g, 'Devices'], [/\binvention\b/g, 'device'], [/\bInvention\b/g, 'Device'],
+          [/\bpatents\b/g, 'records'], [/\bPatents\b/g, 'Records'], [/\bpatent\b/g, 'record'], [/\bPatent\b/g, 'Record'], [/\binventors\b/g, 'makers'], [/\bInventors\b/g, 'Makers'],
+          [/\bgranted\b/g, 'decided'], [/\bGranted\b/g, 'Decided'], [/\bAll careers\b/g, 'All record kinds'], [/\bcareers\b/g, 'record kinds'], [/\bCareers\b/g, 'Record kinds'], [/\bcareer\b/g, 'record kind'], [/\bCareer\b/g, 'Record kind']];
+const W_LAB = W_REPORT.map(([a, b]) => [a, b.replace('report types', 'labs').replace('Report types', 'Labs').replace('report type', 'lab').replace('Report type', 'Lab')]);
+const W_GRANT = [[/\bpatent drawings?\b/gi, 'grant'], [/\binventions\b/g, 'grants'], [/\bInventions\b/g, 'Grants'], [/\binvention\b/g, 'grant'], [/\bInvention\b/g, 'Grant'],
+          [/\bpatents\b/g, 'grants'], [/\bPatents\b/g, 'Grants'], [/\bpatent\b/g, 'grant'], [/\bPatent\b/g, 'Grant'], [/\binventors\b/g, 'researchers'], [/\bInventors\b/g, 'Researchers'],
+          [/\bgranted\b/g, 'awarded'], [/\bGranted\b/g, 'Awarded'], [/\bAll careers\b/g, 'All grant kinds'], [/\bcareers\b/g, 'grant kinds'], [/\bCareers\b/g, 'Grant kinds'], [/\bcareer\b/g, 'grant kind'], [/\bCareer\b/g, 'Grant kind']];
+const W_BUSH = W_PAPER.concat([[/\bAll careers\b/g, 'All uses'], [/\bcareers\b/g, 'uses'], [/\bCareers\b/g, 'Uses'], [/\bcareer\b/g, 'use'], [/\bCareer\b/g, 'Use']]);
+const LIBS = {
+  '': { label: 'Patents', blurb: 'Inventions with their original drawings' },
+  stacks: { label: 'Medical Journals', blurb: "Medical research in plain English", pre: 'st-', dir: 'stacks/', isId: id => /^(PMC|M)\d/.test(id), words: W_STACKS, noun: 'paper', kind: 'Research paper',
+    title: 'Medical Journals: medical research in plain English', dateWord: 'Week of',
+    tag: 'Medical research, in plain English.', count: 'open-access medical papers',
+    lede: 'open-access medical papers in plain English, sorted by who would use them. Pick a career under All careers, or just wander.',
+    weekly: 'Thousands of open-access medical papers come out every week. Each week is rolled into one scroll: open it for the table of contents, then browse the whole week.',
+    cta: ['Read the full summary', 'Key points, study type and a link to the paper'], cap: 'Summary written by AI from the abstract. Not medical advice.',
+    links: ['Read the paper', 'Free full text (PMC)'], facts: ['Authors', 'Journal', 'Published', 'Study type', 'Licence'], abs: ['Read the original abstract', 'The original abstract'],
+    foot: `<p><strong>How Medical Journals is made.</strong> Medical Journals holds open-access medical research papers listed in Europe PMC and PubMed, from journals that let anyone read and reuse them. The plain-English names, summaries, bullet points and study-type notes are written by AI from each paper's title and abstract, and can contain mistakes: always open the paper itself before relying on a result. Specialties and readers are chosen by AI from a fixed list.</p><p><strong>Not medical advice.</strong> Medical Journals reports what studies found. It does not tell you what to do about your health; talk to a doctor or other qualified professional for that.</p>` },
+  space: subjLib('Space', 'sp-', 'space', 'WS', 'space and physics', "New papers on space and physics"),
+  computing: subjLib('Computing', 'ai-', 'computing', 'WC', 'AI and computer science', "New papers on AI and computers"),
+  engineering: subjLib('Engineering', 'en-', 'engineering', 'WE', 'engineering and materials', "New papers on engineering and materials"),
+  nature: subjLib('Nature', 'na-', 'nature', 'WN', 'nature, farming and the environment', "New papers on nature and the environment"),
+  bush: { ...subjLib('Bush Medicine', 'bm-', 'bush', 'WB', 'bush medicine', 'Research on traditional plant remedies'), words: W_BUSH, plain: true, weekly: '', dateWord: 'Published',
+    tag: 'What research says about traditional plant remedies.', count: 'research papers on bush medicine and traditional plant remedies',
+    lede: 'research papers on bush medicine and traditional plant remedies around the world: which plants healers use, what for, and what lab tests found. Browse by region or by what a remedy is used for.',
+    cta: ['Read the abstract', 'The original abstract, the journal and a link to the paper'], cap: 'Title and abstract are the originals from the journal. Not written by AI. Not medical advice.',
+    foot: `<p><strong>How Bush Medicine is made.</strong> This library lists open-access research papers about bush medicine and other traditional plant medicine: surveys of the plants that healers and families use, and laboratory and clinical tests of those plants. Papers are found through the OpenAlex index of scholarly papers. Titles and abstracts are shown exactly as the journals published them; nothing here is written, summarized or graded by AI. Regions and uses are matched from words in each paper, so some papers sit on the wrong shelf. More-cited papers are listed first.</p><p><strong>Not medical advice.</strong> A plant being studied, or used traditionally, does not mean it is safe or that it works. Some traditional remedies are poisonous or interfere with prescribed medicine. Talk with a doctor before trying any remedy. The knowledge described in these papers belongs to the communities who hold it.</p>` },
+  trials: { label: 'Clinical Trials', blurb: "Medical studies in people", pre: 'ct-', dir: 'trials/', isId: id => /^NCT\d{8}$/.test(id), words: W_TRIAL, noun: 'study', kind: 'Clinical study',
+    title: "Clinical Trials · Workbench", dateWord: 'Started', weekly: '', plain: true,
+    tag: "Find medical studies by condition.", count: "medical studies in people",
+    lede: "medical studies in people: recruiting now, opening soon, or finished with results. Browse by condition to see what is being tested and who can take part.",
+    cta: ['Open the study', 'Who can take part, where it runs and a link to the official record'], cap: 'Facts entered by the study sponsor on ClinicalTrials.gov. Not medical advice.',
+    links: ['See it on ClinicalTrials.gov', 'Second copy'], facts: ['Researchers', 'Sponsor', 'Started', 'Status and stage', 'Licence'], abs: ["Read the sponsor's summary", "The sponsor's summary"],
+    foot: `<p><strong>How Clinical Trials is made.</strong> This library lists studies registered on ClinicalTrials.gov, a database run by the US National Library of Medicine: studies recruiting now, studies opening soon, and studies finished since 2022 that have posted results. Every line shown is a field the study's sponsor entered; nothing is written or summarized by AI, and no contact details are copied here. The list is refreshed from time to time, so a study's status may have changed: check the official record.</p><p><strong>Not medical advice.</strong> A study being listed does not mean it has been reviewed or endorsed by the US government or by Workbench, or that its treatment is safe or works. Talk with your doctor before joining any study. Workbench is not connected to ClinicalTrials.gov.</p>` },
+  fda: { label: 'Medical Devices', blurb: "Cleared, approved and recalled by the FDA", pre: 'fd-', dir: 'fda/', isId: id => /^FD[KPR][A-Z0-9]{3,12}$/.test(id), words: W_DEVICE, noun: 'record', kind: 'FDA device record',
+    title: "Medical Devices · Workbench", dateWord: 'Decided', weekly: '', plain: true,
+    tag: "Medical devices the FDA cleared, approved or recalled.", count: "FDA decisions and recalls on medical devices",
+    lede: "medical devices the FDA has cleared, approved or recalled. Browse by part of medicine to see what is new, what was pulled back, and why.",
+    cta: ['Open the record', 'What the device is, what the FDA decided and a link to the official record'], cap: 'Facts from the FDA device databases. Not medical advice.',
+    links: ['See it on FDA.gov', 'Second copy'], facts: ['Makers', 'Company', 'Date', 'FDA record', 'Licence'], abs: ['Read the FDA record text', 'From the FDA record'],
+    foot: `<p><strong>How Medical Devices is made.</strong> This library is built from the open data files of the US Food and Drug Administration: devices cleared through the 510(k) route since 2005, every original premarket approval, and device recalls posted since 2013 plus any recall still open. Every line shown comes from the FDA's own records; nothing is written or summarized by AI. The files are copied from time to time, so a recall shown as open may since have closed: check the official record.</p><p><strong>Not medical advice.</strong> A clearance or approval is the FDA's decision about a device, not a recommendation from Workbench, and a recall does not always mean a device must stop being used. If you use a device listed here, ask your doctor or the maker before changing anything. Workbench is not connected to the FDA.</p>` },
+  energy: { label: 'Energy Labs', blurb: "Research from the US national labs", pre: 'eg-', dir: 'energy/', isId: id => /^OS\d{3,12}$/.test(id), words: W_LAB, noun: 'report', kind: 'Energy Department technical report',
+    title: "Energy Labs · Workbench", dateWord: 'Dated', weekly: '', plain: true,
+    tag: "What the US national labs are working on.", count: "reports from the US national labs",
+    lede: "reports from Los Alamos, Sandia, Oak Ridge and the other US national labs, from 2000 to today: reactors, batteries, fusion, climate and more. Browse by subject or by lab.",
+    cta: ['Open the report', "The report's own abstract and a link to the full document"], cap: "Title and abstract are the report's own. Not written by AI.",
+    links: ['See it at OSTI.GOV', 'Open the full report'], facts: ['Authors', 'Research lab', 'Dated', 'Report', 'Licence'], abs: ["Read the report's abstract", "The report's abstract"],
+    foot: `<p><strong>How Energy Labs is made.</strong> This library lists technical reports from OSTI.GOV, the US Department of Energy's research archive: work by the national laboratories (Los Alamos, Sandia, Oak Ridge and others) and by companies and universities the Department funds. Only reports dated 2000 or later with a full document you can open are included. Titles and abstracts are the report's own; nothing here is written or summarized by AI. Shelves are grouped from the Department's subject categories (or, where a report has none, from words in the title), so some reports sit on the wrong shelf. Workbench is not connected to the Department of Energy.</p>` },
+  grants: { label: 'Research Grants', blurb: "What science is being funded", pre: 'gr-', dir: 'grants/', isId: id => /^NSF\d{7}$/.test(id), words: W_GRANT, noun: 'grant', kind: 'NSF research grant',
+    title: "Research Grants · Workbench", dateWord: 'Awarded', weekly: '', plain: true,
+    tag: "What scientists are being paid to find out.", count: "science grants from the National Science Foundation",
+    lede: "science grants from the US National Science Foundation since 2018. See who got the money, how much, and what they plan to find out. Browse by field or by state.",
+    cta: ['Open the grant', 'The project in its own words, the amount and a link to the official record'], cap: "Title and abstract are the award's own. Not written by AI.",
+    links: ['See it at NSF.gov', 'Second copy'], facts: ['Lead researcher', 'Awarded to', 'Awarded', 'Award', 'Licence'], abs: ['Read the project abstract', 'The project abstract'],
+    foot: `<p><strong>How Research Grants is made.</strong> This library lists grants made by the US National Science Foundation since 2018, from its public award search. Titles and abstracts are the award's own, written by the researchers and NSF; nothing here is written or summarized by AI. Amounts are the planned total for each grant and can change; a grant shown as still running may since have ended or been cancelled, so check the official record. The National Institutes of Health, the Department of Energy and other funders are not included. Workbench is not connected to NSF.</p>` },
+  nasa: { label: 'NASA', blurb: "100 years of NASA reports", pre: 'ns-', dir: 'nasa/', isId: id => /^NA\d{8,}$/.test(id), words: W_REPORT, noun: 'report', kind: 'NASA technical report',
+    title: "NASA · Workbench", dateWord: 'Dated', weekly: '', plain: true,
+    tag: "A century of NASA research, from biplanes to Mars.", count: "NASA technical reports",
+    lede: "NASA reports from 1915 to today: wind tunnels, Apollo, the Shuttle, Mars rovers. Browse by subject or decade and open the original document.",
+    cta: ['Open the report', "NASA's own abstract and a link to the full report"], cap: "Title and abstract are NASA's own. Not written by AI.",
+    links: ['See it at NASA', 'Open the PDF'], facts: ['Authors', 'NASA center', 'Dated', 'Report type', 'Licence'], abs: ["Read NASA's abstract", "NASA's abstract"],
+    foot: `<p><strong>How NASA is made.</strong> This library lists public reports from the NASA Technical Reports Server: research by NASA, its contractors and its predecessor, the NACA, going back to 1915. Only reports with a document you can open are included. Titles and abstracts are NASA's own; nothing here is written or summarized by AI. Shelves are grouped from NASA's subject categories (or, for the oldest reports, from words in the title), so some reports sit on the wrong shelf. Workbench is not connected to NASA.</p>` },
+  intel: { label: 'Intel', blurb: "Declassified CIA records", pre: 'in-', dir: 'intel/', isId: id => /^Z[0-9a-f]{11}$/.test(id), words: W_DOC, noun: 'document', kind: 'Declassified record',
+    title: "Intel · Workbench", dateWord: 'Dated', weekly: '', plain: true,
+    tag: "Declassified CIA files, sorted so you can browse them.", count: "declassified CIA records",
+    lede: "declassified CIA records and museum pieces: Cold War reports, spy gear, daily briefs, psychic and UFO files. Browse by subject and open the original.",
+    cta: ['Open the record', 'What it is, where it came from and a link to the original'], cap: 'A public record released by the US government. Titles are the originals.',
+    links: ['Read the original', 'Second copy'], facts: ['From', 'Collection', 'Dated', 'Record type', 'Licence'], abs: ['Read the archive note', 'Archive note'],
+    foot: `<p><strong>How Intel is made.</strong> Intel is an index of records the US Central Intelligence Agency and its wartime predecessor, the OSS, have released to the public: declassified files, daily bulletins, and the public pages of the CIA's museum and newsroom. The records come from the Internet Archive's public copy of those releases and from cia.gov. Titles, dates and notes are the originals; nothing here is written or summarized by AI. Shelves, record types and decades are sorted by simple rules from each record's own labels, so some records sit on the wrong shelf.</p><p><strong>Read with care.</strong> These are historical government documents. Many are raw reports that were never checked, some were wrong at the time, and most have parts blacked out. A record being here does not mean what it says is true. Workbench is not connected to the CIA or any government agency.</p>` },
+};
+const libOfId = id => { for (const k in LIBS) if (LIBS[k].isId && LIBS[k].isId(id || '')) return k; return ''; };
+const isPaperId = id => libOfId(id) !== '';   // true for an id from any library other than Patents
+const LIB = (() => { let lib = ''; try { lib = localStorage.getItem('wb-lib') || ''; if (!LIBS[lib]) lib = '';
+  const m = location.hash.match(/^#p-([^?&]+)/), want = m ? libOfId(decodeURIComponent(m[1])) : null;   // a shared link opens in its own library
   if (want !== null && want !== lib) { lib = want; localStorage.setItem('wb-lib', lib); } } catch (e) {} return lib; })();
-if (LIB) { try { const keep = k => typeof k !== 'string' || !k.startsWith('wb-') || k === 'wb-lib' || k === 'wb-theme' || k === 'wb-voter' ? k : 'st-' + k.slice(3);
+const LX = LIBS[LIB];
+const ST = LIB === 'stacks';   // Stacks-only features: study filter, journals, its own vote categories
+const libButtons = () => Object.keys(LIBS).map(k => `<button data-lib="${k}" aria-pressed="${k === LIB}">${LIBS[k].label}</button>`).join('');
+// With this many libraries the switch is a small menu: the button names the open library, the list picks another.
+const libMenu = cls => `<details class="libmenu ${cls || ''}"><summary aria-label="Choose a library"><span class="libsw-now">${LX.label}</span></summary><span class="libsw" role="group" aria-label="Libraries">${Object.keys(LIBS).map(k => `<button data-lib="${k}" aria-pressed="${k === LIB}"><b>${LIBS[k].label}</b>${LIBS[k].blurb ? `<small>${LIBS[k].blurb}</small>` : ''}</button>`).join('')}</span></details>`;
+if (LIB) { try { const keep = k => typeof k !== 'string' || !k.startsWith('wb-') || k === 'wb-lib' || k === 'wb-theme' || k === 'wb-voter' ? k : LX.pre + k.slice(3);
   for (const fn of ['getItem', 'setItem', 'removeItem']) { const o = Storage.prototype[fn]; Storage.prototype[fn] = function (k, ...a) { return o.call(this, this === localStorage ? keep(k) : k, ...a); }; } } catch (e) {}
-  document.documentElement.dataset.lib = 'stacks'; }
+  document.documentElement.dataset.lib = LIB; if (LX.plain) document.documentElement.dataset.plain = '1'; document.documentElement.dataset.nofamous = '1'; }
 function setLib(lib) { try { localStorage.setItem('wb-lib', lib); } catch (e) {} location.hash = '#home'; location.reload(); }
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1602,7 +1713,7 @@ const GOOGLE = id => `https://patents.google.com/patent/US${id.replace(/^(D?)0+/
 const USPTO_PDF = id => `https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/${encodeURIComponent(id)}`;
 // Google Patents adds new grants about 10 weeks late (checked 2026-12-08: weeks from 2026-09-29 on were still 404), so its button waits 12 weeks
 // patents the USPTO withdrew after granting them: no official copy exists, so no link (list from tools/withdrawn.py)
-const WITHDRAWN = new Set(["12708062", "12708125", "12708133", "12708389", "12708918", "12708986", "12709099", "12709202", "12709453", "12709722", "12710082", "12710570", "12710640", "12710800", "12710964", "12711130", "12711406", "12711459", "12711577", "12712301", "12712394", "12713812", "12713835", "12714276", "12714373", "12714555", "12714848", "12715204", "12715230", "12715512", "12716036", "12717120", "12717256", "12717381", "12717656", "12718211", "12719528", "12719876", "12720989", "12721018", "12723423", "12724490", "12725017", "12725342", "12725394", "12726101", "12726535", "12726622", "12726665", "12727008", "12727536", "12728364", "12728809", "12728835", "12729154", "12729608", "12729762", "12730511", "12730548", "12730653", "12730970", "12731004", "12731115", "12731529", "12731563", "12731780", "12731781", "12732009", "12732113", "12732285", "12732317", "12732779", "12733008", "12733067", "12733375", "12733396", "12733462", "12735912", "12737113", "12737705", "12738043", "12738434", "12738593", "12738609", "12738801", "12739211", "12739754", "12740130", "12740254", "12741496", "12743759", "12745805", "12746170", "12746960", "12747540", "12747939", "12749057", "12749252", "12749835", "12749967", "12750723", "12750781", "12751755", "12752119", "12752536", "12753039", "12754551", "12755170", "12755695", "12756001", "12756363", "12756493", "12756955", "12758176", "12758674", "12759297", "12759460", "12759683", "12759803", "12760181", "12760253", "12760296", "12760754", "12761008", "12761066", "12761090", "12761346", "12761551", "12761620", "12761770", "12761853", "12762182", "12762207", "12762270", "12762343", "12762524", "12762722", "12762756", "12762997", "12763558", "12763695", "12764153", "12764309", "12764416", "12764749", "12765087", "12766532", "12767955", "12768191", "12768451", "12769292", "12769299", "12769812", "12769826", "12770374", "12770383", "12770482", "12770861", "12770878", "12771411", "12771424", "12772624", "12772986", "12773171", "12773303", "12774140", "12775102", "12775300", "12775574", "12775627", "12775646", "12775688", "12775759", "12775927", "12776119", "12776350", "12776554", "12776655", "12776696", "12776820", "12776894", "12777255", "12777803", "12778372", "12778512", "12779922", "12780247", "12783079", "12783107", "12785048", "12786077", "12786408", "12786438", "12786895", "12787072", "12789516", "12789528", "12790390", "12790422", "12790692", "12790716", "12790876", "12790985", "12791044", "12791201", "12791843", "12791888", "12792063", "12793057", "12793126", "12793190", "12793416", "12793503", "12793595", "12794052", "12794054", "12794307", "12794436", "12794494", "12794607", "12795681", "12795824", "12796354", "12796454", "12796682", "12796743", "12796844", "12797182", "12797363", "12797392", "12797398", "12797610", "12798045", "12798586", "12798783", "12799105", "12799565", "12799585", "12800030", "12800074", "12800635", "12801021", "12801063", "12801196", "12801199", "12801317", "12801324", "12801405", "12801575", "12801849", "12802140", "12802388", "12802635", "12802869", "12803250", "12803679", "12803781", "12804092", "12804347", "12804502", "12804625", "12804689", "12804717", "12804727", "12804974", "12805040", "12805122", "12805159", "12805170", "12805196", "12805282", "12805376", "12806138", "12806157", "12809176", "12809966", "12810348", "12810365", "12810436", "12811149", "12811643", "12811933", "12812237", "12812322", "12812485", "12812719", "12812979", "12813397", "12814641", "12815082", "12815135", "12816401", "12816597", "12816681", "12817273", "12817330", "12817866", "12818451", "12818477", "12818499", "12818758", "12818842", "12818856", "12819070", "12819141", "12819256", "12819257", "12819259", "12819310", "12819312", "12819347", "12819518", "12820269", "12820462", "12820981", "12821201"]);
+const WITHDRAWN = new Set(["12708062", "12708125", "12708133", "12708389", "12708918", "12708986", "12709099", "12709202", "12709453", "12709722", "12710082", "12710570", "12710640", "12710800", "12710964", "12711130", "12711406", "12711459", "12711577", "12712301", "12712394", "12713812", "12713835", "12714276", "12714373", "12714555", "12714848", "12715204", "12715230", "12715512", "12716036", "12717120", "12717256", "12717381", "12717656", "12718211", "12719528", "12719876", "12720989", "12721018", "12723423", "12724490", "12725017", "12725342", "12725394", "12726101", "12726535", "12726622", "12726665", "12727008", "12727536", "12728364", "12728809", "12728835", "12729154", "12729608", "12729762", "12730511", "12730548", "12730653", "12730970", "12731004", "12731115", "12731529", "12731563", "12731780", "12731781", "12732009", "12732113", "12732285", "12732317", "12732779", "12733008", "12733067", "12733375", "12733396", "12733462", "12735912", "12737113", "12737705", "12738043", "12738434", "12738593", "12738609", "12738801", "12739211", "12739754", "12740130", "12740254", "12741496", "12743759", "12745805", "12746170", "12746960", "12747540", "12747939", "12749057", "12749252", "12749835", "12749967", "12750723", "12750781", "12751755", "12752119", "12752536", "12753032", "12753039", "12754551", "12755170", "12755695", "12756001", "12756363", "12756493", "12756955", "12758176", "12758674", "12759297", "12759460", "12759683", "12759803", "12760181", "12760253", "12760296", "12760754", "12761008", "12761066", "12761090", "12761346", "12761551", "12761620", "12761770", "12761853", "12762182", "12762207", "12762270", "12762343", "12762524", "12762722", "12762756", "12762997", "12763558", "12763695", "12764153", "12764309", "12764416", "12764749", "12765087", "12766532", "12767955", "12768191", "12768451", "12769292", "12769299", "12769812", "12769826", "12770374", "12770383", "12770482", "12770861", "12770878", "12771411", "12771424", "12772624", "12772986", "12773171", "12773303", "12774140", "12775102", "12775300", "12775574", "12775627", "12775646", "12775688", "12775759", "12775927", "12776119", "12776350", "12776554", "12776655", "12776696", "12776820", "12776894", "12777255", "12777803", "12778372", "12778512", "12779922", "12780247", "12783079", "12783107", "12785048", "12786077", "12786408", "12786438", "12786895", "12787072", "12789516", "12789528", "12790390", "12790422", "12790692", "12790716", "12790876", "12790985", "12791044", "12791201", "12791843", "12791888", "12792063", "12793057", "12793126", "12793190", "12793416", "12793503", "12793595", "12794052", "12794054", "12794307", "12794436", "12794494", "12794607", "12795681", "12795824", "12796354", "12796454", "12796682", "12796743", "12796844", "12797182", "12797363", "12797392", "12797398", "12797610", "12798045", "12798586", "12798783", "12799105", "12799565", "12799585", "12800030", "12800074", "12800635", "12801021", "12801063", "12801196", "12801199", "12801317", "12801324", "12801405", "12801575", "12801849", "12802140", "12802388", "12802635", "12802869", "12803250", "12803679", "12803781", "12804092", "12804347", "12804502", "12804625", "12804689", "12804717", "12804727", "12804974", "12805040", "12805122", "12805159", "12805170", "12805196", "12805282", "12805376", "12806138", "12806157", "12809176", "12809966", "12810348", "12810365", "12810436", "12811149", "12811643", "12811933", "12812237", "12812322", "12812485", "12812719", "12812979", "12813397", "12814641", "12815082", "12815135", "12816401", "12816597", "12816681", "12817273", "12817330", "12817866", "12818451", "12818477", "12818499", "12818758", "12818842", "12818856", "12819070", "12819141", "12819256", "12819257", "12819259", "12819310", "12819312", "12819347", "12819518", "12820269", "12820462", "12820981", "12821201", "12821563", "12822530", "12823940", "12824028", "12824361", "12825423", "12825679", "12826257", "12826313", "12826694", "12826902", "12827134", "12828905", "12829946", "12830962", "12830966", "12831617", "12831782", "12832668", "12833798"]);
 // very long patents (often chemistry) whose PDF the USPTO will not build (tools/nopdf.json, from the link check)
 const NOPDF = new Set(["12709643", "12720944", "12740306", "12815840", "12821098"]);
 const PPUBS = 'https://ppubs.uspto.gov/pubwebapp/';
@@ -1610,7 +1721,7 @@ const onGoogle = p => !p.date || (Date.now() - new Date(p.date + 'T00:00:00Z').g
 // Community reactions: shared by everyone through the public database. One vote per reaction per browser.
 const Votes = {
   URL: 'https://evugdkbncakmgxcssptv.supabase.co/rest/v1', KEY: 'sb_publishable_eXUfR3j5lLrF7aNfXf-3jg_ZjyDL1H3',
-  KINDS: LIB ? [['hot', '🔥', 'Popular', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Game changer', 'Game changers'], ['clever', '🧠', 'Clever design', 'Cleverest study designs'], ['thoughtful', '💭', 'Thoughtful', 'Most thoughtful'],
+  KINDS: ST ? [['hot', '🔥', 'Popular', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Game changer', 'Game changers'], ['clever', '🧠', 'Clever design', 'Cleverest study designs'], ['thoughtful', '💭', 'Thoughtful', 'Most thoughtful'],
           ['obvious', '🤦', 'Common sense', 'Common sense, confirmed'], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['funny', '😂', 'Funny', 'Funniest'], ['crazy', '🤯', 'Surprising', 'Most surprising'], ['genius', '🎓', 'Genius', 'Genius'], ['green', '🌱', 'Good news', 'Good news'], ['mad', '🧪', 'Wild study', 'Wildest studies'], ['useless', '🧐', 'Needs more proof', 'Needs more proof'], ['like', '♥', 'Liked', 'Most liked']]
        : [['hot', '🔥', 'Popular', 'Most popular'], ['innovative', '💡', 'Innovative', 'Most innovative'], ['revolutionary', '🚀', 'Revolutionary', 'Revolutionary'], ['clever', '🧠', 'Clever', 'Most clever'], ['thoughtful', '💭', 'Thoughtful', 'Most thoughtful'],
           ['obvious', '🤦', "Should've thought of that", "I should've thought of that"], ['odd', '🤨', 'Kinda odd', "That's kinda odd"], ['funny', '😂', 'Funny', 'Funniest'], ['crazy', '🤯', 'Crazy', 'Crazy'], ['genius', '🎓', 'Genius', 'Genius'], ['green', '🌱', 'Green', 'Green inventions'], ['mad', '🧪', 'Mad scientist', 'Maddest scientist'], ['useless', '🗑️', 'Useless', 'Most useless'], ['like', '♥', 'Liked', 'Most liked']],
@@ -1658,7 +1769,7 @@ const P = r => ({ id:r[0], name:r[1], field:r[2], careers:r[3], score:r[4], spri
 if (LIB) { const P0 = P; var PP = r => { const p = P0(r); p.sprite = p.sprite || 'cover'; p.study = r[14] || null; return p; }; }
 // Stacks: filter every list by the kind of study (set by tools/build_stacks.py from each paper's study-type note)
 const STUDY = [['', 'All studies'], ['trial', 'Trials'], ['review', 'Reviews'], ['people', 'Studies of people'], ['lab', 'Lab & animal'], ['case', 'Case reports'], ['survey', 'Surveys & interviews'], ['model', 'Data & AI models']];
-const studyBar = () => LIB ? `<div class="study-bar" role="group" aria-label="Kind of study">${STUDY.map(([k, l]) => `<button data-study="${k}" aria-pressed="${(S.study || '') === k}">${l}</button>`).join('')}</div>` : '';
+const studyBar = () => ST ? `<div class="study-bar" role="group" aria-label="Kind of study">${STUDY.map(([k, l]) => `<button data-study="${k}" aria-pressed="${(S.study || '') === k}">${l}</button>`).join('')}</div>` : '';
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-study]'); if (!b) return; S.study = b.dataset.study || null; try { sessionStorage.setItem('st-study', S.study || ''); } catch (x) {} render(); });
 const OWNER_TYPE = { u:'University', i:'Research institute', g:'Government', c:'Company' };
 // Official titles and owners are big; they load only when someone searches or opens an owner page.
@@ -1683,34 +1794,31 @@ async function loadJSON(path) {
 // Theme: dark by default (the Workbench look); the moon/sun button switches and the choice is remembered.
 function applyTheme(t) { document.documentElement.dataset.theme = t; const b = $('#themeBtn'); if (b) b.textContent = t === 'light' ? '☾' : '☀'; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'light' ? '#eef0f3' : '#0a0e13'; }
 (function initTheme() { let t = 'dark'; try { t = localStorage.getItem('wb-theme') || 'dark'; } catch (e) {} applyTheme(t); })();
-// The Patents | Stacks switch, and in Stacks the wording: the page was written about patents, so its words are
+// The library switch, and outside Patents the wording: the page was written about patents, so its words are
 // swapped as they are shown ("inventions" -> "papers"). People's own text (chats, forums, inputs) is left alone.
 const Lib = {
-  WORDS: [[/Every invention, sorted by the work you do\./g, 'Medical research, sorted by who it matters to.'], [/Every invention, sorted/g, 'Medical research, sorted'], [/by the work you do\./g, 'by who it matters to.'],
-          [/Today.s coolest picks from the archive/g, 'Today’s most interesting papers'], [/Leading “a”, “the” and “improvement in” are ignored\./g, 'Leading “a” and “the” are ignored.'],
-          [/Vote on this invention/g, 'Vote on this paper'], [/\bpatent drawings?\b/gi, 'paper'], [/\binventions\b/g, 'papers'], [/\bInventions\b/g, 'Papers'], [/\binvention\b/g, 'paper'], [/\bInvention\b/g, 'Paper'],
-          [/\bpatents\b/g, 'papers'], [/\bPatents\b/g, 'Papers'], [/\bpatent\b/g, 'paper'], [/\bPatent\b/g, 'Paper'], [/\binventors\b/g, 'authors'], [/\bInventors\b/g, 'Authors'],
-          [/\bgranted\b/g, 'published'], [/\bGranted\b/g, 'Published'], [/\bWeekly Blueprints?\b/g, 'Weekly Journal'], [/\bblueprints\b/g, 'papers'], [/\bBlueprints\b/g, 'Papers']],
+  WORDS: LX.words || [],
   fix(t) { for (const [a, b] of this.WORDS) t = t.replace(a, b); return t; },
-  walk(root) { if (!root || (root.closest && root.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, input, script, style, [contenteditable]'))) return;
+  walk(root) { if (!root || (root.closest && root.closest('.libsw, .libmenu, .msgs, .msg, .chat, .forum, textarea, input, script, style, [contenteditable]'))) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const todo = [];
-    while ((n = w.nextNode())) { const el = n.parentElement; if (el && el.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .cv b, .card b, .bn-title, [contenteditable]')) continue; const t = this.fix(n.nodeValue); if (t !== n.nodeValue) todo.push([n, t]); }
+    while ((n = w.nextNode())) { const el = n.parentElement; if (el && el.closest('.libsw, .libmenu, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .cv b, .card b, .bn-title, [contenteditable]')) continue; const t = this.fix(n.nodeValue); if (t !== n.nodeValue) todo.push([n, t]); }
     todo.forEach(([n, t]) => { n.nodeValue = t; });
     if (root.querySelectorAll) root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el => { for (const a of ['placeholder', 'title', 'aria-label']) { const v = el.getAttribute(a); if (v) { const t = this.fix(v); if (t !== v) el.setAttribute(a, t); } } }); },
   paint() {
-    document.querySelectorAll('#libSw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lib === LIB)));
-    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.libsw button'); if (b && b.dataset.lib !== LIB) setLib(b.dataset.lib); });
+    const sw = document.getElementById('libSw'); if (sw) sw.innerHTML = libMenu();
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.libsw button'); if (b && b.dataset.lib !== LIB) return setLib(b.dataset.lib);
+      if (!(e.target.closest && e.target.closest('.libmenu'))) document.querySelectorAll('.libmenu[open]').forEach(d => d.removeAttribute('open')); });
     if (!LIB) return;
-    document.title = 'Stacks: medical research in plain English';
+    document.title = LX.title;
     this.walk(document.body);
-    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) this.walk(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest('.libsw, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .bn-title')) { const t = this.fix(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } } }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) this.walk(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest('.libsw, .libmenu, .msgs, .msg, .chat, .forum, textarea, script, style, .abstract, .official-title, .official, .detail h1, .reel h2, .bn-title')) { const t = this.fix(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } } }).observe(document.body, { childList: true, subtree: true });
   } };
 async function load() {
   const tb = $('#themeBtn'); if (tb) tb.onclick = () => { const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('wb-theme', t); } catch (e) {} applyTheme(t); };
   const meta = await fetch(DATA + 'meta.json' + (LIB ? '?t=' + Math.floor(Date.now() / 60000) : '')).then(r => r.json()); if (LIB) DATA_V = '?v=' + (meta.v || '');
   const rows = await loadJSON(DATA + 'patents.json');
   Lib.paint();
-  S.meta = meta; S.rows = rows.map(LIB ? PP : P); if (LIB) { try { S.study = sessionStorage.getItem('st-study') || null; } catch (e) {} } Cells.start();
+  S.meta = meta; S.rows = rows.map(LIB ? PP : P); if (ST) { try { S.study = sessionStorage.getItem('st-study') || null; } catch (e) {} } Cells.start();
   S.rows.forEach(p => S.byId.set(p.id, p));
   meta.careers.forEach(c => S.careers.set(c.key, c));
   S.stories = new Map((meta.stories || []).map(s => [s.patent, s]));
@@ -2048,17 +2156,19 @@ function renderBlueprints() {
   const scroll = (w, i) => { const st = stat.get(w.date) || {}, top = st.top, cats = st.cats ? st.cats.size : 0;
     return `<a class="bp-scroll" href="#bp-${w.date}" style="--h:${bpHue(w.date).toFixed(0)};--d:${(Math.min(i, 6) * 0.12).toFixed(2)}s"><span class="rod"></span><span class="sheet">${top && top.sprite ? tile(top) : `<span class="sk-big" aria-hidden="true">${bpDay(w.date).split(',')[0].replace(/^(\w{3})\w*/, '$1')}</span>`}<span class="sk-k">${i === 0 ? 'This week' : i === 1 ? 'Last week' : i + ' weeks ago'}</span><span class="sk-t">Weekly Blueprint</span><b>${bpDay(w.date)}</b><span class="sk-n">${w.n.toLocaleString()} patents · ${cats} categories</span></span><span class="rod"></span></a>`; };
   main.innerHTML = `<section class="bp-desk"><div class="bp-board">${weeks.slice(0, 2).map(scroll).join('')}</div><div class="bn-wood"></div>
-    <div class="bp-copy"><h1>Weekly Blueprints</h1><p>${LIB ? 'Thousands of open-access medical papers come out every week. Each week is rolled into one scroll: open it for the table of contents, then browse the whole week.' : 'Every Tuesday the US Patent Office grants thousands of new patents. Each week is rolled into one blueprint scroll: open it for the table of contents, then browse the whole week.'} Past weeks are never taken down: every one is kept in the archive below.</p></div>
+    <div class="bp-copy"><h1>Weekly Blueprints</h1><p>${LIB ? LX.weekly : 'Every Tuesday the US Patent Office grants thousands of new patents. Each week is rolled into one blueprint scroll: open it for the table of contents, then browse the whole week.'} Past weeks are never taken down: every one is kept in the archive below.</p></div>
     ${weeks.length > 2 ? `<div class="bp-arch-head"><h2>The archive</h2><span class="note">${(weeks.length - 2).toLocaleString()} earlier ${weeks.length - 2 === 1 ? 'week' : 'weeks'}, newest first</span></div><div class="bp-board bp-archive">${weeks.slice(2).map((w, k) => scroll(w, k + 2)).join('')}</div>` : ''}</section>` + footer();
 }
 // ---------- subcategories: split a big category into topics by each patent's main classification code ----------
+// Record libraries (Intel, NASA) keep only the reactions that make sense for a document; 'Green' or 'Useless' are about inventions.
+if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => (LIB === 'trials' || LIB === 'fda' || LIB === 'grants' || LIB === 'bush' ? ['hot', 'clever', 'thoughtful', 'innovative', 'like'] : ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like']).includes(k[0]));
 const Topics = {
   names: null, loading: null,
   load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON(DATA + 'subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
   name(k) { return (this.names && this.names[k]) || k; },
   // Big topics get their own chip; small ones are pooled by their wider class; the rest is "Everything else".
   group(rows) {
-    const t = LIB ? Math.max(4, Math.ceil(rows.length * 0.004)) : Math.max(3, Math.ceil(rows.length * 0.012)), by = new Map(), of = new Map();
+    const t = ST ? Math.max(4, Math.ceil(rows.length * 0.004)) : Math.max(3, Math.ceil(rows.length * 0.012)), by = new Map(), of = new Map();
     rows.forEach(p => { const k = p.topic || '?'; by.set(k, (by.get(k) || 0) + 1); });
     const keep = new Set([...by].filter(([k, n]) => k !== '?' && n >= t).map(([k]) => k));
     const pool = new Map(); rows.forEach(p => { if (!keep.has(p.topic) && p.topic) { const c = p.topic.slice(0, 4); pool.set(c, (pool.get(c) || 0) + 1); } });
@@ -2224,13 +2334,13 @@ const Bench = {
   loan() {
     const pick = (ids, n, seed) => ids.map(id => S.byId.get(id)).filter(p => p && p.sprite).map(p => [hash(p.id + seed), p]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
     const seed = 'bench' + Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-    if (LIB) return S.rows.filter(p => (p.score || 0) >= 8).map(p => [hash(p.id + seed), p]).sort((a, b) => a[0] - b[0]).slice(0, 12).map(x => x[1]);   // Stacks: twelve of the best-graded papers, fresh each day
+    if (LIB) return S.rows.filter(p => (p.score || 0) >= 8).map(p => [hash(p.id + seed), p]).sort((a, b) => a[0] - b[0]).slice(0, 12).map(x => x[1]);   // other libraries: twelve of the best-graded entries, fresh each day
     const famous = pick(this.FAMOUS, 4, seed), wow = pick(this.WOW, 8, seed), out = [];
     while (famous.length || wow.length) { [wow, famous, wow].forEach(a => { if (a.length) out.push(a.shift()); }); }
     return out;
   },
   el() { return $('#bench'); },
-  num(id) { if (LIB) return 'Paper'; return /^\d+$/.test(id) ? 'US ' + Number(id).toLocaleString('en-US') : 'US ' + id; },
+  num(id) { if (ST) return 'Paper'; return /^\d+$/.test(id) ? 'US ' + Number(id).toLocaleString('en-US') : 'US ' + id; },
   sheet(p, i) { const r = ((i * 37) % 7 - 3) * 1.1;
     return `<a class="bn-sheet" href="#p-${p.id}" data-bn="p-${p.id}" style="--r:${r.toFixed(1)}deg;--d:${(0.08 * i).toFixed(2)}s">${tile(p)}<span class="bn-tag">${this.num(p.id)}<span class="yr"> · ${esc((p.date || '').slice(0, 4))}</span></span><span class="bn-name">${esc(nameOf(p))}</span></a>`; },
   html() {
@@ -2245,13 +2355,13 @@ const Bench = {
     const pr = (me && Social.profile) || {}, who = String(pr.username || pr.display_name || '').trim();
     const title = who ? `${esc(who)}’s workbench` : 'Your workbench';
     const right = me ? `<p><b>${S.saved.size ? `${S.saved.size.toLocaleString()} hung on your board` : 'Your board is empty for now'}</b>${recent.length ? ` and ${recent.length} on the bench from lately.` : '.'} Save any patent and it hangs up there.</p>`
-      : `<p>${LIB ? S.meta.total.toLocaleString() + ' medical papers in plain English. Free to browse.' : S.meta.total.toLocaleString() + ' US patents with their original drawings. Free to browse.'}</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
+      : `<p>${S.meta.total.toLocaleString()} ${LIB && LX.count ? LX.count : 'US patents with their original drawings'}. Free to browse.</p><button class="bn-join" id="bnJoin">Sign up free <span>›</span></button>`;
     return `<div class="bn-light"></div>
-      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span><span class="libsw bn-lib" role="group" aria-label="Choose a library"><button data-lib="" aria-pressed="${!LIB}">Patents</button><button data-lib="stacks" aria-pressed="${!!LIB}">Stacks</button></span><h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
-      <div class="bn-mtop"><h2>Every invention, sorted by the work you do.</h2>${right}</div>
+      <div class="bn-top"><span class="brand"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V5h6v4M3 14h18"/></svg>Workbench</span>${libMenu('bn-lib')}<h1 class="bn-title">${title}</h1><span class="bn-who">${esc(handle)}</span></div>
+      <div class="bn-mtop"><h2>${LIB && LX.tag ? LX.tag : 'Every invention, sorted by the work you do.'}</h2>${right}</div>
       <div class="bn-wall"><div class="bn-peg">${tabs}<p class="bn-label">${label}<span class="bn-swipe">scroll ↓</span></p><div class="bn-hang">${hung.map((p, i) => this.sheet(p, i)).join('')}</div></div></div>
       <div class="bn-bench"><div class="bn-desk">${desk}</div><div class="bn-slab"></div><div class="bn-legs"><span></span><span></span></div></div>
-      <div class="bn-foot"><div class="bn-side bn-left"><h2>Every invention, sorted by the work you do.</h2></div>
+      <div class="bn-foot"><div class="bn-side bn-left"><h2>${LIB && LX.tag ? LX.tag : 'Every invention, sorted by the work you do.'}</h2></div>
         <div class="bn-pops">${me ? this.welcome() : `<button class="bn-pop go" data-bn="home" style="--d:.3s"><b>Browse →</b><span>Start looking. No account needed.</span></button>`}</div>
         <div class="bn-side bn-right">${right}</div>${Mail.html()}</div>`;
   },
@@ -2779,7 +2889,7 @@ const Alerts = { list: null, msg: '',
     main.querySelectorAll('[data-aldel]').forEach(b => b.onclick = async () => { const { error } = await Social.sb.from('alerts').delete().eq('id', b.dataset.aldel); if (error) this.msg = 'Could not remove that alert.'; else toast('Alert removed'); this.list = null; if (S.route.name === 'alerts') render(); });
   } };
 function filtered(rows) {
-  if (LIB && S.study) rows = rows.filter(p => p.study === S.study);
+  if (ST && S.study) rows = rows.filter(p => p.study === S.study);
   const q = $('#q').value.trim().toLowerCase();
   if (!q) return rows;
   if (!searchIndex) loadSearch().then(() => { if ($('#q').value.trim()) render(); });   // first search: fetch the index, then re-run
@@ -2896,10 +3006,10 @@ const blob=await cv.convertToBlob({type:'image/webp',quality:.86});self.postMess
 };
 // Drawing sheets live on Cloudflare R2 (bucket workbench-drawings), not in the site repo: GitHub Pages caps a site at 1 GB.
 const IMG_BASE = 'https://img.workbenchideas.com/';
-const DATA = LIB ? IMG_BASE + 'stacks/' : 'data/'; let DATA_V = '';   // Stacks data lives on R2; ?v=<build> keeps browsers on the current files
+const DATA = LIB ? IMG_BASE + LX.dir : 'data/'; let DATA_V = '';   // the other libraries' data lives on R2; ?v=<build> keeps browsers on the current files
 function tile(p, cls = '') {
   if (p.sprite === 'cover') { const f = (S.meta.fields.find(x => x.key === p.field) || {}).label || 'Research'; let h = 0; for (const ch of (p.field || 'x')) h = (h * 31 + ch.charCodeAt(0)) % 360;
-    return `<div class="tile cover ${cls}" style="--ch:${h}" role="img" aria-label="${esc(f)} paper"><div class="cv"><small>${esc(f)}</small><b>${esc(nameOf(p))}</b><i>Stacks</i></div></div>`; }
+    return `<div class="tile cover ${cls}" style="--ch:${h}" role="img" aria-label="${esc(f)} ${LX.noun || 'paper'}"><div class="cv"><small>${esc(f)}</small><b>${esc(nameOf(p))}</b><i>${esc(LX.label)}</i></div></div>`; }
   if (!p.sprite) return `<div class="tile none ${cls}" aria-hidden="true"><span>${esc(nameOf(p)[0] || '?')}</span></div>`;
   const N = S.meta.per_row || 5, [sheet, i] = p.sprite, col = i % N, row = Math.floor(i / N), step = 100 / (N - 1);
   if (Cells.ok) { const u = `${IMG_BASE}${typeof sheet === 'number' ? 's' + sheet : sheet}.webp`, got = Cells.urls.get(u + '#' + col + ',' + row);
@@ -2980,7 +3090,7 @@ function renderWall({ title, lede, eyebrow, rows, rail: showRail, career, emptyM
   const shown = rows.slice(0, (S.page + 1) * PAGE); remember(shown.slice(0, PAGE));
   const right = `<div class="right">${tasteNote ? tasteNoteHtml() : `<div class="note">${(rows.length - rows.filter(p => Outside.ids.has(p.id)).length).toLocaleString()} ${title ? (rows.length === 1 ? 'invention' : 'inventions') : 'shown'}${Outside.ids.size ? ` + ${Outside.ids.size} from nearby` : ''}</div>`}${shuffle && rows.length > PAGE ? shuffleBtn() : ''}</div>`;
   const heading = title ? `<div class="head"><div>${eyebrow ? `<div class="eyebrow">${esc(eyebrow)}</div>` : ''}<h1>${esc(title)}</h1>${lede ? `<p class="lede">${esc(lede)}</p>` : ''}</div>${right}</div>`
-    : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : LIB ? `${S.meta.total.toLocaleString()} open-access medical papers, each explained in plain English and sorted by who it matters to. Pick a reader under All careers, or just wander.` : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`}</p>${q ? (LIB ? '' : `<button class="btn" data-go="means-${esc(encodeURIComponent(q))}" title="Finds patents that are about the same thing, even when they use different words">Search by meaning instead</button>`) : lensTip()}</div>${right}</div>${studyBar()}`;
+    : `<div class="head"><div><h1>${q ? `Results for “${esc(q)}”` : 'Browse inventions'}</h1><p class="lede">${q ? '' : (LIB && LX.lede ? `${S.meta.total.toLocaleString()} ${LX.lede}` : `${S.meta.total.toLocaleString()} patents with their original drawings, sorted by who would use them. Pick a career under All careers, or just wander.`)}</p>${q ? (LIB ? '' : `<button class="btn" data-go="means-${esc(encodeURIComponent(q))}" title="Finds patents that are about the same thing, even when they use different words">Search by meaning instead</button>`) : lensTip()}</div>${right}</div>${studyBar()}`;
   main.innerHTML = (showRail ? rail(career) + personaStrip() : '') + heading + pre +
     (rows.length ? `<div class="wall">${shown.map(card).join('')}</div>${shown.length < rows.length ? `<button class="more" id="more">Show more (${(rows.length - shown.length).toLocaleString()} left)</button>` : ''}`
                  : `<p class="empty">${esc(emptyMsg || (q ? 'No inventions match that. Try a shorter word.' : 'Nothing here yet.'))}</p>`) + (shown.length >= rows.length ? footer() : '') + dockHtml() + (lensy ? lensDockHtml() : '');
@@ -3075,11 +3185,11 @@ function renderReels(date, stray) {
   const reelHtml = (p, i) => `<article class="reel" data-id="${p.id}" data-i="${i}">
     <div class="fig">${rvSide(p)}${tile(p)}</div>
     <div class="txt">
-      <div class="counter">${LIB ? 'Research paper' : (p.id.startsWith('D') ? 'Design patent' : 'Patent') + ' ' + esc(p.id.replace(/^0+/, ''))}${p.date ? ' · ' + p.date.slice(0, 4) : ''}${p.famous ? ' · <span style="color:var(--warm)">Famous</span>' : ''}${stray ? ` · <span class="stray-tag">↯ ${esc(Stray.label(p))}</span>` : ''}</div>
+      <div class="counter">${LIB ? LX.kind : (p.id.startsWith('D') ? 'Design patent' : 'Patent') + ' ' + esc(p.id.replace(/^0+/, ''))}${p.date ? ' · ' + p.date.slice(0, 4) : ''}${p.famous ? ' · <span style="color:var(--warm)">Famous</span>' : ''}${stray ? ` · <span class="stray-tag">↯ ${esc(Stray.label(p))}</span>` : ''}</div>
       <h2>${esc(nameOf(p))}</h2>
       <div class="official" data-official="${p.id}"></div>
       <div class="sum" data-sum="${p.id}"></div>
-      <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>${LIB ? 'Read the full summary' : 'View the full patent'}</b><small>${LIB ? 'Key points, study type and a link to the paper' : 'Drawings, plain-English story and the official record'}</small></span><span class="rc-go">→</span></a>
+      <a class="reel-cta" href="#p-${p.id}" data-open="${p.id}"><span class="rc-ico">${ICON.open}</span><span><b>${LIB ? LX.cta[0] : 'View the full patent'}</b><small>${LIB ? LX.cta[1] : 'Drawings, plain-English story and the official record'}</small></span><span class="rc-go">→</span></a>
       <div class="side"><button class="btn" data-like="${p.id}"></button><button class="btn save" data-save="${p.id}"></button><button class="btn" data-send="${p.id}">${ICON.send} Send</button><button class="btn" data-share="${p.id}">${ICON.share} Share</button></div>
       <div class="rv-grid" aria-label="Vote on this invention">${RV_KINDS().map(k => rvBtn(p, k, false)).join('')}</div>
     </div></article>`;
@@ -3231,7 +3341,7 @@ function examHtml(x) {
 async function renderPatent(id) {
   const p = S.byId.get(id);
   if (!p) { main.innerHTML = `<p class="empty">That patent isn't in the library yet. <a href="#home">Back to browsing</a></p>`; return; }
-  const kind = LIB ? 'Research paper' : p.id.startsWith('D') ? 'Design patent' : p.id.startsWith('RE') ? 'Reissued patent' : 'US patent';
+  const kind = LIB ? LX.kind : p.id.startsWith('D') ? 'Design patent' : p.id.startsWith('RE') ? 'Reissued patent' : 'US patent';
   const num = LIB ? '' : p.id.replace(/^0+/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const date = p.date ? new Date(p.date + 'T00:00:00').toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' }) : '';
   const fromLabel = S.lastList ? `Back to ${S.lastList}` : 'Back to browsing';
@@ -3239,9 +3349,9 @@ async function renderPatent(id) {
   <a class="back-fab" href="javascript:history.back()" id="backFab" title="${esc(fromLabel)} (Esc)" aria-label="${esc(fromLabel)}">${ICON.back}<span>${esc(fromLabel)}</span></a>
   <div class="pat-lenses">${personaStrip() || '<div class="personas"><span class="note">Lenses</span><span class="note">Like and save a few inventions and a lens starts to form. You can save it here.</span></div>'}</div>
   <section class="detail">
-    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${LIB ? (p.sprite !== 'cover' ? 'First figure from the paper, shown under its open licence. ' : '') + 'Summary written by AI from the abstract. Not medical advice.' : p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${LIB || WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
+    <div class="figure"><span class="mine" data-mine="${p.id}">${mineHtml(p.id)}</span>${tile(p)}<div class="cap"><span>${LIB ? (ST && p.sprite !== 'cover' ? 'First figure from the paper, shown under its open licence. ' : '') + LX.cap : p.sprite ? 'First drawing sheet, as filed' : 'No drawing in this patent'}</span>${LIB || WITHDRAWN.has(p.id) || NOPDF.has(p.id) ? '' : `<a href="${USPTO(p.id)}" target="_blank" rel="noopener">Official PDF ↗</a>`}</div></div>
     <div class="info">
-      <div class="num"><span>${kind} ${num}</span>${date ? `<span>${LIB ? 'Week of' : 'Granted'} ${esc(date)}</span>` : ''}<span class="view-stat" id="viewStat" title="Every opening of this page is counted, repeat visits included" hidden></span></div>
+      <div class="num"><span>${kind} ${num}</span>${date ? `<span>${LIB ? LX.dateWord : 'Granted'} ${esc(date)}</span>` : ''}<span class="view-stat" id="viewStat" title="Every opening of this page is counted, repeat visits included" hidden></span></div>
       <h1>${esc(nameOf(p))}</h1>
       <p class="official-title" id="officialTitle" hidden></p>
       <div class="tags">${p.careers.map(k => `<a class="tag" href="#career-${k}">${esc((S.careers.get(k) || {}).label || k)}</a>`).join(' ')} ${p.famous ? '<span class="tag star">Famous</span>' : ''}</div>
@@ -3274,9 +3384,10 @@ async function renderPatent(id) {
   if (d.title && d.title !== p.name) { const ot = $('#officialTitle'); ot.textContent = 'Official title: ' + d.title; ot.hidden = false; }
   p.owner = d.owner || p.owner; p.title = d.title || p.title;
   const inventors = (d.inventors || []).join(', ');
-  if (LIB) { const pl = $('#paperLinks'); if (pl) pl.innerHTML = (d.link ? `<a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">${ICON.ext} Read the paper</a>` : '') + (d.pmc && d.pmc !== d.link ? `<a class="btn" href="${esc(d.pmc)}" target="_blank" rel="noopener">${ICON.ext} Free full text (PMC)</a>` : ''); }
+  if (LIB) { const pl = $('#paperLinks'); if (pl) pl.innerHTML = (d.link ? `<a class="btn" href="${esc(d.link)}" target="_blank" rel="noopener">${ICON.ext} ${LX.links[0]}</a>` : '') + (d.pmc && d.pmc !== d.link ? `<a class="btn" href="${esc(d.pmc)}" target="_blank" rel="noopener">${ICON.ext} ${LX.links[1]}</a>` : '');
+    if (d.img && /^https:\/\//.test(d.img)) { const t = main.querySelector('.detail .figure .tile'); if (t) { t.className = 'tile'; t.innerHTML = `<div class="img on" style="background-image:url('${esc(d.img)}');background-size:contain;background-repeat:no-repeat;background-position:center"></div>`; } } }
   const ownerCell = p.owner ? `<a href="#org-${encodeURIComponent(p.owner)}" style="color:var(--accent);text-decoration:none">${esc(p.owner)}</a>${p.ownerType && p.ownerType !== 'c' ? ` <span class="pill">${OWNER_TYPE[p.ownerType]}</span>` : ''}` : null;
-  const facts = [[LIB ? 'Authors' : 'Inventor' + ((d.inventors || []).length > 1 ? 's' : ''), esc(inventors)], [LIB ? 'Journal' : 'Owner', ownerCell], ...(LIB ? [['Published', d.published ? esc(new Date(d.published + 'T00:00:00').toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' })) : null], ['Study type', d.evidence ? esc(d.evidence) : null], ['Licence', d.license ? esc(d.license.toUpperCase()) + ' (open access)' : null]] : []), ['Field', p.field && p.field !== 'famous' ? esc((S.meta.fields.find(f => f.key === p.field) || {}).label || '') : null]]
+  const facts = [[LIB ? LX.facts[0] : 'Inventor' + ((d.inventors || []).length > 1 ? 's' : ''), esc(inventors)], [LIB ? LX.facts[1] : 'Owner', ownerCell], ...(LIB ? [[LX.facts[2], d.published ? esc(new Date(d.published + 'T00:00:00').toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' })) : null], [LX.facts[3], d.evidence ? esc(d.evidence) : null], [LX.facts[4], d.license ? esc(d.license.toUpperCase()) + ' (open access)' : null]] : []), ['Field', p.field && p.field !== 'famous' ? esc((S.meta.fields.find(f => f.key === p.field) || {}).label || '') : null]]
     .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const st = S.stories.get(p.id);
   const summary = d.summary ? `<div class="summary"><p>${esc(d.summary)}</p></div>` : '';
@@ -3305,7 +3416,7 @@ async function renderPatent(id) {
       ${builtOnHtml(dp.builds_on)}
       ${sec('hist', '★', "Why it's famous", dp.history ? `<p>${esc(dp.history)}</p>` : '')}
       ${examHtml(dp.examination)}</div>` : '';
-  const abstractBlock = d.abstract ? (d.summary || st ? `<details><summary>${LIB ? 'Read the original abstract' : 'Read the official abstract'}</summary><p class="abstract">${esc(d.abstract)}</p></details>` : `<div class="eyebrow">${LIB ? 'The original abstract' : 'What the patent says'}</div><p class="abstract">${esc(d.abstract)}</p>`) : (summary ? '' : '<p class="note">No abstract on file for this patent.</p>');
+  const abstractBlock = d.abstract ? (d.summary || st ? `<details><summary>${LIB ? LX.abs[0] : 'Read the official abstract'}</summary><p class="abstract">${esc(d.abstract)}</p></details>` : `<div class="eyebrow">${LIB ? LX.abs[1] : 'What the patent says'}</div><p class="abstract">${esc(d.abstract)}</p>`) : (summary ? '' : '<p class="note">No abstract on file for this patent.</p>');
   $('#deeper').innerHTML = deeper;
   main.querySelectorAll('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); const t = $('#' + a.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if (dp) loadTour(p, dp);
@@ -3352,10 +3463,10 @@ async function renderHottest(kind) {
 function renderCareers() {
   const groups = new Map();
   S.meta.careers.forEach(c => { if (!groups.has(c.group)) groups.set(c.group, []); groups.get(c.group).push(c); });
-  const kinds = LIB ? [['company', 'Journals']] : [['university', 'Universities'], ['institute', 'Research institutes'], ['government', 'Government'], ['company', 'Companies']];
-  main.innerHTML = `<div class="head"><div><h1>Browse by career</h1><p class="lede">${LIB ? 'Every paper is sorted by the people it matters to. Pick who you are, or who you care for.' : 'Every patent is sorted by the people who would actually use it. Pick your trade.'}</p></div></div>
+  const kinds = ST ? [['company', 'Journals']] : [['university', 'Universities'], ['institute', 'Research institutes'], ['government', 'Government'], ['company', 'Companies']];
+  main.innerHTML = `<div class="head"><div><h1>Browse by career</h1><p class="lede">${ST ? 'Every paper is sorted by the people it matters to. Pick who you are, or who you care for.' : 'Every patent is sorted by the people who would actually use it. Pick your trade.'}</p></div></div>
   <div class="groups">${[...groups].map(([g, cs]) => `<div class="group"><h3>${esc(g)}</h3>${cs.map(c => `<button data-career="${c.key}"><span>${esc(c.label)}</span><span class="n">${c.n.toLocaleString()}</span></button>`).join('')}</div>`).join('')}</div>
-  <div class="head"><div><h1>${LIB ? 'Where it is published' : 'Who invents'}</h1><p class="lede">${LIB ? 'The journals with the most papers in the library.' : 'The universities, labs, agencies and companies with the most patents in the library.'}</p></div></div>
+  <div class="head"><div><h1>${ST ? 'Where it is published' : 'Who invents'}</h1><p class="lede">${ST ? 'The journals with the most papers in the library.' : 'The universities, labs, agencies and companies with the most patents in the library.'}</p></div></div>
   <div class="owner-tabs" id="otabs">${kinds.map(([k, l]) => `<button data-kind="${k}" aria-pressed="${k === kinds[0][0]}">${l} <span class="n" style="font-family:var(--mono);font-size:11px;opacity:.7">${(S.meta.owner_counts || {})[k] || 0}</span></button>`).join('')}</div>
   <div class="groups" id="owners"></div>${footer()}`;
   const show = kind => { main.querySelectorAll('#otabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
@@ -3367,9 +3478,9 @@ function renderCareers() {
   wire();
 }
 function footer() {
-  if (LIB) return `<div class="site-foot"><p><strong>How Stacks is made.</strong> Stacks holds open-access medical research papers listed in Europe PMC and PubMed, from journals that let anyone read and reuse them. The plain-English names, summaries, bullet points and study-type notes are written by AI from each paper's title and abstract, and can contain mistakes: always open the paper itself before relying on a result. Specialties and readers are chosen by AI from a fixed list.</p><p><strong>Not medical advice.</strong> Stacks reports what studies found. It does not tell you what to do about your health; talk to a doctor or other qualified professional for that.</p></div>`;
+  if (LIB) return `<div class="site-foot">${LX.foot}</div>`;
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-10T06:27:25Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-10T06:27:25Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T19:48:17Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T19:48:17Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
@@ -3861,7 +3972,7 @@ const Social = {
   // --- account state: saves, likes, lenses, streak, reads follow the person across devices ---
   async loadState() {
     let { data } = await this.sb.from('user_state').select('*').eq('user_id', this.user.id).maybeSingle();
-    if (LIB) data = data && data.stacks;
+    if (LIB) data = data && data[LIB];
     if (data) {
       (data.saved || []).forEach(id => S.saved.add(id)); (data.liked || []).forEach(id => S.liked.add(id));
       if (Array.isArray(data.folders)) Folders.merge(data.folders);
@@ -3881,7 +3992,7 @@ const Social = {
     if (!this.user || !this.stateReady) return;
     clearTimeout(this._st); this._st = setTimeout(async () => {
       const row = { user_id: this.user.id, saved: [...S.saved], liked: [...S.liked], folders: Folders.list, taste: { w: Taste.w, seen: Taste.seen, n: Taste.n }, personas: Personas.list, streak: { count: Streak.count, best: Streak.best, last: Streak.last, started: Streak.started }, read_count: Reads.n, history: Seen.rows().slice(-2000), mail: Mail.synced(), updated_at: new Date().toISOString() };
-      const { error } = await this.sb.from('user_state').upsert(LIB ? { user_id: row.user_id, stacks: row } : row); if (error) console.warn('sync', error.message);
+      const { error } = await this.sb.from('user_state').upsert(LIB ? { user_id: row.user_id, [LIB]: row } : row); if (error) console.warn('sync', error.message);
     }, 1500);
   },
   // --- profile page -----------------------------------------------------------
