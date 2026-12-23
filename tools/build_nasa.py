@@ -156,14 +156,14 @@ def main():
             ab = clean(r.get("abstract"))
             year = int(date[:4]) if date else 0
             quality = (3 if len(ab) > 200 else 0) + (2 if typ in ("tm", "sp", "naca", "brief") else 1 if typ in ("cr", "conf", "journal") else 0) \
-                + (1 if year >= 2015 or 1958 <= year <= 1975 or typ == "naca" else 0) + (1 if r.get("pdf") else 0) + (1 if field != "other" else 0)
+                + (3 if 1958 <= year <= 1972 else 1 if year >= 2015 else 0) + (5 if typ == "naca" or 0 < year < 1958 else 0) + (1 if r.get("pdf") else 0) + (1 if field != "other" else 0)
             h = int(r["id"]) % 1000 / 1000
             rows.append({"id": f"NA{r['id']}", "nid": r["id"], "title": title[:300], "abstract": ab, "field": field, "types": [typ], "date": date,
                          "owner": r.get("center") or r.get("org") or None, "authors": r.get("authors") or [], "pdf": r.get("pdf"), "journal": r.get("journal"),
-                         "typeName": r.get("typeName") or TYPES[typ][0], "cats": cats, "quality": quality, "score": round(min(10, 2 + quality + 1.5 * h), 1)})
+                         "typeName": r.get("typeName") or TYPES[typ][0], "cats": cats, "quality": quality, "score": round(min(10, 2 + min(quality, 7) + 1.5 * h), 1)})
     rows.sort(key=lambda p: (-p["quality"], -p["score"]))
     dropped = max(0, len(rows) - MAX_ROWS)
-    rows = rows[:MAX_ROWS]   # keeps the page quick; the reports left out are the ones with no abstract and no NASA report series
+    rows = rows[:MAX_ROWS]   # keeps the page quick; the early NACA years are kept whole; the reports left out are later ones with no abstract and no NASA report series
     rows.sort(key=lambda p: (list(FIELDS).index(p["field"]), -p["score"], p["id"]))
     rel = related(rows)
     for i, p in enumerate(rows):
