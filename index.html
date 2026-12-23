@@ -1597,6 +1597,7 @@ const W_TRIAL = [[/\bpatent drawings?\b/gi, 'study'], [/\binventions\b/g, 'studi
 const W_DEVICE = [[/\bpatent drawings?\b/gi, 'record'], [/\binventions\b/g, 'devices'], [/\bInventions\b/g, 'Devices'], [/\binvention\b/g, 'device'], [/\bInvention\b/g, 'Device'],
           [/\bpatents\b/g, 'records'], [/\bPatents\b/g, 'Records'], [/\bpatent\b/g, 'record'], [/\bPatent\b/g, 'Record'], [/\binventors\b/g, 'makers'], [/\bInventors\b/g, 'Makers'],
           [/\bgranted\b/g, 'decided'], [/\bGranted\b/g, 'Decided'], [/\bAll careers\b/g, 'All record kinds'], [/\bcareers\b/g, 'record kinds'], [/\bCareers\b/g, 'Record kinds'], [/\bcareer\b/g, 'record kind'], [/\bCareer\b/g, 'Record kind']];
+const W_LAB = W_REPORT.map(([a, b]) => [a, b.replace('report types', 'labs').replace('Report types', 'Labs').replace('report type', 'lab').replace('Report type', 'Lab')]);
 const LIBS = {
   '': { label: 'Patents' },
   stacks: { label: 'Medical Journals', pre: 'st-', dir: 'stacks/', isId: id => /^(PMC|M)\d/.test(id), words: W_PAPER, noun: 'paper', kind: 'Research paper',
@@ -1625,6 +1626,13 @@ const LIBS = {
     cta: ['Open the record', 'What the device is, what the FDA decided and a link to the official record'], cap: 'Facts from the FDA device databases. Not medical advice.',
     links: ['See it on FDA.gov', 'Second copy'], facts: ['Makers', 'Company', 'Date', 'FDA record', 'Licence'], abs: ['Read the FDA record text', 'From the FDA record'],
     foot: `<p><strong>How FDA Devices is made.</strong> This library is built from the open data files of the US Food and Drug Administration: devices cleared through the 510(k) route since 2005, every original premarket approval, and device recalls posted since 2013 plus any recall still open. Every line shown comes from the FDA's own records; nothing is written or summarized by AI. The files are copied from time to time, so a recall shown as open may since have closed: check the official record.</p><p><strong>Not medical advice.</strong> A clearance or approval is the FDA's decision about a device, not a recommendation from Workbench, and a recall does not always mean a device must stop being used. If you use a device listed here, ask your doctor or the maker before changing anything. Workbench is not connected to the FDA.</p>` },
+  energy: { label: 'Energy Labs', pre: 'eg-', dir: 'energy/', isId: id => /^OS\d{3,12}$/.test(id), words: W_LAB, noun: 'report', kind: 'Energy Department technical report',
+    title: 'Energy Labs: reports from the US national laboratories', dateWord: 'Dated', weekly: '', plain: true,
+    tag: 'Research reports from the US national labs.', count: 'technical reports from the US Department of Energy and its national labs',
+    lede: 'technical reports from the US Department of Energy and its national laboratories, from 2000 to this year, sorted by subject. Pick a lab under All labs, or just wander.',
+    cta: ['Open the report', "The report's own abstract and a link to the full document"], cap: "Title and abstract are the report's own. Not written by AI.",
+    links: ['See it at OSTI.GOV', 'Open the full report'], facts: ['Authors', 'Research lab', 'Dated', 'Report', 'Licence'], abs: ["Read the report's abstract", "The report's abstract"],
+    foot: `<p><strong>How Energy Labs is made.</strong> This library lists technical reports from OSTI.GOV, the US Department of Energy's research archive: work by the national laboratories (Los Alamos, Sandia, Oak Ridge and others) and by companies and universities the Department funds. Only reports dated 2000 or later with a full document you can open are included. Titles and abstracts are the report's own; nothing here is written or summarized by AI. Shelves are grouped from the Department's subject categories (or, where a report has none, from words in the title), so some reports sit on the wrong shelf. Workbench is not connected to the Department of Energy.</p>` },
   nasa: { label: 'NASA', pre: 'ns-', dir: 'nasa/', isId: id => /^NA\d{8,}$/.test(id), words: W_REPORT, noun: 'report', kind: 'NASA technical report',
     title: 'NASA: a century of technical reports', dateWord: 'Dated', weekly: '', plain: true,
     tag: 'A century of NASA reports, sorted onto shelves.', count: 'public NASA and NACA technical reports',
@@ -3439,7 +3447,7 @@ function renderCareers() {
 function footer() {
   if (LIB) return `<div class="site-foot">${LX.foot}</div>`;
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T02:48:04Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T02:48:04Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T03:26:39Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T03:26:39Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
