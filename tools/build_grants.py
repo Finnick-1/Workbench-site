@@ -35,7 +35,7 @@ SHELVES = [   # (key, label, NSF directorate codes)
 ]
 TYPES = {   # the page's "careers" slot: key -> (label, group)
     "a1": ("Under $100,000", "Size of award"), "a2": ("$100,000 to $500,000", "Size of award"), "a3": ("$500,000 to $1 million", "Size of award"), "a4": ("Over $1 million", "Size of award"),
-    "active": ("Still running", "Status"), "career": ("CAREER (early-career professors)", "Kind of award"), "sbir": ("Small business (SBIR/STTR)", "Kind of award"),
+    "active": ("Still running", "Status"), "career": ("CAREER awards (new professors)", "Kind of award"), "sbir": ("Small business (SBIR/STTR)", "Kind of award"),
     "fellow": ("Fellowships", "Kind of award"), "reu": ("Undergraduate research sites", "Kind of award"), "coop": ("Cooperative agreements (centers & facilities)", "Kind of award"),
 }
 STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "Washington, DC",
