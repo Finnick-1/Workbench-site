@@ -1514,7 +1514,7 @@ body.wsmode .ws-top .ws-hard{margin-left:12px}
 .libmenu .libsw button:hover{background:var(--chip,rgba(127,127,127,.15))}
 .libmenu .libsw button[aria-pressed="true"]{background:var(--accent,#d9561a);color:#fff}
 @media (max-width:760px){.libmenu summary{padding:4px 9px;font-size:11.5px;max-width:38vw;overflow:hidden}.libmenu .libsw-now{overflow:hidden;text-overflow:ellipsis}}
-[data-lib="intel"] a[href="#magazine"],[data-lib="intel"] [data-route="magazine"],[data-lib="intel"] [data-route="famous"]{display:none!important}
+[data-plain] a[href="#magazine"],[data-plain] [data-route="magazine"],[data-nofamous] [data-route="famous"]{display:none!important}
 .tile.cover{background:linear-gradient(160deg,hsl(var(--ch) 46% 30%),hsl(calc(var(--ch) + 40) 50% 16%));color:#fff;container-type:inline-size;overflow:hidden}
 .tile.cover .cv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9% 8%;text-align:left}
 .tile.cover small{font-size:clamp(8px,6.2cqw,15px);letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:700}
@@ -1589,6 +1589,7 @@ const subjLib = (label, pre, key, idp, what) => ({ label, pre, dir: key + '/', i
   cta: ['Read the abstract', 'The original abstract, the journal and a link to the paper'], cap: 'Title and abstract are the originals from the journal. Not written by AI.',
   links: ['Read the paper', 'Second copy'], facts: ['Authors', 'Journal', 'Published', 'Study type', 'Licence'], abs: ['Read the original abstract', 'The original abstract'],
   foot: `<p><strong>How ${label} is made.</strong> ${label} lists recent open-access journal articles in ${what}, found through the OpenAlex index of scholarly papers. Titles and abstracts are shown exactly as the journals published them; nothing here is written, summarized or graded by AI. Shelves and topics are OpenAlex's own subject labels, and the order is not a quality ranking. Open the paper itself before relying on a result.</p>` });
+const W_REPORT = W_DOC.map(([a, b]) => [a, b.replace('document', 'report').replace('Document', 'Report').replace('sources', 'authors').replace('Sources', 'Authors').replace('report types', 'report types')]);
 const LIBS = {
   '': { label: 'Patents' },
   stacks: { label: 'Medical Journals', pre: 'st-', dir: 'stacks/', isId: id => /^(PMC|M)\d/.test(id), words: W_PAPER, noun: 'paper', kind: 'Research paper',
@@ -1603,8 +1604,15 @@ const LIBS = {
   computing: subjLib('AI & Computing', 'ai-', 'computing', 'WC', 'computer science and AI'),
   engineering: subjLib('Engineering & Materials', 'en-', 'engineering', 'WE', 'engineering and materials science'),
   nature: subjLib('Nature & Environment', 'na-', 'nature', 'WN', 'the environment, earth science, farming and living things'),
+  nasa: { label: 'NASA', pre: 'ns-', dir: 'nasa/', isId: id => /^NA\d{8,}$/.test(id), words: W_REPORT, noun: 'report', kind: 'NASA technical report',
+    title: 'NASA: a century of technical reports', dateWord: 'Dated', weekly: '', plain: true,
+    tag: 'A century of NASA reports, sorted onto shelves.', count: 'public NASA and NACA technical reports',
+    lede: 'public NASA and NACA technical reports, from 1915 biplane tests to this year, sorted by subject. Pick a report type under All report types, or just wander.',
+    cta: ['Open the report', "NASA's own abstract and a link to the full report"], cap: "Title and abstract are NASA's own. Not written by AI.",
+    links: ['See it at NASA', 'Open the PDF'], facts: ['Authors', 'NASA center', 'Dated', 'Report type', 'Licence'], abs: ["Read NASA's abstract", "NASA's abstract"],
+    foot: `<p><strong>How NASA is made.</strong> This library lists public reports from the NASA Technical Reports Server: research by NASA, its contractors and its predecessor, the NACA, going back to 1915. Only reports with a document you can open are included. Titles and abstracts are NASA's own; nothing here is written or summarized by AI. Shelves are grouped from NASA's subject categories (or, for the oldest reports, from words in the title), so some reports sit on the wrong shelf. Workbench is not connected to NASA.</p>` },
   intel: { label: 'Intel', pre: 'in-', dir: 'intel/', isId: id => /^Z[0-9a-f]{11}$/.test(id), words: W_DOC, noun: 'document', kind: 'Declassified record',
-    title: 'Intel: declassified US intelligence records', dateWord: 'Dated', weekly: '',
+    title: 'Intel: declassified US intelligence records', dateWord: 'Dated', weekly: '', plain: true,
     tag: 'Declassified records, sorted onto shelves.', count: 'declassified US intelligence records',
     lede: 'declassified records and public CIA pages, sorted onto shelves by subject. Pick a record type under All document types, or just wander.',
     cta: ['Open the record', 'What it is, where it came from and a link to the original'], cap: 'A public record released by the US government. Titles are the originals.',
@@ -1622,7 +1630,7 @@ const libButtons = () => Object.keys(LIBS).map(k => `<button data-lib="${k}" ari
 const libMenu = cls => `<details class="libmenu ${cls || ''}"><summary aria-label="Choose a library"><span class="libsw-now">${LX.label}</span></summary><span class="libsw" role="group" aria-label="Libraries">${libButtons()}</span></details>`;
 if (LIB) { try { const keep = k => typeof k !== 'string' || !k.startsWith('wb-') || k === 'wb-lib' || k === 'wb-theme' || k === 'wb-voter' ? k : LX.pre + k.slice(3);
   for (const fn of ['getItem', 'setItem', 'removeItem']) { const o = Storage.prototype[fn]; Storage.prototype[fn] = function (k, ...a) { return o.call(this, this === localStorage ? keep(k) : k, ...a); }; } } catch (e) {}
-  document.documentElement.dataset.lib = LIB; }
+  document.documentElement.dataset.lib = LIB; if (LX.plain) document.documentElement.dataset.plain = '1'; document.documentElement.dataset.nofamous = '1'; }
 function setLib(lib) { try { localStorage.setItem('wb-lib', lib); } catch (e) {} location.hash = '#home'; location.reload(); }
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2091,6 +2099,8 @@ function renderBlueprints() {
     ${weeks.length > 2 ? `<div class="bp-arch-head"><h2>The archive</h2><span class="note">${(weeks.length - 2).toLocaleString()} earlier ${weeks.length - 2 === 1 ? 'week' : 'weeks'}, newest first</span></div><div class="bp-board bp-archive">${weeks.slice(2).map((w, k) => scroll(w, k + 2)).join('')}</div>` : ''}</section>` + footer();
 }
 // ---------- subcategories: split a big category into topics by each patent's main classification code ----------
+// Record libraries (Intel, NASA) keep only the reactions that make sense for a document; 'Green' or 'Useless' are about inventions.
+if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like'].includes(k[0]));
 const Topics = {
   names: null, loading: null,
   load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON(DATA + 'subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
@@ -3408,7 +3418,7 @@ function renderCareers() {
 function footer() {
   if (LIB) return `<div class="site-foot">${LX.foot}</div>`;
   return `<div class="site-foot"><p><strong>How this is made.</strong> Patents come from the USPTO's weekly file of granted patents, plus a hand-picked set of famous ones. Drawings are the first drawing sheet of each patent's official PDF. Plain-English names, summaries and bullet points are written by AI from the patent's title and abstract; the magazine's stories are also fact-checked by a second AI pass. The &quot;Go deeper&quot; section is written by AI from the patent's full text (its claims and description); for the famous patents it also draws on their well-known history. Careers are chosen by AI from a fixed list. Related patents share the most specific classification codes.</p>
-  <p class="note">Site build ${(() => { try { return new Date('2026-12-22T23:43:32Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-22T23:43:32Z'; } })()} (your time).</p>
+  <p class="note">Site build ${(() => { try { return new Date('2026-12-23T01:39:49Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return '2026-12-23T01:39:49Z'; } })()} (your time).</p>
   <p>Check the original patent before relying on any summary. A granted patent does not mean a product exists. Nothing here is legal advice.</p></div>`;
 }
 function renderAZ(letter) {
