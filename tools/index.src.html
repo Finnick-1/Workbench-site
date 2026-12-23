@@ -1577,6 +1577,9 @@ const W_DEVICE = [[/\bpatent drawings?\b/gi, 'record'], [/\binventions\b/g, 'dev
           [/\bpatents\b/g, 'records'], [/\bPatents\b/g, 'Records'], [/\bpatent\b/g, 'record'], [/\bPatent\b/g, 'Record'], [/\binventors\b/g, 'makers'], [/\bInventors\b/g, 'Makers'],
           [/\bgranted\b/g, 'decided'], [/\bGranted\b/g, 'Decided'], [/\bAll careers\b/g, 'All record kinds'], [/\bcareers\b/g, 'record kinds'], [/\bCareers\b/g, 'Record kinds'], [/\bcareer\b/g, 'record kind'], [/\bCareer\b/g, 'Record kind']];
 const W_LAB = W_REPORT.map(([a, b]) => [a, b.replace('report types', 'labs').replace('Report types', 'Labs').replace('report type', 'lab').replace('Report type', 'Lab')]);
+const W_GRANT = [[/\bpatent drawings?\b/gi, 'grant'], [/\binventions\b/g, 'grants'], [/\bInventions\b/g, 'Grants'], [/\binvention\b/g, 'grant'], [/\bInvention\b/g, 'Grant'],
+          [/\bpatents\b/g, 'grants'], [/\bPatents\b/g, 'Grants'], [/\bpatent\b/g, 'grant'], [/\bPatent\b/g, 'Grant'], [/\binventors\b/g, 'researchers'], [/\bInventors\b/g, 'Researchers'],
+          [/\bgranted\b/g, 'awarded'], [/\bGranted\b/g, 'Awarded'], [/\bAll careers\b/g, 'All grant kinds'], [/\bcareers\b/g, 'grant kinds'], [/\bCareers\b/g, 'Grant kinds'], [/\bcareer\b/g, 'grant kind'], [/\bCareer\b/g, 'Grant kind']];
 const LIBS = {
   '': { label: 'Patents' },
   stacks: { label: 'Medical Journals', pre: 'st-', dir: 'stacks/', isId: id => /^(PMC|M)\d/.test(id), words: W_PAPER, noun: 'paper', kind: 'Research paper',
@@ -1612,6 +1615,13 @@ const LIBS = {
     cta: ['Open the report', "The report's own abstract and a link to the full document"], cap: "Title and abstract are the report's own. Not written by AI.",
     links: ['See it at OSTI.GOV', 'Open the full report'], facts: ['Authors', 'Research lab', 'Dated', 'Report', 'Licence'], abs: ["Read the report's abstract", "The report's abstract"],
     foot: `<p><strong>How Energy Labs is made.</strong> This library lists technical reports from OSTI.GOV, the US Department of Energy's research archive: work by the national laboratories (Los Alamos, Sandia, Oak Ridge and others) and by companies and universities the Department funds. Only reports dated 2000 or later with a full document you can open are included. Titles and abstracts are the report's own; nothing here is written or summarized by AI. Shelves are grouped from the Department's subject categories (or, where a report has none, from words in the title), so some reports sit on the wrong shelf. Workbench is not connected to the Department of Energy.</p>` },
+  grants: { label: 'Research Grants', pre: 'gr-', dir: 'grants/', isId: id => /^NSF\d{7}$/.test(id), words: W_GRANT, noun: 'grant', kind: 'NSF research grant',
+    title: 'Research Grants: what US science is being funded to find out', dateWord: 'Awarded', weekly: '', plain: true,
+    tag: 'What scientists are being paid to find out next.', count: 'research grants from the US National Science Foundation',
+    lede: 'research grants from the US National Science Foundation since 2018: who got the money, how much, and what they said they would do with it. Sorted by field of science. Pick a grant kind under All grant kinds, or just wander.',
+    cta: ['Open the grant', 'The project in its own words, the amount and a link to the official record'], cap: "Title and abstract are the award's own. Not written by AI.",
+    links: ['See it at NSF.gov', 'Second copy'], facts: ['Lead researcher', 'Awarded to', 'Awarded', 'Award', 'Licence'], abs: ['Read the project abstract', 'The project abstract'],
+    foot: `<p><strong>How Research Grants is made.</strong> This library lists grants made by the US National Science Foundation since 2018, from its public award search. Titles and abstracts are the award's own, written by the researchers and NSF; nothing here is written or summarized by AI. Amounts are the planned total for each grant and can change; a grant shown as still running may since have ended or been cancelled, so check the official record. The National Institutes of Health, the Department of Energy and other funders are not included. Workbench is not connected to NSF.</p>` },
   nasa: { label: 'NASA', pre: 'ns-', dir: 'nasa/', isId: id => /^NA\d{8,}$/.test(id), words: W_REPORT, noun: 'report', kind: 'NASA technical report',
     title: 'NASA: a century of technical reports', dateWord: 'Dated', weekly: '', plain: true,
     tag: 'A century of NASA reports, sorted onto shelves.', count: 'public NASA and NACA technical reports',
@@ -2108,7 +2118,7 @@ function renderBlueprints() {
 }
 // ---------- subcategories: split a big category into topics by each patent's main classification code ----------
 // Record libraries (Intel, NASA) keep only the reactions that make sense for a document; 'Green' or 'Useless' are about inventions.
-if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => (LIB === 'trials' || LIB === 'fda' ? ['hot', 'clever', 'thoughtful', 'innovative', 'like'] : ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like']).includes(k[0]));
+if (LX.plain) Votes.KINDS = Votes.KINDS.filter(k => (LIB === 'trials' || LIB === 'fda' || LIB === 'grants' ? ['hot', 'clever', 'thoughtful', 'innovative', 'like'] : ['hot', 'clever', 'thoughtful', 'odd', 'funny', 'crazy', 'like']).includes(k[0]));
 const Topics = {
   names: null, loading: null,
   load() { if (this.names) return Promise.resolve(this.names); return this.loading || (this.loading = loadJSON(DATA + 'subcats.json').then(d => (this.names = d)).catch(() => (this.names = {}))); },
